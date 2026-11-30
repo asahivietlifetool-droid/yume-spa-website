@@ -9,8 +9,8 @@
   var BASE = document.documentElement.getAttribute("data-base") || "";
   var lang = document.documentElement.lang || "ja";
   var T = ({
-    ja: { hi: "ようこそ Yume へ！\nまずはメニューをご覧ください。", menu: "気になるメニューはありましたか？\nご予約はこちらから。", book: "ご予約はWEBから24時間OK。\nご相談はLINEでどうぞ。",
-          bMenu: "メニューを見る", bBook: "WEB予約", bTel: "電話する", close: "閉じる", open: "案内を開く", name: "Yume 案内係" },
+    ja: { hi: "Yume へようこそ。\nまずはメニューをご覧くださいませ。", menu: "気になるメニューはございましたか？\nご予約はこちらから承ります。", book: "WEB予約は24時間承っております。\nご相談はLINEにてお気軽にどうぞ。",
+          bMenu: "メニューはこちら", bBook: "WEB予約", bTel: "お電話", close: "閉じる", open: "ご案内を開く", name: "Yume ご案内係" },
     vi: { hi: "Chào mừng bạn đến Yume!\nXem bảng giá trước nhé.", menu: "Bạn thích dịch vụ nào chưa?\nĐặt lịch ở đây nha.", book: "Đặt lịch online 24/24,\ncần hỏi gì cứ nhắn LINE nhé.",
           bMenu: "Xem bảng giá", bBook: "Đặt lịch", bTel: "Gọi", close: "Đóng", open: "Mở hướng dẫn", name: "Hướng dẫn Yume" },
     en: { hi: "Welcome to Yume!\nTake a look at our menu.", menu: "Found something you like?\nBook here.", book: "Book online 24/7,\nor message us on LINE.",

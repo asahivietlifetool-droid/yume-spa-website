@@ -4,7 +4,7 @@
    Chuyển động: thở / lơ lửng, quay đầu + người nhìn theo con trỏ, chớp mắt, tóc đung đưa,
    "m-wave" vẫy tay, "m-hop" nhảy lên, "m-dance" nhảy xoay một vòng (mascot.js phát các sự kiện này).
    Nạp từ mascot.js; lỗi / máy không có WebGL → mascot.js giữ hình 2.5D. */
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js";
+import * as THREE from "./vendor/three.module.min.js";   // three.js r170 (MIT) lưu trong web, không phụ thuộc CDN
 
 export function create(holder, box) {
   const base = document.documentElement.getAttribute("data-base") || "";

@@ -443,7 +443,7 @@ details p { color: var(--ink-soft); font-size: .9rem; margin: 0 0 1.1rem; }
   border: 1px solid #EADBC8; border-radius: 16px; box-shadow: 0 12px 30px rgba(60,40,30,.14); font-size: .8rem; line-height: 1.7; color: var(--ink); }
 .m-bubble::after { content: ""; position: absolute; right: 58px; bottom: -7px; width: 12px; height: 12px; background: #fff;
   border-right: 1px solid #EADBC8; border-bottom: 1px solid #EADBC8; transform: rotate(45deg); }
-.m-say { white-space: pre-line; margin: 0 1.1rem .65rem 0; }
+.m-say { white-space: pre-line; margin: 0 1.1rem .65rem 0; text-wrap: pretty; word-break: auto-phrase; }
 .m-acts { display: flex; gap: .4rem; }
 .m-btn { flex: 1 1 auto; text-align: center; text-decoration: none; font-size: .74rem; letter-spacing: .05em; padding: .5rem .55rem;
   border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); background: #fff; white-space: nowrap; }

@@ -11,7 +11,7 @@ window.YUME_MENU = {
     {
       id: "hand", no: "01", en: "HAND NAIL", time: true,
       t: { ja: "ハンドネイル", vi: "Nail tay", en: "Hand nails" },
-      note: { ja: "基本の甘皮ケア・爪の形整え込み。", vi: "Đã gồm chăm sóc da quanh móng và tạo dáng móng cơ bản.", en: "Basic cuticle care and nail shaping included." },
+      note: { ja: "基本の甘皮ケア・爪の形整えを含みます。", vi: "Đã gồm chăm sóc da quanh móng và tạo dáng móng cơ bản.", en: "Basic cuticle care and nail shaping included." },
       photos: [
         ["clear", { ja: "クリアジェル", vi: "Gel trong", en: "Clear gel" }],
         ["one", { ja: "ワンカラー", vi: "Gel một màu", en: "One colour" }],
@@ -36,7 +36,7 @@ window.YUME_MENU = {
     {
       id: "fixed", no: "02", en: "FIXED DESIGN", time: true,
       t: { ja: "定額デザイン", vi: "Gel mẫu cố định", en: "Set designs" },
-      note: { ja: "店内サンプルから選択。カラー変更無料、規定外パーツは別料金。", vi: "Chọn từ bảng mẫu tại tiệm. Đổi màu miễn phí; đá, phụ kiện ngoài mẫu tính thêm.", en: "Choose from our in-salon samples. Colour changes are free; parts outside the sample are extra." },
+      note: { ja: "店内のサンプルからお選びいただけます。カラー変更は無料、規定外のパーツは別料金となります。", vi: "Chọn từ bảng mẫu tại tiệm. Đổi màu miễn phí; đá, phụ kiện ngoài mẫu tính thêm.", en: "Choose from our in-salon samples. Colour changes are free; parts outside the sample are extra." },
       photos: [
         ["simple", { ja: "Simple", vi: "Simple", en: "Simple" }],
         ["trend", { ja: "Trend", vi: "Trend", en: "Trend" }],
@@ -51,7 +51,7 @@ window.YUME_MENU = {
     {
       id: "custom", no: "03", en: "CUSTOM ART", time: true,
       t: { ja: "持ち込みデザイン", vi: "Mẫu theo ảnh bạn mang đến", en: "Bring your own design" },
-      note: { ja: "特殊アート・大型パーツ・3Dアートは事前見積もり。", vi: "Vẽ đặc biệt, phụ kiện lớn, vẽ 3D: báo giá trước khi làm.", en: "Special art, large parts and 3D art are quoted before we start." },
+      note: { ja: "特殊アート・大型パーツ・3Dアートは、事前にお見積もりいたします。", vi: "Vẽ đặc biệt, phụ kiện lớn, vẽ 3D: báo giá trước khi làm.", en: "Special art, large parts and 3D art are quoted before we start." },
       photos: [["custom", { ja: "持ち込みデザイン", vi: "Mẫu riêng", en: "Custom art" }]],
       items: [
         { n: { ja: "アート2本", vi: "Vẽ 2 móng", en: "Art on 2 nails" }, min: 75, price: 6600, from: true },
@@ -64,7 +64,7 @@ window.YUME_MENU = {
     {
       id: "tips", no: "04", en: "GEL TIP EXTENSIONS", time: true,
       t: { ja: "チップ長さ出し", vi: "Nối móng (gel tip)", en: "Gel tip extensions" },
-      note: { ja: "標準Mサイズのチップ10本込み。長さ出し料金の重複請求なし。", vi: "Đã gồm 10 móng tip cỡ M tiêu chuẩn; không tính phí nối hai lần.", en: "Includes 10 standard M-size tips; the extension fee is never charged twice." },
+      note: { ja: "標準Mサイズのチップ10本分を含みます。長さ出し料金を重複してご請求することはございません。", vi: "Đã gồm 10 móng tip cỡ M tiêu chuẩn; không tính phí nối hai lần.", en: "Includes 10 standard M-size tips; the extension fee is never charged twice." },
       photos: [["tips", { ja: "長さ出し", vi: "Nối móng", en: "Extensions" }]],
       items: [
         { n: { ja: "ワンカラー・ラメグラ", vi: "Một màu · ombre nhũ", en: "One colour · glitter gradient" }, min: 120, price: 11000 },
@@ -166,7 +166,7 @@ window.YUME_MENU = {
       id: "facial", no: "10", en: "FACIAL CARE", time: true,
       t: { ja: "フェイシャル", vi: "Chăm sóc da mặt", en: "Facial care" },
       // Giám đốc 2026-11-28 (lần 2): hiện mốc giá cơ bản "¥…〜" theo YumeSpa Menu.docx, chi tiết báo tại quán trước khi làm.
-      note: { ja: "表示価格は基本コースの税込料金で、オプションなしでも表示価格でご利用いただけます。オプション追加をご希望の場合は、施術前に内容と追加料金をご案内し、ご同意をいただいてから施術いたします。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行いません。", vi: "Giá hiển thị là giá gói cơ bản đã gồm thuế, không thêm gì vẫn đúng giá này. Nếu bạn muốn thêm tùy chọn, chúng tôi báo rõ nội dung và phụ phí trước, bạn đồng ý rồi mới làm. Yume Beauty Spa & Nail là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế.", en: "Prices shown are for the basic course, tax included, and you can have the basic course at that price. If you would like add-ons, we explain them and the extra cost first and start only once you agree. Yume Beauty Spa & Nail is a relaxation and beauty salon. We do not provide medical treatment." },
+      note: { ja: "表示価格は基本コースの税込料金で、オプションなしでも表示価格でご利用いただけます。オプション追加をご希望の場合は、施術前に内容と追加料金をご案内し、ご同意をいただいてから施術いたします。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。", vi: "Giá hiển thị là giá gói cơ bản đã gồm thuế, không thêm gì vẫn đúng giá này. Nếu bạn muốn thêm tùy chọn, chúng tôi báo rõ nội dung và phụ phí trước, bạn đồng ý rồi mới làm. Yume Beauty Spa & Nail là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế.", en: "Prices shown are for the basic course, tax included, and you can have the basic course at that price. If you would like add-ons, we explain them and the extra cost first and start only once you agree. Yume Beauty Spa & Nail is a relaxation and beauty salon. We do not provide medical treatment." },
       photos: [["facial", { ja: "フェイシャル", vi: "Da mặt", en: "Facial" }]],
       items: [
         { n: { ja: "ベーシック保湿フェイシャル", vi: "Facial dưỡng ẩm cơ bản", en: "Basic moisturising facial" }, min: 40, price: 5500, from: true },
@@ -195,7 +195,7 @@ window.YUME_MENU = {
     en: "GRAND OPENING",
     t: { ja: "オープン記念 初回限定クーポン", vi: "Ưu đãi khai trương cho lần đầu", en: "Grand opening offers for first visits" },
     cond: {
-      ja: "ご新規様のみ・お一人様1回・他の割引との併用不可・税込。ご新規様のソフトジェル付替オフは無料です。期間はオープン記念期間中（終了日はこのページでお知らせします）。",
+      ja: "ご新規様のみ・お一人様1回限り・税込。他の割引との併用はいたしかねます。ご新規様のソフトジェル付替オフは無料です。期間はオープン記念期間中となります（終了日はこのページにてお知らせいたします）。",
       vi: "Chỉ cho khách lần đầu, mỗi người 1 lần, không áp dụng cùng ưu đãi khác, giá đã gồm thuế. Khách mới được tháo gel mềm miễn phí khi làm bộ mới. Áp dụng trong thời gian khai trương (ngày kết thúc sẽ báo trên trang này).",
       en: "First visits only, once per person, cannot be combined with other offers, tax included. Soft gel removal is free for first-time guests getting a new set. Valid during our opening period (end date will be posted on this page)."
     },

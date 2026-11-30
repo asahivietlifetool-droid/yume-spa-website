@@ -1,7 +1,8 @@
-/* Yume – nền chuyển động mềm (30/11/2026): cánh hoa anh đào bay chậm, lật nhẹ kiểu 3D.
-   Phản ứng với khách: né con trỏ chuột, trôi theo khi cuộn trang, chạm/bấm thì rơi thêm vài cánh.
-   Màu: hồng anh đào nhạt, hồng be, vàng nhạt thương hiệu – trong suốt, không che chữ.
-   Không chạy khi khách bật "giảm chuyển động"; dừng khi chuyển tab; điện thoại ít cánh hơn. */
+/* Yume – nền chuyển động mềm: đàn bướm nhỏ nhiều màu bay nhẹ (30/11/2026, thay cánh hoa anh đào theo ý giám đốc).
+   Mỗi con bướm vỗ cánh kiểu 3D (cánh khép – mở), bay lượn chậm theo đường cong, nhấp nhô.
+   Phản ứng với khách: né con trỏ chuột, trôi theo khi cuộn trang, chạm / bấm thì vài con bướm bay ra từ chỗ chạm.
+   Màu pastel: hồng, oải hương, xanh trời, xanh bạc hà, cam đào, vàng chanh, vàng kim thương hiệu.
+   Không chạy khi khách bật "giảm chuyển động"; dừng khi chuyển tab; điện thoại ít bướm hơn. */
 (function () {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var cv = document.createElement("canvas");
@@ -12,76 +13,101 @@
   document.body.appendChild(cv);
 
   var mobile = window.matchMedia("(max-width: 760px)").matches;
-  var N = mobile ? 11 : 20, MAX_EXTRA = mobile ? 14 : 28;
-  var COLORS = ["#EDC6C6", "#F2D5CD", "#E8CFC2", "#E7D08A"];
+  var N = mobile ? 7 : 13, MAX_EXTRA = mobile ? 6 : 12;
+  var PALETTE = [
+    ["#F7A8C4", "#FCD5E3"], ["#C9AEF2", "#E7DAFB"], ["#9CCBF5", "#D3E9FC"], ["#9FE0C9", "#D5F4E9"],
+    ["#FFC49B", "#FFE3CC"], ["#F6DD82", "#FBEFC2"], ["#F59AA6", "#FBD0D6"], ["#E2BE62", "#F6E3A8"]
+  ];
   var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
-  var W = 0, H = 0, mx = -9999, my = -9999, tx = 0, ty = 0, px = 0, py = 0;
-  var lastScroll = window.scrollY, scrollV = 0, raf = 0;
+  var W = 0, H = 0, mx = -9999, my = -9999, lastScroll = window.scrollY, scrollV = 0, raf = 0;
 
   function resize() {
     W = window.innerWidth; H = window.innerHeight;
     cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
     c.setTransform(DPR, 0, 0, DPR, 0, 0);
   }
-
-  function make(p, fromTop) {
-    p.z = Math.random();                         // 0 = xa, 1 = gần
-    p.s = 7 + p.z * 11;
-    p.x = Math.random() * W;
-    p.y = fromTop ? -20 - Math.random() * 60 : Math.random() * H;
-    p.vy = 0.16 + p.z * 0.3; p.vx = rnd(-0.05, 0.08);
-    p.sw = Math.random() * 6.28; p.sws = rnd(0.006, 0.016); p.swa = 0.25 + p.z * 0.45;
-    p.rot = Math.random() * 6.28; p.vr = rnd(-0.008, 0.008);
-    p.fl = Math.random() * 6.28; p.vf = rnd(0.012, 0.03);
-    p.a = 0.26 + p.z * 0.3; p.col = COLORS[Math.floor(Math.random() * COLORS.length)];
-    p.dx = 0; p.dy = 0; p.extra = false;
-    return p;
-  }
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
-  var petals = [];
-  resize();
-  for (var i = 0; i < N; i++) petals.push(make({}, false));
+  function make(b, edge) {
+    b.z = Math.random();                              // 0 xa – 1 gần
+    b.s = 8 + b.z * 9;                                // nửa sải cánh (px)
+    b.sp = 0.35 + b.z * 0.45;                         // tốc độ bay
+    b.h = rnd(0, Math.PI * 2);                        // hướng bay
+    b.turn = 0;
+    b.fl = rnd(0, 6.28); b.fs = rnd(0.2, 0.28);       // vỗ cánh
+    b.bob = rnd(0, 6.28);
+    b.col = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+    b.a = 0.55 + b.z * 0.35;
+    b.extra = false; b.life = 0;
+    if (edge) {                                       // vào lại từ một mép màn hình
+      var side = Math.floor(Math.random() * 4);
+      b.x = side === 0 ? -20 : side === 1 ? W + 20 : rnd(0, W);
+      b.y = side === 2 ? -20 : side === 3 ? H + 20 : rnd(0, H);
+      b.h = Math.atan2(H / 2 - b.y + rnd(-200, 200), W / 2 - b.x + rnd(-200, 200));
+    } else { b.x = rnd(0, W); b.y = rnd(0, H); }
+    return b;
+  }
 
-  function petal(p, x, y) {
-    var s = p.s, flip = Math.cos(p.fl);
-    c.save();
-    c.translate(x, y); c.rotate(p.rot);
-    c.scale(0.18 + 0.82 * Math.abs(flip), 0.85 + 0.15 * Math.sin(p.fl * 0.7));   // lật 3D
-    c.globalAlpha = p.a * (0.7 + 0.3 * Math.abs(flip));
-    c.fillStyle = p.col;
+  var flock = [];
+  resize();
+  for (var i = 0; i < N; i++) flock.push(make({}, false));
+
+  function wing(s, up) {
     c.beginPath();
-    c.moveTo(0, s * 0.55);
-    c.bezierCurveTo(-s * 0.58, s * 0.18, -s * 0.46, -s * 0.46, -s * 0.13, -s * 0.55);
-    c.lineTo(0, -s * 0.38);                       // khía hình chữ V của cánh hoa anh đào
-    c.lineTo(s * 0.13, -s * 0.55);
-    c.bezierCurveTo(s * 0.46, -s * 0.46, s * 0.58, s * 0.18, 0, s * 0.55);
+    if (up) { c.moveTo(0, 0); c.bezierCurveTo(s * 0.35, -s * 1.05, s * 1.15, -s * 0.95, s * 1.0, -s * 0.2); c.bezierCurveTo(s * 0.9, s * 0.1, s * 0.4, s * 0.12, 0, 0); }
+    else { c.moveTo(0, 0); c.bezierCurveTo(s * 0.55, s * 0.05, s * 0.85, s * 0.55, s * 0.55, s * 0.8); c.bezierCurveTo(s * 0.3, s * 0.95, s * 0.08, s * 0.5, 0, 0); }
     c.fill();
+  }
+
+  function draw(b, x, y) {
+    var open = 0.16 + 0.84 * Math.abs(Math.sin(b.fl));   // cánh khép – mở
+    var s = b.s;
+    c.save();
+    c.translate(x, y);
+    c.rotate(b.h + Math.PI / 2);
+    c.globalAlpha = b.a;
+    for (var side = -1; side <= 1; side += 2) {
+      c.save();
+      c.scale(side * open, 1);
+      c.fillStyle = b.col[0]; wing(s, true); wing(s * 0.95, false);
+      c.globalAlpha = b.a * 0.55; c.fillStyle = b.col[1];
+      c.translate(s * 0.15, -s * 0.12); wing(s * 0.55, true);
+      c.restore();
+      c.globalAlpha = b.a;
+    }
+    // thân + râu
+    c.fillStyle = "rgba(70,50,45,.75)";
+    c.beginPath(); c.ellipse(0, s * 0.05, s * 0.09, s * 0.5, 0, 0, Math.PI * 2); c.fill();
+    c.strokeStyle = "rgba(70,50,45,.6)"; c.lineWidth = 0.8;
+    c.beginPath(); c.moveTo(0, -s * 0.4); c.quadraticCurveTo(-s * 0.2, -s * 0.8, -s * 0.32, -s * 0.85);
+    c.moveTo(0, -s * 0.4); c.quadraticCurveTo(s * 0.2, -s * 0.8, s * 0.32, -s * 0.85); c.stroke();
     c.restore();
   }
 
   function frame() {
     raf = requestAnimationFrame(frame);
     c.clearRect(0, 0, W, H);
-    px += (tx - px) * 0.04; py += (ty - py) * 0.04;
     var sy = window.scrollY; scrollV += (sy - lastScroll - scrollV) * 0.2; lastScroll = sy;
-    for (var i = petals.length - 1; i >= 0; i--) {
-      var p = petals[i];
-      p.sw += p.sws; p.fl += p.vf; p.rot += p.vr;
-      p.x += p.vx + Math.sin(p.sw) * p.swa * 0.6;
-      p.y += p.vy - scrollV * p.z * 0.12;          // cuộn trang → cánh hoa trôi theo, gần thì trôi nhiều
-      var dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
-      if (d2 < 12100) { var d = Math.sqrt(d2) || 1, f = (1 - d / 110) * 1.5; p.dx += dx / d * f; p.dy += dy / d * f; }
-      p.dx *= 0.94; p.dy *= 0.94;
-      var x = p.x + p.dx + px * p.z * 18, y = p.y + p.dy + py * p.z * 12;
-      if (y > H + 30 || y < -120 || x < -60 || x > W + 60) {
-        if (p.extra) { petals.splice(i, 1); continue; }
-        var up = y < -120;
-        make(p, true);
-        if (up) p.y = H + 20;                       // cuộn nhanh xuống làm cánh hoa bay lên khỏi màn hình: vào lại từ dưới
-        continue;
+    for (var i = flock.length - 1; i >= 0; i--) {
+      var b = flock[i];
+      b.fl += b.fs; b.bob += 0.05; b.life++;
+      // lượn: hướng bay đổi chậm và mượt
+      b.turn += rnd(-0.012, 0.012); b.turn *= 0.96; b.h += b.turn;
+      var sp = b.sp;
+      // né con trỏ
+      var dx = b.x - mx, dy = b.y - my, d2 = dx * dx + dy * dy;
+      if (d2 < 16900) {
+        var away = Math.atan2(dy, dx), diff = Math.atan2(Math.sin(away - b.h), Math.cos(away - b.h));
+        b.h += diff * 0.08; sp *= 2.2;
       }
-      petal(p, x, y);
+      if (b.extra && b.life < 40) sp *= 2;
+      b.x += Math.cos(b.h) * sp;
+      b.y += Math.sin(b.h) * sp + Math.sin(b.bob) * 0.35 - scrollV * b.z * 0.1;
+      if (b.x < -40 || b.x > W + 40 || b.y < -40 || b.y > H + 40) {
+        if (b.extra) { flock.splice(i, 1); continue; }
+        make(b, true); continue;
+      }
+      draw(b, b.x, b.y);
     }
   }
 
@@ -89,18 +115,16 @@
   window.addEventListener("pointermove", function (e) {
     if (e.pointerType !== "mouse") return;
     mx = e.clientX; my = e.clientY;
-    tx = e.clientX / W - 0.5; ty = e.clientY / H - 0.5;
   }, { passive: true });
   document.addEventListener("mouseleave", function () { mx = my = -9999; });
   window.addEventListener("pointerdown", function (e) {
-    var extra = petals.filter(function (p) { return p.extra; }).length;
-    for (var k = 0; k < 4 && extra + k < MAX_EXTRA; k++) {
-      var p = make({}, false);
-      p.extra = true; p.x = e.clientX; p.y = e.clientY - 4;
-      p.z = rnd(0.5, 1); p.s = 7 + p.z * 11; p.a = 0.4;
-      var ang = rnd(-Math.PI, 0), sp = rnd(1.5, 3.2);
-      p.dx = Math.cos(ang) * sp * 6; p.dy = Math.sin(ang) * sp * 5;
-      petals.push(p);
+    var extra = flock.filter(function (b) { return b.extra; }).length;
+    for (var k = 0; k < 3 && extra + k < MAX_EXTRA; k++) {
+      var b = make({}, false);
+      b.extra = true; b.x = e.clientX; b.y = e.clientY;
+      b.z = rnd(0.5, 1); b.s = 8 + b.z * 9; b.a = 0.85;
+      b.h = rnd(-Math.PI * 0.9, -Math.PI * 0.1);   // bay lên
+      flock.push(b);
     }
   }, { passive: true });
   document.addEventListener("visibilitychange", function () {
