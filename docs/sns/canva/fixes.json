@@ -1,0 +1,296 @@
+{
+ "vi-02a": {
+  "lang": "vi",
+  "patches": [
+   {
+    "x": 50,
+    "y": 198,
+    "w": 700,
+    "h": 204,
+    "bg": "#FAEFE1",
+    "soft": 16,
+    "text": "MẪU CỐ ĐỊNH\n– GIÁ RÕ TỪ ĐẦU",
+    "size": 66,
+    "weight": 800,
+    "color": "#8E1B1E",
+    "font": "Noto Serif"
+   }
+  ]
+ },
+ "en-01a": {
+  "lang": "en",
+  "patches": [
+   {
+    "x": 98,
+    "y": 1342,
+    "w": 186,
+    "h": 30,
+    "bg": "#790E0D",
+    "text": "Takenotsuka Sta.",
+    "size": 19,
+    "weight": 700,
+    "color": "#FFFFFF",
+    "font": "Noto Sans JP",
+    "align": "left"
+   }
+  ]
+ },
+ "en-02a": {
+  "lang": "en",
+  "patches": [
+   {
+    "x": 200,
+    "y": 1026,
+    "w": 150,
+    "h": 70,
+    "bg": "#FAF0D9",
+    "text": "¥5,500",
+    "size": 46,
+    "weight": 500,
+    "color": "#A87A2A",
+    "font": "Noto Serif"
+   },
+   {
+    "x": 102,
+    "y": 1324,
+    "w": 168,
+    "h": 30,
+    "bg": "#87040F",
+    "text": "Takenotsuka Sta.",
+    "size": 19,
+    "weight": 500,
+    "color": "#FFFFFF",
+    "font": "Noto Serif",
+    "align": "left"
+   }
+  ]
+ },
+ "en-03a": {
+  "lang": "en",
+  "patches": [
+   {
+    "x": 70,
+    "y": 1351,
+    "w": 180,
+    "h": 27,
+    "bg": "#FCF2EB",
+    "text": "Takenotsuka Sta.",
+    "size": 20,
+    "weight": 500,
+    "color": "#3A2418",
+    "font": "Noto Serif"
+   }
+  ]
+ },
+ "vi-03a": {
+  "lang": "vi",
+  "patches": []
+ },
+ "vi-04a": {
+  "lang": "vi",
+  "patches": []
+ },
+ "vi-05a": {
+  "lang": "vi",
+  "patches": []
+ },
+ "en-04a": {
+  "lang": "en",
+  "patches": []
+ },
+ "en-05a": {
+  "lang": "en",
+  "patches": [
+   {
+    "x": 62,
+    "y": 1377,
+    "w": 186,
+    "h": 26,
+    "bg": "#8C1714",
+    "text": "Takenotsuka Sta.",
+    "size": 19,
+    "weight": 500,
+    "color": "#FFFFFF",
+    "font": "Noto Sans JP"
+   }
+  ]
+ },
+ "en-06a": {
+  "lang": "en",
+  "patches": [
+   {
+    "x": 154,
+    "y": 1265,
+    "w": 225,
+    "h": 31,
+    "bg": "#F3E6CD",
+    "text": "Takenotsuka Sta.",
+    "size": 24,
+    "weight": 700,
+    "color": "#2A1A12",
+    "font": "Noto Sans JP",
+    "align": "left"
+   }
+  ]
+ },
+ "vi-06a": {
+  "lang": "vi",
+  "patches": []
+ },
+ "vi-07a": {
+  "lang": "vi",
+  "patches": [
+   {
+    "x": 285,
+    "y": 90,
+    "w": 27,
+    "h": 17,
+    "bg": "#FDF5E4",
+    "soft": 6,
+    "text": ""
+   }
+  ]
+ },
+ "en-07a": {
+  "lang": "en",
+  "patches": [
+   {
+    "x": 86,
+    "y": 1322,
+    "w": 156,
+    "h": 27,
+    "bg": "#E3907F",
+    "text": "Takenotsuka Sta.",
+    "size": 21,
+    "weight": 500,
+    "color": "#FFF8F2",
+    "font": "Noto Sans JP",
+    "align": "left"
+   },
+   {
+    "x": 928,
+    "y": 1333,
+    "w": 112,
+    "h": 27,
+    "bg": "#E38D80",
+    "text": "@534zwthb",
+    "size": 21,
+    "weight": 500,
+    "color": "#FFF8F2",
+    "font": "Noto Sans JP",
+    "align": "left"
+   }
+  ]
+ },
+ "en-09a": {
+  "lang": "en",
+  "patches": [
+   {
+    "x": 96,
+    "y": 1340,
+    "w": 178,
+    "h": 38,
+    "bg": "#660E07",
+    "text": "Takenotsuka Sta.",
+    "size": 21,
+    "weight": 700,
+    "color": "#FFFFFF",
+    "font": "Noto Sans JP",
+    "align": "left"
+   }
+  ]
+ },
+ "en-10a": {
+  "lang": "en",
+  "patches": [
+   {
+    "x": 139,
+    "y": 1265,
+    "w": 220,
+    "h": 32,
+    "bg": "#740603",
+    "text": "Takenotsuka Sta.",
+    "size": 27,
+    "weight": 700,
+    "color": "#FFFFFF",
+    "font": "Noto Sans JP",
+    "align": "left"
+   }
+  ]
+ },
+ "en-11a": {
+  "lang": "en",
+  "patches": [
+   {
+    "x": 99,
+    "y": 1325,
+    "w": 176,
+    "h": 25,
+    "bg": "#760502",
+    "text": "Takenotsuka Sta.",
+    "size": 21,
+    "weight": 700,
+    "color": "#FFFFFF",
+    "font": "Noto Serif",
+    "align": "left"
+   },
+   {
+    "x": 557,
+    "y": 1354,
+    "w": 242,
+    "h": 27,
+    "bg": "#EEC362",
+    "text": "yumebeautyspa.com/en",
+    "size": 20,
+    "weight": 700,
+    "color": "#3A1A10",
+    "font": "Noto Serif",
+    "align": "left"
+   }
+  ]
+ },
+ "vi-09a": {
+  "lang": "vi",
+  "patches": [
+   {
+    "x": 134,
+    "y": 1246,
+    "w": 310,
+    "h": 34,
+    "bg": "#3E0500",
+    "text": "Ga 竹ノ塚 (Takenotsuka)",
+    "size": 25,
+    "weight": 500,
+    "color": "#E6D086",
+    "font": "Noto Sans JP",
+    "align": "left"
+   }
+  ]
+ },
+ "vi-11a": {
+  "lang": "vi",
+  "patches": [
+   {
+    "x": 258,
+    "y": 888,
+    "w": 26,
+    "h": 36,
+    "bg": "#9C1009",
+    "soft": 4,
+    "text": ""
+   }
+  ]
+ },
+ "vi-08a": {
+  "lang": "vi",
+  "patches": []
+ },
+ "vi-10a": {
+  "lang": "vi",
+  "patches": []
+ },
+ "en-08a": {
+  "lang": "en",
+  "patches": []
+ }
+}

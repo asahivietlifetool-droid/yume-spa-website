@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Yume – ảnh bài đăng (đời thường, bình chọn, đếm ngược)</title>
+<!-- 1080×1350 (1/12/2026). Dữ liệu: docs/sns/lich-12-2026.json → lich-12-2026.js (node). Mở: sns-post.html?id=01b&lang=vi
+     Poster khuyến mại (img=canva) làm bằng Canva, không dùng trang này. Ảnh: assets/img/menu (Unsplash, ghi ảnh minh họa). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 1080px; height: 1350px; overflow: hidden; position: relative; font-family: "Noto Sans JP", sans-serif; color: #2A1A12;
+         background: radial-gradient(110% 70% at 80% 0%, #F7E7D3 0%, #FBF4EA 45%, #FFFDF8 100%); }
+  .frame { position: absolute; inset: 22px; border: 3px solid #D2AE5E; border-radius: 6px; pointer-events: none; }
+  .frame::after { content: ""; position: absolute; inset: 8px; border: 1px solid #E6CC8E; border-radius: 4px; }
+  .bf { position: absolute; width: 340px; right: -40px; bottom: 300px; opacity: .07; transform: rotate(-14deg); }
+  .top { position: absolute; left: 60px; right: 60px; top: 52px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 54px; }
+  .brand b { font-family: "Shippori Mincho", serif; font-weight: 500; font-size: 30px; letter-spacing: .03em; color: #2A1A12; }
+  .brand small { display: block; font-size: 15px; letter-spacing: .14em; color: #9A7424; margin-top: 3px; }
+  .ribbon { background: linear-gradient(90deg, #8E1B1E, #B3262A); color: #FFF3DA; font-weight: 700; font-size: 21px; padding: 9px 18px; border-radius: 30px; white-space: nowrap; box-shadow: 0 4px 12px rgba(142,27,30,.25); }
+  .ribbon em { font-style: normal; color: #FFD77A; font-size: 25px; }
+  .stage { position: absolute; left: 60px; right: 60px; top: 140px; height: 770px; }
+  h1 { font-family: "Shippori Mincho", serif; font-weight: 800; color: #8E1B1E; font-size: 62px; line-height: 1.2; margin: 0; letter-spacing: .01em; }
+  .gold { height: 3px; width: 160px; background: linear-gradient(90deg, #B98A2E, #F0D28A, #B98A2E); margin: 18px 0 0; }
+  /* life */
+  .photo-big { width: 100%; height: 560px; object-fit: cover; border-radius: 18px; box-shadow: 0 12px 30px rgba(80,40,20,.18); border: 4px solid #fff; }
+  .life h1 { margin-top: 34px; }
+  /* poll */
+  .grid { display: flex; gap: 22px; margin-top: 30px; }
+  .opt { flex: 1; text-align: center; }
+  .opt .ph { position: relative; }
+  .opt img { width: 100%; height: 470px; object-fit: cover; border-radius: 16px; border: 4px solid #fff; box-shadow: 0 10px 24px rgba(80,40,20,.16); }
+  .opt .n { position: absolute; left: 50%; top: -28px; transform: translateX(-50%); width: 68px; height: 68px; border-radius: 50%; background: #8E1B1E; color: #FFE7A8;
+            font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 40px; line-height: 64px; border: 3px solid #F0D28A; }
+  .opt b { display: block; margin-top: 14px; font-size: 30px; font-weight: 700; }
+  .cta { margin-top: 26px; font-size: 27px; color: #5A4636; }
+  .cta strong { color: #8E1B1E; }
+  /* steps */
+  .steps { margin-top: 40px; display: flex; flex-direction: column; gap: 22px; }
+  .step { display: flex; align-items: center; gap: 26px; background: #fff; border: 2px solid #EAD4A2; border-radius: 18px; padding: 26px 30px; box-shadow: 0 6px 16px rgba(80,40,20,.08); }
+  .step i { font-style: normal; width: 84px; height: 84px; border-radius: 50%; background: #8E1B1E; color: #FFE7A8; font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 48px; display: grid; place-items: center; flex: none; }
+  .step span { font-size: 38px; font-weight: 700; }
+  /* access */
+  .acc { display: flex; gap: 26px; margin-top: 30px; }
+  .acc img { width: 380px; height: 560px; object-fit: cover; border-radius: 16px; border: 4px solid #fff; box-shadow: 0 10px 24px rgba(80,40,20,.16); }
+  .acc ul { list-style: none; margin: 0; padding: 0; flex: 1; }
+  .acc li { padding: 16px 0; border-bottom: 2px dashed #E2CBA0; font-size: 25px; line-height: 1.45; }
+  .acc li b { display: block; color: #8E1B1E; font-size: 29px; }
+  .acc .warn { margin-top: 14px; font-size: 20px; color: #7A5A44; line-height: 1.5; }
+  /* count */
+  .count { text-align: center; }
+  .count .num { font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 360px; line-height: 1; margin-top: 40px;
+                background: linear-gradient(160deg, #8E1B1E 20%, #C2412F 60%, #8E1B1E); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .count .unit { font-size: 44px; font-weight: 900; color: #9A7424; letter-spacing: .1em; margin-top: -10px; }
+  .count h1 { margin-top: 36px; }
+  .count .strip { display: flex; gap: 14px; margin-top: 42px; }
+  .count .strip img { flex: 1; height: 190px; object-fit: cover; border-radius: 12px; border: 3px solid #fff; }
+  .phnote { position: absolute; right: 70px; top: 916px; font-size: 16px; color: #7A6A5A; }
+  /* footer */
+  .foot { position: absolute; left: 60px; right: 60px; bottom: 52px; height: 330px; display: flex; gap: 26px; align-items: stretch; }
+  .info { flex: 1; background: #fff; border: 2px solid #EAD4A2; border-radius: 18px; padding: 22px 26px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .info .row { display: flex; align-items: center; gap: 14px; font-size: 25px; line-height: 1.35; }
+  .info .ic { width: 40px; height: 40px; border-radius: 50%; background: #8E1B1E; color: #fff; display: grid; place-items: center; font-size: 21px; flex: none; }
+  .info .url { color: #1A5FD0; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; font-size: 28px; }
+  .promo { font-weight: 900; color: #8E1B1E; font-size: 26px; }
+  .lq { width: 230px; background: #fff; border: 4px solid #06C755; border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+  .lq img { width: 176px; height: 176px; }
+  .lq b { background: #06C755; color: #fff; border-radius: 30px; padding: 5px 16px; font-size: 21px; }
+  .lq small { font-size: 16px; color: #555; }
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<img class="bf" src="../assets/img/icon-gold.svg" alt="">
+<div class="top">
+  <div class="brand"><img src="../assets/img/icon-gold.svg" alt=""><div><b>Yume Beauty Spa &amp; Nail</b><small id="sub"></small></div></div>
+  <div class="ribbon" id="ribbon"></div>
+</div>
+<div class="stage" id="stage"></div>
+<div class="phnote" id="phnote"></div>
+<div class="foot">
+  <div class="info" id="info"></div>
+  <div class="lq"><img src="qr-line.svg" alt=""><b>LINE @534zwthb</b><small id="lqnote"></small></div>
+</div>
+<script src="../docs/sns/lich-12-2026.js"></script>
+<script>
+const P = new URLSearchParams(location.search), id = P.get("id"), L = P.get("lang") || "ja";
+const post = window.LICH.posts.find(p => p.id === id);
+const T = {
+  ja: { sub: "竹ノ塚駅 東口 徒歩1分", ribbon: "初回 <em>¥4,500</em>〜 ・ 先着50名様 さらに<em>−¥500</em>", st: "竹ノ塚駅 東口 徒歩1分", hours: "10:00〜22:00（最終受付 20:30）",
+        url: "yumebeautyspa.com", lq: "ご相談・ご予約", note: "※写真はイメージです", promo: "12/12〜ご予約受付 ・ 12/19 GRAND OPEN", cta: "コメントで番号を教えてください", unit: "日", ctaAB: "コメントで A か B を" },
+  vi: { sub: "Ga 竹ノ塚 (Takenotsuka) · cửa Đông", ribbon: "Lần đầu <em>¥4,500</em> · 50 khách đầu <em>−¥500</em>", st: "Ga 竹ノ塚 (Takenotsuka) cửa Đông · 1 phút", hours: "10:00–22:00 (nhận khách cuối 20:30)",
+        url: "yumebeautyspa.com/vi", lq: "Nhắn tiếng Việt", note: "Ảnh minh họa", promo: "Nhận khách từ 12/12 · Khai trương 19/12", cta: "Comment số bạn chọn nha", unit: "NGÀY", ctaAB: "Comment A hoặc B nha" },
+  en: { sub: "Takenotsuka Sta. East Exit · 1 min", ribbon: "First visit <em>¥4,500</em> · First 50 <em>−¥500</em>", st: "Takenotsuka Sta. East Exit · 1 min walk", hours: "Open 10:00–22:00 (last booking 20:30)",
+        url: "yumebeautyspa.com/en", lq: "Chat with us", note: "Photo for illustration", promo: "Guests from 12 Dec · Grand opening 19 Dec", cta: "Comment your number", unit: "DAYS", ctaAB: "Comment A or B" }
+}[L];
+const ACC = {
+  ja: [["西新井・谷塚から", "普通列車で1駅"], ["北千住から", "約11分"], ["上野から", "日比谷線直通・竹ノ塚行きで乗り換えなし"], ["花畑・保木間から", "東武バス「竹15」竹の塚駅東口下車"]],
+  vi: [["Từ 西新井 Nishiarai / 谷塚 Yatsuka", "1 ga tàu thường"], ["Từ 北千住 Kita-Senju", "khoảng 11 phút"], ["Từ Ueno", "tàu Hibiya 竹ノ塚行き (Takenotsuka-yuki), không đổi tàu"], ["Từ 花畑 Hanahata / 保木間 Hokima", "xe buýt Tobu 竹15 (Take 15)"]],
+  en: [["From Nishiarai / Yatsuka", "1 stop on a local train"], ["From Kita-Senju", "about 11 minutes"], ["From Ueno", "Hibiya Line to Takenotsuka, no transfer"], ["From Hanahata / Hokima", "Tobu bus Take 15"]]
+}[L];
+const WARN = { ja: "※急行・準急は竹ノ塚駅に停車いたしません。", vi: "Đi tàu thường 普通 (futsu). Tàu 急行 (kyuko), 準急 (junkyu) không dừng ở 竹ノ塚.", en: "Take a local train: express and semi-express trains skip Takenotsuka." }[L];
+const img = n => `../assets/img/menu/${n}-720.webp`;
+document.documentElement.lang = L;
+document.getElementById("sub").textContent = T.sub;
+document.getElementById("ribbon").innerHTML = T.ribbon;
+document.getElementById("lqnote").textContent = T.lq;
+document.getElementById("info").innerHTML =
+  `<div class="row promo">${T.promo}</div>` +
+  `<div class="row"><span class="ic">📍</span>${T.st}</div>` +
+  `<div class="row"><span class="ic">🕙</span>${T.hours}</div>` +
+  `<div class="row"><span class="ic">🌐</span><span class="url">${T.url}</span></div>`;
+const head = post.head ? post.head[L] : "";
+const s = document.getElementById("stage");
+let usesPhoto = true;
+if (post.img === "life") {
+  s.className = "stage life";
+  s.innerHTML = `<img class="photo-big" src="${img(post.photo)}" alt=""><h1>${head}</h1><div class="gold"></div>`;
+} else if (post.img === "poll" || post.img === "poll2") {
+  const labels = post.img === "poll2" ? ["A", "B"] : ["1", "2", "3"];
+  s.innerHTML = `<h1>${head}</h1><div class="gold"></div><div class="grid">` +
+    post.photos.map((p, i) => `<div class="opt"><div class="ph"><img src="${img(p)}" alt=""><div class="n">${labels[i]}</div></div><b>${post.opts[L][i]}</b></div>`).join("") +
+    `</div><div class="cta"><strong>▶</strong> ${post.img === "poll2" ? T.ctaAB : T.cta}</div>`;
+} else if (post.img === "steps") {
+  usesPhoto = false;
+  s.innerHTML = `<h1>${head}</h1><div class="gold"></div><div class="steps">` +
+    post.steps[L].map((t, i) => `<div class="step"><i>${i + 1}</i><span>${t}</span></div>`).join("") + `</div>`;
+} else if (post.img === "access") {
+  s.innerHTML = `<h1>${head}</h1><div class="gold"></div><div class="acc"><img src="${img(post.photo)}" alt=""><div><ul>` +
+    ACC.map(r => `<li><b>${r[0]}</b>${r[1]}</li>`).join("") + `</ul><div class="warn">${WARN}</div></div></div>`;
+} else if (post.img === "count") {
+  s.className = "stage count";
+  s.innerHTML = `<div class="num">${post.num}</div><div class="unit">${T.unit}</div><h1>${head}</h1>` +
+    `<div class="strip"><img src="${img("gradient")}" alt=""><img src="${img("glitter")}" alt=""><img src="${img("french")}" alt=""><img src="${img("facial")}" alt=""></div>`;
+}
+document.getElementById("phnote").textContent = usesPhoto ? T.note : "";
+</script>
+</body>
+</html>
