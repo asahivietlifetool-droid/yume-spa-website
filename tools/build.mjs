@@ -14,10 +14,8 @@ import { menuPage } from "./menu-page.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Địa chỉ gốc của website. Đổi tên miền thì sửa đúng một dòng này rồi dựng lại.
-// 14/11/2026: tên miền chính thức https://yumespaadachi.com/ CHƯA chạy (Tenten đang khóa DNS),
-// nên tạm dùng địa chỉ GitHub Pages. Khi tên miền mở được: đổi dòng dưới thành
-//   const BASE = "https://yumespaadachi.com/";
-// rồi chạy node tools/build.mjs và commit.
+// 27/11/2026 (L-023): tên miền chính thức là https://yumebeautyspa.com/ (đang chạy).
+// yumespaadachi.com chỉ là tên miền dự phòng ở Tenten, còn khóa: không đổi BASE sang đó khi giám đốc chưa yêu cầu.
 const BASE = "https://yumebeautyspa.com/";  // 27/11/2026: tên miền chính thức (lệnh L-023), GitHub Pages qua tệp CNAME
 const LANGS = [
   { code: "ja", dir: "", hreflang: "ja" },

@@ -283,7 +283,7 @@ window.YUME = {
       "quick.hours": "10:00 – 22:00", "quick.hoursv": "Last booking 20:30 · open every day for now",
       "concept.title": "About",
       "concept.lead": "Leave everyday life behind for a moment of pure, dreamy comfort.",
-      "concept.body": "We want you to have a moment that lets the tiredness of the day slip away. Between work and home, stop by and give yourself a little treat. A clean space, and careful work shaped to your hands and skin. We speak Japanese and Vietnamese, and use a translation tool for English.",
+      "concept.body": "We want you to have a moment that lets the tiredness of the day slip away. Between work and home, stop by and take a little time for yourself. A clean space, and careful work shaped to your hands and skin. We speak Japanese and Vietnamese, and use a translation tool for English.",
       "concept.v1": "Clean", "concept.v1b": "Tools are sterilised after every guest. Fresh towels for each visit.",
       "concept.v2": "Unhurried", "concept.v2b": "Appointments have room to breathe; the finish matters more than the clock.",
       "concept.v3": "Natural", "concept.v3b": "Subtle, office-friendly looks are a speciality.",

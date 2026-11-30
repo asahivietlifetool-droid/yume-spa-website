@@ -1,4 +1,6 @@
-# Bàn giao cho đội AI agent – Yume Spa (cập nhật 28/11/2026)
+# Bàn giao cho đội AI agent – Yume Spa (cập nhật 30/11/2026)
+
+**Thông tin thống nhất 30/11/2026** (giám đốc: "sửa sao cho nó thống nhất"; repo ops `yume/facts.yaml` bản 0.8 là nguồn): tên **Yume Beauty Spa & Nail** · 〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ (thiếu tầng) · **khai trương 19/12, nhận khách từ 12/12** · 10:00–22:00, nhận khách cuối **20:30**, cả 7 ngày · website **yumebeautyspa.com** · đặt lịch Square (một link) · 070-2813-6693 · tiền mặt, PayPay. Claude kiểm Square 30/11: tên khách thấy và địa chỉ location đã đúng. Còn lệch ở tài khoản của giám đốc: tên hồ sơ Google "Yume Spa Adachi", Facebook tiếng Việt "YUME SPA", LINE "Yume SPA".
 
 Áp dụng cho mọi agent: Codex, Claude (phiên khác), ChatGPT (người rà soát). Người cập nhật: Claude. Chủ: giám đốc Minamoto Trường Giang. Làm việc với giám đốc bằng tiếng Việt. Nội dung cho khách: JA/VI/EN, **mỗi ngôn ngữ một trang riêng, không trộn trong một câu**.
 
@@ -71,7 +73,7 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
    - Ca sáng đã nới đến 17:00 → 12/12 trống liên tục 10:00–20:30 cho ワンカラー ✓ (16–17h có thể 3 thợ cùng nhận nếu đủ khách).
    - Chưa đạt/chưa thử: khách có gel cần tháo – chỉ ghi chú trong mô tả, chưa cộng thời gian tự động; chưa đặt thử tới bước xác nhận (bước thanh toán bắt số điện thoại và tự tạo tài khoản Square cho khách – không làm); chưa xem trên điện thoại; chưa gửi CONFIG-02 cho ChatGPT. → Có rồi mới tạo **hồ sơ từng nhân viên thật** (không tạo theo vai), gán ca + dịch vụ, chạy 13 kiểm thử, gửi CONFIG-02 cho ChatGPT, rồi mới bật đặt lịch và lấy **URL thật** gắn vào Google (予約リンク) + website.
 2. ~~Địa chỉ location Square~~ **ĐÃ XONG 28/11** (giám đốc cho phép): 〒121-0813 東京都足立区竹の塚1-29-11 アーバンステージ; tên hiển thị trên Square = "Yume Beauty Spa & Nail" (katakana ユメビューティースパアンドネイル); nickname nội bộ giữ 合同会社朝日越南ライフ. Thanh toán Square: thẻ "3 of 7 under review", E-Money và QR **Not Applied**.
-3. **Ngày khai trương** 12/12 hay 19/12 (bài Google đang ghi 12/12).
+3. ~~Ngày khai trương 12/12 hay 19/12~~ – đã thống nhất 30/11: khai trương 19/12, nhận khách từ 12/12.
 4. **Tên quán ĐÃ CHỐT 28/11: "Yume Beauty Spa & Nail"** (kana ユメ ビューティースパ＆ネイル). Đã đổi: website (tiêu đề, header, JSON-LD, chân trang, menu/PDF), Square location, Google (đang chờ Google duyệt; mô tả Google chưa lưu được tên mới – thử lại khi tên duyệt xong). Biển hiệu phải khớp tên này.
 5. **Dịch vụ da mặt mới** (mụn, căng da, mát xa mặt, trắng da, nâng cơ): chưa có giá/thời lượng → không tạo. Khi có, đặt tên dạng "hỗ trợ/chăm sóc": クリアスキンケア, ハリ・ツヤケア, フェイシャルトリートメント, 透明感ケア – không dùng ニキビ改善, リフトアップ効果, 小顔, マッサージ, 美白.
 6. **Tên miền**: xem mục 1; các bước gắn tên miền ở mục 4.
