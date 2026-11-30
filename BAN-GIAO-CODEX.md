@@ -61,6 +61,7 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
   - 06 フェイシャル: ベーシック保湿 40p ¥5,500 · うるおいマスク 60p ¥7,700 · 毛穴クレンジング 60p ¥8,800 · プレミアム 90p ¥11,000
 - Chưa tạo: Off, Care, Add-on, Combo, ưu đãi khai trương (thiếu thời lượng / điều kiện). Dịch vụ mẫu "ヘアカット（サービス例）": đã tắt đặt online.
 - Giờ cửa hàng (location): 10:00–22:00 cả 7 ngày.
+- **Quyết định 1/12 (giám đốc):** giữ Square để nhận đặt lịch (bản Free, khách trả ¥0 khi đặt); **thu tiền tại quầy bằng Airペイ**. Không chuyển hệ đặt lịch. Hệ quả: doanh thu ở Airペイ, lịch + khách ở Square → đối chiếu tay; muốn giữ thẻ / thu phí no-show sau này thì phải dùng thanh toán Square. **Việc chờ:** giám đốc gửi danh sách thẻ / e-money / QR Airペイ nhận → sửa dòng phương thức thanh toán trên web (hiện 現金・クレジットカード・PayPay・au PAY) ở `assets/js/i18n.js` cả JA/VI/EN, rồi build.
 - **Câu hỏi khi đặt lịch (1/12, kế hoạch YUME-MKT-02 để đo khách đến từ đâu):** 2 trường khách hàng kiểu Selection (một lựa chọn), tạo ở Customers → Settings → Configure profiles, gắn ở Online booking → Settings → "When clients book an appointment". Đã thấy cả 2 ở bước Checkout của trang đặt lịch (dừng ở đó, không đặt thật):
   1. 「当店を知ったきっかけ / Biết Yume qua đâu / How did you find us」: Google（検索・マップ）· Instagram · LINE · Facebook · 店頭・ポスター / Thấy tiệm · ショップカード・チラシ / Tờ rơi · ご紹介 / Bạn bè giới thiệu · その他 / Khác.
   2. 「最寄駅 / Ga gần nhà / Nearest station」: 竹ノ塚（徒歩・自転車）· 西新井 · 谷塚 · 草加・獨協大学前・新田 · 花畑・保木間（バス）· 舎人・入谷 · 北千住・五反野・梅島 · 上野・都心方面（日比谷線）· その他 / Khác.
