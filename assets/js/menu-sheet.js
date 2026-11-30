@@ -1,0 +1,173 @@
+/* Yume – bảng menu trượt ngay trên trang chủ (1/12/2026, thay cho việc nhảy sang trang menu kiểu bản in A4).
+   Bấm mọi liên kết tới menu/ (nút メニューはこちら của cô gái, dải khuyến mãi, huy hiệu ¥4,500, 初回限定価格はこちら…)
+   → mở bảng ngay tại chỗ:
+   - Thanh chọn nhóm cố định (初回クーポン / ハンド / 定額 / …), tự sáng theo nhóm đang xem.
+   - Ảnh mẫu từng nhóm vuốt ngang (ảnh minh họa, ghi イメージ).
+   - Lọc nhanh: ¥6,000以下 · 60分以内.
+   - Nút WEB予約 + LINE luôn ở đáy bảng.
+   - Bản in / PDF vẫn còn (liên kết nhỏ cuối bảng). Ctrl/Cmd + bấm vẫn mở trang menu/ như cũ.
+   Điện thoại: bảng trượt từ dưới lên (nút Quay lại của máy cũng đóng bảng). Máy tính: bảng bên phải.
+   Dữ liệu: assets/js/menu-data.js (nguồn giá duy nhất) – không nhập giá ở đây. */
+(function () {
+  var M = window.YUME_MENU, Y = window.YUME;
+  if (!M) return;
+  var BASE = document.documentElement.getAttribute("data-base") || "";
+  var lang = document.documentElement.lang || "ja";
+  var U = M.ui[lang] || M.ui.ja;
+  var L = function (o) { return (o && (o[lang] != null ? o[lang] : o.ja)) || ""; };
+  var S = ({
+    ja: { title: "メニュー・料金", close: "閉じる", coupon: "初回クーポン", cheap: "¥6,000以下", quick: "60分以内", all: "すべて", book: "WEB予約", line: "LINEで相談",
+          pdf: "印刷用メニュー（PDF）", page: "全メニューページ", none: "条件に合うメニューはありません", short: { hand: "ハンド", fixed: "定額", custom: "持ち込み", tips: "長さ出し", foot: "フット", care: "ケア", addon: "オプション", off: "付替オフ", offonly: "オフのみ", facial: "フェイシャル", sets: "セット" } },
+    vi: { title: "Bảng giá", close: "Đóng", coupon: "Ưu đãi lần đầu", cheap: "Dưới ¥6,000", quick: "Trong 60 phút", all: "Tất cả", book: "Đặt lịch", line: "Nhắn LINE",
+          pdf: "Bảng giá để in (PDF)", page: "Trang bảng giá đầy đủ", none: "Không có dịch vụ hợp điều kiện", short: { hand: "Nail tay", fixed: "Mẫu cố định", custom: "Mẫu riêng", tips: "Nối móng", foot: "Nail chân", care: "Chăm sóc", addon: "Tùy chọn", off: "Tháo khi làm mới", offonly: "Chỉ tháo", facial: "Da mặt", sets: "Combo" } },
+    en: { title: "Menu & prices", close: "Close", coupon: "First visit", cheap: "Under ¥6,000", quick: "60 min or less", all: "All", book: "Book online", line: "LINE",
+          pdf: "Printable menu (PDF)", page: "Full menu page", none: "No services match", short: { hand: "Hand", fixed: "Set designs", custom: "Custom", tips: "Extensions", foot: "Foot", care: "Care", addon: "Add-ons", off: "Removal", offonly: "Removal only", facial: "Facial", sets: "Sets" } }
+  })[lang] || null;
+  if (!S) return;
+
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var yen = function (n) { return "¥" + Number(n).toLocaleString("en-US"); };
+  var priceHtml = function (it) {
+    if (it.soon) return '<span class="ms-soft">' + esc(U.soon) + "</span>";
+    if (it.free) return '<span class="ms-free">' + esc(U.free) + "</span>";
+    if (it.ask) return '<span class="ms-soft">' + esc(U.ask) + "</span>";
+    return yen(it.price) + (it.from ? "<small>〜</small>" : "");
+  };
+  var LINE = Y && Y.links && Y.links.line && !/XXXX/.test(Y.links.line) ? Y.links.line : "";
+  var pdf = BASE + "assets/menu/yume-spa-menu-" + lang + ".pdf";
+
+  function row(it) {
+    var cheap = it.price != null && it.price <= 6000 ? 1 : 0, quick = it.min != null && it.min <= 60 ? 1 : 0;
+    return '<li class="ms-item" data-cheap="' + cheap + '" data-quick="' + quick + '">' +
+      '<span class="ms-n">' + (it.star ? '<em class="ms-star">' + esc(U.star) + "</em>" : "") + esc(L(it.n)) +
+      (it.d ? '<small>' + esc(L(it.d)) + "</small>" : "") + "</span>" +
+      (it.min ? '<span class="ms-t">' + it.min + esc(U.min) + "</span>" : '<span class="ms-t"></span>') +
+      '<span class="ms-p">' + priceHtml(it) + "</span></li>";
+  }
+  function photos(c) {
+    if (!c.photos || !c.photos.length) return "";
+    return '<div class="ms-photos">' + c.photos.map(function (p) {
+      return '<figure><img loading="lazy" decoding="async" width="360" height="450" alt="' + esc(L(p[1])) + '" src="' + BASE + "assets/img/menu/" + p[0] + '-360.webp"><figcaption>' + esc(L(p[1])) + "</figcaption></figure>";
+    }).join("") + "</div>";
+  }
+
+  var chips = ['<button type="button" class="ms-chip" data-go="ms-coupon">' + esc(S.coupon) + "</button>"];
+  var body = '<section class="ms-sec ms-coupon" id="ms-coupon"><p class="ms-en">' + esc(M.opening.en) + '</p><h3>' + esc(L(M.opening.t)) + '</h3><ul class="ms-cards">' +
+    M.opening.items.map(function (it) { return '<li><span class="ms-tag">' + esc(U.coupon) + "</span><b>" + esc(L(it.n)) + "</b><strong>" + yen(it.price) + "</strong></li>"; }).join("") +
+    '</ul><p class="ms-note">' + esc(L(M.opening.cond)) + "</p></section>";
+  M.cats.forEach(function (c) {
+    chips.push('<button type="button" class="ms-chip" data-go="ms-' + c.id + '">' + esc(S.short[c.id] || L(c.t)) + "</button>");
+    body += '<section class="ms-sec" id="ms-' + c.id + '"><p class="ms-en">' + esc(c.en) + "</p><h3>" + esc(L(c.t)) + "</h3>" + photos(c) +
+      '<ul class="ms-list">' + c.items.map(row).join("") + "</ul>" + (c.note ? '<p class="ms-note">' + esc(L(c.note)) + "</p>" : "") + "</section>";
+  });
+  chips.push('<button type="button" class="ms-chip" data-go="ms-sets">' + esc(S.short.sets) + "</button>");
+  body += '<section class="ms-sec" id="ms-sets"><p class="ms-en">' + esc(M.sets.en) + "</p><h3>" + esc(L(M.sets.t)) + '</h3><ul class="ms-list">' +
+    M.sets.items.map(row).join("") + '</ul><p class="ms-note">' + esc(L(M.sets.note)) + "</p></section>" +
+    '<p class="ms-empty" hidden>' + esc(S.none) + "</p>" +
+    '<p class="ms-photo-note">' + esc(U.photo) + "</p>" +
+    '<p class="ms-links"><a href="' + pdf + '" target="_blank" rel="noopener">' + esc(S.pdf) + '</a> · <a href="' + BASE + 'menu/" data-ms-skip>' + esc(S.page) + "</a></p>";
+
+  var wrap = document.createElement("div");
+  wrap.className = "ms";
+  wrap.hidden = true;
+  wrap.innerHTML =
+    '<div class="ms-back" data-ms-close></div>' +
+    '<div class="ms-panel" role="dialog" aria-modal="true" aria-labelledby="ms-title" tabindex="-1">' +
+      '<header class="ms-head"><span class="ms-grip" aria-hidden="true"></span><h2 id="ms-title">' + esc(S.title) + '</h2>' +
+        '<button type="button" class="ms-x" data-ms-close aria-label="' + esc(S.close) + '">×</button>' +
+        '<p class="ms-lead">' + esc(U.lead) + "</p>" +
+        '<div class="ms-filters" role="group"><button type="button" class="ms-f" data-f="cheap" aria-pressed="false">' + esc(S.cheap) + '</button>' +
+        '<button type="button" class="ms-f" data-f="quick" aria-pressed="false">' + esc(S.quick) + "</button></div>" +
+        '<nav class="ms-chips">' + chips.join("") + "</nav></header>" +
+      '<div class="ms-body">' + body + "</div>" +
+      '<footer class="ms-foot"><a class="ms-book" href="#booking" data-ms-close>' + esc(S.book) + "</a>" +
+        (LINE ? '<a class="ms-line" href="' + LINE + '" target="_blank" rel="noopener">' + esc(S.line) + "</a>" : "") + "</footer>" +
+    "</div>";
+  document.body.appendChild(wrap);
+
+  var panel = wrap.querySelector(".ms-panel"), scroller = wrap.querySelector(".ms-body"), lastFocus = null, pushed = false;
+
+  function open(target) {
+    lastFocus = document.activeElement;
+    wrap.hidden = false;
+    document.documentElement.classList.add("ms-open");
+    requestAnimationFrame(function () { wrap.classList.add("is-in"); });
+    if (!pushed) { try { history.pushState({ ms: 1 }, "", "#menu-list"); pushed = true; } catch (e) {} }
+    var sec = target && wrap.querySelector("#" + target);
+    scroller.scrollTop = sec ? sec.offsetTop - 4 : 0;
+    panel.focus({ preventScroll: true });
+    spy();
+  }
+  function close(fromPop) {
+    if (wrap.hidden) return;
+    wrap.classList.remove("is-in");
+    document.documentElement.classList.remove("ms-open");
+    setTimeout(function () { wrap.hidden = true; }, 260);
+    if (pushed && !fromPop) { pushed = false; try { history.back(); } catch (e) {} }
+    pushed = false;
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  window.addEventListener("popstate", function () { if (!wrap.hidden) { pushed = false; close(true); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !wrap.hidden) close(); });
+  wrap.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-ms-close]");
+    if (c) {
+      e.preventDefault();
+      var to = c.tagName === "A" ? c.getAttribute("href") : null;
+      close();
+      // đóng bảng xong (trình duyệt đã lùi lịch sử) mới cuộn tới mục đặt lịch
+      if (to && to.charAt(0) === "#") setTimeout(function () { var el = document.querySelector(to); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 320);
+      return;
+    }
+    var g = e.target.closest(".ms-chip");
+    if (g) { var s = wrap.querySelector("#" + g.getAttribute("data-go")); if (s) scroller.scrollTo({ top: s.offsetTop - 4, behavior: "smooth" }); }
+    var f = e.target.closest(".ms-f");
+    if (f) { f.setAttribute("aria-pressed", f.getAttribute("aria-pressed") === "true" ? "false" : "true"); filter(); }
+  });
+
+  // lọc nhanh: giữ mục khớp mọi bộ lọc đang bật; nhóm không còn mục nào thì ẩn
+  function filter() {
+    var on = Array.prototype.map.call(wrap.querySelectorAll('.ms-f[aria-pressed="true"]'), function (b) { return b.getAttribute("data-f"); });
+    var any = false;
+    wrap.querySelectorAll(".ms-sec").forEach(function (sec) {
+      if (sec.classList.contains("ms-coupon")) { sec.hidden = on.length > 0; return; }
+      var shown = 0;
+      sec.querySelectorAll(".ms-item").forEach(function (li) {
+        var ok = on.every(function (k) { return li.getAttribute("data-" + k) === "1"; });
+        li.hidden = !ok; if (ok) shown++;
+      });
+      sec.hidden = shown === 0; if (shown) any = true;
+    });
+    wrap.querySelector(".ms-empty").hidden = any || on.length === 0;
+    wrap.querySelectorAll(".ms-chip").forEach(function (c) { var s = wrap.querySelector("#" + c.getAttribute("data-go")); c.hidden = !s || s.hidden; });
+    spy();
+  }
+
+  // thanh nhóm tự sáng theo nhóm đang xem
+  function spy() {
+    var top = scroller.scrollTop + 40, cur = null;
+    wrap.querySelectorAll(".ms-sec").forEach(function (s) { if (!s.hidden && s.offsetTop <= top) cur = s.id; });
+    wrap.querySelectorAll(".ms-chip").forEach(function (c) {
+      var on = c.getAttribute("data-go") === cur;
+      c.classList.toggle("is-on", on);
+      if (on) { var nav = c.parentNode; nav.scrollTo({ left: c.offsetLeft - 16, behavior: "smooth" }); }
+    });
+  }
+  var t = 0;
+  scroller.addEventListener("scroll", function () { if (!t) t = requestAnimationFrame(function () { t = 0; spy(); }); }, { passive: true });
+
+  // mọi liên kết tới menu/ trên trang chủ → mở bảng (Ctrl/Cmd/Shift + bấm vẫn mở trang)
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest("a[href]");
+    if (!a || a.hasAttribute("data-ms-skip") || wrap.contains(a)) return;
+    var href = a.getAttribute("href");
+    var m = href.match(/(?:^|\/)menu\/(#coupon)?$/) || href.match(/^(?:\.\.\/)*menu\/(#coupon)?$/);
+    if (!m) return;
+    e.preventDefault();
+    open(m[1] ? "ms-coupon" : null);
+  }, true);
+
+  window.YUME_MENU_SHEET = { open: open, close: close };
+  if (location.hash === "#menu-list") open();
+})();

@@ -58,7 +58,7 @@
       '</div>' +
       '<p class="rcp-sub" aria-live="polite"></p>' +
       '<div class="rcp-acts">' +
-        '<a class="rcp-btn" href="' + BASE + 'menu/">' + T.bMenu + '</a>' +
+        '<a class="rcp-btn" href="menu/">' + T.bMenu + '</a>' +
         '<a class="rcp-btn rcp-dark" href="#booking">' + T.bBook + '</a>' +
         (LINE ? '<a class="rcp-btn rcp-line" href="' + LINE + '" target="_blank" rel="noopener">LINE</a>' : '') +
       '</div>' +
@@ -81,6 +81,7 @@
   function play(name) {
     current = name;
     sub.textContent = T[name];
+    if (window.YUME_LINKIFY) window.YUME_LINKIFY(sub);
     if (!allowVideo || card.hidden) return;
     var src = DIR + name + "." + ext;
     video.onerror = video.onabort = function () { video.hidden = true; poster.hidden = false; };

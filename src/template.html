@@ -19,10 +19,27 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BeautySalon",
+    "@type": ["NailSalon", "BeautySalon"],
+    "@id": "https://yumebeautyspa.com/#salon",
     "name": "Yume Beauty Spa & Nail",
-    "alternateName": "ユメ ビューティースパ＆ネイル",
+    "alternateName": ["ユメ ビューティースパ＆ネイル", "Yume Spa 竹ノ塚"],
     "image": "__BASE__assets/img/logo.png",
+    "logo": "https://yumebeautyspa.com/assets/img/icon-512.png",
+    "sameAs": [
+      "https://www.facebook.com/profile.php?id=61586956555272",
+      "https://www.facebook.com/profile.php?id=61597175632646",
+      "https://line.me/R/ti/p/@534zwthb",
+      "https://www.youtube.com/@yume.takenotsuka",
+      "https://www.google.com/maps?cid=10276560440520517902"
+    ],
+    "potentialAction": {
+      "@type": "ReserveAction",
+      "target": { "@type": "EntryPoint", "urlTemplate": "https://book.squareup.com/appointments/69awg5w0exe62m/location/LK15VJNH9TBDG/services", "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"] },
+      "result": { "@type": "Reservation", "name": "WEB予約" }
+    },
+    "currenciesAccepted": "JPY",
+    "areaServed": ["足立区", "竹ノ塚", "東京都"],
+    "hasOfferCatalog": "__OFFERS__",
     "description": "竹ノ塚駅徒歩1分のネイル＆フェイシャルケアサロン",
     "address": {
       "@type": "PostalAddress",
@@ -266,10 +283,10 @@
           <div class="bk-linebox js-line-box" hidden>
             <p class="bk-label" data-i18n="bk.line">LINEでのご予約・ご相談</p>
             <a class="btn bk-line-btn js-line" href="#" target="_blank" rel="noopener" data-i18n="bk.linebtn" hidden>LINEで友だち追加</a>
-            <figure class="bk-qr">
+            <a class="bk-qr js-line" href="#" target="_blank" rel="noopener" hidden>
               <img src="assets/img/line-qr.jpg" width="360" height="360" loading="lazy" decoding="async" alt="LINE友だち追加用QRコード" data-i18n-alt="bk.qralt">
-              <figcaption data-i18n="bk.qrnote">スマホのカメラで読み取って友だち追加</figcaption>
-            </figure>
+              <span data-i18n="bk.qrnote">スマホのカメラで読み取って友だち追加</span>
+            </a>
             <p class="note" data-i18n="bk.linenote">デザインのご相談・日時の変更・キャンセルもLINEでどうぞ。</p>
           </div>
           <div class="bk-contact">
@@ -356,6 +373,7 @@
 <script src="assets/js/fairy.js"></script>
 <script src="assets/js/soft-bg.js"></script>
 <script src="assets/js/ambient.js"></script>
+<script src="assets/js/menu-sheet.js"></script>
 <script src="assets/js/receptionist.js"></script>
 <script src="assets/js/mascot.js"></script>
 </body>

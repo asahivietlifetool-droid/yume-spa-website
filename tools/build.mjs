@@ -119,6 +119,23 @@ function page(lang) {
     html = html.replace(/<a\b([^>]*\bclass="[^"]*\bjs-tel\b[^"]*"[^>]*)>/g, (tag, attrs) => /\shidden\b/.test(attrs) ? tag : `<a${attrs} hidden>`);
   }
 
+  // 3c. Bảng dịch vụ + giá trong dữ liệu có cấu trúc (Google hiểu quán làm gì, giá bao nhiêu) – lấy từ menu-data.js
+  const L2 = (o) => (o && (o[lang] != null ? o[lang] : o.ja)) || "";
+  const catalog = {
+    "@type": "OfferCatalog",
+    name: lang === "ja" ? "メニュー・料金" : lang === "vi" ? "Bảng giá" : "Menu & prices",
+    itemListElement: M.cats.filter((c) => ["hand", "fixed", "tips", "foot", "facial"].includes(c.id)).map((c) => ({
+      "@type": "OfferCatalog",
+      name: L2(c.t),
+      itemListElement: c.items.filter((it) => it.price && !it.soon).map((it) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: L2(it.n) },
+        priceSpecification: { "@type": "PriceSpecification", price: it.price, priceCurrency: "JPY", valueAddedTaxIncluded: true, ...(it.from ? { minPrice: it.price } : {}) }
+      }))
+    }))
+  };
+  html = html.replace('"hasOfferCatalog": "__OFFERS__"', `"hasOfferCatalog": ${JSON.stringify(catalog)}`);
+
   // 4. Địa chỉ chuẩn và liên kết giữa ba bản ngôn ngữ
   const alternates = LANGS.map((l) => `  <link rel="alternate" hreflang="${l.hreflang}" href="${BASE}${l.dir}">`).join("\n");
   const headExtra = `  <script>if(location.protocol==="http:"&&/(^|\\.)yumebeautyspa\\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>\n  <link rel="canonical" href="${BASE}${here.dir}">\n${alternates}\n` +

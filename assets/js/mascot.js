@@ -19,7 +19,7 @@
   if (!T) return;
   if (document.documentElement.getAttribute("data-lab") === "receptionist") return;   // đang xem bản thử lễ tân video
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var menuHref = BASE + "menu/";
+  var menuHref = "menu/";   // cùng thư mục ngôn ngữ (vi/menu/, en/menu/); menu-sheet.js mở bảng menu ngay trên trang
   var LINE = (window.YUME && window.YUME.links && window.YUME.links.line && !/XXXX/.test(window.YUME.links.line)) ? window.YUME.links.line : "";
 
   var SKIN = "#F7DDCD", HAIR = "#3B2724", BLOUSE = "#F3D3CC", GOLD = "#C8A04A";
@@ -99,6 +99,7 @@
     if (mode === which && !bubble.hidden) return;
     mode = which;
     say.textContent = T[which];
+    if (window.YUME_LINKIFY) window.YUME_LINKIFY(say);   // chữ LINE trong lời nhắn bấm được
     if (which === "hi") acts.innerHTML = link(menuHref, T.bMenu, true) + link("#booking", T.bBook);
     else if (which === "menu") acts.innerHTML = link("#booking", T.bBook, true) + link(menuHref, T.bMenu);
     else acts.innerHTML = link("#booking", T.bBook, true) + (LINE ? '<a class="m-btn m-line" href="' + LINE + '" target="_blank" rel="noopener">LINE</a>' : link("tel:+817028136693", T.bTel));

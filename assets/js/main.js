@@ -117,4 +117,41 @@
     }
   }
   wireLinks();
+
+  // 1/12/2026 (giám đốc): bấm vào BẤT CỨ thứ gì liên quan tới LINE cũng mở link kết bạn.
+  // Mọi chữ "LINE" nằm trong câu chữ (không nằm sẵn trong liên kết/nút) → thành liên kết LINE.
+  // Các khung chữ được viết lại sau (lời cô gái, lễ tân) gọi lại window.YUME_LINKIFY(khung).
+  var LINE = Y.links.line && Y.links.line.indexOf("XXXX") === -1 ? Y.links.line : "";
+  window.YUME_LINE = LINE;
+  window.YUME_LINKIFY = function (root) {
+    if (!LINE || !root) return;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode;
+        if (!p || /^(SCRIPT|STYLE|TITLE|TEXTAREA|OPTION)$/.test(p.nodeName) || p.closest("a, button, .line-auto")) return NodeFilter.FILTER_REJECT;
+        return /LINE/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    var list = [], n;
+    while ((n = walker.nextNode())) list.push(n);
+    list.forEach(function (node) {
+      var frag = document.createDocumentFragment();
+      node.nodeValue.split(/(LINE)/).forEach(function (part) {
+        if (part === "LINE") {
+          var a = document.createElement("a");
+          a.className = "line-auto"; a.href = LINE; a.target = "_blank"; a.rel = "noopener"; a.textContent = "LINE";
+          frag.appendChild(a);
+        } else if (part) frag.appendChild(document.createTextNode(part));
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  };
+  window.YUME_LINKIFY(document.querySelector("main"));
+  window.YUME_LINKIFY(document.querySelector("footer"));
+  // Hộp LINE ở mục ご予約: bấm vào chỗ nào trong hộp (nhãn, mã QR, ghi chú) cũng mở LINE
+  document.querySelectorAll(".js-line-box").forEach(function (box) {
+    if (!LINE) return;
+    box.classList.add("is-link");
+    box.addEventListener("click", function (e) { if (!e.target.closest("a")) window.open(LINE, "_blank", "noopener"); });
+  });
 })();
