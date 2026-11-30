@@ -156,7 +156,7 @@ if (post.img === "life") {
   s.className = "stage life";
   // Ghép 3 ảnh mẫu (ảnh chính + 2 ảnh phụ).
   const POOL = ["glitter", "french", "magnet", "trend", "premium", "gradient", "one", "mirror", "simple", "foot-art", "custom", "tips"];
-  const SIDE = { "03b": ["care", "clear"], "05b": ["care", "facial"] };
+  const SIDE = { "03b": ["care", "clear"], "05b": ["care", "facial"], "13a": ["care", "clear"], "16a": ["foot-art", "one"] };
   const k = [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
   const rest = POOL.filter(p => p !== post.photo);
   const side = SIDE[id] || [rest[k % rest.length], rest[(k + 5) % rest.length]];
@@ -199,7 +199,7 @@ if (post.img === "life") {
     ACC.map(r => `<li><b>${r[0]}</b>${r[1]}</li>`).join("") + `</ul><div class="warn">${WARN}</div></div></div>`;
 } else if (post.img === "count") {
   s.className = "stage count";
-  s.innerHTML = `<div class="num">${post.num}</div><div class="unit">${T.unit}</div><h1>${head}</h1>` +
+  s.innerHTML = `<div class="num">${post.num}</div><div class="unit">${post.num === "1" && L === "en" ? "DAY" : T.unit}</div><h1>${head}</h1>` +
     `<div class="strip"><img src="${img("gradient")}" alt=""><img src="${img("glitter")}" alt=""><img src="${img("french")}" alt=""><img src="${img("facial")}" alt=""></div>` + chips();
 }
 document.getElementById("phnote").textContent = usesPhoto ? T.note : "";

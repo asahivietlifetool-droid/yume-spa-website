@@ -1,5 +1,5 @@
 {
- "_ghichu": "Lịch đăng 2/12–12/12/2026, 3 bài/ngày cho 3 Trang Facebook (ja/vi/en). Viết theo skill viết-tự-nhiên. Giá theo assets/js/menu-data.js. img: canva = poster khuyến mại (docs/sns/canva/<lang>-<id>.png); life/poll/count = print/sns-post.html. Link thêm ?utm_source=facebook khi đăng. 50 khách đầu: tính theo thứ tự đến tiệm từ 12/12, trừ ¥500 mọi dịch vụ kể cả giá lần đầu.",
+ "_ghichu": "Lịch đăng 2/12–12/12/2026, 3 bài/ngày cho 3 Trang Facebook (ja/vi/en). Viết theo skill viết-tự-nhiên. Giá theo assets/js/menu-data.js. img: canva = poster khuyến mại (docs/sns/canva/<lang>-<id>.png); life/poll/count = print/sns-post.html. Link thêm ?utm_source=facebook khi đăng. 50 khách đầu: tính theo thứ tự đến tiệm từ 12/12, trừ ¥500 mọi dịch vụ kể cả giá lần đầu. Đợt 2 (13–19/12): 1 bài/ngày 12:00, 19/12 lúc 10:00, id 12a–18a, trường x = bản rút gọn cho X.",
  "posts": [
   {
    "id": "01a",
@@ -546,6 +546,118 @@
    "ja": "12月19日はグランドオープンです。\nこれからも竹ノ塚で、指先から素肌まで整える時間をお届けいたします。",
    "vi": "19/12 là ngày khai trương chính thức. Từ giờ tới đó tụi mình vẫn mở cửa nhận khách mỗi ngày.",
    "en": "Our grand opening is on 19 December, and we're open every day until then."
+  },
+  {
+   "id": "12a",
+   "date": "13/12/2026",
+   "time": "12:00",
+   "img": "life",
+   "photo": "glitter",
+   "head": {
+    "ja": "ご来店受付中です",
+    "vi": "Yume đã mở cửa đón khách",
+    "en": "Now open for guests"
+   },
+   "ja": "12月12日よりご来店受付を始めました。日曜日のご予定に、ネイルはいかがでしょうか。\nご新規様ワンカラー¥4,500、マグネット¥4,980（税込）。先着50名様はさらに500円引きです。\n竹ノ塚駅東口から徒歩1分、10時〜22時営業。",
+   "vi": "Yume đã bắt đầu nhận khách từ hôm qua 12/12. Cuối tuần rảnh thì ghé làm móng nha.\nLần đầu gel một màu ¥4,500, mắt mèo ¥4,980. 50 khách đầu tiên trừ thêm ¥500, tính theo thứ tự đến tiệm.\nTiệm mở 10:00–22:00, ngay cửa Đông ga 竹ノ塚 (Takenotsuka).",
+   "en": "We started taking guests yesterday, 12 December. Free this Sunday? Come in for your nails.\nFirst visit: one colour ¥4,500, magnet ¥4,980. The first 50 guests get another ¥500 off, in order of visit.\nOpen 10:00–22:00, one minute from Takenotsuka Station East Exit.",
+   "x": "12月12日よりご来店受付中です。ご新規様ワンカラー¥4,500、先着50名様はさらに500円引き。竹ノ塚駅東口徒歩1分、10時〜22時。"
+  },
+  {
+   "id": "13a",
+   "date": "14/12/2026",
+   "time": "12:00",
+   "img": "life",
+   "photo": "facial",
+   "head": {
+    "ja": "お仕事帰りにフェイシャル",
+    "vi": "Chăm da mặt sau giờ làm",
+    "en": "A facial after work"
+   },
+   "ja": "週の始まりのお疲れに、フェイシャルケアはいかがでしょうか。\nベーシック保湿フェイシャル40分¥5,500〜、うるおいマスクコース60分¥7,700〜（税込）。オプションは施術前にご案内いたします。\n最終受付は20時30分です。",
+   "vi": "Đầu tuần mệt thì ghé chăm da mặt một chút.\nFacial dưỡng ẩm cơ bản 40 phút từ ¥5,500, mặt nạ dưỡng ẩm 60 phút từ ¥7,700 (đã gồm thuế). Muốn thêm tùy chọn thì tụi mình báo giá trước.\nNhận khách cuối 20:30.",
+   "en": "Long Monday? A facial helps you switch off.\nBasic moisturising facial, 40 min, from ¥5,500. Hydrating mask course, 60 min, from ¥7,700 (tax included). Any add-ons are priced before we start.\nLast booking 8:30 pm.",
+   "x": "週の始まりにフェイシャルケアを。ベーシック保湿40分¥5,500〜、うるおいマスク60分¥7,700〜（税込）。最終受付20:30。"
+  },
+  {
+   "id": "14a",
+   "date": "15/12/2026",
+   "time": "12:00",
+   "img": "count",
+   "num": "4",
+   "head": {
+    "ja": "グランドオープンまであと4日",
+    "vi": "Còn 4 ngày tới khai trương",
+    "en": "4 days to our grand opening"
+   },
+   "ja": "12月19日のグランドオープンまで、あと4日です。それまでも毎日ご来店いただけます。",
+   "vi": "Còn 4 ngày nữa là 19/12, ngày Yume khai trương chính thức. Từ giờ tới đó tiệm vẫn nhận khách mỗi ngày.",
+   "en": "4 days until our grand opening on 19 December. We're already open every day until then.",
+   "x": "12月19日のグランドオープンまであと4日。それまでも毎日ご来店いただけます。"
+  },
+  {
+   "id": "15a",
+   "date": "16/12/2026",
+   "time": "12:00",
+   "img": "life",
+   "photo": "magnet",
+   "head": {
+    "ja": "忘年会にマグネットネイル",
+    "vi": "Mắt mèo cho tiệc cuối năm",
+    "en": "Magnet nails for party season"
+   },
+   "ja": "忘年会シーズン。光を受けて表情が変わるマグネット・フラッシュは、写真にもきれいに写ります。\nご新規様¥4,980、先着50名様は¥4,480（税込）。",
+   "vi": "Tuần này nhiều tiệc tất niên. Móng mắt mèo, flash lên ảnh dưới đèn rất đẹp.\nLần đầu ¥4,980, nằm trong 50 khách đầu thì còn ¥4,480.",
+   "en": "Year-end parties all week? Magnet and flash nails catch the light in every photo.\nFirst visit ¥4,980, or ¥4,480 if you're one of our first 50 guests.",
+   "x": "忘年会シーズンにマグネット・フラッシュ。ご新規様¥4,980、先着50名様は¥4,480（税込）。"
+  },
+  {
+   "id": "16a",
+   "date": "17/12/2026",
+   "time": "12:00",
+   "img": "life",
+   "photo": "foot",
+   "head": {
+    "ja": "ハンド＆フットをまとめて",
+    "vi": "Làm luôn tay và chân",
+    "en": "Hands and feet together"
+   },
+   "ja": "年末年始に向けて、ハンドとフットをまとめていかがでしょうか。\nHand & Foot Set ¥11,000（税込・単品合計¥12,100）、先着50名様はさらに500円引き。\nフットを含むセットのご予約はLINEで承っております。",
+   "vi": "Sắp Tết Tây, làm luôn móng tay và móng chân một lần cho gọn.\nHand & Foot Set (gel một màu tay + chân): ¥11,000, làm lẻ thì ¥12,100. 50 khách đầu tiên trừ thêm ¥500.\nCombo có chân thì đặt qua LINE @534zwthb nha.",
+   "en": "Getting ready for New Year? Do hands and feet in one visit.\nHand & Foot Set (one colour on both): ¥11,000, against ¥12,100 separately. First 50 guests: another ¥500 off.\nPlease book sets with feet on LINE @534zwthb.",
+   "x": "年末年始に向けてハンド＆フットをまとめて。Hand & Foot Set ¥11,000（税込）、先着50名様は¥10,500。フットを含むセットはLINEでご予約を。"
+  },
+  {
+   "id": "17a",
+   "date": "18/12/2026",
+   "time": "12:00",
+   "img": "count",
+   "num": "1",
+   "head": {
+    "ja": "明日グランドオープン",
+    "vi": "Mai là ngày khai trương",
+    "en": "Grand opening tomorrow"
+   },
+   "ja": "明日12月19日はグランドオープンです。通常どおり10時〜22時で営業いたします。夜のお時間は事前のご予約がおすすめです。",
+   "vi": "Mai 19/12 là ngày Yume khai trương chính thức. Tiệm mở 10:00–22:00 như mọi ngày, muốn giờ tối thì đặt trước nha.",
+   "en": "Our grand opening is tomorrow, 19 December. We're open 10:00–22:00 as usual, and evening slots are best booked ahead.",
+   "x": "明日12月19日はグランドオープン。10時〜22時営業、夜のお時間はご予約がおすすめです。"
+  },
+  {
+   "id": "18a",
+   "date": "19/12/2026",
+   "time": "10:00",
+   "img": "life",
+   "photo": "premium",
+   "head": {
+    "ja": "本日グランドオープン",
+    "vi": "Hôm nay Yume khai trương",
+    "en": "Grand opening today"
+   },
+   "ja": "本日12月19日、グランドオープンを迎えました。\n竹ノ塚駅東口から徒歩1分、10時〜22時（最終受付20:30）で営業しております。\nご新規様ワンカラー¥4,500、先着50名様の500円引きも引き続きご利用いただけます（なくなり次第終了）。",
+   "vi": "Hôm nay 19/12 Yume khai trương chính thức 🌸\nTiệm ở ngay cửa Đông ga 竹ノ塚 (Takenotsuka), mở 10:00–22:00, nhận khách cuối 20:30.\nLần đầu gel một màu ¥4,500. Suất trừ ¥500 cho 50 khách đầu vẫn tiếp tục tới khi đủ người.",
+   "en": "It's our grand opening today, 19 December.\nOne minute from Takenotsuka Station East Exit, open 10:00–22:00 (last booking 8:30 pm).\nFirst-visit one colour is ¥4,500, and the extra ¥500 off continues until our first 50 guests have visited.",
+   "x": "本日12月19日、グランドオープンです。竹ノ塚駅東口徒歩1分、10時〜22時。ご新規様ワンカラー¥4,500、先着50名様は500円引き（なくなり次第終了）。"
   }
  ]
 }

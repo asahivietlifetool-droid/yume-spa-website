@@ -3,6 +3,8 @@
 Ảnh: id `a` → `docs/sns/canva/ja-<id>.png`; id `b`, `c` → `docs/sns/posts/<id>-ja.png`. Giờ: a 12:00 (11a 10:00), b 19:30, c 21:30.
 Cách hẹn giờ: x.com/home → ô soạn đầu trang (find: textbox "Post text", file-input) → tải ảnh → gõ chữ → JS bấm `[data-testid=scheduleOption]` → đặt select (0 tháng, 1 ngày, 2 năm, 3 giờ 0–23, 4 phút) bằng setter gốc + sự kiện change → `[data-testid=scheduledConfirmationPrimaryAction]` → kiểm "Will send on … Dec D … at H:MM" → bấm nút "Schedule".
 
+**Đợt 2 13–19/12 (7 bài, 12:00; 19/12 10:00) cũng đã hẹn** – chữ ở trường `x` của id 12a–18a trong `lich-12-2026.json`. Trang Scheduled của X: 40 bài.
+
 **Đã hẹn đủ 33/33 (sáng 1/12)** – trang Scheduled của X liệt kê 33 bài, Dec 2 12:00 → Dec 12 9:30 PM. Nội dung 05c–11c (01a–05b tương tự bản FB rút gọn):
 
 - 05c 21:30 (6/12): ネイルの付け替えは何週間ごと？ ①3週間 ②4週間 ③それ以上 リプで教えてください。
