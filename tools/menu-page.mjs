@@ -69,6 +69,7 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS }) {
   <meta property="og:type" content="website">
   <meta property="og:image" content="${BASE}assets/img/menu/trend-720.webp">
   <meta property="og:url" content="${self}">
+  <script>if(location.protocol==="http:"&&/(^|\\.)yumebeautyspa\\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>
   <link rel="canonical" href="${self}">
 ${alternates}
   <meta name="theme-color" content="#ffffff">

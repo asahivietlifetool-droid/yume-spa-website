@@ -102,10 +102,14 @@ function page(lang) {
   html = html.replace(/(<meta property="og:image" content=")[^"]*(">)/, `$1${BASE}assets/img/logo.png$2`);
 
   html = html.replace('"url": "__BASE__"', `"url": "${BASE}${here.dir}"`);
+  html = html.replace('"image": "__BASE__assets/img/logo.png"', `"image": "${BASE}assets/img/logo.png"`);
+  // Mô tả trong dữ liệu có cấu trúc theo ngôn ngữ của trang (lấy phần sau "｜" của tiêu đề)
+  const tagline = String(t(lang, "meta.title")).split(/｜| \| /).slice(1).join(" ").trim();
+  if (tagline) html = html.replace('"description": "竹ノ塚駅徒歩1分のネイル＆フェイシャルケアサロン"', `"description": ${JSON.stringify(tagline)}`);
 
   // 4. Địa chỉ chuẩn và liên kết giữa ba bản ngôn ngữ
   const alternates = LANGS.map((l) => `  <link rel="alternate" hreflang="${l.hreflang}" href="${BASE}${l.dir}">`).join("\n");
-  const headExtra = `  <link rel="canonical" href="${BASE}${here.dir}">\n${alternates}\n` +
+  const headExtra = `  <script>if(location.protocol==="http:"&&/(^|\\.)yumebeautyspa\\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>\n  <link rel="canonical" href="${BASE}${here.dir}">\n${alternates}\n` +
     `  <link rel="alternate" hreflang="x-default" href="${BASE}">\n` +
     `  <meta property="og:url" content="${BASE}${here.dir}">\n` +
     `  <script type="application/ld+json">\n${faqJsonLd(lang)}\n  </script>\n`;
