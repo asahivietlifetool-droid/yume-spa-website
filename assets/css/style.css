@@ -111,7 +111,13 @@ p { margin: 0 0 1rem; }
 .col-title h2 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
 .col-title { padding-top: .2rem; }
 .col-body { max-width: var(--measure); }
-.pre-line { white-space: pre-line; }
+/* Concept (30/11): lời văn dạng thơ – giữ xuống dòng, khoảng thở giữa các khổ, tránh 1 chữ rơi xuống dòng cuối */
+.concept-poem { white-space: pre-line; line-height: 2.1; letter-spacing: .03em; text-wrap: pretty; line-break: strict; margin: 0; }
+html[lang="ja"] .concept-poem { font-family: var(--mincho); font-size: 1.04rem; letter-spacing: .08em; line-height: 2.2; }
+.concept-poem + .values { margin-top: 2.75rem; }
+/* Điện thoại: dòng dài nhất (22 chữ) vẫn nằm trên một dòng, không để "場所。" rơi xuống */
+@media (max-width: 480px) { html[lang="ja"] .concept-poem { font-size: .9rem; letter-spacing: .02em; line-height: 2.1; } .concept-poem { line-height: 1.95; } }
+@media (max-width: 370px) { html[lang="ja"] .concept-poem { font-size: .85rem; letter-spacing: 0; } }
 .big { font-family: var(--mincho); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.8; letter-spacing: .08em; margin-bottom: 1.5rem; }
 @media (max-width: 760px) { .two { grid-template-columns: 1fr; gap: 1rem; } .col-title { position: static; } }
 

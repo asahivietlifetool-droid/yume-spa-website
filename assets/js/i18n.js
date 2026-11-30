@@ -80,7 +80,7 @@ window.YUME = {
       "concept.title": "コンセプト",
       "concept.lead": "美しさに、夢という魔法を。",
       // 30/11/2026: lời văn mới của giám đốc; \n = xuống dòng (CSS .pre-line giữ nguyên)
-      "concept.body": "扉を開けたその瞬間から、\nあなただけの特別な物語が始まります。\n\n日常の忙しさをそっと忘れ、\n心ときめく夢のようなひとときを。\n\n指先に小さな輝きを。\n素肌にやさしい彩りを。\nそして、心には幸せの余韻を。\n\nお客様一人ひとりの美しさを大切に、\n心を込めたおもてなしで、\nいつもの毎日を少しだけ特別に彩ります。\n\nYume Beauty Spa & Nail は、\nあなたがあなた自身をもっと好きになれる場所。夢のような時間をお過ごし下さい。",
+      "concept.body": "扉を開けたその瞬間から、\nあなただけの特別な物語が始まります。\n\n日常の忙しさをそっと忘れ、\n心ときめく夢のようなひとときを。\n\n指先に小さな輝きを。\n素肌にやさしい彩りを。\nそして、心には幸せの余韻を。\n\nお客様一人ひとりの美しさを大切に、\n心を込めたおもてなしで、\nいつもの毎日を少しだけ特別に彩ります。\n\nYume Beauty Spa & Nail は、\nあなたがあなた自身をもっと好きになれる場所。\n夢のような時間をお過ごし下さい。",
       "concept.v1": "清潔", "concept.v1b": "器具は毎回消毒。タオルはお客様ごとに交換します。",
       "concept.v2": "ていねい", "concept.v2b": "予約枠に余裕をとり、急がず、仕上がりを大切にします。",
       "concept.v3": "自然な美しさ", "concept.v3b": "お仕事の制約に合わせた、控えめで上品な仕上がりも得意です。",
@@ -183,7 +183,7 @@ window.YUME = {
       "concept.title": "Về Yume",
       "concept.lead": "Thêm cho vẻ đẹp một chút phép màu mang tên giấc mơ.",
       // 30/11/2026: theo lời văn JA mới của giám đốc; \n = xuống dòng
-      "concept.body": "Từ khoảnh khắc bạn mở cửa bước vào,\ncâu chuyện của riêng bạn bắt đầu.\n\nTạm gác lại những bận rộn thường ngày,\ndành cho mình một khoảng thời gian dễ chịu như trong mơ.\n\nChút lấp lánh nơi đầu ngón tay.\nChút chăm sóc dịu nhẹ cho làn da.\nVà một chút hạnh phúc còn vương lại trong lòng.\n\nChúng tôi trân trọng nét đẹp riêng của từng vị khách,\nđón tiếp bằng cả tấm lòng,\nđể ngày thường của bạn đặc biệt hơn một chút.\n\nYume Beauty Spa & Nail là nơi\nbạn thêm yêu chính mình. Mời bạn đến tận hưởng khoảng thời gian như trong mơ.",
+      "concept.body": "Từ khoảnh khắc bạn mở cửa bước vào,\ncâu chuyện của riêng bạn bắt đầu.\n\nTạm gác lại những bận rộn thường ngày,\ndành cho mình một khoảng thời gian dễ chịu như trong mơ.\n\nChút lấp lánh nơi đầu ngón tay.\nChút chăm sóc dịu nhẹ cho làn da.\nVà một chút hạnh phúc còn vương lại trong lòng.\n\nChúng tôi trân trọng nét đẹp riêng của từng vị khách,\nđón tiếp bằng cả tấm lòng,\nđể ngày thường của bạn đặc biệt hơn một chút.\n\nYume Beauty Spa & Nail là nơi\nbạn thêm yêu chính mình.\nMời bạn đến tận hưởng khoảng thời gian như trong mơ.",
       "concept.v1": "Sạch", "concept.v1b": "Dụng cụ khử trùng mỗi lượt. Khăn thay mới cho từng khách.",
       "concept.v2": "Tỉ mỉ", "concept.v2b": "Lịch hẹn có khoảng trống, không vội, đặt chất lượng lên trước.",
       "concept.v3": "Đẹp tự nhiên", "concept.v3b": "Thạo các kiểu nhẹ nhàng, thanh lịch, hợp quy định nơi làm việc.",
@@ -286,7 +286,7 @@ window.YUME = {
       "concept.title": "About",
       "concept.lead": "A little dream magic for your beauty.",
       // 30/11/2026: follows the director's new JA copy; \n = line break
-      "concept.body": "From the moment you open the door,\na story that is yours alone begins.\n\nSet the busy day aside for a while\nand enjoy a moment that feels like a dream.\n\nA little sparkle at your fingertips.\nGentle care for your skin.\nAnd a happy feeling that stays with you.\n\nWe treasure the beauty of every guest,\nwelcome you with warm, attentive service,\nand make your everyday a little more special.\n\nYume Beauty Spa & Nail is a place\nto love yourself a little more. Come and enjoy a dreamlike moment with us.",
+      "concept.body": "From the moment you open the door,\na story that is yours alone begins.\n\nSet the busy day aside for a while\nand enjoy a moment that feels like a dream.\n\nA little sparkle at your fingertips.\nGentle care for your skin.\nAnd a happy feeling that stays with you.\n\nWe treasure the beauty of every guest,\nwelcome you with warm, attentive service,\nand make your everyday a little more special.\n\nYume Beauty Spa & Nail is a place\nto love yourself a little more.\nCome and enjoy a dreamlike moment with us.",
       "concept.v1": "Clean", "concept.v1b": "Tools are sterilised after every guest. Fresh towels for each visit.",
       "concept.v2": "Unhurried", "concept.v2b": "Appointments have room to breathe; the finish matters more than the clock.",
       "concept.v3": "Natural", "concept.v3b": "Subtle, office-friendly looks are a speciality.",
