@@ -111,13 +111,12 @@ p { margin: 0 0 1rem; }
 .col-title h2 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
 .col-title { padding-top: .2rem; }
 .col-body { max-width: var(--measure); }
-/* Concept (30/11): lời văn dạng thơ – giữ xuống dòng, khoảng thở giữa các khổ, tránh 1 chữ rơi xuống dòng cuối */
+/* Concept (30/11): lời văn của giám đốc giữ nguyên từng chữ, từng chỗ xuống dòng (pre-line).
+   Dòng dài tự ngắt theo cụm từ tiếng Nhật (auto-phrase), dòng cuối không còn 1–2 chữ lẻ (text-wrap: pretty). */
 .concept-poem { white-space: pre-line; line-height: 2.1; letter-spacing: .03em; text-wrap: pretty; line-break: strict; margin: 0; }
-html[lang="ja"] .concept-poem { font-family: var(--mincho); font-size: 1.04rem; letter-spacing: .08em; line-height: 2.2; }
+html[lang="ja"] .concept-poem { font-family: var(--mincho); font-size: 1.04rem; letter-spacing: .08em; line-height: 2.2; word-break: auto-phrase; }
 .concept-poem + .values { margin-top: 2.75rem; }
-/* Điện thoại: dòng dài nhất (22 chữ) vẫn nằm trên một dòng, không để "場所。" rơi xuống */
-@media (max-width: 480px) { html[lang="ja"] .concept-poem { font-size: .9rem; letter-spacing: .02em; line-height: 2.1; } .concept-poem { line-height: 1.95; } }
-@media (max-width: 370px) { html[lang="ja"] .concept-poem { font-size: .85rem; letter-spacing: 0; } }
+@media (max-width: 480px) { html[lang="ja"] .concept-poem { font-size: .97rem; letter-spacing: .05em; } .concept-poem { line-height: 1.95; } }
 .big { font-family: var(--mincho); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.8; letter-spacing: .08em; margin-bottom: 1.5rem; }
 @media (max-width: 760px) { .two { grid-template-columns: 1fr; gap: 1rem; } .col-title { position: static; } }
 
@@ -362,5 +361,25 @@ details p { color: var(--ink-soft); font-size: .9rem; margin: 0 0 1.1rem; }
 .bk-line-btn { display: block; text-align: center; background: #06C755; border-color: #06C755; color: #fff; margin: .4rem 0 .6rem; }
 .bk-line-btn:hover { background: #05b04b; }
 @media (max-width: 760px) { .quickbar .qb-line { background: #06C755; border-color: #06C755; color: #fff; } }
+
+/* ---------- Nền mềm + nhạc nền (30/11) ---------- */
+/* Cánh hoa nằm trên nội dung nhưng dưới thanh đầu trang; không nhận chuột, không che nút */
+.soft-bg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+.bgm-btn { position: fixed; left: 16px; bottom: 16px; z-index: 45; display: inline-flex; align-items: center; gap: .5rem;
+  height: 36px; padding: 0 .85rem 0 .75rem; border: 1px solid var(--line); border-radius: 999px;
+  background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  color: var(--ink-mute); font: 500 .7rem/1 var(--body); letter-spacing: .14em; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(31,31,31,.08); transition: color .3s, border-color .3s; }
+.bgm-btn:hover { color: var(--ink); border-color: var(--accent); }
+.bgm-btn.is-on { color: var(--ink); }
+.bgm-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
+.bgm-eq i { display: block; width: 2px; height: 3px; background: currentColor; border-radius: 1px; }
+.bgm-btn:not(.is-on) .bgm-eq i:nth-child(2) { height: 6px; }
+.bgm-btn.is-on .bgm-eq i { animation: bgm-eq 1.4s ease-in-out infinite; }
+.bgm-btn.is-on .bgm-eq i:nth-child(2) { animation-delay: -.45s; }
+.bgm-btn.is-on .bgm-eq i:nth-child(3) { animation-delay: -.9s; }
+@keyframes bgm-eq { 0%, 100% { height: 3px; } 50% { height: 12px; } }
+@media (max-width: 760px) { .bgm-btn { left: 10px; bottom: calc(3.7rem + env(safe-area-inset-bottom) + 10px); height: 32px; } }
+@media (prefers-reduced-motion: reduce) { .bgm-btn.is-on .bgm-eq i { animation: none; height: 8px; } }
 
 [hidden] { display: none !important; }
