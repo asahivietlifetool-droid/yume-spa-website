@@ -111,6 +111,7 @@ p { margin: 0 0 1rem; }
 .col-title h2 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
 .col-title { padding-top: .2rem; }
 .col-body { max-width: var(--measure); }
+.pre-line { white-space: pre-line; }
 .big { font-family: var(--mincho); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.8; letter-spacing: .08em; margin-bottom: 1.5rem; }
 @media (max-width: 760px) { .two { grid-template-columns: 1fr; gap: 1rem; } .col-title { position: static; } }
 
