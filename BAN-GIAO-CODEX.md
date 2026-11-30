@@ -61,6 +61,10 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
   - 06 フェイシャル: ベーシック保湿 40p ¥5,500 · うるおいマスク 60p ¥7,700 · 毛穴クレンジング 60p ¥8,800 · プレミアム 90p ¥11,000
 - Chưa tạo: Off, Care, Add-on, Combo, ưu đãi khai trương (thiếu thời lượng / điều kiện). Dịch vụ mẫu "ヘアカット（サービス例）": đã tắt đặt online.
 - Giờ cửa hàng (location): 10:00–22:00 cả 7 ngày.
+- **Câu hỏi khi đặt lịch (1/12, kế hoạch YUME-MKT-02 để đo khách đến từ đâu):** 2 trường khách hàng kiểu Selection (một lựa chọn), tạo ở Customers → Settings → Configure profiles, gắn ở Online booking → Settings → "When clients book an appointment". Đã thấy cả 2 ở bước Checkout của trang đặt lịch (dừng ở đó, không đặt thật):
+  1. 「当店を知ったきっかけ / Biết Yume qua đâu / How did you find us」: Google（検索・マップ）· Instagram · LINE · Facebook · 店頭・ポスター / Thấy tiệm · ショップカード・チラシ / Tờ rơi · ご紹介 / Bạn bè giới thiệu · その他 / Khác.
+  2. 「最寄駅 / Ga gần nhà / Nearest station」: 竹ノ塚（徒歩・自転車）· 西新井 · 谷塚 · 草加・獨協大学前・新田 · 花畑・保木間（バス）· 舎人・入谷 · 北千住・五反野・梅島 · 上野・都心方面（日比谷線）· その他 / Khác.
+  - Câu trả lời lưu vào hồ sơ khách (Customers) → xuất CSV mỗi tháng để đếm theo vùng P0/P1/P2. Đổi lựa chọn thì sửa ở Configure profiles, không xóa trường (mất dữ liệu cũ).
 - **Chưa bật trang đặt lịch công khai.** ChatGPT rà soát CONFIG-01: *CONDITIONAL GO*.
 - Cách cắt giờ nhận cuối trên Free (đã thống nhất với ChatGPT, **chưa kiểm thử**): khung đặt 30 phút; giờ nhận lịch của nhân viên ca cuối kết thúc 21:40. Phải thử Facial 40 phút không có khung 21:00; nếu có → hạ về 21:30.
 - Tham chiếu chỉ thị đầy đủ: tin nhắn giám đốc "YUME SPA | SQUARE 予約 FREE — TRIỂN KHAI NHẬN LỊCH THẬT" (13 tình huống kiểm thử ở mục H) – bản gốc nằm trong box ChatGPT nói trên.
