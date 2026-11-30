@@ -152,6 +152,7 @@ p { margin: 0 0 1rem; }
 .concept-poem { white-space: pre-line; line-height: 2.1; letter-spacing: .03em; text-wrap: pretty; line-break: strict; margin: 0; }
 html[lang="ja"] .concept-poem { font-family: var(--mincho); font-size: 1.04rem; letter-spacing: .08em; line-height: 2.2; word-break: auto-phrase; }
 .concept-poem + .values { margin-top: 2.75rem; }
+.pre-line { white-space: pre-line; }   /* mục "近隣駅から" ở phần アクセス */
 @media (max-width: 480px) { html[lang="ja"] .concept-poem { font-size: .97rem; letter-spacing: .05em; } .concept-poem { line-height: 1.95; } }
 .big { font-family: var(--mincho); font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.8; letter-spacing: .08em; margin-bottom: 1.5rem; }
 @media (max-width: 760px) { .two { grid-template-columns: 1fr; gap: 1rem; } .col-title { position: static; } }

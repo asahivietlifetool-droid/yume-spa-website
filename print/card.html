@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Yume Beauty Spa & Nail – ショップカード</title>
+<meta name="robots" content="noindex">
+<!-- Danh thiếp / ショップカード 91×55 mm (1/12/2026).
+     card.html        → 2 trang 91×55 mm (mặt trước, mặt sau) – gửi tiệm in (ラクスル, プリントパック…)
+     card.html?a4     → A4: trang 1 = 10 mặt trước, trang 2 = 10 mặt sau (in 2 mặt, lật cạnh dài) – in ở nhà rồi cắt
+     PDF có sẵn: print/card-91x55.pdf, print/card-a4-10up.pdf. QR đặt lịch có utm_source=card. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: "Noto Sans JP", sans-serif; color: #1F1F1F; -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #ddd; }
+  @media print { body { background: #fff; } }
+  .page { background: #fff; margin: 0 auto 6mm; page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .card { width: 91mm; height: 55mm; position: relative; overflow: hidden; background: #fff; }
+  /* mặt trước */
+  .front { background: linear-gradient(135deg, #FBF3EF 0%, #FFFFFF 70%); padding: 6mm 6mm 5mm; }
+  .front .bf { position: absolute; right: -6mm; top: -4mm; width: 34mm; opacity: .12; transform: rotate(-12deg); }
+  .front .logo { display: flex; align-items: center; gap: 2.4mm; }
+  .front .logo img { width: 10mm; }
+  .front .logo b { font-family: "Shippori Mincho", serif; font-weight: 500; font-size: 5.2mm; letter-spacing: .03em; line-height: 1; }
+  .front .logo small { display: block; font-size: 1.9mm; letter-spacing: .26em; color: #8A6620; margin-top: 1.2mm; }
+  .front .catch { font-family: "Shippori Mincho", serif; font-size: 3.6mm; letter-spacing: .14em; margin: 4mm 0 3mm; }
+  .front .catch em { font-style: normal; color: #B4862C; }
+  .front .rule { height: .3mm; width: 14mm; background: #C8A04A; margin-bottom: 3mm; }
+  .front dl { margin: 0; font-size: 2.35mm; line-height: 1.7; display: grid; grid-template-columns: 11.5mm 1fr; }
+  .front dt { white-space: nowrap; }
+  .front dt { color: #8A6620; }
+  .front dd { margin: 0; }
+  /* mặt sau */
+  .back { padding: 4.5mm 5mm; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; gap: 1.6mm 4mm; }
+  .back .first { grid-column: 1 / 3; text-align: center; font-size: 2.5mm; }
+  .back .first b { font-family: "Shippori Mincho", serif; font-size: 4.4mm; color: #8A6620; margin: 0 .8mm; }
+  .back .first span { display: inline-block; background: #1F1F1F; color: #fff; font-size: 1.9mm; padding: .3mm 1.4mm; margin-right: 1mm; vertical-align: .4mm; }
+  .back .q { text-align: center; }
+  .back .q img { width: 24mm; height: 24mm; display: block; margin: 0 auto .8mm; }
+  .back .q b { font-size: 2.6mm; display: block; }
+  .back .q.line b { color: #06A847; }
+  .back .q small { font-size: 1.8mm; color: #5F5A57; }
+  .back .foot { grid-column: 1 / 3; text-align: center; font-size: 1.75mm; color: #5F5A57; }
+  /* A4 10 thẻ: 2 cột × 5 hàng, có viền cắt mảnh */
+  .a4 { width: 210mm; height: 297mm; padding: 11mm 14mm; display: grid; grid-template-columns: 91mm 91mm; grid-auto-rows: 55mm; justify-content: center; align-content: center; }
+  .a4 .card { outline: .1mm dashed #bbb; }
+  @page { margin: 0; }
+</style>
+</head>
+<body>
+<template id="front">
+  <div class="card front">
+    <img class="bf" src="../assets/img/icon-gold.svg" alt="">
+    <div class="logo"><img src="../assets/img/icon-gold.svg" alt=""><div><b>Yume Beauty Spa &amp; Nail</b><small>ユメ ビューティースパ＆ネイル</small></div></div>
+    <div class="catch"><em>夢</em>のような、ひとときを。</div>
+    <div class="rule"></div>
+    <dl>
+      <dt>住所</dt><dd>東京都足立区竹の塚1-29-11 アーバンステージ</dd>
+      <dt>アクセス</dt><dd>竹ノ塚駅 東口から徒歩1分</dd>
+      <dt>営業</dt><dd>10:00〜22:00（最終受付 20:30）</dd>
+      <dt>TEL</dt><dd>070-2813-6693　yumebeautyspa.com</dd>
+    </dl>
+  </div>
+</template>
+<template id="back">
+  <div class="card back">
+    <div class="first"><span>初回限定</span>ワンカラー<b>¥4,500</b>（税込・ご新規様のみ）</div>
+    <div class="q"><img src="qr-web-card.svg" alt=""><b>WEB予約・メニュー</b><small>24時間受付</small></div>
+    <div class="q line"><img src="qr-line.svg" alt=""><b>LINEでご相談</b><small>お友だち追加はこちら</small></div>
+    <div class="foot">日本語・Tiếng Việt でご案内いたします　ネイル・フェイシャル</div>
+  </div>
+</template>
+<script>
+  const a4 = /[?&]a4\b/.test(location.search);
+  const f = document.getElementById("front").content, b = document.getElementById("back").content;
+  const style = document.createElement("style");
+  style.textContent = a4 ? "@page { size: 210mm 297mm; }" : "@page { size: 91mm 55mm; } .page { margin: 0; }";
+  document.head.appendChild(style);
+  if (!a4) {
+    [f, b].forEach((t) => { const p = document.createElement("div"); p.className = "page"; p.appendChild(t.cloneNode(true)); document.body.appendChild(p); });
+  } else {
+    // 10 thẻ giống nhau, lưới căn giữa đối xứng → in 2 mặt (lật cạnh dài) mặt sau vẫn khớp từng thẻ
+    [f, b].forEach((t) => {
+      const p = document.createElement("div"); p.className = "page a4";
+      for (let i = 0; i < 10; i++) p.appendChild(t.cloneNode(true));
+      document.body.appendChild(p);
+    });
+  }
+</script>
+</body>
+</html>
