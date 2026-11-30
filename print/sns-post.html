@@ -28,8 +28,31 @@
   h1 { font-family: "Shippori Mincho", serif; font-weight: 800; color: #8E1B1E; font-size: 62px; line-height: 1.2; margin: 0; letter-spacing: .01em; }
   .gold { height: 3px; width: 160px; background: linear-gradient(90deg, #B98A2E, #F0D28A, #B98A2E); margin: 18px 0 0; }
   /* life */
-  .photo-big { width: 100%; height: 560px; object-fit: cover; border-radius: 18px; box-shadow: 0 12px 30px rgba(80,40,20,.18); border: 4px solid #fff; }
-  .life h1 { margin-top: 34px; }
+  .col { display: grid; grid-template-columns: 1fr 330px; grid-template-rows: 1fr 1fr; gap: 14px; height: 440px; }
+  .stage.life ~ .phnote { top: 546px; right: 80px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+  .col img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; border: 4px solid #fff; box-shadow: 0 10px 24px rgba(80,40,20,.16); display: block; min-height: 0; }
+  .col img:first-child { grid-row: 1 / 3; }
+  .life h1 { margin-top: 24px; font-size: 56px; }
+  .chiphd { margin-top: 22px; font-size: 20px; font-weight: 700; color: #9A7424; letter-spacing: .04em; }
+  .chiphd em { font-style: normal; color: #8E1B1E; }
+  .chips { display: flex; gap: 14px; margin-top: 10px; }
+  .chip { flex: 1; display: flex; align-items: center; gap: 12px; background: #fff; border: 2px solid #EAD4A2; border-radius: 16px; padding: 10px 14px; box-shadow: 0 4px 12px rgba(80,40,20,.07); }
+  .chip img { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid #F0D28A; }
+  .chip b { display: block; font-size: 19px; color: #5A4636; font-weight: 700; line-height: 1.2; }
+  .chip em { font-style: normal; font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 34px; color: #8E1B1E; line-height: 1.1; }
+  /* promo (bài 12:00, bản tiếng Nhật thay cho poster Canva) */
+  .pbox { display: flex; gap: 16px; margin-top: 22px; }
+  .pb { flex: 1; border-radius: 18px; padding: 16px 22px; background: #fff; border: 2px solid #EAD4A2; box-shadow: 0 6px 16px rgba(80,40,20,.08); }
+  .pb b { display: block; font-size: 22px; font-weight: 700; color: #5A4636; }
+  .pb em { display: block; font-style: normal; font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 64px; line-height: 1.05; color: #8E1B1E; margin-top: 4px; }
+  .pb.red { background: linear-gradient(135deg, #8E1B1E, #B3262A); border-color: #D2AE5E; }
+  .pb.red b { color: #FFE7A8; }
+  .pb.red em { color: #fff; }
+  .pnote { margin-top: 14px; font-size: 24px; font-weight: 700; color: #5A4636; }
+  .plist { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 22px; }
+  .plist div { display: flex; justify-content: space-between; align-items: baseline; background: #fff; border: 2px solid #EAD4A2; border-radius: 14px; padding: 12px 18px; }
+  .plist b { font-size: 22px; font-weight: 700; color: #5A4636; }
+  .plist em { font-style: normal; font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 36px; color: #8E1B1E; }
   /* poll */
   .grid { display: flex; gap: 22px; margin-top: 30px; }
   .opt { flex: 1; text-align: center; }
@@ -54,12 +77,14 @@
   .acc .warn { margin-top: 14px; font-size: 20px; color: #7A5A44; line-height: 1.5; }
   /* count */
   .count { text-align: center; }
-  .count .num { font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 360px; line-height: 1; margin-top: 40px;
+  .count .chiphd, .count .chip { text-align: left; }
+  .count .num { font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 210px; line-height: 1; margin-top: 0;
                 background: linear-gradient(160deg, #8E1B1E 20%, #C2412F 60%, #8E1B1E); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .count .unit { font-size: 44px; font-weight: 900; color: #9A7424; letter-spacing: .1em; margin-top: -10px; }
-  .count h1 { margin-top: 36px; }
-  .count .strip { display: flex; gap: 14px; margin-top: 42px; }
-  .count .strip img { flex: 1; height: 190px; object-fit: cover; border-radius: 12px; border: 3px solid #fff; }
+  .count h1 { margin-top: 18px; font-size: 56px; }
+  .count .strip { display: flex; gap: 14px; margin-top: 22px; }
+  .count .strip img { flex: 1; min-width: 0; height: 150px; object-fit: cover; border-radius: 12px; border: 3px solid #fff; box-shadow: 0 6px 14px rgba(80,40,20,.12); }
+  .stage.count ~ .phnote { top: 900px; }
   .phnote { position: absolute; right: 70px; top: 916px; font-size: 16px; color: #7A6A5A; }
   /* footer */
   .foot { position: absolute; left: 60px; right: 60px; bottom: 52px; height: 330px; display: flex; gap: 26px; align-items: stretch; }
@@ -118,9 +143,48 @@ document.getElementById("info").innerHTML =
 const head = post.head ? post.head[L] : "";
 const s = document.getElementById("stage");
 let usesPhoto = true;
+// Dải giá lần đầu (menu-data.js, mục khai trương) dùng cho ảnh đời thường và đếm ngược.
+const CH = {
+  ja: { hd: "初回限定価格（税込）・<em>先着50名様はさらに500円引き</em>", c: [["one", "ワンカラー"], ["magnet", "マグネット<br>フラッシュ"], ["tips", "長さ出し10本<br>＋ワンカラー"]] },
+  vi: { hd: "Giá lần đầu (đã gồm thuế) · <em>50 khách đầu trừ thêm ¥500</em>", c: [["one", "Gel một màu"], ["magnet", "Mắt mèo · flash"], ["tips", "Nối 10 móng + gel một màu"]] },
+  en: { hd: "First-visit prices (tax incl.) · <em>first 50 guests: another ¥500 off</em>", c: [["one", "One colour"], ["magnet", "Magnet · flash"], ["tips", "10 extensions + one colour"]] }
+}[L];
+const PR = ["¥4,500", "¥4,980", "¥9,900"];
+const chips = () => `<div class="chiphd">${CH.hd}</div><div class="chips">` +
+  CH.c.map((c, i) => `<div class="chip"><img src="${img(c[0])}" alt=""><div><b>${c[1]}</b><em>${PR[i]}</em></div></div>`).join("") + `</div>`;
 if (post.img === "life") {
   s.className = "stage life";
-  s.innerHTML = `<img class="photo-big" src="${img(post.photo)}" alt=""><h1>${head}</h1><div class="gold"></div>`;
+  // Ghép 3 ảnh mẫu (ảnh chính + 2 ảnh phụ).
+  const POOL = ["glitter", "french", "magnet", "trend", "premium", "gradient", "one", "mirror", "simple", "foot-art", "custom", "tips"];
+  const SIDE = { "03b": ["care", "clear"], "05b": ["care", "facial"] };
+  const k = [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
+  const rest = POOL.filter(p => p !== post.photo);
+  const side = SIDE[id] || [rest[k % rest.length], rest[(k + 5) % rest.length]];
+  s.innerHTML = `<div class="col"><img src="${img(post.photo)}" alt=""><img src="${img(side[0])}" alt=""><img src="${img(side[1])}" alt=""></div>` +
+    `<h1>${head}</h1><div class="gold"></div>` + chips();
+} else if (post.img === "canva") {
+  // Bản tiếng Nhật của poster khuyến mại 12:00. Giá theo menu-data.js; không gạch giá.
+  s.className = "stage life";
+  const PROMO = {
+    "01a": { h: "12月19日 GRAND OPEN", p: ["one", "gradient", "glitter"], m: ["ワンカラー（ご新規様）", "¥4,500"], r: ["先着50名様", "¥4,000"], n: "ご新規様はソフトジェルの付け替えオフ無料" },
+    "02a": { h: "迷ったら定額デザイン", p: ["simple", "trend", "premium"], m: ["Simple（ご新規様）", "¥5,500"], r: ["先着50名様", "¥5,000"], n: "Simple ¥6,600／Trend ¥7,700／Premium ¥9,900（税込）" },
+    "03a": { h: "フェイシャルケア", p: ["facial", "care", "clear"], m: ["ベーシック保湿 40分", "¥5,500〜"], r: ["うるおいマスク 60分", "¥7,700〜"], n: "毛穴クレンジング 60分 ¥8,800〜・先着50名様は500円引き" },
+    "04a": { h: "他店ジェルもそのままどうぞ", p: ["one", "french", "simple"], m: ["ワンカラー（ご新規様）", "¥4,500"], r: ["先着50名様", "¥4,000"], n: "ご新規様はソフトジェルの付け替えオフ無料" },
+    "05a": { h: "冬こそフットネイル", p: ["foot", "foot-art", "care"], m: ["フット ワンカラー（ご新規様）", "¥5,500"], r: ["先着50名様", "¥5,000"], n: "フットのご予約はLINE @534zwthb で承ります" },
+    "06a": { h: "マグネット・フラッシュ", p: ["magnet", "mirror", "glitter"], m: ["ご新規様", "¥4,980"], r: ["先着50名様", "¥4,480"], n: "光の角度で表情が変わるネイル" },
+    "07a": { h: "長さ出し10本＋ワンカラー", p: ["tips", "premium", "trend"], m: ["ご新規様", "¥9,900"], r: ["先着50名様", "¥9,400"], n: "短い爪でも、すらっとした指先に" },
+    "08a": { h: "Hand & Foot Set", p: ["one", "foot", "foot-art"], m: ["ハンド＋フット ワンカラー", "¥11,000"], r: ["先着50名様", "¥10,500"], n: "フットを含むセットはLINE @534zwthb でご予約ください" },
+    "09a": { h: "先着50名様 500円引き", p: ["glitter", "magnet", "facial"], m: ["すべてのメニュー", "−¥500"], r: ["12/12〜ご来店順", "50名様"], n: "初回限定価格にも適用・お一人様1回・税込" },
+    "10a": { h: "オープン記念 初回限定価格", p: ["gradient", "magnet", "tips"], list: [["ワンカラー・ラメグラ", "¥4,500"], ["マグネット・フラッシュ", "¥4,980"], ["定額 Simple", "¥5,500"], ["定額 Trend", "¥6,600"], ["長さ出し10本＋ワンカラー", "¥9,900"], ["フット ワンカラー", "¥5,500"]], n: "税込・先着50名様は各500円引き" },
+    "11a": { h: "本日 12月12日 OPEN", p: ["one", "magnet", "facial"], m: ["営業時間", "10–22時"], r: ["先着50名様", "−¥500"], n: "竹ノ塚駅東口 徒歩1分（最終受付 20:30）" }
+  };
+  const q = PROMO[id];
+  const box = q.list
+    ? `<div class="plist">` + q.list.map(r => `<div><b>${r[0]}</b><em>${r[1]}</em></div>`).join("") + `</div>`
+    : `<div class="pbox"><div class="pb"><b>${q.m[0]}</b><em>${q.m[1]}</em></div><div class="pb red"><b>${q.r[0]}</b><em>${q.r[1]}</em></div></div>`;
+  s.innerHTML = `<div class="col"${q.list ? ' style="height:330px"' : ""}><img src="${img(q.p[0])}" alt=""><img src="${img(q.p[1])}" alt=""><img src="${img(q.p[2])}" alt=""></div>` +
+    `<h1>${q.h}</h1><div class="gold"></div>` + box + `<div class="pnote">${q.n}</div>`;
+  if (q.list) document.getElementById("phnote").style.top = "436px";
 } else if (post.img === "poll" || post.img === "poll2") {
   const labels = post.img === "poll2" ? ["A", "B"] : ["1", "2", "3"];
   s.innerHTML = `<h1>${head}</h1><div class="gold"></div><div class="grid">` +
@@ -136,7 +200,7 @@ if (post.img === "life") {
 } else if (post.img === "count") {
   s.className = "stage count";
   s.innerHTML = `<div class="num">${post.num}</div><div class="unit">${T.unit}</div><h1>${head}</h1>` +
-    `<div class="strip"><img src="${img("gradient")}" alt=""><img src="${img("glitter")}" alt=""><img src="${img("french")}" alt=""><img src="${img("facial")}" alt=""></div>`;
+    `<div class="strip"><img src="${img("gradient")}" alt=""><img src="${img("glitter")}" alt=""><img src="${img("french")}" alt=""><img src="${img("facial")}" alt=""></div>` + chips();
 }
 document.getElementById("phnote").textContent = usesPhoto ? T.note : "";
 </script>
