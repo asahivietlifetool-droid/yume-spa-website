@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Yume – ảnh bài đăng mạng xã hội</title>
+<meta name="robots" content="noindex">
+<!-- Ảnh bài đăng 1080×1350 (1/12/2026). Không dùng ảnh chụp: quán chưa có ảnh thật (giám đốc 1/12) → chỉ chữ + logo.
+     Mở: sns-card.html?id=2&lang=vi   Xuất PNG: node tools/sns-cards.mjs (hoặc chrome --headless --screenshot).
+     Giá lấy từ assets/js/menu-data.js – đổi giá thì sửa cả ở đây. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 1080px; height: 1350px; overflow: hidden; font-family: "Noto Sans JP", sans-serif; color: #1F1F1F;
+         background: radial-gradient(120% 80% at 85% 0%, #F6E3D6 0%, #FBF3EF 45%, #FFFFFF 100%); position: relative; }
+  .bf { position: absolute; width: 420px; right: -90px; top: 520px; opacity: .08; transform: rotate(-14deg); }
+  .photo { position: absolute; left: 0; top: 0; width: 1080px; height: 470px; object-fit: cover; }
+  .ph-note { position: absolute; right: 18px; top: 432px; background: rgba(0,0,0,.45); color: #fff; font-size: 19px; padding: 4px 12px; border-radius: 4px; }
+  .brandbar { position: absolute; left: 0; top: 470px; width: 1080px; height: 6px; background: linear-gradient(90deg, #9A6E1C, #E6C36A, #9A6E1C); }
+  .wrap { position: absolute; inset: 506px 70px 44px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 52px; }
+  .brand b { font-family: "Shippori Mincho", serif; font-weight: 500; font-size: 32px; letter-spacing: .03em; line-height: 1; }
+  .brand small { display: block; font-size: 16px; letter-spacing: .2em; color: #8A6620; margin-top: 6px; }
+  .kicker { position: absolute; right: 0; top: 14px; font-size: 22px; letter-spacing: .18em; color: #8A6620; font-weight: 500; }
+  h1 { font-family: "Shippori Mincho", serif; font-weight: 700; font-size: 60px; line-height: 1.2; margin: 22px 0 0; letter-spacing: .03em; }
+  h1 em { font-style: normal; background: linear-gradient(110deg, #9A6E1C, #D6A845 40%, #E6C36A 60%, #9A6E1C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .rule { width: 100px; height: 3px; background: #C8A04A; margin: 18px 0 16px; }
+  .body { font-size: 30px; line-height: 1.6; white-space: pre-line; }
+  .rows { list-style: none; margin: 0; padding: 0; }
+  .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; font-size: 28px; padding: 9px 0; border-bottom: 2px dashed #E4D6C6; }
+  .rows li b { font-family: "Shippori Mincho", serif; font-size: 40px; color: #8A6620; white-space: nowrap; }
+  .rows li small { display: inline; font-size: 21px; color: #6B6460; margin-left: 10px; }
+  .note { margin-top: 12px; font-size: 20px; line-height: 1.55; color: #5F5A57; }
+  .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-size: 24px; line-height: 1.55; }
+  .foot .line { background: #06C755; color: #fff; font-weight: 700; padding: 12px 26px; border-radius: 40px; font-size: 28px; white-space: nowrap; }
+  .foot .url { color: #1A5FD0; font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+  .lq { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .lq img { width: 112px; height: 112px; border: 4px solid #06C755; border-radius: 10px; background: #fff; }
+  .lq .line { font-size: 19px; padding: 5px 14px; }
+  .chip { display: inline-block; background: #1F1F1F; color: #fff; font-size: 26px; font-weight: 700; padding: 8px 20px; margin-right: 12px; letter-spacing: .05em; }
+  .chip.gold { background: #C8A04A; }
+  .ro { font-family: "Noto Sans JP", sans-serif; font-size: .34em; font-weight: 500; letter-spacing: .08em; color: #8A6620; margin-left: .35em; vertical-align: middle; }
+</style>
+</head>
+<body>
+<img class="photo" id="photo" alt="">
+<div class="ph-note" id="phnote"></div>
+<div class="brandbar"></div>
+<img class="bf" src="../assets/img/icon-gold.svg" alt="">
+<div class="wrap">
+  <div class="brand" style="position:relative"><img src="../assets/img/icon-gold.svg" alt=""><div><b>Yume Beauty Spa &amp; Nail</b><small id="sub"></small></div></div>
+  <div class="kicker" id="kicker"></div>
+  <h1 id="title"></h1>
+  <div class="rule"></div>
+  <div id="main"></div>
+  <div class="foot"><div id="addr"></div><div class="lq"><img src="qr-line.svg" alt=""><div class="line">LINE @534zwthb</div></div></div>
+</div>
+<script>
+const P = new URLSearchParams(location.search), id = P.get("id") || "1", lang = P.get("lang") || "ja";
+const COMMON = {
+  ja: { sub: "竹ノ塚駅 東口 徒歩1分", addr: "10:00〜22:00（最終受付 20:30）<br><span class=\"url\">yumebeautyspa.com</span>" },
+  vi: { sub: "Ga 竹ノ塚 (Takenotsuka) · cửa Đông · 1 phút", addr: "10:00–22:00 (nhận khách cuối 20:30)<br><span class=\"url\">yumebeautyspa.com/vi</span>" },
+  en: { sub: "Takenotsuka Sta. East Exit · 1 min", addr: "10:00–22:00 (last booking 20:30)<br><span class=\"url\">yumebeautyspa.com/en</span>" }
+};
+const D = {
+  1: {
+    ja: { k: "NEW OPEN", t: "竹ノ塚に<br><em>ネイル＆フェイシャル</em><br>サロンが誕生", chips: ["12/12〜 ご予約受付", "12/19 GRAND OPEN"] , b: "竹ノ塚駅 東口から徒歩1分。\n毎日 10:00〜22:00 営業いたします。" },
+    vi: { k: "SẮP KHAI TRƯƠNG", t: "Tiệm <em>nail &amp;<br>chăm sóc da</em><br>ở 竹ノ塚<span class=\"ro\">Takenotsuka</span>", chips: ["Nhận lịch từ 12/12", "Khai trương 19/12"], b: "Cửa Đông ga 竹ノ塚 (Takenotsuka), đi bộ 1 phút.\nMở cửa mỗi ngày 10:00–22:00." },
+    en: { k: "COMING SOON", t: "A new <em>nail &amp;<br>facial salon</em><br>in Takenotsuka", chips: ["Bookings from 12 Dec", "Grand opening 19 Dec"], b: "1 minute from Takenotsuka Station, East Exit.\nOpen daily 10:00–22:00." }
+  },
+  2: {
+    ja: { k: "オープン記念", t: "<em>初回限定</em>価格", rows: [["ワンカラー／ラメグラデーション", "¥4,500"], ["定額デザイン Simple", "¥5,500"], ["フット ワンカラー", "¥5,500"]], n: "税込・ご新規様のみ・お一人様1回限り。他の割引との併用はいたしかねます。オープン記念期間中のご案内です。" },
+    vi: { k: "ƯU ĐÃI KHAI TRƯƠNG", t: "Giá cho <em>lần đầu</em>", rows: [["Gel một màu / ombre nhũ", "¥4,500"], ["Mẫu cố định Simple", "¥5,500"], ["Gel một màu chân", "¥5,500"]], n: "Đã gồm thuế · chỉ khách mới · mỗi người 1 lần · không cộng ưu đãi khác. Áp dụng trong thời gian khai trương." },
+    en: { k: "OPENING OFFER", t: "<em>First visit</em> prices", rows: [["One colour / glitter gradient", "¥4,500"], ["Simple set design", "¥5,500"], ["Foot one colour", "¥5,500"]], n: "Tax incl. · new guests only · once per person · can't be combined with other offers. Valid during our opening period." }
+  },
+  3: {
+    ja: { k: "ACCESS", t: "竹ノ塚駅<br><em>東口から徒歩1分</em>", rows: [["西新井・谷塚から", "1駅"], ["北千住から", "約11分"], ["上野から（日比谷線直通）", "乗換なし"]], n: "東武スカイツリーライン。急行・準急は竹ノ塚駅に停車いたしません。花畑・保木間方面からは東武バス「竹15」。" },
+    vi: { k: "ĐƯỜNG ĐI", t: "Ga 竹ノ塚<span class=\"ro\">Takenotsuka</span><br><em>cửa Đông · 1 phút</em>", rows: [["Từ 西新井 Nishiarai / 谷塚 Yatsuka", "1 ga"], ["Từ 北千住 Kita-Senju", "~11 phút"], ["Từ Ueno (tuyến Hibiya)", "Không đổi tàu"]], n: "Tuyến Tobu Skytree. Tàu 急行 (kyuko) và 準急 (junkyu) không dừng ở 竹ノ塚 (Takenotsuka), hãy đi tàu thường 普通 (futsu)." },
+    en: { k: "GETTING HERE", t: "Takenotsuka Sta.<br><em>East Exit · 1 min</em>", rows: [["From Nishiarai / Yatsuka", "1 stop"], ["From Kita-Senju", "~11 min"], ["From Ueno (Hibiya Line)", "No transfer"]], n: "Tobu Skytree Line. Express and semi-express trains don't stop at Takenotsuka, so take a local train." }
+  },
+  4: {
+    ja: { k: "SET DESIGN", t: "<em>定額デザイン</em>", rows: [["Simple<small>75分</small>", "¥6,600"], ["Trend<small>90分</small>", "¥7,700"], ["Premium<small>120分</small>", "¥9,900"]], n: "サンプルの中からお選びいただけます。初回限定：Simple ¥5,500（税込）。" },
+    vi: { k: "MẪU CỐ ĐỊNH", t: "<em>Mẫu cố định</em>", rows: [["Simple<small>75 phút</small>", "¥6,600"], ["Trend<small>90 phút</small>", "¥7,700"], ["Premium<small>120 phút</small>", "¥9,900"]], n: "Chọn mẫu trong bảng mẫu tại tiệm. Lần đầu: Simple ¥5,500 (gồm thuế)." },
+    en: { k: "SET DESIGNS", t: "<em>Set designs</em>", rows: [["Simple<small>75 min</small>", "¥6,600"], ["Trend<small>90 min</small>", "¥7,700"], ["Premium<small>120 min</small>", "¥9,900"]], n: "Choose from our sample board. First visit: Simple ¥5,500 (tax incl.)." }
+  },
+  5: {
+    ja: { k: "FACIAL", t: "<em>フェイシャル</em>ケア", rows: [["ベーシック保湿フェイシャル<small>40分</small>", "¥5,500〜"], ["うるおいマスクコース<small>60分</small>", "¥7,700〜"], ["プレミアムフェイシャル<small>90分</small>", "¥11,000〜"]], n: "税込。お仕事帰りや、ネイルの前後にもどうぞ。" },
+    vi: { k: "CHĂM SÓC DA", t: "<em>Chăm sóc da mặt</em>", rows: [["Facial dưỡng ẩm cơ bản<small>40 phút</small>", "từ ¥5,500"], ["Facial mặt nạ dưỡng ẩm<small>60 phút</small>", "từ ¥7,700"], ["Facial cao cấp<small>90 phút</small>", "từ ¥11,000"]], n: "Đã gồm thuế. Ghé sau giờ làm, hoặc làm cùng lúc với nail." },
+    en: { k: "FACIALS", t: "<em>Facial care</em>", rows: [["Basic moisturising facial<small>40 min</small>", "from ¥5,500"], ["Hydrating mask course<small>60 min</small>", "from ¥7,700"], ["Premium facial<small>90 min</small>", "from ¥11,000"]], n: "Tax incl. Easy after work, or before or after your nails." }
+  },
+  6: {
+    ja: { k: "12.12", t: "本日より<br><em>ご予約受付開始</em>", b: "WEB予約は24時間受付。\nデザインのご相談はLINEでどうぞ。" },
+    vi: { k: "12.12", t: "Từ hôm nay<br><em>Yume nhận khách</em>", b: "Đặt lịch online 24/24.\nHỏi mẫu thì nhắn LINE cho tụi mình." },
+    en: { k: "12.12", t: "Bookings<br><em>open today</em>", b: "Book online any time.\nQuestions about designs? Message us on LINE." }
+  },
+  7: {
+    ja: { k: "OPEN TILL 22:00", t: "お仕事帰りにも<br><em>22時まで営業</em>", b: "最終受付 20:30。\nワンカラーは約60分で仕上がります。" },
+    vi: { k: "MỞ ĐẾN 22:00", t: "Tan làm muộn<br><em>vẫn kịp ghé</em>", b: "Nhận khách cuối lúc 20:30.\nGel một màu chừng 60 phút là xong." },
+    en: { k: "OPEN TILL 22:00", t: "After work?<br><em>We're still open</em>", b: "Last booking 20:30.\nA one-colour set takes about 60 minutes." }
+  },
+  8: {
+    ja: { k: "COUNTDOWN", t: "グランドオープンまで<br><em>あと2日</em>", b: "12月19日オープン。\n年末年始のネイルはお早めにご予約ください。" },
+    vi: { k: "ĐẾM NGƯỢC", t: "Còn <em>2 ngày</em><br>là khai trương", b: "Khai trương 19/12.\nMuốn làm móng đón năm mới thì đặt sớm nha." },
+    en: { k: "COUNTDOWN", t: "<em>2 days</em> to<br>our grand opening", b: "Opening 19 December.\nBook early for holiday nails." }
+  },
+  9: {
+    ja: { k: "12.19", t: "本日<br><em>GRAND OPEN</em>", b: "竹ノ塚駅 東口から徒歩1分。\n皆様のお越しをお待ちしております。" },
+    vi: { k: "19.12", t: "Hôm nay<br><em>khai trương</em>", b: "Ngay cửa Đông ga 竹ノ塚 (Takenotsuka).\nGhé chơi với Yume nha." },
+    en: { k: "19.12", t: "<em>Grand opening</em><br>today", b: "1 minute from Takenotsuka Station, East Exit.\nHope to see you." }
+  }
+};
+const c = D[id][lang], m = COMMON[lang];
+// Ảnh Unsplash trong menu (assets/img/CREDITS.md) – ảnh minh họa, không phải ảnh của quán
+const PHOTO = { 1: "gradient", 2: "one", 3: "french", 4: "simple", 5: "facial", 6: "glitter", 7: "magnet", 8: "mirror", 9: "trend" };
+const PH_NOTE = { ja: "※写真はイメージです", vi: "Ảnh minh họa", en: "Photo for illustration" };
+document.getElementById("photo").src = "../assets/img/menu/" + PHOTO[id] + "-720.webp";
+document.getElementById("phnote").textContent = PH_NOTE[lang];
+document.documentElement.lang = lang;
+document.getElementById("sub").textContent = m.sub;
+document.getElementById("addr").innerHTML = m.addr;
+document.getElementById("kicker").textContent = c.k;
+document.getElementById("title").innerHTML = c.t;
+const main = document.getElementById("main");
+let h = "";
+if (c.chips) h += '<div style="margin-bottom:34px">' + c.chips.map((x, i) => `<span class="chip${i ? " gold" : ""}">${x}</span>`).join("") + "</div>";
+if (c.b) h += `<div class="body">${c.b}</div>`;
+if (c.rows) h += '<ul class="rows">' + c.rows.map(r => `<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join("") + "</ul>";
+if (c.n) h += `<div class="note">${c.n}</div>`;
+main.innerHTML = h;
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yume – ảnh bìa Facebook</title>
+<meta name="robots" content="noindex">
+<!-- Ảnh bìa Facebook 1640×624 (1/12/2026). fb-cover.html?lang=vi | en | ja. Chữ quan trọng nằm giữa (điện thoại cắt hai bên),
+     góc trái dưới để trống cho ảnh đại diện. Không dùng ảnh chụp (quán chưa có ảnh thật). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 1640px; height: 624px; overflow: hidden; font-family: "Noto Sans JP", sans-serif; color: #1F1F1F; position: relative;
+         background: radial-gradient(90% 140% at 80% 10%, #F6E3D6 0%, #FBF3EF 50%, #FFFFFF 100%); }
+  .bf { position: absolute; width: 430px; right: 110px; top: 40px; opacity: .10; transform: rotate(-12deg); }
+  .bf2 { position: absolute; width: 220px; left: 120px; top: 30px; opacity: .07; transform: rotate(14deg); }
+  .c { position: absolute; left: 280px; top: 50%; transform: translateY(-54%); width: 890px; }
+  .brand { display: inline-flex; align-items: center; gap: 18px; }
+  .brand img { width: 74px; }
+  .brand b { font-family: "Shippori Mincho", serif; font-weight: 500; font-size: 50px; letter-spacing: .03em; }
+  .hi { margin-top: 22px; font-family: "Shippori Mincho", serif; font-weight: 700; font-size: 46px; line-height: 1.2; white-space: nowrap; }
+  .hi em { font-style: normal; background: linear-gradient(110deg, #9A6E1C, #D6A845 40%, #E6C36A 60%, #9A6E1C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { margin-top: 14px; font-size: 22px; white-space: nowrap; letter-spacing: .04em; }
+  .chips { margin-top: 22px; display: flex; justify-content: flex-start; gap: 14px; flex-wrap: wrap; }
+  .chips span { background: #1F1F1F; color: #fff; font-weight: 700; font-size: 24px; padding: 9px 20px; letter-spacing: .04em; }
+  .chips span.gold { background: #C8A04A; }
+  .chips span.line { background: #06C755; }
+  .url { margin-top: 18px; font-size: 30px; font-weight: 700; color: #1A5FD0; text-decoration: underline; text-underline-offset: 6px; }
+  .qr { position: absolute; left: 1190px; top: 50%; transform: translateY(-50%); width: 170px; text-align: center; }
+  .qr img { width: 170px; height: 170px; border: 5px solid #06C755; border-radius: 12px; background: #fff; display: block; }
+  .qr b { display: block; margin-top: 10px; background: #06C755; color: #fff; font-size: 21px; padding: 6px 0; border-radius: 30px; }
+  .qr small { display: block; margin-top: 6px; font-size: 17px; color: #5F5A57; }
+  .flags { margin-top: 20px; display: flex; justify-content: flex-start; align-items: center; gap: 16px; font-size: 24px; color: #5F5A57; }
+  .ro { font-family: "Noto Sans JP", sans-serif; font-size: .42em; font-weight: 500; letter-spacing: .06em; color: #8A6620; margin-left: .3em; }
+  .flags svg { width: 54px; height: 36px; box-shadow: 0 0 0 1px rgba(0,0,0,.12); }
+</style>
+</head>
+<body>
+<img class="bf" src="../assets/img/icon-gold.svg" alt="">
+<img class="bf2" src="../assets/img/icon-gold.svg" alt="">
+<div class="c">
+  <div class="brand"><img src="../assets/img/icon-gold.svg" alt=""><b>Yume Beauty Spa &amp; Nail</b></div>
+  <div class="hi" id="hi"></div>
+  <div class="sub" id="sub"></div>
+  <div class="chips" id="chips"></div>
+  <div class="url" id="url"></div>
+  <div class="flags" id="flags"></div>
+</div>
+<div class="qr"><img src="qr-line.svg" alt=""><b>LINE @534zwthb</b><small id="qrnote"></small></div>
+<script>
+const PH = '<svg viewBox="0 0 54 36"><rect width="54" height="18" fill="#0038A8"/><rect y="18" width="54" height="18" fill="#CE1126"/><path d="M0 0L31 18L0 36Z" fill="#fff"/><circle cx="11" cy="18" r="4.5" fill="#FCD116"/><circle cx="4" cy="6" r="1.6" fill="#FCD116"/><circle cx="4" cy="30" r="1.6" fill="#FCD116"/><circle cx="24" cy="18" r="1.6" fill="#FCD116"/></svg>';
+const VN = '<svg viewBox="0 0 54 36"><rect width="54" height="36" fill="#DA251D"/><path d="M27 8l2.6 8h8.4l-6.8 4.9 2.6 8L27 24l-6.8 4.9 2.6-8L16 16h8.4z" fill="#FFFF00"/></svg>';
+const JP = '<svg viewBox="0 0 54 36"><rect width="54" height="36" fill="#fff"/><circle cx="27" cy="18" r="10.8" fill="#BC002D"/></svg>';
+const T = {
+  en: { hi: '<em>Mabuhay!</em> Welcome to Yume', sub: 'Nail &amp; facial salon in Tokyo · 1 min from Takenotsuka Station',
+        chips: [["Bookings from 12 Dec", ""], ["Grand opening 19 Dec", "gold"], ["English menu", ""]], url: "Book online: yumebeautyspa.com/en", qn: "Scan to chat with us",
+        flags: PH + VN + JP + '<span>International guests welcome</span>' },
+  vi: { hi: 'Tiệm <em>nail &amp; chăm sóc da</em> ở 竹ノ塚<span class="ro">Takenotsuka</span>', sub: 'Adachi, Tokyo · ga 竹ノ塚 (Takenotsuka) cửa Đông, đi bộ 1 phút · 10:00–22:00',
+        chips: [["Nhận lịch từ 12/12", ""], ["Khai trương 19/12", "gold"]], url: "Đặt lịch: yumebeautyspa.com/vi", qn: "Quét để nhắn LINE",
+        flags: VN + JP + '<span>Tư vấn bằng tiếng Việt và tiếng Nhật</span>' },
+  ja: { hi: '<em>夢</em>のような、ひとときを。', sub: '竹ノ塚駅 東口 徒歩1分 · ネイル＆フェイシャル · 10:00〜22:00',
+        chips: [["12/12〜 ご予約受付", ""], ["12/19 GRAND OPEN", "gold"]], url: "WEB予約：yumebeautyspa.com", qn: "LINEでご相談", flags: "" }
+};
+const lang = new URLSearchParams(location.search).get("lang") || "en", t = T[lang];
+document.getElementById("hi").innerHTML = t.hi;
+document.getElementById("sub").innerHTML = t.sub;
+document.getElementById("chips").innerHTML = t.chips.map(c => `<span class="${c[1]}">${c[0]}</span>`).join("");
+document.getElementById("flags").innerHTML = t.flags;
+document.getElementById("url").textContent = t.url;
+document.getElementById("qrnote").textContent = t.qn;
+</script>
+</body>
+</html>
