@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img" aria-label="撮影予定（イメージ）">
+  <!-- Ảnh minh họa tạm cho bản thử lễ tân video: hình bóng nhân viên, thay bằng poster.webp khi có ảnh thật (đã ký đồng ý). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF1EC"/><stop offset="1" stop-color="#F3E4DC"/></linearGradient>
+    <linearGradient id="fig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9BFB3"/><stop offset="1" stop-color="#C9A797"/></linearGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#bg)"/>
+  <!-- tóc búi + đầu -->
+  <circle cx="150" cy="92" r="20" fill="#B89585"/>
+  <ellipse cx="150" cy="132" rx="38" ry="44" fill="url(#fig)"/>
+  <path d="M112 128c0-30 18-48 38-48s38 18 38 48c-8-14-22-22-38-22s-30 8-38 22z" fill="#B89585"/>
+  <!-- cổ + vai, áo đồng phục -->
+  <rect x="138" y="170" width="24" height="22" rx="8" fill="url(#fig)"/>
+  <path d="M60 400c0-110 34-196 90-206 56 10 90 96 90 206z" fill="url(#fig)"/>
+  <path d="M132 192l18 26 18-26" fill="none" stroke="#FBF1EC" stroke-width="3"/>
+  <!-- logo bướm trên ngực -->
+  <g transform="translate(178 238) scale(.09)" fill="#C8A04A">
+    <path d="M0 0c-40-60-120-90-170-80 10 70 60 130 150 140-60 20-90 80-80 130 60-10 100-60 100-120 0 60 40 110 100 120 10-50-20-110-80-130 90-10 140-70 150-140-50-10-130 20-170 80z"/>
+  </g>
+  <text x="150" y="372" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans',sans-serif" font-size="15" fill="#8A6620" letter-spacing="2">撮影予定</text>
+</svg>

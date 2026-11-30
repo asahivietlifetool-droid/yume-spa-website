@@ -17,6 +17,7 @@
           bMenu: "See menu", bBook: "Book online", bTel: "Call", close: "Close", open: "Open guide", name: "Yume guide" }
   })[lang] || null;
   if (!T) return;
+  if (document.documentElement.getAttribute("data-lab") === "receptionist") return;   // đang xem bản thử lễ tân video
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var menuHref = BASE + "menu/";
   var LINE = (window.YUME && window.YUME.links && window.YUME.links.line && !/XXXX/.test(window.YUME.links.line)) ? window.YUME.links.line : "";
@@ -139,7 +140,7 @@
         if (id === "menu") { show("menu"); wave(); box.dispatchEvent(new Event("m-dance")); }
         else if (id === "booking" || id === "access") show("book");
       });
-    }, { threshold: 0.35 });
+    }, { rootMargin: "-45% 0px -45% 0px" });   // mục đang nằm giữa màn hình (mục menu dài hơn màn hình điện thoại)
     ["menu", "booking", "access"].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 

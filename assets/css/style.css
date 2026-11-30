@@ -468,6 +468,40 @@ details p { color: var(--ink-soft); font-size: .9rem; margin: 0 0 1.1rem; }
   .m-bubble { width: 238px; font-size: .75rem; }
   .m-bubble::after { right: 36px; }
 }
-@media print { .mascot, .bgm-btn, .soft-bg, .fairy-layer { display: none !important; } }
+@media print { .mascot, .bgm-btn, .soft-bg, .fairy-layer, .rcp { display: none !important; } }
+
+/* ---------- BẢN THỬ lễ tân video (assets/js/receptionist.js, chỉ hiện với ?lab=receptionist) ---------- */
+.rcp { position: fixed; right: 16px; bottom: 16px; z-index: 44; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+.rcp > * { pointer-events: auto; }
+.rcp-dot { position: relative; width: 88px; height: 88px; padding: 0; border: 2px solid #fff; border-radius: 50%; overflow: visible; cursor: pointer;
+  background: #FBF1EC; box-shadow: 0 8px 22px rgba(60,40,30,.22); -webkit-tap-highlight-color: transparent; }
+.rcp-dot img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 18%; }
+.rcp-dot span { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); white-space: nowrap; font-size: .66rem; letter-spacing: .08em;
+  background: var(--ink); color: #fff; padding: .15rem .55rem; border-radius: 999px; }
+.rcp-dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.rcp.rcp-new .rcp-dot { animation: rcp-ping 1.6s ease-out 1; }
+@keyframes rcp-ping { 0% { box-shadow: 0 0 0 0 rgba(200,160,74,.55); } 100% { box-shadow: 0 0 0 16px rgba(200,160,74,0); } }
+.rcp-hello { max-width: 240px; margin: 0; padding: .7rem .9rem; background: #fff; border: 1px solid #EADBC8; border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(60,40,30,.13); font-size: .8rem; line-height: 1.7; text-wrap: pretty; word-break: auto-phrase; }
+.rcp-card { position: relative; width: 264px; background: #fff; border: 1px solid #EADBC8; border-radius: 18px; overflow: hidden;
+  box-shadow: 0 16px 40px rgba(60,40,30,.18); animation: m-pop .3s ease-out; }
+.rcp-x { position: absolute; top: 6px; right: 6px; z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.85); font-size: 1.4rem; line-height: 1; color: var(--ink); cursor: pointer; }
+.rcp-stage { position: relative; aspect-ratio: 3 / 4; background: linear-gradient(#FBF1EC, #F3E4DC); }
+.rcp-poster, .rcp-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rcp-ph { position: absolute; left: 8px; bottom: 8px; font-size: .62rem; letter-spacing: .04em; color: #8A6620; background: rgba(255,255,255,.85); padding: .15rem .45rem; border-radius: 6px; }
+.rcp-sub { margin: 0; padding: .75rem .9rem .5rem; font-size: .8rem; line-height: 1.7; min-height: 3.6em; text-wrap: pretty; word-break: auto-phrase; }
+.rcp-acts { display: flex; gap: .4rem; padding: 0 .9rem .9rem; }
+.rcp-btn { flex: 1 1 0; text-align: center; text-decoration: none; font-size: .74rem; padding: .6rem .3rem; min-height: 40px; display: grid; place-items: center;
+  border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); background: #fff; white-space: nowrap; }
+.rcp-dark { background: var(--ink); color: #fff; }
+.rcp-line { background: #06C755; border-color: #06C755; color: #fff; }
+@media (max-width: 760px) {
+  .rcp { right: 10px; bottom: calc(3.7rem + env(safe-area-inset-bottom) + 10px); }
+  .rcp-dot { width: 72px; height: 72px; }
+  .rcp-card { width: min(250px, calc(100vw - 20px)); }
+  .rcp-stage { aspect-ratio: 4 / 4; }
+}
+@media (prefers-reduced-motion: reduce) { .rcp-card { animation: none; } .rcp.rcp-new .rcp-dot { animation: none; } }
 
 [hidden] { display: none !important; }
