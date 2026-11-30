@@ -29,7 +29,7 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
 - Kênh tìm khách: kế hoạch ở Downloads\Yume-Spa-bao-cao\KE-HOACH-KENH-TIM-KHACH-28-11-2026.md. KHÔNG tạo tài khoản ảo/ステマ. Giám đốc tự tạo tài khoản (IG, LINE公式, WhatsApp Business, Zalo OA); agent viết bài + lên lịch.
 - Hồ sơ Google có trang Facebook (profile.php?id=61586956555272) – có thể gắn vào website (links.facebook trong i18n.js) nếu giám đốc xác nhận đó là trang chính thức.
 
-**Tên miền chính thức: yumebeautyspa.com – ĐÃ GẮN (27/11/2026, lệnh L-023).** Giám đốc thêm DNS ở Tenten (4 A `@` + CNAME `www`), repo có tệp `CNAME`, `BASE` trong `tools/build.mjs` = `https://yumebeautyspa.com/`. Địa chỉ github.io tự chuyển sang tên miền mới. Việc còn lại: (1) GitHub Settings → Pages: kiểm tra Custom domain hiện yumebeautyspa.com, bật "Enforce HTTPS" khi chứng chỉ cấp xong; (2) agent có Chrome đổi link website trên hồ sơ Google và Square sang https://yumebeautyspa.com/; (3) giám đốc quyết bỏ hay giữ yumespaadachi.com.
+**Tên miền chính thức: yumebeautyspa.com – ĐÃ GẮN (27/11/2026, lệnh L-023).** Giám đốc thêm DNS ở Tenten (4 A `@` + CNAME `www`), repo có tệp `CNAME`, `BASE` trong `tools/build.mjs` = `https://yumebeautyspa.com/`. Địa chỉ github.io tự chuyển sang tên miền mới. Việc còn lại: (1) ~~GitHub Settings → Pages: bật "Enforce HTTPS"~~ – XONG 30/11 (giám đốc tick; kiểm 11:55: http, www và github.io đều chuyển 301 sang https://yumebeautyspa.com/); (2) agent có Chrome đổi link website trên hồ sơ Google và Square sang https://yumebeautyspa.com/; (3) giám đốc quyết bỏ hay giữ yumespaadachi.com.
 
 ## 1. Hiện trạng (kiểm 28/11/2026)
 | Hạng mục | Trạng thái |
