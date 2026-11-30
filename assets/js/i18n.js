@@ -181,8 +181,9 @@ window.YUME = {
       "quick.where": "Ga Takenotsuka, đi bộ 1 phút", "quick.addr": "1-29-11 Takenotsuka, Adachi-ku, Tokyo (tòa Urban Stage)",
       "quick.hours": "10:00 – 22:00", "quick.hoursv": "Nhận khách cuối 20:30 · tạm thời mở cả tuần",
       "concept.title": "Về Yume",
-      "concept.lead": "Quên đi thực tại, tận hưởng khoảng thời gian dễ chịu như trong mơ.",
-      "concept.body": "Chúng tôi mong bạn có một khoảng lặng để quên đi mệt mỏi mỗi ngày. Giữa công việc và việc nhà, hãy ghé qua một chút để tự thưởng cho mình. Không gian sạch sẽ, làm tỉ mỉ theo từng bàn tay và làn da. Phục vụ bằng tiếng Nhật và tiếng Việt.",
+      "concept.lead": "Thêm cho vẻ đẹp một chút phép màu mang tên giấc mơ.",
+      // 30/11/2026: theo lời văn JA mới của giám đốc; \n = xuống dòng
+      "concept.body": "Từ khoảnh khắc bạn mở cửa bước vào,\ncâu chuyện của riêng bạn bắt đầu.\n\nTạm gác lại những bận rộn thường ngày,\ndành cho mình một khoảng thời gian dễ chịu như trong mơ.\n\nChút lấp lánh nơi đầu ngón tay.\nChút chăm sóc dịu nhẹ cho làn da.\nVà một chút hạnh phúc còn vương lại trong lòng.\n\nChúng tôi trân trọng nét đẹp riêng của từng vị khách,\nđón tiếp bằng cả tấm lòng,\nđể ngày thường của bạn đặc biệt hơn một chút.\n\nYume Beauty Spa & Nail là nơi\nbạn thêm yêu chính mình. Mời bạn đến tận hưởng khoảng thời gian như trong mơ.",
       "concept.v1": "Sạch", "concept.v1b": "Dụng cụ khử trùng mỗi lượt. Khăn thay mới cho từng khách.",
       "concept.v2": "Tỉ mỉ", "concept.v2b": "Lịch hẹn có khoảng trống, không vội, đặt chất lượng lên trước.",
       "concept.v3": "Đẹp tự nhiên", "concept.v3b": "Thạo các kiểu nhẹ nhàng, thanh lịch, hợp quy định nơi làm việc.",
@@ -283,8 +284,9 @@ window.YUME = {
       "quick.where": "1 min from Takenotsuka Station", "quick.addr": "Urban Stage, 1-29-11 Takenotsuka, Adachi-ku, Tokyo",
       "quick.hours": "10:00 – 22:00", "quick.hoursv": "Last booking 20:30 · open every day for now",
       "concept.title": "About",
-      "concept.lead": "Leave everyday life behind for a moment of pure, dreamy comfort.",
-      "concept.body": "We want you to have a moment that lets the tiredness of the day slip away. Between work and home, stop by and take a little time for yourself. A clean space, and careful work shaped to your hands and skin. We speak Japanese and Vietnamese, and use a translation tool for English.",
+      "concept.lead": "A little dream magic for your beauty.",
+      // 30/11/2026: follows the director's new JA copy; \n = line break
+      "concept.body": "From the moment you open the door,\na story that is yours alone begins.\n\nSet the busy day aside for a while\nand enjoy a moment that feels like a dream.\n\nA little sparkle at your fingertips.\nGentle care for your skin.\nAnd a happy feeling that stays with you.\n\nWe treasure the beauty of every guest,\nwelcome you with warm, attentive service,\nand make your everyday a little more special.\n\nYume Beauty Spa & Nail is a place\nto love yourself a little more. Come and enjoy a dreamlike moment with us.",
       "concept.v1": "Clean", "concept.v1b": "Tools are sterilised after every guest. Fresh towels for each visit.",
       "concept.v2": "Unhurried", "concept.v2b": "Appointments have room to breathe; the finish matters more than the clock.",
       "concept.v3": "Natural", "concept.v3b": "Subtle, office-friendly looks are a speciality.",
