@@ -107,6 +107,18 @@ function page(lang) {
   const tagline = String(t(lang, "meta.title")).split(/｜| \| /).slice(1).join(" ").trim();
   if (tagline) html = html.replace('"description": "竹ノ塚駅徒歩1分のネイル＆フェイシャルケアサロン"', `"description": ${JSON.stringify(tagline)}`);
 
+  // 3b. LINE là kênh liên hệ chính (30/11/2026): có link thật thì nút LINE hiện sẵn trong HTML (không cần JS),
+  //     nút điện thoại ở đầu trang / dải đặt lịch / thanh dưới bị ẩn (số điện thoại vẫn còn ở mục ご予約).
+  const LINE = Y.links && Y.links.line;
+  if (LINE && !/XXXX/.test(LINE)) {
+    html = html.replace(/<(a|div|img)\b([^>]*\bclass="[^"]*\bjs-line(?:-box)?\b[^"]*"[^>]*)>/g, (_tag, name, attrs) => {
+      let a = attrs.replace(/\s+hidden\b/, "");
+      if (name === "a") a = a.replace(/href="#"/, `href="${escAttr(LINE)}"`);
+      return `<${name}${a}>`;
+    });
+    html = html.replace(/<a\b([^>]*\bclass="[^"]*\bjs-tel\b[^"]*"[^>]*)>/g, (tag, attrs) => /\shidden\b/.test(attrs) ? tag : `<a${attrs} hidden>`);
+  }
+
   // 4. Địa chỉ chuẩn và liên kết giữa ba bản ngôn ngữ
   const alternates = LANGS.map((l) => `  <link rel="alternate" hreflang="${l.hreflang}" href="${BASE}${l.dir}">`).join("\n");
   const headExtra = `  <script>if(location.protocol==="http:"&&/(^|\\.)yumebeautyspa\\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>\n  <link rel="canonical" href="${BASE}${here.dir}">\n${alternates}\n` +

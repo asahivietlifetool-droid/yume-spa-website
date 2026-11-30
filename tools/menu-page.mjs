@@ -115,6 +115,7 @@ ${sets}
       </div>
       <div class="m-contact">
         <p class="m-contact-h">${esc(t(lang, "mp.book"))}</p>
+        ${Y.links && Y.links.line && !/XXXX/.test(Y.links.line) ? `<p><a href="${escAttr(Y.links.line)}" target="_blank" rel="noopener">LINE @534zwthb</a></p>` : ""}
         <p><a href="tel:+81${PHONE.slice(1).replace(/-/g, "")}">TEL ${PHONE}</a></p>
         <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
         <p class="m-url">${BASE.replace(/^https:\/\//, "").replace(/\/$/, "")}</p>

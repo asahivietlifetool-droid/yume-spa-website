@@ -77,7 +77,7 @@
     document.querySelectorAll(".js-line, .js-line-box").forEach(function (el) { if (hasLine) { if (el.tagName === "A") el.href = Y.links.line; el.hidden = false; } });
     if (hasLine) document.querySelectorAll(".js-tel").forEach(function (el) { el.hidden = true; });
     if (hasLine) {
-      line.href = Y.links.line;
+      if (line) line.href = Y.links.line;   // nút LINE trùng ở cột liên hệ đã bỏ 30/11 (đã có hộp LINE + QR ngay trên)
     } else {
       // Chưa có LINE chính thức: ẩn nút LINE (không để nút "LINEで予約する" gọi điện thoại).
       if (line && line.parentNode) line.parentNode.style.display = "none";

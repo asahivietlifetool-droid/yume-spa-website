@@ -9,16 +9,17 @@
   var BASE = document.documentElement.getAttribute("data-base") || "";
   var lang = document.documentElement.lang || "ja";
   var T = ({
-    ja: { hi: "ようこそ Yume へ！\nまずはメニューをご覧ください。", menu: "気になるメニューはありましたか？\nご予約はこちらから。", book: "ご予約はWEBから24時間OK。\nお電話でもどうぞ。",
+    ja: { hi: "ようこそ Yume へ！\nまずはメニューをご覧ください。", menu: "気になるメニューはありましたか？\nご予約はこちらから。", book: "ご予約はWEBから24時間OK。\nご相談はLINEでどうぞ。",
           bMenu: "メニューを見る", bBook: "WEB予約", bTel: "電話する", close: "閉じる", open: "案内を開く", name: "Yume 案内係" },
-    vi: { hi: "Chào mừng bạn đến Yume!\nXem bảng giá trước nhé.", menu: "Bạn thích dịch vụ nào chưa?\nĐặt lịch ở đây nha.", book: "Đặt lịch online 24/24,\nhoặc gọi cho tiệm.",
+    vi: { hi: "Chào mừng bạn đến Yume!\nXem bảng giá trước nhé.", menu: "Bạn thích dịch vụ nào chưa?\nĐặt lịch ở đây nha.", book: "Đặt lịch online 24/24,\ncần hỏi gì cứ nhắn LINE nhé.",
           bMenu: "Xem bảng giá", bBook: "Đặt lịch", bTel: "Gọi", close: "Đóng", open: "Mở hướng dẫn", name: "Hướng dẫn Yume" },
-    en: { hi: "Welcome to Yume!\nTake a look at our menu.", menu: "Found something you like?\nBook here.", book: "Book online 24/7,\nor give us a call.",
+    en: { hi: "Welcome to Yume!\nTake a look at our menu.", menu: "Found something you like?\nBook here.", book: "Book online 24/7,\nor message us on LINE.",
           bMenu: "See menu", bBook: "Book online", bTel: "Call", close: "Close", open: "Open guide", name: "Yume guide" }
   })[lang] || null;
   if (!T) return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var menuHref = BASE + "menu/";
+  var LINE = (window.YUME && window.YUME.links && window.YUME.links.line && !/XXXX/.test(window.YUME.links.line)) ? window.YUME.links.line : "";
 
   var SKIN = "#F7DDCD", HAIR = "#3B2724", BLOUSE = "#F3D3CC", GOLD = "#C8A04A";
   var svg =
@@ -99,7 +100,7 @@
     say.textContent = T[which];
     if (which === "hi") acts.innerHTML = link(menuHref, T.bMenu, true) + link("#booking", T.bBook);
     else if (which === "menu") acts.innerHTML = link("#booking", T.bBook, true) + link(menuHref, T.bMenu);
-    else acts.innerHTML = link("#booking", T.bBook, true) + link("tel:+817028136693", T.bTel);
+    else acts.innerHTML = link("#booking", T.bBook, true) + (LINE ? '<a class="m-btn m-line" href="' + LINE + '" target="_blank" rel="noopener">LINE</a>' : link("tel:+817028136693", T.bTel));
     bubble.hidden = false;
     box.classList.remove("m-pop"); void box.offsetWidth; box.classList.add("m-pop");
   }
@@ -108,6 +109,7 @@
   function wave() {
     if (reduce) return;
     box.classList.remove("m-wave"); void box.offsetWidth; box.classList.add("m-wave");
+    box.dispatchEvent(new Event("m-wave"));
     var r = girl.getBoundingClientRect();
     if (window.YUME_SPRINKLE) window.YUME_SPRINKLE(r.left + r.width * 0.85, r.top + r.height * 0.35, 10);
   }
@@ -134,7 +136,7 @@
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         var id = e.target.id;
-        if (id === "menu") { show("menu"); wave(); }
+        if (id === "menu") { show("menu"); wave(); box.dispatchEvent(new Event("m-dance")); }
         else if (id === "booking" || id === "access") show("book");
       });
     }, { threshold: 0.35 });
@@ -142,6 +144,24 @@
   }
 
   if (reduce) { box.classList.add("m-still"); return; }
+
+  /* Cô gái 3D thật (WebGL + three.js, assets/js/mascot3d.js). Máy không có WebGL hoặc tải lỗi → giữ hình 2.5D. */
+  var is3d = false;
+  (function try3D() {
+    try { var c = document.createElement("canvas"); if (!(c.getContext("webgl2") || c.getContext("webgl"))) return; } catch (e) { return; }
+    var dyn;
+    try { dyn = new Function("u", "return import(u)"); } catch (e) { return; }   // trình duyệt quá cũ: không có import()
+    var url = new URL(BASE + "assets/js/mascot3d.js", location.href).href;
+    var start = function () {
+      dyn(url).then(function (mod) {
+        box.classList.add("is-3d");
+        mod.create(girl, box);
+        is3d = true;
+      }).catch(function () { box.classList.remove("is-3d"); });
+    };
+    // đợi trang tải xong cho nhẹ phần đầu trang
+    if (document.readyState === "complete") setTimeout(start, 300); else window.addEventListener("load", function () { setTimeout(start, 300); });
+  })();
 
   // chớp mắt
   (function blink() {
@@ -163,10 +183,11 @@
     var y = window.scrollY, v = y - lastY; lastY = y;
     lean = Math.max(-1, Math.min(1, lean + v * 0.02));
     var now = Date.now();
-    if (Math.abs(v) > 6 && now - hopT > 900) { hopT = now; box.classList.remove("m-hop"); void box.offsetWidth; box.classList.add("m-hop"); }
+    if (Math.abs(v) > 6 && now - hopT > 900) { hopT = now; box.classList.remove("m-hop"); void box.offsetWidth; box.classList.add("m-hop"); box.dispatchEvent(new Event("m-hop")); }
   }, { passive: true });
 
   (function loop() {
+    if (is3d) { girl.style.transform = ""; return; }   // bản 3D tự chuyển động
     requestAnimationFrame(loop);
     if (document.hidden) return;
     cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08; lean *= 0.92;
