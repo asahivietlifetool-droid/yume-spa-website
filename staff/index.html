@@ -149,7 +149,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 .netbar{background:var(--warn-s);color:var(--warn);text-align:center;font-size:13px;padding:6px;font-weight:600}.netbar .vi{display:inline;margin-left:6px;color:inherit}
 #main.rv:before{content:"";position:fixed;top:0;left:0;height:3px;width:40%;background:var(--acc);z-index:95;animation:rvbar 1s ease-in-out infinite}
 @keyframes rvbar{0%{left:-40%}100%{left:100%}}
-#main.rvs button,#main.rvs .btn{pointer-events:none;opacity:.55}
+
 .devbar{background:#fff7e0;color:#7a5410;text-align:center;font-size:12px;padding:4px;font-weight:600}.devbar .vi{display:inline;margin-left:4px;color:inherit}
 .auth{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,#fff 0%,#f7f3f9 60%,#fbe9f0 100%)}
 .auth .box{width:100%;max-width:380px}
@@ -269,7 +269,8 @@ try { S.home = JSON.parse(KS().getItem("yume_home") || "null"); if (S.home) { S.
    Lệnh ghi (lưu, duyệt…) đánh dấu dữ liệu cũ → lần vẽ sau hiện ngay bản cũ kèm thanh tải, nút tạm khóa tới khi có bản mới. */
 const RD = new Set(["home","dash","receipts","receipt_get","day","att_board","staff_list","menu_list","agreements","policies","expenses","packages","commissions","payroll","settings","audit","my_att","notif","my_payslips","sq_bookings","sq_status"]);
 const RC = (() => { try { return JSON.parse(KS().getItem("yume_rc") || "{}"); } catch (e) { return {}; } })();
-const Q = { served: new Set(), touched: false }, inflight = {};
+const Q = { served: new Set(), used: new Set(), page: [], touched: false }, inflight = {};
+const THEN_NO = new Set(["sq_bookings", "sq_status", "me"]); // lệnh đọc không gửi kèm sau khi ghi
 let rcSaveT = null;
 function rcSave(){ clearTimeout(rcSaveT); rcSaveT = setTimeout(() => { try { let ks = Object.keys(RC); if (JSON.stringify(RC).length > 1500000) ks.sort((a, b) => RC[a].at - RC[b].at).slice(0, ks.length >> 1).forEach(k => delete RC[k]); KS().setItem("yume_rc", JSON.stringify(RC)); } catch (e) {} }, 400); }
 const rcKey = (op, d) => (S.me ? S.me.uid : "") + "|" + op + "|" + JSON.stringify(d || {});
@@ -279,8 +280,17 @@ function fetchRead(op, d, k){
   return inflight[k].then(clone);
 }
 function api(op, d, rk, o){
-  if (!RD.has(op)) return net(op, d, rk).then(r => { if (r.ok && op !== "login" && op !== "logout") Object.keys(RC).forEach(k => RC[k].stale = true); return r; });
-  const k = rcKey(op, d);
+  if (!RD.has(op)) {
+    const plain = ["login", "logout", "resume", "change_pw", "mfa_confirm", "photo_up", "photo_get", "payroll_export", "comp_preview", "sq_check"].indexOf(op) >= 0;
+    const keys = plain ? [] : Q.page.filter(k => RC[k] && !THEN_NO.has(RC[k].op)).slice(0, 6); // trang đang mở: máy chủ trả bản mới ngay trong lượt ghi
+    return net(op, d, rk, keys.map(k => ({ op: RC[k].op, d: RC[k].d }))).then(r => {
+      if (r.ok && !plain && op !== "login" && op !== "logout") {
+        const got = new Set(); (r._then || []).forEach((x, i) => { const k = keys[i]; if (k && x && x.r && x.r.ok) { RC[k] = { r: x.r, at: Date.now(), op: RC[k].op, d: RC[k].d }; got.add(k); if (RC[k].op === "home") setHome(x.r); } });
+        Object.keys(RC).forEach(k => { if (!got.has(k)) RC[k].stale = true; }); rcSave();
+      }
+      if (r) delete r._then; return r; });
+  }
+  const k = rcKey(op, d); Q.used.add(k);
   if (!(o && o.fresh) && !Q.fresh && RC[k]) { Q.served.add(k); return Promise.resolve(clone(RC[k].r)); }
   return fetchRead(op, d, k);
 }
@@ -291,17 +301,19 @@ function resume(){ // → "ok" | "auth" | "net"
     if (r.err === "auth") { try { localStorage.removeItem("yume_rt"); } catch (e) {} return "auth"; } return "net"; });
   return resuming;
 }
-async function net(op, d, rk){
-  let r = await rawNet(op, d, rk);
+async function net(op, d, rk, then){
+  let r = await rawNet(op, d, rk, then);
   if (!r.ok && r.err === "auth" && op !== "login" && op !== "resume") {
-    if (hasRt()) { const s = await resume(); if (s === "ok") return rawNet(op, d, rk); if (s === "net") return { ok: false, err: "net" }; }
+    if (hasRt()) { const s = await resume(); if (s === "ok") return rawNet(op, d, rk, then); if (s === "net") return { ok: false, err: "net" }; }
     logoutLocal();
   }
   return r;
 }
-function rawNet(op, d, rk){
+function rawNet(op, d, rk, then){
   if (navigator.onLine === false) return Promise.resolve({ ok:false, err:"net" });
   const req = { op, d: d || {}, token: S.token, rk };
+  if (then && then.length) req.then = then;
+  if (Q.fresh && op === "staff_list") req.d = Object.assign({ sync: 1 }, req.d); // nút làm mới: áp dụng ngay tab "Nhân viên" trong Sheets
   return new Promise(res => {
     if (GAS) { google.script.run.withSuccessHandler(res).withFailureHandler(() => res({ok:false,err:"net"})).nbApi(req); return; }
     fetch(EXEC, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({ fn:"nbApi", args:[req] }), cache:"no-store", credentials:"omit" })
@@ -429,20 +441,21 @@ async function render(){
   const route = location.hash, sameRoute = main.dataset.route === route && main.firstChild;
   main.dataset.route = route;
   let shown = false; const skT = setTimeout(() => { if (!shown && seq === renderSeq && !sameRoute) main.innerHTML = sk(90) + sk(60, 3); }, 120); // dữ liệu có sẵn → không nháy khung chờ
-  Q.served = new Set();
+  Q.served = new Set(); Q.used = new Set();
   let html; try { html = await fn(args); } catch (e) { html = `<div class="card err">${esc(e && e.message || e)}</div>`; }
   shown = true; clearTimeout(skT);
   if (seq !== renderSeq) return;
   if (html != null) paintMain(html, sameRoute);
-  /* cập nhật ngầm những gì vừa lấy từ máy */
-  const keys = Array.from(Q.served); if (!keys.length) { prefetchSoon(); return; }
+  Q.page = Array.from(Q.used);
+  /* cập nhật ngầm những gì vừa lấy từ máy (bỏ qua bản vừa nhận dưới 20 giây, vd. ngay sau khi lưu) */
+  const keys = Array.from(Q.served).filter(k => RC[k] && (RC[k].stale || Date.now() - RC[k].at > 20000)); if (!keys.length) { prefetchSoon(); return; }
   const before = keys.map(k => JSON.stringify(RC[k] && RC[k].r)), stale = keys.some(k => RC[k] && RC[k].stale);
   main.classList.add("rv"); if (stale) main.classList.add("rvs");
   await Promise.all(keys.map(k => RC[k] ? fetchRead(RC[k].op, RC[k].d, k).catch(() => null) : null));
   main.classList.remove("rv", "rvs");
   if (seq !== renderSeq) return;
   if (keys.some((k, i) => JSON.stringify(RC[k] && RC[k].r) !== before[i]) && !Q.touched && !$("#main button[disabled]")) {
-    Q.served = new Set(); let h2; try { h2 = await fn(args); } catch (e) { h2 = null; }
+    Q.served = new Set(); Q.used = new Set(); let h2; try { h2 = await fn(args); } catch (e) { h2 = null; } Q.page = Array.from(Q.used);
     if (h2 != null && seq === renderSeq && !Q.touched && h2 !== html) paintMain(h2, true);
   }
   prefetchSoon();
@@ -961,9 +974,12 @@ function showPw(uid, pw){ sheet(`<h2>${esc(uid)}</h2><div class="hint">${J("仮�
 FORMS.fStaff = async (f, d, btn) => { const q = Object.keys(d).filter(k => k.indexOf("q_") === 0).map(k => k.slice(2)); const body = { uid: d.uid || undefined, ten: d.ten, vai_tro: d.vai_tro, loai_ld: d.loai_ld, trang_thai: d.trang_thai };
   if (S.me.vai_tro === "owner") body.quyen = q;
   const comp = d.c_kl !== undefined ? compPayload(d) : null; if (comp && comp.err) return $("#fErr").textContent = comp.err;
-  const r = await busy(btn, async () => { const s = await api("staff_save", body, newRk()); if (!s.ok || !comp || !comp.body) return s;
-    const c = await api("agreement_save", Object.assign({ uid: s.uid || d.uid }, comp.body), newRk()); return c.ok ? Object.assign(s, { comp: c }) : c; });
-  if (!r.ok) return $("#fErr").textContent = errText(r); closeSheet(); await render(); if (r.temp_pw) showPw(r.uid, r.temp_pw); else toast(P("saved") + (r.comp ? " · " + JP("給与・手当", "Lương & hoa hồng") + (r.comp.duyet ? " ✓" : " (" + P("PENDING") + ")") : "")); };
+  if (comp && comp.body) body.comp = comp.body; // một lượt gọi máy chủ cho cả hồ sơ lẫn lương
+  const r = await busy(btn, () => api("staff_save", body, newRk()));
+  if (!r.ok) return $("#fErr").textContent = errText(r);
+  if (r.comp_err && !r.temp_pw) { f.uid.value = r.uid; render(); return $("#fErr").textContent = JP("プロフィールは保存済み。給与：", "Đã lưu hồ sơ. Phần lương: ") + errText(r.comp_err); }
+  closeSheet(); render(); if (r.temp_pw) { showPw(r.uid, r.temp_pw); if (r.comp_err) toast(JP("給与：", "Phần lương: ") + errText(r.comp_err), true); }
+  else toast(P("saved") + (r.comp ? " · " + JP("給与・手当", "Lương & hoa hồng") + (r.comp.duyet ? " ✓" : " (" + P("PENDING") + ")") : "")); };
 /* Đọc ô lương/hoa hồng → dữ liệu hợp đồng lương (tự chọn kiểu: giờ / chia LN / cả hai). Không đổi gì → không gửi. */
 function compPayload(d){
   const n = v => { v = String(v == null ? "" : v).replace(/[^\d.]/g, ""); return v === "" ? null : Number(v); }, R0 = v => v === null ? null : Math.round(v);
