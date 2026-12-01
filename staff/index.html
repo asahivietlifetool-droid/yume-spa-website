@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="55a9f2e4">
+<meta name="yume-build" content="7b023b1d">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -181,7 +181,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "25"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "26"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -284,7 +284,7 @@ const S = { token: sessionStorage.getItem("yume_t") || "", me: null, home: null,
 try { S.home = JSON.parse(KS().getItem("yume_home") || "null"); if (S.home) { S.me = S.home.me; S.unread = S.home.unread; S.offset = S.home.now - S.home._at; } } catch (e) {}
 /* Đọc nhanh (stale-while-revalidate): dữ liệu đã xem giữ trong máy suốt phiên; mở lại trang → hiện ngay, máy chủ cập nhật ngầm, chỉ vẽ lại khi có đổi.
    Lệnh ghi (lưu, duyệt…) đánh dấu dữ liệu cũ → lần vẽ sau hiện ngay bản cũ kèm thanh tải, nút tạm khóa tới khi có bản mới. */
-const RD = new Set(["hoa_von","report","menu_anh","home","dash","receipts","receipt_get","day","att_board","staff_list","menu_list","agreements","policies","expenses","packages","commissions","payroll","settings","audit","my_att","notif","my_payslips","sq_bookings","sq_status"]);
+const RD = new Set(["backup_info","hoa_von","report","menu_anh","home","dash","receipts","receipt_get","day","att_board","staff_list","menu_list","agreements","policies","expenses","packages","commissions","payroll","settings","audit","my_att","notif","my_payslips","sq_bookings","sq_status"]);
 const RC = (() => { try { return JSON.parse(KS().getItem("yume_rc") || "{}"); } catch (e) { return {}; } })();
 const Q = { served: new Set(), used: new Set(), page: [], touched: false }, inflight = {};
 const THEN_NO = new Set(["sq_bookings", "sq_status", "me", "menu_anh", "report"]); // lệnh đọc không gửi kèm sau khi ghi
@@ -292,8 +292,27 @@ let rcSaveT = null;
 function rcSave(){ clearTimeout(rcSaveT); rcSaveT = setTimeout(() => { try { let ks = Object.keys(RC); if (JSON.stringify(RC).length > 1500000) ks.sort((a, b) => RC[a].at - RC[b].at).slice(0, ks.length >> 1).forEach(k => delete RC[k]); KS().setItem("yume_rc", JSON.stringify(RC)); } catch (e) {} }, 400); }
 const rcKey = (op, d) => (S.me ? S.me.uid : "") + "|" + op + "|" + JSON.stringify(d || {});
 const clone = o => JSON.parse(JSON.stringify(o));
+/* Gộp lượt đọc (Phiên bản 26): mọi lệnh đọc phát ra trong ~12 ms đi chung MỘT lượt "multi" (mỗi lượt Apps Script ~1–1,5 giây dù lệnh nhẹ).
+   Lệnh gọi dịch vụ ngoài (Square, ảnh, báo cáo) đi riêng. Máy chủ cũ chưa có "multi" → tự gọi từng lệnh như trước. */
+const SOLO = new Set(["sq_bookings", "sq_status", "menu_anh", "report"]);
+let bq = [], bqT = null, noMulti = false;
+function netRead(op, d){
+  if (SOLO.has(op) || Q.fresh || noMulti) return net(op, d);
+  return new Promise(res => { bq.push({ op, d: d || {}, res }); if (!bqT) bqT = setTimeout(flushReads, 12); });
+}
+async function flushReads(){
+  const all = bq; bq = []; bqT = null;
+  for (let i = 0; i < all.length; i += 12) { const part = all.slice(i, i + 12);
+    if (part.length === 1) { net(part[0].op, part[0].d).then(part[0].res); continue; }
+    net("multi", { list: part.map(x => ({ op: x.op, d: x.d })) }).then(r => {
+      if (!r.ok && r.err === "bad_op") noMulti = true;
+      if (!r.ok || !Array.isArray(r.list)) { if (r.err === "net" || r.err === "auth") part.forEach(x => x.res(r)); else part.forEach(x => net(x.op, x.d).then(x.res)); return; }
+      part.forEach((x, j) => { const y = r.list[j]; if (y) x.res(y); else net(x.op, x.d).then(x.res); });
+    });
+  }
+}
 function fetchRead(op, d, k){
-  if (!inflight[k]) inflight[k] = net(op, d).then(r => { delete inflight[k]; if (r.ok) { RC[k] = { r, at: Date.now(), op, d: d || {} }; rcSave(); } return r; });
+  if (!inflight[k]) inflight[k] = netRead(op, d).then(r => { delete inflight[k]; if (r.ok) { RC[k] = { r, at: Date.now(), op, d: d || {} }; rcSave(); } return r; });
   return inflight[k].then(clone);
 }
 function api(op, d, rk, o){
@@ -487,10 +506,23 @@ function prefetchSoon(){
   const allowed = navItems().mg.map(x => x[0]);
   const list = isMgr() ? ["receipts", "close", "att", "menu", "staff", "settings"].filter(k => allowed.indexOf("#/m/" + k) >= 0).map(k => M[k]).concat([V.notif, () => api("sq_status")])
     : [V.att, V.notif, V.more];
-  let i = 0; const next = () => { if (i >= list.length || !S.token) return; const f = list[i++]; Promise.resolve().then(() => f([])).catch(() => {}).then(() => setTimeout(next, 250)); };
-  setTimeout(next, 1200);
+  setTimeout(() => { if (S.token) list.forEach(f => Promise.resolve().then(() => f([])).catch(() => {})); }, 800); // cùng lúc → gộp chung một lượt "multi"
 }
-window.addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); });
+window.addEventListener("hashchange", () => { window.scrollTo(0, 0); lastNav = Date.now(); render(); });
+/* Tự làm mới gần thời gian thực (Phiên bản 26): app đang mở và hiện trên màn hình → 60 giây lấy số mới của trang đang xem (một lượt gộp);
+   chỉ vẽ lại khi có thay đổi và không đang nhập, không mở bảng, không ở trang Bán hàng. Quay lại app → làm mới ngay. */
+let lastNav = Date.now(), liveBusy = false;
+async function liveTick(){
+  if (liveBusy || document.hidden || !S.token || !shellOk || !updSafe() || Date.now() - lastNav < 15000) return;
+  const main = $("#main"); if (!main || main.classList.contains("rv")) return;
+  const keys = Q.page.filter(k => RC[k] && !SOLO.has(RC[k].op) && Date.now() - RC[k].at > 45000); if (!keys.length) return;
+  liveBusy = true; const seq = renderSeq, before = keys.map(k => JSON.stringify(RC[k].r));
+  try { await Promise.all(keys.map(k => fetchRead(RC[k].op, RC[k].d, k).catch(() => null)));
+    if (seq === renderSeq && updSafe() && keys.some((k, i) => JSON.stringify(RC[k] && RC[k].r) !== before[i])) await render();
+  } finally { liveBusy = false; }
+}
+setInterval(liveTick, 60000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") setTimeout(liveTick, 300); });
 /* Nút làm mới: lấy số mới nhất từ máy chủ cho trang đang xem */
 document.addEventListener("click", async e => { const b = e.target.closest("#btnRefresh"); if (!b || b.classList.contains("spin")) return;
   b.classList.add("spin"); Q.fresh = true; BK = null; try { await render(); } finally { Q.fresh = false; b.classList.remove("spin"); } });
@@ -1521,7 +1553,7 @@ FORMS.fPrMove = async (f, d, btn) => { const r = await busy(btn, () => api("payr
 /* ===== Quản lý: cài đặt ===== */
 M.settings = async () => {
   const [r, au] = await Promise.all([api("settings"), can("audit") ? api("audit") : null]); if (!r.ok) return errCard(r); const s = r.st, o = r.owner;
-  return `<h1>${B("settings")}</h1><div class="card" id="sqCard"><h2>Square 予約 <span class="vi">${esc(JP("予約の読み取り連携", "Nối đọc lịch hẹn"))}</span></h2><div id="sqSt">${sk(40)}</div></div><div class="card"><form id="fSet"><fieldset ${o ? "" : "disabled"} style="border:0;padding:0;margin:0">
+  return `<h1>${B("settings")}</h1>${o ? `<div class="card" id="slCard"><h2>${J("PCへのバックアップ", "Sao lưu ra máy tính")}</h2><div id="slSt">${sk(30)}</div></div>` : ""}<div class="card" id="sqCard"><h2>Square 予約 <span class="vi">${esc(JP("予約の読み取り連携", "Nối đọc lịch hẹn"))}</span></h2><div id="sqSt">${sk(40)}</div></div><div class="card"><form id="fSet"><fieldset ${o ? "" : "disabled"} style="border:0;padding:0;margin:0">
    ${fld(J("ログイン時の認証コード", "Mã xác thực khi đăng nhập"), "mfa", String(!!s.mfa), { sel: [["false", JP("使わない（パスワードのみ）", "Không dùng (chỉ mật khẩu)")], ["true", JP("使う", "Dùng")]] })}
    <div class="grid g3">${fld(J("時間外割増率 %", "Phụ trội quá giờ %"), "ot", s.ot_bp == null ? "" : s.ot_bp / 100)}${fld(J("深夜割増率 %", "Phụ trội đêm %"), "dem", s.dem_bp == null ? "" : s.dem_bp / 100)}${fld(J("最低賃金 ¥/h", "Lương tối thiểu ¥/giờ"), "min_jpy", s.min_jpy, { num: 1 })}</div>
    <div class="grid g3">${fld(J("締め日（0=月末）", "Ngày chốt kỳ (0 = cuối tháng)"), "ky_chot", s.ky_chot, { num: 1 })}${fld(J("スタッフに明細表示", "Nhân viên xem phiếu lương"), "phieu_luong_nv", String(!!s.phieu_luong_nv), { sel: ONOFF })}${fld(J("Airペイ経由の支払方法", "Phương thức qua Airペイ"), "airpay_pt", (s.airpay_pt || []).join(","), { hint: "card,emoney,qr,paypay" })}</div>
@@ -1569,7 +1601,22 @@ async function fillCloseBk(){
   e2.innerHTML = `<div class="card" style="${miss.length ? "box-shadow:inset 0 0 0 2px #f2dcb3,var(--sh)" : ""}"><div class="row"><h2 style="margin:0">${miss.length ? "⚠ " : "✓ "}${B("bkNoRc")}</h2><span class="chip info">Square</span><span class="sp"></span><b>${miss.length} / ${r.list.filter(b => BK_OFF.indexOf(b.trang_thai) < 0).length}</b></div>
    ${miss.map(b => bkHtml(b, ngay === today())).join("") || `<div class="hint" style="margin-top:6px">${J("すべての予約に伝票があります", "Mọi lịch hẹn đều đã có phiếu")}</div>`}</div>`;
 }
-function afterPaint(){ if ($("#bkBox")) fillBookings(); if ($("#bkClose")) fillCloseBk(); if ($("#sqSt")) fillSqStatus(); }
+function afterPaint(){ if ($("#bkBox")) fillBookings(); if ($("#bkClose")) fillCloseBk(); if ($("#sqSt")) fillSqStatus(); if ($("#slSt")) fillSl(); }
+/* Cài đặt (chủ): sao lưu ra máy tính. Khóa do máy chủ tạo, tải về một lần thành tệp; máy chủ chỉ giữ mã băm. Tạo khóa mới → khóa cũ hết hiệu lực. */
+async function fillSl(){
+  const r = await api("backup_info", {}, null, { fresh: true }); const el = $("#slSt"); if (!el) return;
+  if (!r.ok) { el.innerHTML = `<div class="err">${esc(errText(r))}</div>`; return; }
+  const old = r.lan && (Date.now() - new Date(r.lan.replace(" ", "T") + "+09:00").getTime()) > 2 * 3600000;
+  el.innerHTML = `<div class="row">${!r.co_khoa ? `<span class="chip">${esc(JP("未設定", "Chưa cài"))}</span>` : r.lan ? `<span class="chip ${old ? "bad" : "ok"}">${old ? "⚠" : "✓"} ${esc(JP("最終バックアップ ", "Lần sao lưu gần nhất "))}${esc(r.lan.slice(5, 16))}</span>` : `<span class="chip">${esc(JP("PC からの取得待ち", "Chờ máy tính lấy bản đầu tiên"))}</span>`}</div>
+   <div class="hint" style="margin-top:6px">${J("事務所のPCが30分ごとに全データを取得し、D:/DU_LIEU_GOC/01_YUME_SPA/11_App_noi_bo_nhan_vien/03_Sao_luu_du_lieu に保存します（パスワード・PIN・個人情報シートは含みません）。", "Máy tính văn phòng tự lấy toàn bộ dữ liệu 30 phút/lần, lưu vào D:/DU_LIEU_GOC/01_YUME_SPA/11_App_noi_bo_nhan_vien/03_Sao_luu_du_lieu (không gồm mật khẩu, PIN, tab hồ sơ riêng).")}${r.nen ? `<br>${esc(JP("バックグラウンド更新 ", "Máy chủ làm ấm dữ liệu lần cuối "))}${esc(r.nen.slice(11, 16))}` : ""}</div>
+   <button type="button" class="btn ghost sm" style="margin-top:8px" id="slKey">${J(r.co_khoa ? "キーを作り直す（古いキーは無効）" : "バックアップキーを作成", r.co_khoa ? "Tạo lại khóa (khóa cũ hết hiệu lực)" : "Tạo khóa sao lưu")}</button>`;
+}
+document.addEventListener("click", async e => { const b = e.target.closest("#slKey"); if (!b) return;
+  if (b.dataset.ok !== "1") { b.dataset.ok = "1"; b.textContent = JP("もう一度押すと作成・ダウンロード", "Bấm lần nữa để tạo và tải tệp khóa"); return; }
+  const r = await busy(b, () => api("backup_key_new", {})); if (!r.ok) return toast(errText(r), true);
+  const file = new Blob([JSON.stringify({ exec: EXEC, key: r.key })], { type: "application/json" }), u = URL.createObjectURL(file), l = document.createElement("a");
+  l.href = u; l.download = "yume_sao_luu_khoa.json"; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000);
+  toast(JP("キーをダウンロードしました。PCの 03_Sao_luu_du_lieu/_he_thong に置いてください", "Đã tải tệp khóa. Đặt vào 03_Sao_luu_du_lieu/_he_thong trên máy tính")); fillSl(); });
 /* Lịch hẹn → phiếu mới đã điền sẵn khách, giờ, người làm, dịch vụ (giá theo menu app = website) */
 document.addEventListener("click", async e => {
   if (e.target.closest("[data-bkre]")) { fillBookings(true); return; }
