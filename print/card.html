@@ -2,21 +2,21 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>Yume Beauty Spa & Nail – ショップカード</title>
+<title>Yume Beauty Spa & Nail – ショップカード（スタンプカード）</title>
 <meta name="robots" content="noindex">
-<!-- Danh thiếp / ショップカード 91×55 mm (1/12/2026, sửa 2/12).
-     card.html          → 2 trang 91×55 mm (kích thước thành phẩm, không lề tràn)
-     card.html?bleed    → 2 trang 97×61 mm = 91×55 + lề tràn 3 mm mỗi cạnh (塗り足し) – GỬI TIỆM IN (ラクスル, プリントパック…)
-     card.html?a4       → A4: trang 1 = 10 mặt trước, trang 2 = 10 mặt sau (in 2 mặt, lật cạnh dài) – in ở nhà rồi cắt
-     PDF: print/card-91x55-bleed.pdf (gửi in), print/card-91x55.pdf, print/card-a4-10up.pdf. QR đặt lịch có utm_source=card.
-     Chữ quan trọng nằm cách mép thành phẩm ≥ 4 mm; cỡ chữ nhỏ nhất 2,1 mm (~6pt).
-     Thẻ PHÁT TẠI QUÁN (giám đốc 2/12): mặt sau có ô 次回ご予約 ghi tay + QR đặt lịch lần sau; không in ưu đãi lần đầu
-     (khách đã đến rồi, ưu đãi lại hết hạn sau đợt khai trương). Đặt in nên chọn giấy マット để ghi bút bi. -->
+<!-- Thẻ quán + thẻ tích điểm 91×55 mm (1/12/2026; 2/12 đổi thành thẻ phát tại quán + スタンプカード 30 ô).
+     Mặt trước: thông tin quán + 2 QR (WEB予約 utm_source=card, LINE). Mặt sau: 30 ô tem 3×10, ô 次回ご予約 ghi tay, điều kiện.
+     Tham số:
+       ?bleed   → 97×61 mm (91×55 + lề tràn 3 mm mỗi cạnh, 塗り足し) – GỬI TIỆM IN
+       ?a4      → A4 10 thẻ/trang (trang 1 mặt trước, trang 2 mặt sau; in 2 mặt lật cạnh dài) – in ở nhà rồi cắt
+       ?plan=a  → thưởng: đủ 30 ô giảm ¥500 (ví dụ của giám đốc 2/12)
+       ?plan=b  → thưởng: ô 10 và ô 20 giảm ¥500, ô 30 giảm ¥1,000 (Claude đề xuất) – MẶC ĐỊNH CHƯA CHỐT, xem PDF tên -a / -b
+     Chữ quan trọng cách mép thành phẩm ≥ 4 mm; cỡ chữ nhỏ nhất 2,1 mm (~6pt). Font: BIZ UDPゴシック (tĩnh, có sẵn Windows)
+     + Shippori Mincho (Google Fonts, trọng số tĩnh) → PDF không có font Type3. Đặt in nên chọn giấy マット (ghi bút bi, đóng dấu không lem).
+     Ô tem đường kính 7 mm → dùng con dấu ≤ 6 mm (浸透印 6mm) hoặc đánh dấu bằng bút. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
-<!-- Chữ không chân dùng BIZ UDPゴシック (font tĩnh có sẵn trong Windows 10+): Noto Sans JP của Google Fonts là font biến thiên,
-     Chrome xuất PDF thành font Type3 → tiệm in có thể báo lỗi. Máy không có BIZ UD thì rơi về Yu Gothic / Meiryo. -->
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; }
@@ -26,34 +26,48 @@
   .page { background: #fff; margin: 0 auto 6mm; page-break-after: always; break-after: page; }
   .page:last-child { page-break-after: auto; break-after: auto; }
   .card { width: calc(91mm + 2 * var(--b)); height: calc(55mm + 2 * var(--b)); position: relative; overflow: hidden; background: #fff; }
-  /* mặt trước */
-  .front { background: linear-gradient(135deg, #FBF3EF 0%, #FFFFFF 70%); padding: calc(5.5mm + var(--b)) calc(6mm + var(--b)) calc(4.5mm + var(--b)); }
-  .front .bf { position: absolute; right: calc(-6mm + var(--b)); top: calc(-4mm + var(--b)); width: 34mm; opacity: .10; transform: rotate(-12deg); }
-  .front .logo { display: flex; align-items: center; gap: 2.4mm; }
-  .front .logo img { width: 10mm; }
-  .front .logo b { font-family: "Shippori Mincho", serif; font-weight: 500; font-size: 5.2mm; letter-spacing: .03em; line-height: 1; }
-  .front .logo small { display: block; font-size: 2.1mm; letter-spacing: .2em; color: #8A6620; margin-top: 1.2mm; }
-  .front .catch { font-family: "Shippori Mincho", serif; font-size: 3.5mm; letter-spacing: .14em; margin: 3.2mm 0 2.4mm; }
+  .mincho { font-family: "Shippori Mincho", serif; }
+  .gold { color: #8A6620; }
+
+  /* ===== mặt trước ===== */
+  .front { background: linear-gradient(135deg, #FBF3EF 0%, #FFFFFF 70%); padding: calc(4.6mm + var(--b)) calc(5.4mm + var(--b)) calc(4mm + var(--b)); }
+  .front .bf { position: absolute; right: calc(-7mm + var(--b)); top: calc(-5mm + var(--b)); width: 30mm; opacity: .09; transform: rotate(-12deg); }
+  .front .logo { display: flex; align-items: center; gap: 2.2mm; }
+  .front .logo img { width: 8.6mm; }
+  .front .logo b { font-family: "Shippori Mincho", serif; font-weight: 500; font-size: 4.6mm; letter-spacing: .03em; line-height: 1; }
+  .front .logo small { display: block; font-size: 2.1mm; letter-spacing: .18em; color: #8A6620; margin-top: 1mm; }
+  .front .catch { font-family: "Shippori Mincho", serif; font-size: 3.2mm; letter-spacing: .14em; margin: 2.8mm 0 2.6mm; }
   .front .catch em { font-style: normal; color: #B4862C; }
-  .front .rule { height: .3mm; width: 14mm; background: #C8A04A; margin-bottom: 2.4mm; }
-  .front dl { margin: 0; font-size: 2.3mm; line-height: 1.62; display: grid; grid-template-columns: 11.5mm 1fr; }
+  .front .body { display: grid; grid-template-columns: 1fr 33mm; gap: 2.2mm; align-items: end; }
+  .front dl { margin: 0; font-size: 2.3mm; line-height: 1.62; display: grid; grid-template-columns: 11mm 1fr; }
   .front dt { white-space: nowrap; color: #8A6620; }
   .front dd { margin: 0; }
-  /* mặt sau */
-  .back { padding: calc(4mm + var(--b)) calc(5mm + var(--b)) calc(3.6mm + var(--b)); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; gap: 1.2mm 4mm; }
-  /* ô 次回ご予約: nhân viên ghi tay (nên in giấy マット để bút bi không lem) */
-  .back .memo { grid-column: 1 / 3; border: .25mm solid #C8A04A; border-radius: 1mm; padding: 2.2mm 3mm 2mm; font-size: 2.6mm; display: flex; align-items: flex-end; white-space: nowrap; }
-  .back .memo .ttl { font-family: "Shippori Mincho", serif; font-weight: 700; color: #8A6620; font-size: 2.8mm; margin-right: 3mm; }
-  .back .memo i { display: inline-block; width: 7mm; height: 4.2mm; border-bottom: .2mm solid #8C8580; margin: 0 .8mm; }
-  .back .memo i.s { width: 4.5mm; }
-  .back .memo i.t { width: 6mm; margin-left: 2.5mm; }
-  .back .q { text-align: center; }
-  .back .q img { width: 21mm; height: 21mm; display: block; margin: 0 auto .7mm; }
-  .back .q b { font-size: 2.6mm; display: block; line-height: 1.3; }
-  .back .q.line b { color: #06A847; }
-  .back .q small { font-size: 2.1mm; color: #5F5A57; }
-  .back .foot { grid-column: 1 / 3; text-align: center; font-size: 2.1mm; color: #5F5A57; line-height: 1.35; }
-  .back .foot b { font-family: "Shippori Mincho", serif; font-weight: 500; color: #1F1F1F; font-size: 2.4mm; letter-spacing: .03em; }
+  .front dd.url { font-family: "BIZ UDPGothic", sans-serif; letter-spacing: .02em; font-weight: 700; }
+  .front .qrs { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; text-align: center; }
+  .front .qrs img { width: 15.5mm; height: 15.5mm; display: block; margin: 0 auto .6mm; }
+  .front .qrs b { display: block; font-size: 2.1mm; line-height: 1.25; }
+  .front .qrs .line b { color: #06A847; }
+  .front .qrs small { display: block; font-size: 2.1mm; color: #5F5A57; line-height: 1.2; }
+
+  /* ===== mặt sau: スタンプカード ===== */
+  .back { padding: calc(3.8mm + var(--b)) calc(5mm + var(--b)) calc(3.4mm + var(--b)); display: flex; flex-direction: column; }
+  .back .head { display: flex; align-items: baseline; justify-content: space-between; white-space: nowrap; }
+  .back .head .t { font-family: "Shippori Mincho", serif; font-weight: 700; font-size: 2.9mm; letter-spacing: .12em; color: #8A6620; }
+  .back .head .t small { font-family: "BIZ UDPGothic", sans-serif; font-weight: 400; font-size: 2.1mm; letter-spacing: .04em; color: #5F5A57; margin-left: 1.2mm; }
+  .back .head .r { font-size: 2.3mm; font-weight: 700; }
+  .back .head .r em { font-style: normal; color: #8A6620; font-family: "Shippori Mincho", serif; font-size: 2.9mm; }
+  .back .stamps { display: grid; grid-template-columns: repeat(10, 1fr); row-gap: 1.3mm; margin: 1.9mm 0 1.9mm; }
+  .back .stamps span { justify-self: center; width: 7mm; height: 7mm; border-radius: 50%; border: .2mm solid #C8A04A; display: flex; align-items: center; justify-content: center; font-size: 2.3mm; color: #B8AFA6; line-height: 1; }
+  .back .stamps span.g.w { font-size: 1.95mm; }
+  .back .stamps span.g { background: #F6EBD3; border-color: #B4862C; color: #8A6620; font-weight: 700; flex-direction: column; gap: .25mm; font-size: 2.1mm; letter-spacing: -.03em; }
+  .back .stamps span.g i { font-style: normal; font-size: 1.45mm; font-weight: 400; letter-spacing: 0; color: #8A6620; }
+  .back .memo { border: .2mm solid #C8A04A; border-radius: .8mm; padding: 1.3mm 2.4mm 1.2mm; font-size: 2.4mm; display: flex; align-items: flex-end; white-space: nowrap; }
+  .back .memo .ttl { font-family: "Shippori Mincho", serif; font-weight: 700; color: #8A6620; font-size: 2.5mm; margin-right: 2.6mm; }
+  .back .memo i { display: inline-block; width: 6.6mm; height: 3.6mm; border-bottom: .2mm solid #8C8580; margin: 0 .7mm; }
+  .back .memo i.s { width: 4.2mm; }
+  .back .memo i.t { width: 5.6mm; margin-left: 2.2mm; }
+  .back .cond { margin-top: 1.2mm; font-size: 2.1mm; color: #5F5A57; line-height: 1.4; }
+
   /* A4 10 thẻ: 2 cột × 5 hàng, có viền cắt mảnh */
   .a4 { width: 210mm; height: 297mm; padding: 11mm 14mm; display: grid; grid-template-columns: 91mm 91mm; grid-auto-rows: 55mm; justify-content: center; align-content: center; }
   .a4 .card { outline: .1mm dashed #bbb; }
@@ -66,30 +80,54 @@
     <img class="bf" src="../assets/img/icon-gold.svg" alt="">
     <div class="logo"><img src="../assets/img/icon-gold.svg" alt=""><div><b>Yume Beauty Spa &amp; Nail</b><small>ユメ ビューティースパ＆ネイル</small></div></div>
     <div class="catch"><em>夢</em>のような、ひとときを。</div>
-    <div class="rule"></div>
-    <dl>
-      <dt>メニュー</dt><dd>ネイル・フェイシャル</dd>
-      <dt>住所</dt><dd>東京都足立区竹の塚1-29-11 アーバンステージ</dd>
-      <dt>アクセス</dt><dd>竹ノ塚駅 東口から徒歩1分</dd>
-      <dt>営業</dt><dd>10:00〜22:00（最終受付 20:30）</dd>
-      <dt>TEL</dt><dd>070-2813-6693</dd>
-      <dt>WEB</dt><dd>yumebeautyspa.com</dd>
-    </dl>
+    <div class="body">
+      <dl>
+        <dt>メニュー</dt><dd>ネイル・フェイシャル</dd>
+        <dt>住所</dt><dd>東京都足立区竹の塚1-29-11<br>アーバンステージ</dd>
+        <dt>アクセス</dt><dd>竹ノ塚駅 東口から徒歩1分</dd>
+        <dt>営業</dt><dd>10:00〜22:00</dd>
+        <dt>TEL</dt><dd>070-2813-6693</dd>
+        <dt>WEB</dt><dd class="url">https://yumebeautyspa.com</dd>
+      </dl>
+      <div class="qrs">
+        <div><img src="qr-web-card.svg" alt=""><b>WEB予約</b><small>24時間受付</small></div>
+        <div class="line"><img src="qr-line.svg" alt=""><b>LINE</b><small>ご予約・ご相談</small></div>
+      </div>
+    </div>
   </div>
 </template>
 <template id="back">
   <div class="card back">
+    <div class="head"><div class="t">STAMP CARD<small>スタンプカード</small></div><div class="r"></div></div>
+    <div class="stamps"></div>
     <div class="memo"><span class="ttl">次回ご予約</span><i></i>月<i></i>日（<i class="s"></i>）<i class="t"></i>：<i class="s"></i>〜</div>
-    <div class="q"><img src="qr-web-card.svg" alt=""><b>WEB予約</b><small>24時間受付・メニューもこちら</small></div>
-    <div class="q line"><img src="qr-line.svg" alt=""><b>LINEでご予約・ご相談</b><small>お友だち追加はこちら</small></div>
-    <div class="foot"><b>Yume Beauty Spa &amp; Nail</b>　TEL 070-2813-6693</div>
+    <div class="cond"></div>
   </div>
 </template>
 <script>
-  const a4 = /[?&]a4\b/.test(location.search);
-  const bleed = /[?&]bleed\b/.test(location.search);
+  const q = location.search;
+  const a4 = /[?&]a4\b/.test(q);
+  const bleed = /[?&]bleed\b/.test(q);
+  const plan = (q.match(/[?&]plan=([ab])/) || [, "a"])[1];
+  // Mức thưởng (giá trị giảm trên hóa đơn, không phải 景品). Đổi ở đây nếu giám đốc chốt khác.
+  const PLANS = {
+    a: { gifts: { 30: "500" }, head: "30個で<em>500円引き</em>",
+         cond: "ご来店1回につきスタンプ1個。30個たまると、次回のお会計から500円引き（税込）。他の割引との併用はできません。" },
+    b: { gifts: { 10: "500", 20: "500", 30: "1000" }, head: "10個ごとに<em>お会計割引</em>",
+         cond: "ご来店1回につきスタンプ1個。10個・20個目は次回のお会計から500円引き、30個目は1,000円引き（税込）。他の割引との併用はできません。" }
+  };
+  const P = PLANS[plan];
   if (bleed) document.body.classList.add("bleed");
   const f = document.getElementById("front").content, b = document.getElementById("back").content;
+  // điền mặt sau
+  b.querySelector(".head .r").innerHTML = P.head;
+  b.querySelector(".cond").textContent = P.cond;
+  const st = b.querySelector(".stamps");
+  for (let i = 1; i <= 30; i++) {
+    const s = document.createElement("span");
+    if (P.gifts[i]) { s.className = P.gifts[i].length > 3 ? "g w" : "g"; s.innerHTML = `${P.gifts[i]}<i>円引き</i>`; } else s.textContent = i;
+    st.appendChild(s);
+  }
   const style = document.createElement("style");
   style.textContent = a4 ? "@page { size: 210mm 297mm; }" : (bleed ? "@page { size: 97mm 61mm; } .page { margin: 0; }" : "@page { size: 91mm 55mm; } .page { margin: 0; }");
   document.head.appendChild(style);
