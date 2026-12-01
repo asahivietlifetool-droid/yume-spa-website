@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="7d7e070f">
+<meta name="yume-build" content="c12a84f3">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -181,7 +181,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "23"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "24"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -1095,17 +1095,18 @@ function hvHtml(){ const r = window._hv, x = window._hvIn, c = hvCalc(), ro = !r
     <div class="grid g2" style="margin-top:10px">${[["ngay", JP("月の営業日数", "Ngày mở cửa / tháng"), "30"], ["tb", JP("平均単価（空欄＝実績）", "Giá TB mỗi khách (trống = theo phiếu)"), String(r.rc30.n >= 5 ? Math.round(r.rc30.tien / r.rc30.n) : r.menu_tb || "")], ["bien", JP("変動費 %（材料・決済手数料）", "% chi phí theo doanh thu (vật tư, phí thẻ)"), "0"], ["ld", JP("人件費の上乗せ %（社会保険など）", "% cộng thêm cho lương (bảo hiểm…)"), "0"]].map(f => `<div><label class="f">${esc(f[1])}</label><input class="in num" inputmode="decimal" data-hv="${f[0]}" value="${esc(f[0] === "bien" ? (x.bien_bp === "" ? "" : x.bien_bp / 100) : f[0] === "ld" ? (x.ld_bp === "" ? "" : x.ld_bp / 100) : x[f[0]])}" placeholder="${esc(f[2])}" ${dis}></div>`).join("")}</div>
     ${ro ? "" : `<div class="err" id="hvErr"></div><button type="button" class="btn block" style="margin-top:10px" id="hvSave">${B("save")}</button>`}</div>
    <div class="card"><h2>${J("人件費（給与設定から自動）", "Lương nhân viên (tự lấy từ hồ sơ lương)")}</h2><div class="scroll"><table class="tbl"><thead><tr><th></th><th>${J("給与", "Kiểu lương")}</th><th class="r">${J("月の時間", "Giờ/tháng")}</th><th class="r">${J("月額", "Mỗi tháng")}</th></tr></thead><tbody>
-    ${c.ns.map(a => `<tr><td>${esc(a.ten)}</td><td>${esc(MH[a.mo_hinh] || JP("未設定", "Chưa nhập"))}${a.mo_hinh === "HOURLY" ? " " + yen(a.gio_jpy) : a.mo_hinh === "PROFIT_SHARE" ? " " + (a.chia_bp / 100) + "%" : ""}</td>
+    ${c.ns.map(a => `<tr><td>${esc(a.ten)}</td><td>${esc(MH[a.mo_hinh] || JP("未設定", "Chưa nhập"))}${a.mo_hinh === "HOURLY" ? " " + yen(a.gio_jpy) : a.mo_hinh === "PROFIT_SHARE" ? " " + (a.chia_bp / 100) + "%" : ""}${a.sap ? `<div class="hint">${esc(JP("開始 ", "bắt đầu ") + a.tu.slice(8) + "/" + a.tu.slice(5, 7) + "/" + a.tu.slice(0, 4))}</div>` : ""}</td>
       <td class="r">${a.mo_hinh === "HOURLY" || a.mo_hinh === "FIXED" ? `<input class="in num" style="width:80px;text-align:right" inputmode="numeric" data-hv="gio" data-uid="${esc(a.uid)}" value="${x.gio[a.uid] == null ? "" : x.gio[a.uid]}" placeholder="${a.ca_gio || ""}" ${dis}><div class="hint">${esc(a.src === "ca" ? JP("シフトから", "theo lịch ca") : a.src === "nhap" ? JP("予定", "dự kiến") : "")}</div>` : "—"}</td>
       <td class="r">${a.mo_hinh === "PROFIT_SHARE" ? `<span class="hint">${esc(JP("黒字時のみ", "chỉ khi có lãi"))}</span>` : yen(a.tien)}</td></tr>`).join("")}
     <tr><td colspan="3"><b>${J("合計", "Tổng")}</b>${c.ld ? ` <span class="hint">(+${esc(JP("上乗せ ", "cộng thêm ") + yen(Math.round(c.ld)))})</span>` : ""}</td><td class="r"><b>${yen(Math.round(c.luong - c.thu + c.ld))}</b></td></tr></tbody></table></div>
-    <div class="hint" style="margin-top:6px">${esc(JP("時給の人の時間は今月のシフト合計。空欄に予定時間を入れると上書き（保存で記憶）。", "Giờ của người lương giờ = tổng ca tháng này; nhập số vào ô để dùng giờ dự kiến (lưu lại khi bấm Lưu)."))}</div></div></div>
+    <div class="hint" style="margin-top:6px">${esc(JP("時給の人の時間は今後30日のシフト合計。空欄に予定時間を入れると上書き（保存で記憶）。開始前の人も計画として含みます。", "Giờ của người lương giờ = tổng ca 30 ngày tới; nhập số vào ô để dùng giờ dự kiến (lưu lại khi bấm Lưu). Người chưa tới ngày bắt đầu vẫn được tính (để lập kế hoạch)."))}</div></div></div>
   <div class="card"><h2>${J("スタッフを1人増やしたら？（試算・保存されません）", "Thử: thêm 1 người thì sao? (chỉ tính thử, không lưu)")}</h2><div class="grid g2">
     <div><label class="f">${esc(JP("時給（円）", "Lương giờ (¥)"))}</label><input class="in num" inputmode="numeric" data-hv="thu_luong" value="${esc(x.thu_luong)}" placeholder="1200"></div>
     <div><label class="f">${esc(JP("月の時間", "Giờ/tháng"))}</label><input class="in num" inputmode="numeric" data-hv="thu_gio" value="${esc(x.thu_gio)}" placeholder="120"></div></div>
     ${c.thu ? `<div class="hint" style="margin-top:6px">${esc(JP("人件費 +", "Lương thêm +") + yen(c.thu) + JP("／月 → 損益分岐 ", "/tháng → hòa vốn ") + yen(c.R) + JP("／月、1日 ", "/tháng, mỗi ngày ") + (c.khachNgay == null ? "—" : c.khachNgay) + JP("人", " khách"))}</div>` : ""}</div>
   <div class="hint" style="margin:4px 2px 12px">${esc(JP("計算式：損益分岐の売上 ＝（固定費＋人件費）÷（1－変動費率）。利益の歩合は黒字のときだけ発生するため含めません。", "Công thức: doanh thu hòa vốn = (chi phí cố định + lương) ÷ (1 − % chi phí theo doanh thu). Lương theo % lợi nhuận chỉ phát sinh khi có lãi nên không tính vào."))}</div>`; }
-function hvNhanXet(c){ const out = [], J2 = (a, b) => JP(a, b);
+function hvNhanXet(c){ const out = [], J2 = (a, b) => JP(a, b), sap = c.ns.filter(a => a.sap).sort((a, b) => a.tu < b.tu ? 1 : -1);
+  if (sap.length) out.push(J2(`開始前のスタッフ ${sap.length} 人も含めた計画値です（最後の開始日 ${sap[0].tu}）。`, `Đã tính cả ${sap.length} người chưa tới ngày bắt đầu (người bắt đầu muộn nhất: ${sap[0].tu}) — đây là con số kế hoạch khi đủ người.`));
   if (!c.coDinh) out.push(J2("固定費（家賃・光熱費など）を入力してください。", "Nhập chi phí cố định (nhà, điện nước…) để tính."));
   if (c.R != null) out.push(J2(`毎月 ${yen(c.R)}（1日 ${yen(c.ngayR)}）売り上げれば損益ゼロ。`, `Mỗi tháng cần ${yen(c.R)} (mỗi ngày ${yen(c.ngayR)}) là hòa vốn.`));
   if (c.khachNgay != null) out.push(J2(`平均単価 ${yen(c.tb)} なら 1日 ${c.khachNgay} 人（月 ${c.khach} 人）。`, `Với giá trung bình ${yen(c.tb)}: cần ${c.khachNgay} khách/ngày (${c.khach} khách/tháng).`));
