@@ -1,0 +1,46 @@
+{
+ "_ghichu": "Lô 3 (8–10/12): ChatGPT YUME-COPY-04 viết → bỏ emoji bằng tools/sns-strip-emoji.mjs → Claude kiểm tự động (không emoji/icon, từ cấm, giá đúng menu-data.js, thuế, link đặt lịch, LINE, hashtag, độ dài) + đọc lại và sửa tay JA/VI/EN/X. Không có VI 09c (đã làm trước). 07c khớp ảnh: A = フレンチ, B = マグネット.",
+ "ja": {
+  "07a": "竹ノ塚ネイルで、年末のおしゃれ準備を。\n長さ出し10本＋ワンカラーはご新規様¥9,900、先着50名様は¥9,400（どちらも税込）。\n爪が短い方も、折れてしまった方も、年末は憧れのロングネイルを楽しみませんか？\n12/12よりご来店いただけます。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb\n#竹ノ塚ネイル #長さ出し #足立区ネイル",
+  "07b": "忘年会とクリスマスの準備、指先からはじめませんか。\n乾杯するたびに目に入る指先。お気に入りのネイルなら、ちょっと自信が持てそうですよね。\nYumeは毎日22:00まで営業！最終受付は20:30なので、お仕事帰りにもどうぞ。\n12/12よりご来店いただけます。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb\n#竹ノ塚ネイル #クリスマスネイル",
+  "07c": "竹ノ塚ネイル好きの皆さん、今日は二択です。\nA：上品なフレンチ\nB：きらめくマグネット\nどちらがお好みですか？\n私はどっちも気になって選べません…\nA派・B派、ぜひコメントで教えてください！\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb\n#竹ノ塚ネイル #フレンチネイル #マグネットネイル",
+  "08a": "竹ノ塚ネイルで、手元も足元もおしゃれに。\nHand & Foot Setは¥11,000（単品合計¥12,100）。先着50名様は¥10,500！すべて税込です。\nハンドとフットのジェルワンカラーをまとめて楽しめるセットです。\nフットを含むセットのご予約はLINEからお願いします。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb\n#竹ノ塚ネイル #フットネイル",
+  "08b": "お仕事帰りでも間に合います。\n営業時間は毎日10:00〜22:00、最終受付は20:30です。\n夜の時間帯をご希望の方は、早めのご予約がおすすめです。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb\n#竹ノ塚ネイル #足立区ネイル",
+  "08c": "Yumeのご来店受付スタートまであと3日。\n12/12からご来店順に先着50名様、全メニュー¥500引き（税込）です。\n皆さんにお会いできる日が近づいてきて、今からワクワクしています。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb\n#竹ノ塚ネイル #ネイルサロンオープン",
+  "09a": "先着50名様は¥500引き（税込）\n・12/12からのご来店順\n・ご新規様価格を含む全メニュー対象\n・お一人様1回限り\n・残り人数は公式サイトでご案内\n気になるメニューと一緒にチェックしてみてくださいね。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb\n#竹ノ塚ネイル #足立区ネイル",
+  "09b": "職場のルールがあっても、ネイルはあきらめなくて大丈夫。\n工場や飲食店、オフィスなど、爪の長さや色に決まりがある方もいらっしゃいますよね。\n短めネイルや肌なじみのよいヌードカラーなど、ご希望の長さや色をお気軽にご相談ください。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb\n#竹ノ塚ネイル #オフィスネイル #ショートネイル",
+  "09c": "Yumeのご来店受付スタートまであと2日。\nネイルサロンが初めての方も、お気軽にどうぞ。\n竹ノ塚駅東口から徒歩1分！\n12/12から皆さんにお会いできるのを楽しみにしています。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb\n#竹ノ塚ネイル #足立区ネイル"
+ },
+ "x": {
+  "07a": "竹ノ塚ネイルで年末はロングに。長さ出し10本＋ワンカラーはご新規様¥9,900、先着50名様¥9,400（ともに税込）。短い爪や折れた爪の方もどうぞ！\nhttps://yumebeautyspa.com/",
+  "07b": "忘年会・クリスマスの準備は指先から。乾杯する指先もおしゃれに。毎日22時まで営業、最終受付20:30。お仕事帰りにもどうぞ！\nhttps://yumebeautyspa.com/",
+  "07c": "竹ノ塚ネイル二択！A：フレンチ、B：マグネット。皆さんはどっち派ですか？私はどちらも気になって選べません。リプで教えてください！\nhttps://yumebeautyspa.com/",
+  "08a": "Hand & Foot Set（手足ワンカラー）¥11,000（単品合計¥12,100）、先着50名様¥10,500。すべて税込。フットを含むセットのご予約はLINEへ。\nhttps://line.me/R/ti/p/@534zwthb",
+  "08b": "お仕事帰りでも間に合います。毎日10:00〜22:00、最終受付20:30。夜の時間帯をご希望の方は早めのご予約がおすすめです。\nhttps://yumebeautyspa.com/",
+  "08c": "ご来店受付スタートまであと3日！12/12からご来店順に先着50名様は全メニュー¥500引き（税込）。お会いできるのが楽しみです。\nhttps://yumebeautyspa.com/",
+  "09a": "先着50名様¥500引き（税込）。12/12からのご来店順、ご新規様価格を含む全メニュー対象、お一人様1回限り。残り人数は公式サイトでご案内します。\nhttps://yumebeautyspa.com/",
+  "09b": "職場のルールに合わせたおしゃれも。工場・飲食店・オフィスの方には短めネイルやヌードカラーをご提案。長さや色はお気軽にご相談ください。\nhttps://yumebeautyspa.com/",
+  "09c": "ご来店受付スタートまであと2日！ネイルが初めての方もお気軽にどうぞ。竹ノ塚駅東口から徒歩1分、12/12からお待ちしています！\nhttps://yumebeautyspa.com/"
+ },
+ "en": {
+  "07a": "Going long for the holidays, sis?\n10 nail extensions + one-color gel: ¥9,900 for first-time guests, or ¥9,400 for our first 50 guests from Dec 12 (both tax incl.).\nShort or broken nails? Extensions give you that long-nail look for the party season.\nWelcoming you from Dec 12.\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#TakenotsukaNails #TokyoNails",
+  "07b": "Tokyo nails for your Christmas, year-end parties and Noche Buena on Dec 24!\nCute nails make every toast feel a little more special.\nYume is open daily until 10 PM, with last appointments at 8:30 PM. There's time for a little kikay moment after work!\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#TokyoNails #ChristmasNails",
+  "07c": "Time for a little beauty vote!\nA: Classic French\nB: Shimmery Magnet\nAre you feeling elegant or sparkly today?\nI'm already tempted by both!\nWhich one is more your style, sis? Comment A or B!\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#TakenotsukaNails #FrenchNails #MagnetNails",
+  "08a": "Pretty fingers and toes!\nHand & Foot Set (one-color gel on hands and feet): ¥11,000 (¥12,100 if booked separately).\nFirst 50 guests from Dec 12 pay ¥10,500. All prices tax incl.\nPlease book sets that include foot nails through LINE, sis!\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#TakenotsukaNails #HandFootSet",
+  "08b": "Beauty time after work? Yes, sis!\nYume is open every day from 10 AM to 10 PM, with last appointments at 8:30 PM.\nWant an evening slot? Book ahead so you get the time you like.\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#AdachiNails #TokyoNails",
+  "08c": "Only 3 days until we start welcoming you!\nThe first 50 guests to visit from Dec 12 get ¥500 off any menu, including first-visit prices (tax incl.).\nI'm already excited to meet you and talk about all those cute nail colors, sis!\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#TakenotsukaNails #YumeBeautySpa",
+  "09a": "¥500 off for our first 50 guests (tax incl.)!\n- In order of visit from Dec 12.\n- Any menu, including first-visit prices.\n- Once per person.\n- Remaining spots are updated on our website.\nPick your favorite menu, sis!\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#TakenotsukaNails #YumeBeautySpa",
+  "09b": "Keeping it cute and work-friendly!\nWork at a factory, restaurant or office with nail rules? Short nails and soft nude shades are lovely options where permitted.\nJust tell us your preferred nail length and color. Simple can be pretty too, sis!\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#AdachiNails #ShortNails #NudeNails",
+  "09c": "Just 2 more days!\nFirst time visiting a nail salon in Japan? Come say hello, sis!\nYume is just a 1-minute walk from Takenotsuka Station's East Exit.\nWe look forward to welcoming you from Dec 12!\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#TakenotsukaNails #TokyoNails"
+ },
+ "vi": {
+  "07a": "Lên móng dài đón cuối năm nào các nàng!\nNối 10 móng + gel một màu: lần đầu ¥9,900, 50 khách đầu tiên từ 12/12 còn ¥9,400 (đã gồm thuế).\nMóng ngắn hay lỡ bị gãy vẫn diện móng dài đi chơi được nhé! Yume đón khách từ 12/12.\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#NailTakenotsuka #NailTokyo #YumeBeautySpa",
+  "07b": "Các nàng đã chuẩn bị móng đi tiệc cuối năm chưa?\nTiệc tất niên, Giáng sinh, mỗi lần nâng ly lại thấy bộ móng xinh thì cũng tự tin hơn hẳn nhỉ?\nYume mở cửa đến 22:00, nhận khách cuối lúc 20:30. Tan làm ghé làm đẹp vẫn kịp nhé!\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#NailAdachi #NailGiangSinh",
+  "07c": "Hôm nay Yume nhờ các nàng chọn giúp!\nA: French – thanh lịch, nhẹ nhàng.\nB: Mắt mèo – lấp lánh theo ánh đèn.\nMột bên dịu dàng, một bên cuốn hút. Yume nhìn mãi vẫn phân vân!\nCác nàng thuộc team A hay B? Comment cho Yume biết nhé!\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#NailTakenotsuka #NailFrench #NailMatMeo",
+  "08a": "Làm đẹp cả tay lẫn chân nào các nàng!\nHand & Foot Set (gel một màu tay + chân) ¥11,000, làm lẻ từng món là ¥12,100. 50 khách đầu tiên từ 12/12 còn ¥10,500. Tất cả đã gồm thuế.\nCác nàng muốn đặt set có làm móng chân thì nhắn Yume qua LINE nhé!\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#NailTakenotsuka #HandFootSet",
+  "08b": "Tan làm muộn vẫn ghé Yume kịp nhé các nàng!\nYume mở cửa mỗi ngày 10:00–22:00, nhận khách cuối lúc 20:30.\nNàng nào thích làm móng sau giờ làm thì đặt lịch trước để chọn được giờ ưng ý nha.\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#NailAdachi #NailTokyo",
+  "08c": "Còn 3 ngày nữa Yume đón khách rồi các nàng ơi!\n50 khách đầu tiên (tính theo thứ tự đến tiệm từ 12/12) được giảm ¥500 cho mọi dịch vụ, kể cả giá lần đầu (đã gồm thuế).\nYume đang háo hức được gặp các nàng và cùng chọn những màu móng thật xinh!\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#NailTakenotsuka #YumeBeautySpa",
+  "09a": "Giảm ¥500 cho 50 khách đầu tiên (đã gồm thuế)\n- Tính theo thứ tự đến tiệm từ 12/12.\n- Áp dụng cho mọi dịch vụ, kể cả giá lần đầu.\n- Mỗi người được 1 lần.\n- Số suất còn lại Yume cập nhật trên website.\nCác nàng chọn sẵn mẫu đi là vừa nhé!\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#NailTakenotsuka #YumeBeautySpa",
+  "09b": "Đi làm vẫn diện móng xinh được nha các nàng!\nLàm ở nhà máy, nhà hàng hay văn phòng có quy định về móng? Yume gợi ý móng ngắn, màu nude nhẹ nhàng nếu nơi làm việc cho phép.\nCác nàng cứ chia sẻ độ dài và màu mình muốn với Yume nhé!\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#NailAdachi #NailCongSo #NailNude"
+ }
+}

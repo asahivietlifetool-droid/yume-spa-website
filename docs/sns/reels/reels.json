@@ -2,130 +2,287 @@
  "_ghichu": "Reels dọc 1080×1920 (1/12/2026). Video gốc: Pexels, giấy phép Pexels (dùng thương mại, không cần ghi nguồn, được chỉnh sửa; không ngụ ý người trong video giới thiệu tiệm). Mọi bài ghi 映像はイメージ / video minh họa. Giá lấy từ menu-data.js (giá lần đầu). Dựng: node tools/sns-reels.mjs (cần ffmpeg, Chrome). Tệp mp4 không đưa lên git (xem .gitignore), dựng lại bằng lệnh trên.",
  "reels": [
   {
-   "id": "r1", "date": "04/12/2026", "time": "17:00",
-   "clip": { "src": "https://videos.pexels.com/video-files/35049539/14846976_1440_2560_50fps.mp4", "page": "https://www.pexels.com/video/elegant-hand-with-red-manicure-close-up-35049539/", "start": 0, "dur": 5.1, "speed": 1.4 },
+   "id": "r1",
+   "date": "04/12/2026",
+   "time": "17:00",
+   "clip": {
+    "src": "https://videos.pexels.com/video-files/35049539/14846976_1440_2560_50fps.mp4",
+    "page": "https://www.pexels.com/video/elegant-hand-with-red-manicure-close-up-35049539/",
+    "start": 0,
+    "dur": 5.1,
+    "speed": 1.4
+   },
    "card": "one",
    "ov": {
-    "ja": { "hook": "12/12 ご来店受付スタート", "sub": "12/19 GRAND OPEN" },
-    "vi": { "hook": "12/12 Yume bắt đầu đón khách", "sub": "Khai trương 19/12" },
-    "en": { "hook": "Guests welcome from 12 Dec", "sub": "Grand opening 19 Dec" }
+    "ja": {
+     "hook": "12/12 ご来店受付スタート",
+     "sub": "12/19 GRAND OPEN"
+    },
+    "vi": {
+     "hook": "12/12 Yume bắt đầu đón khách",
+     "sub": "Khai trương 19/12"
+    },
+    "en": {
+     "hook": "Guests welcome from 12 Dec",
+     "sub": "Grand opening 19 Dec"
+    }
    },
    "ja": "12月12日（土）からご来店いただけます。グランドオープンは19日です。\n初回のワンカラーは¥4,500（税込）、先着50名様はさらに500円引きの¥4,000。\n竹ノ塚駅東口から徒歩1分、10時から22時まで（最終受付20:30）。\n※映像はイメージです\nご予約：yumebeautyspa.com\nLINE：@534zwthb",
    "vi": "Từ thứ Bảy 12/12 Yume bắt đầu đón khách, khai trương chính thức 19/12.\nLần đầu làm gel một màu ¥4,500, 50 khách đầu còn ¥4,000.\nGa Takenotsuka cửa Đông đi bộ 1 phút, mở 10:00–22:00 (nhận khách cuối 20:30).\n(Video minh họa)\nĐặt lịch: yumebeautyspa.com/vi/\nLINE: @534zwthb",
    "en": "We start welcoming guests on Saturday 12 Dec, with the grand opening on the 19th.\nFirst visit, one-colour gel: ¥4,500. First 50 guests pay ¥4,000.\n1 minute from Takenotsuka Station East Exit, open 10:00–22:00 (last entry 20:30).\n(Stock footage)\nBook: yumebeautyspa.com/en/\nLINE: @534zwthb",
-   "x": "12/12(土)からご来店受付、12/19グランドオープン。初回ワンカラー¥4,500、先着50名様は¥4,000。竹ノ塚駅東口徒歩1分・22時まで。※映像はイメージ\nyumebeautyspa.com"
+   "x": "12/12からご来店受付、12/19グランドオープン！初回ワンカラー¥4,500、先着50名様は¥4,000（税込）。駅東口徒歩1分、22時まで営業。※映像はイメージ\nhttps://yumebeautyspa.com/"
   },
   {
-   "id": "r2", "date": "06/12/2026", "time": "17:00",
-   "clip": { "src": "https://videos.pexels.com/video-files/3997849/3997849-uhd_1440_2732_25fps.mp4", "page": "https://www.pexels.com/video/hands-hand-professional-tools-3997849/", "start": 0.5, "dur": 9.5, "speed": 1 },
+   "id": "r2",
+   "date": "06/12/2026",
+   "time": "17:00",
+   "clip": {
+    "src": "https://videos.pexels.com/video-files/3997849/3997849-uhd_1440_2732_25fps.mp4",
+    "page": "https://www.pexels.com/video/hands-hand-professional-tools-3997849/",
+    "start": 0.5,
+    "dur": 9.5,
+    "speed": 1
+   },
    "card": "one",
    "ov": {
-    "ja": { "hook": "冬の赤、\nワンカラーで。", "sub": "ご新規様 ¥4,500（税込）" },
-    "vi": { "hook": "Đỏ mùa đông, một màu là đủ", "sub": "Lần đầu ¥4,500 (đã gồm thuế)" },
-    "en": { "hook": "Winter red, one colour", "sub": "First visit ¥4,500, tax incl." }
+    "ja": {
+     "hook": "冬の赤、\nワンカラーで。",
+     "sub": "ご新規様 ¥4,500（税込）"
+    },
+    "vi": {
+     "hook": "Đỏ mùa đông, một màu là đủ",
+     "sub": "Lần đầu ¥4,500 (đã gồm thuế)"
+    },
+    "en": {
+     "hook": "Winter red, one colour",
+     "sub": "First visit ¥4,500, tax incl."
+    }
    },
    "ja": "年末は赤いネイルがよく似合います。\nご新規様のワンカラーは¥4,500（税込）、先着50名様は¥4,000です。\n他店のソフトジェルが付いていても、ご新規様は付け替えオフ無料。\n※映像はイメージです\nご予約：yumebeautyspa.com",
    "vi": "Cuối năm làm một màu đỏ là đủ nổi rồi 💅\nGel một màu lần đầu ¥4,500, 50 khách đầu còn ¥4,000.\nĐang có gel mềm của tiệm khác thì khách mới được tháo miễn phí khi làm lại.\n(Video minh họa)\nĐặt lịch: yumebeautyspa.com/vi/",
    "en": "A single coat of red does a lot at year-end.\nFirst visit, one-colour gel: ¥4,500 (first 50 guests: ¥4,000).\nWearing soft gel from another salon? New guests get it removed free when they redo.\n(Stock footage)\nBook: yumebeautyspa.com/en/",
-   "x": "年末の赤ネイル、ワンカラーで十分華やかです。ご新規様¥4,500、先着50名様¥4,000。他店ソフトジェルの付け替えオフ無料（ご新規様）。※映像はイメージ\nyumebeautyspa.com"
+   "x": "冬の赤はワンカラーで十分かわいい！ご新規様¥4,500、12/12からご来店順に先着50名様は¥4,000（税込）。ご新規様はソフトジェル付替オフ無料。※映像はイメージ\nhttps://yumebeautyspa.com/"
   },
   {
-   "id": "r3", "date": "08/12/2026", "time": "17:00",
-   "clip": { "src": "https://videos.pexels.com/video-files/3997803/3997803-uhd_1440_2732_25fps.mp4", "page": "https://www.pexels.com/video/hands-hand-table-colorful-3997803/", "start": 0.3, "dur": 8.7, "speed": 1 },
+   "id": "r3",
+   "date": "08/12/2026",
+   "time": "17:00",
+   "clip": {
+    "src": "https://videos.pexels.com/video-files/3997803/3997803-uhd_1440_2732_25fps.mp4",
+    "page": "https://www.pexels.com/video/hands-hand-table-colorful-3997803/",
+    "start": 0.3,
+    "dur": 8.7,
+    "speed": 1
+   },
    "card": "one",
    "ov": {
-    "ja": { "hook": "色選びから、一緒に。", "sub": "カラーサンプルを見ながらご相談ください" },
-    "vi": { "hook": "Chưa biết chọn màu? Chọn cùng nhau", "sub": "Xem bảng màu tại tiệm\nhoặc gửi ảnh mẫu qua LINE" },
-    "en": { "hook": "Not sure which colour?", "sub": "We'll go through the samples with you" }
+    "ja": {
+     "hook": "色選びから、一緒に。",
+     "sub": "カラーサンプルを見ながらご相談ください"
+    },
+    "vi": {
+     "hook": "Chưa biết chọn màu? Chọn cùng nhau",
+     "sub": "Xem bảng màu tại tiệm\nhoặc gửi ảnh mẫu qua LINE"
+    },
+    "en": {
+     "hook": "Not sure which colour?",
+     "sub": "We'll go through the samples with you"
+    }
    },
    "ja": "色が決まらなくても大丈夫です。カラーサンプルを見ながら一緒に選びます。\n気になるデザインの写真があれば、LINE @534zwthb へ先に送ってください。\n初回ワンカラー¥4,500（先着50名様¥4,000）。\n※映像はイメージです\nご予約：yumebeautyspa.com",
    "vi": "Chưa biết chọn màu gì cũng không sao, tới tiệm xem bảng màu rồi tụi mình chọn cùng.\nCó ảnh mẫu thì gửi trước qua LINE @534zwthb nha.\nGel một màu lần đầu ¥4,500 (50 khách đầu ¥4,000).\n(Video minh họa)\nĐặt lịch: yumebeautyspa.com/vi/",
    "en": "No idea which colour? That's fine. We'll go through the samples with you.\nIf you have a photo of a design you like, send it to LINE @534zwthb first.\nFirst visit, one colour: ¥4,500 (first 50 guests: ¥4,000).\n(Stock footage)\nBook: yumebeautyspa.com/en/",
-   "x": "色が決まらなくても大丈夫。サンプルを見ながら一緒に選びます。デザイン写真はLINE @534zwthb へどうぞ。初回ワンカラー¥4,500。※映像はイメージ\nyumebeautyspa.com"
+   "x": "初回ワンカラー¥4,500（税込）。色選びって迷う時間も楽しいですよね。サンプルを見ながら一緒に決めましょう！気になるデザイン写真はLINEへ。※映像はイメージ\nhttps://line.me/R/ti/p/@534zwthb"
   },
   {
-   "id": "r4", "date": "10/12/2026", "time": "17:00",
-   "clip": { "src": "https://videos.pexels.com/video-files/3997848/3997848-uhd_1440_2732_25fps.mp4", "page": "https://www.pexels.com/video/hands-hand-professional-tools-3997848/", "start": 0.5, "dur": 9.5, "speed": 1 },
+   "id": "r4",
+   "date": "10/12/2026",
+   "time": "17:00",
+   "clip": {
+    "src": "https://videos.pexels.com/video-files/3997848/3997848-uhd_1440_2732_25fps.mp4",
+    "page": "https://www.pexels.com/video/hands-hand-professional-tools-3997848/",
+    "start": 0.5,
+    "dur": 9.5,
+    "speed": 1
+   },
    "card": "one",
    "ov": {
-    "ja": { "hook": "仕事帰りでも、\n間に合います", "sub": "22時まで営業（最終受付20:30）\nワンカラー約60分" },
-    "vi": { "hook": "Tan làm vẫn kịp làm móng", "sub": "Mở tới 22:00 (khách cuối 20:30)\nGel một màu khoảng 60 phút" },
-    "en": { "hook": "Still time after work", "sub": "Open till 22:00 (last entry 20:30)\nOne colour takes about 60 min" }
+    "ja": {
+     "hook": "仕事帰りでも、\n間に合います",
+     "sub": "22時まで営業（最終受付20:30）\nワンカラー約60分"
+    },
+    "vi": {
+     "hook": "Tan làm vẫn kịp làm móng",
+     "sub": "Mở tới 22:00 (khách cuối 20:30)\nGel một màu khoảng 60 phút"
+    },
+    "en": {
+     "hook": "Still time after work",
+     "sub": "Open till 22:00 (last entry 20:30)\nOne colour takes about 60 min"
+    }
    },
    "ja": "仕事帰りに駅を出てからでも間に合います。\n22時まで営業（最終受付20:30）、ワンカラーは約60分です。\n初回¥4,500、先着50名様は¥4,000。\n※映像はイメージです\nご予約：yumebeautyspa.com",
    "vi": "Tan ca 8 giờ tối vẫn kịp ghé làm móng.\nYume mở tới 22:00 (nhận khách cuối 20:30), gel một màu khoảng 60 phút.\nLần đầu ¥4,500, 50 khách đầu ¥4,000.\n(Video minh họa)\nĐặt lịch: yumebeautyspa.com/vi/",
    "en": "Finishing work late? You can still make it.\nWe're open until 22:00 (last entry 20:30), and one colour takes about 60 minutes.\nFirst visit ¥4,500, first 50 guests ¥4,000.\n(Stock footage)\nBook: yumebeautyspa.com/en/",
-   "x": "仕事帰りでも間に合います。22時まで営業（最終受付20:30）、ワンカラー約60分。初回¥4,500、先着50名様¥4,000。竹ノ塚駅東口徒歩1分。※映像はイメージ\nyumebeautyspa.com"
+   "x": "仕事帰りでも間に合います。22時まで営業（最終受付20:30）、ワンカラー約60分。初回¥4,500、12/12から先着50名様は¥4,000（税込）。※映像はイメージ\nhttps://yumebeautyspa.com/"
   },
   {
-   "id": "r5", "date": "13/12/2026", "time": "19:30",
-   "clip": { "src": "https://videos.pexels.com/video-files/7424023/7424023-uhd_1440_2560_30fps.mp4", "page": "https://www.pexels.com/video/nail-technician-working-7424023/", "start": 0.3, "dur": 10, "speed": 1, "crop": "1046:1860:197:700" },
+   "id": "r5",
+   "date": "13/12/2026",
+   "time": "19:30",
+   "clip": {
+    "src": "https://videos.pexels.com/video-files/7424023/7424023-uhd_1440_2560_30fps.mp4",
+    "page": "https://www.pexels.com/video/nail-technician-working-7424023/",
+    "start": 0.3,
+    "dur": 10,
+    "speed": 1,
+    "crop": "1046:1860:197:700"
+   },
    "card": "tips",
    "ov": {
-    "ja": { "hook": "短い爪でも、すらっと", "sub": "長さ出し10本＋ワンカラー" },
-    "vi": { "hook": "Móng ngắn vẫn thon dài", "sub": "Nối 10 móng + gel một màu" },
-    "en": { "hook": "Short nails, longer look", "sub": "10 extensions + one colour" }
+    "ja": {
+     "hook": "短い爪でも、すらっと",
+     "sub": "長さ出し10本＋ワンカラー"
+    },
+    "vi": {
+     "hook": "Móng ngắn vẫn thon dài",
+     "sub": "Nối 10 móng + gel một màu"
+    },
+    "en": {
+     "hook": "Short nails, longer look",
+     "sub": "10 extensions + one colour"
+    }
    },
    "ja": "短い爪でも、長さ出しで指先がすっと見えます。\n長さ出し10本＋ワンカラーはご新規様¥9,900（税込）、先着50名様は¥9,400。\n標準Mサイズのチップ10本分を含みます。\n※映像はイメージです\nご予約：yumebeautyspa.com",
    "vi": "Móng ngắn thì nối thêm cho ngón tay thon hơn.\nNối 10 móng + gel một màu, khách lần đầu ¥9,900 (50 khách đầu ¥9,400).\nĐã gồm 10 móng tip cỡ M tiêu chuẩn.\n(Video minh họa)\nĐặt lịch: yumebeautyspa.com/vi/",
    "en": "Short nails? Extensions give you a longer, slimmer look.\n10 extensions + one colour, first visit: ¥9,900 (first 50 guests: ¥9,400).\nIncludes 10 standard M-size tips.\n(Stock footage)\nBook: yumebeautyspa.com/en/",
-   "x": "短い爪でも長さ出しで指先すっきり。長さ出し10本＋ワンカラー、ご新規様¥9,900（先着50名様¥9,400）。※映像はイメージ\nyumebeautyspa.com"
+   "x": "長さ出し10本＋ワンカラーは初回¥9,900、ご来店順に先着50名様¥9,400（税込）。短い爪の方も、すらっとした指先のデザインを楽しんでみませんか？※映像はイメージ\nhttps://yumebeautyspa.com/"
   },
   {
-   "id": "r6", "date": "14/12/2026", "time": "19:30",
-   "clip": { "src": "https://videos.pexels.com/video-files/35050097/14847497_1440_2560_50fps.mp4", "page": "https://www.pexels.com/video/pink-manicure-with-artistic-nail-design-close-up-35050097/", "start": 0, "dur": 5.1, "speed": 1.4 },
+   "id": "r6",
+   "date": "14/12/2026",
+   "time": "19:30",
+   "clip": {
+    "src": "https://videos.pexels.com/video-files/35050097/14847497_1440_2560_50fps.mp4",
+    "page": "https://www.pexels.com/video/pink-manicure-with-artistic-nail-design-close-up-35050097/",
+    "start": 0,
+    "dur": 5.1,
+    "speed": 1.4
+   },
    "card": "simple",
    "ov": {
-    "ja": { "hook": "迷ったら定額デザイン", "sub": "Simple：アート2本程度、お仕事にも" },
-    "vi": { "hook": "Phân vân thì chọn mẫu cố định", "sub": "Simple: khoảng 2 móng vẽ, đi làm vẫn hợp" },
-    "en": { "hook": "Can't decide? Try a set design", "sub": "Simple: about 2 art nails, office-friendly" }
+    "ja": {
+     "hook": "迷ったら定額デザイン",
+     "sub": "Simple：アート2本程度、お仕事にも"
+    },
+    "vi": {
+     "hook": "Phân vân thì chọn mẫu cố định",
+     "sub": "Simple: khoảng 2 móng vẽ, đi làm vẫn hợp"
+    },
+    "en": {
+     "hook": "Can't decide? Try a set design",
+     "sub": "Simple: about 2 art nails, office-friendly"
+    }
    },
    "ja": "デザインに迷ったら定額のSimpleがおすすめです。アート2本程度の、お仕事にも合う上品なデザインです。\nご新規様¥5,500（税込）、先着50名様は¥5,000。\n※映像はイメージです\nご予約：yumebeautyspa.com",
    "vi": "Phân vân mẫu nào thì thử gói Simple: khoảng 2 móng vẽ, nhẹ nhàng, đi làm vẫn hợp.\nKhách lần đầu ¥5,500, 50 khách đầu ¥5,000.\n(Video minh họa)\nĐặt lịch: yumebeautyspa.com/vi/",
    "en": "Can't pick a design? Try our Simple set: about 2 art nails, understated enough for the office.\nFirst visit ¥5,500, first 50 guests ¥5,000.\n(Stock footage)\nBook: yumebeautyspa.com/en/",
-   "x": "デザインに迷ったら定額Simple。アート2本程度でお仕事にも。ご新規様¥5,500、先着50名様¥5,000。※映像はイメージ\nyumebeautyspa.com"
+   "x": "定額Simpleは初回¥5,500、ご来店順に先着50名様¥5,000（税込）。アート2本程度でさりげなく可愛く。お仕事用のネイルにもおすすめです！※映像はイメージ\nhttps://yumebeautyspa.com/"
   },
   {
-   "id": "r7", "date": "15/12/2026", "time": "19:30",
-   "clip": { "src": "https://videos.pexels.com/video-files/39347682/16748013_1440_2560_50fps.mp4", "page": "https://www.pexels.com/video/professional-manicure-care-process-close-up-39347682/", "start": 0.5, "dur": 9.5, "speed": 1 },
+   "id": "r7",
+   "date": "15/12/2026",
+   "time": "19:30",
+   "clip": {
+    "src": "https://videos.pexels.com/video-files/39347682/16748013_1440_2560_50fps.mp4",
+    "page": "https://www.pexels.com/video/professional-manicure-care-process-close-up-39347682/",
+    "start": 0.5,
+    "dur": 9.5,
+    "speed": 1
+   },
    "card": "one",
    "ov": {
-    "ja": { "hook": "他店ジェルも、\nそのままどうぞ", "sub": "ご新規様はソフトジェルの付け替えオフ無料" },
-    "vi": { "hook": "Đang có gel tiệm khác? Cứ tới", "sub": "Khách mới: tháo gel mềm miễn phí khi làm lại" },
-    "en": { "hook": "Gel from another salon? Come as you are", "sub": "New guests: free soft-gel removal\nwhen you redo" }
+    "ja": {
+     "hook": "他店ジェルも、\nそのままどうぞ",
+     "sub": "ご新規様はソフトジェルの付け替えオフ無料"
+    },
+    "vi": {
+     "hook": "Đang có gel tiệm khác? Cứ tới",
+     "sub": "Khách mới: tháo gel mềm miễn phí khi làm lại"
+    },
+    "en": {
+     "hook": "Gel from another salon? Come as you are",
+     "sub": "New guests: free soft-gel removal\nwhen you redo"
+    }
    },
    "ja": "他店のジェルが付いたままでもご来店いただけます。\nご新規様はソフトジェルの付け替えオフが無料です。\n初回ワンカラー¥4,500、先着50名様は¥4,000。\n※映像はイメージです\nご予約：yumebeautyspa.com",
    "vi": "Đang có gel của tiệm khác thì cứ tới, không cần tháo trước.\nKhách mới được tháo gel mềm miễn phí khi làm lại ở Yume.\nGel một màu lần đầu ¥4,500 (50 khách đầu ¥4,000).\n(Video minh họa)\nĐặt lịch: yumebeautyspa.com/vi/",
    "en": "Still wearing gel from another salon? Come as you are.\nNew guests get soft-gel removal free when they redo at Yume.\nFirst visit, one colour: ¥4,500 (first 50 guests: ¥4,000).\n(Stock footage)\nBook: yumebeautyspa.com/en/",
-   "x": "他店ジェルが付いたままでもどうぞ。ご新規様はソフトジェルの付け替えオフ無料。初回ワンカラー¥4,500。※映像はイメージ\nyumebeautyspa.com"
+   "x": "ご新規様はソフトジェル付替オフ無料！初回ワンカラー¥4,500（税込）。他店のソフトジェルが付いたままでも大丈夫ですよ。次は何色にしましょう？※映像はイメージ\nhttps://yumebeautyspa.com/"
   },
   {
-   "id": "r8", "date": "16/12/2026", "time": "19:30",
-   "clip": { "src": "https://videos.pexels.com/video-files/7424016/7424016-uhd_1440_2560_30fps.mp4", "page": "https://www.pexels.com/video/person-applying-nail-polish-to-fingernails-7424016/", "start": 0.5, "dur": 9.5, "speed": 1 },
+   "id": "r8",
+   "date": "16/12/2026",
+   "time": "19:30",
+   "clip": {
+    "src": "https://videos.pexels.com/video-files/7424016/7424016-uhd_1440_2560_30fps.mp4",
+    "page": "https://www.pexels.com/video/person-applying-nail-polish-to-fingernails-7424016/",
+    "start": 0.5,
+    "dur": 9.5,
+    "speed": 1
+   },
    "card": "line",
    "ov": {
-    "ja": { "hook": "デザイン写真は、LINEで", "sub": "ご来店前に料金と時間の目安をお伝えします", "pill": "日本語・ベトナム語・英語でご案内" },
-    "vi": { "hook": "Gửi ảnh mẫu qua LINE", "sub": "Báo giá và thời gian trước khi bạn tới", "pill": "Nói tiếng Việt thoải mái" },
-    "en": { "hook": "Send us the design on LINE", "sub": "Rough price and time before you visit", "pill": "Japanese · Vietnamese · English OK" }
+    "ja": {
+     "hook": "デザイン写真は、LINEで",
+     "sub": "ご来店前に料金と時間の目安をお伝えします",
+     "pill": "日本語・ベトナム語・英語でご案内"
+    },
+    "vi": {
+     "hook": "Gửi ảnh mẫu qua LINE",
+     "sub": "Báo giá và thời gian trước khi bạn tới",
+     "pill": "Nói tiếng Việt thoải mái"
+    },
+    "en": {
+     "hook": "Send us the design on LINE",
+     "sub": "Rough price and time before you visit",
+     "pill": "Japanese · Vietnamese · English OK"
+    }
    },
    "ja": "SNSで見つけたデザインは、写真をLINE @534zwthb に送ってください。\nご来店前に、料金と所要時間の目安をお伝えします。\n日本語・ベトナム語・英語でご案内します。\n※映像はイメージです",
    "vi": "Thấy mẫu nào ưng trên mạng thì chụp gửi LINE @534zwthb.\nTụi mình báo giá và thời gian làm trước, tới tiệm khỏi bất ngờ.\nNói tiếng Việt thoải mái nha.\n(Video minh họa)",
    "en": "Found a design you love online? Send the photo to LINE @534zwthb.\nWe'll give you a rough price and time before you visit.\nWe speak Japanese and Vietnamese, and can help in English too.\n(Stock footage)",
-   "x": "気になるデザインは写真をLINE @534zwthb へ。ご来店前に料金と時間の目安をお伝えします。日本語・ベトナム語・英語でご案内。※映像はイメージ"
+   "x": "気になるデザインを見つけたら写真をLINEへ！ご来店前に料金と所要時間の目安をお伝えします。※映像はイメージ\nhttps://line.me/R/ti/p/@534zwthb"
   },
   {
-   "id": "r9", "date": "17/12/2026", "time": "19:30",
-   "clip": { "src": "https://videos.pexels.com/video-files/31643919/13481584_1440_2560_24fps.mp4", "page": "https://www.pexels.com/video/applying-skincare-cream-to-hand-close-up-31643919/", "start": 0, "dur": 10.4, "speed": 1 },
+   "id": "r9",
+   "date": "17/12/2026",
+   "time": "19:30",
+   "clip": {
+    "src": "https://videos.pexels.com/video-files/31643919/13481584_1440_2560_24fps.mp4",
+    "page": "https://www.pexels.com/video/applying-skincare-cream-to-hand-close-up-31643919/",
+    "start": 0,
+    "dur": 10.4,
+    "speed": 1
+   },
    "card": "one",
    "ov": {
-    "ja": { "hook": "手を洗ったあとは、\nハンドクリーム", "sub": "冬の指先のうるおいケアに" },
-    "vi": { "hook": "Rửa tay xong, nhớ thoa kem", "sub": "Mẹo nhỏ mùa đông cho đôi tay" },
-    "en": { "hook": "Hand cream after every wash", "sub": "A small winter habit for your hands" }
+    "ja": {
+     "hook": "手を洗ったあとは、\nハンドクリーム",
+     "sub": "冬の指先のうるおいケアに"
+    },
+    "vi": {
+     "hook": "Rửa tay xong, nhớ thoa kem",
+     "sub": "Mẹo nhỏ mùa đông cho đôi tay"
+    },
+    "en": {
+     "hook": "Hand cream after every wash",
+     "sub": "A small winter habit for your hands"
+    }
    },
    "ja": "冬は手を洗うたびに指先が乾きやすくなります。\n洗ったあとにハンドクリームを塗る習慣、おすすめです。\nネイルのご相談はLINE @534zwthb まで。\n※映像はイメージです",
    "vi": "Mùa đông rửa tay xong da khô nhanh lắm, nhớ thoa kem dưỡng tay nha.\nMuốn làm móng đón năm mới thì nhắn LINE @534zwthb.\n(Video minh họa)",
    "en": "Winter air dries hands out fast. A little hand cream after each wash helps.\nThinking about nails for the new year? Message us on LINE @534zwthb.\n(Stock footage)",
-   "x": "冬は手洗いのたびに指先が乾きやすい季節。洗ったあとのハンドクリームがおすすめです。ネイルのご相談はLINE @534zwthb へ。※映像はイメージ"
+   "x": "冬の手洗い後にはハンドクリームをお忘れなく。指先の保湿も毎日のちょっとした習慣にしたいですね。ネイルのご相談はLINEでお気軽にどうぞ！※映像はイメージ\nhttps://line.me/R/ti/p/@534zwthb"
   }
  ]
 }
