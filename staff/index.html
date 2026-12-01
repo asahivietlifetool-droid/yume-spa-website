@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="f4a490bc">
+<meta name="yume-build" content="7d7e070f">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -181,7 +181,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "22"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "23"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -189,7 +189,7 @@ const I = {
  app:["スタッフ","Nhân viên"],login:["ログイン","Đăng nhập"],uid:["スタッフID","Mã nhân viên"],pw:["パスワード","Mật khẩu"],otp:["認証コード（6桁）","Mã xác thực (6 số)"],
  logout:["ログアウト","Đăng xuất"],home:["ホーム","Trang chính"],sell:["会計","Bán hàng"],att:["勤怠","Chấm công"],notif:["お知らせ","Thông báo"],more:["その他","Khác"],
  dash:["ダッシュボード","Tổng quan"],receipts:["伝票","Phiếu thu"],close:["日次締め","Chốt ngày"],staff:["スタッフ","Nhân sự"],menu:["メニュー","Menu"],
- comp:["報酬・経費","Lương & chi phí"],pkg:["コース契約","Liệu trình"],payroll:["給与（概算）","Lương (nháp)"],settings:["設定","Cài đặt"],report:["集客レポート","Báo cáo kênh"],mgr:["管理","Quản lý"],myself:["自分","Của tôi"],
+ comp:["報酬・経費","Lương & chi phí"],pkg:["コース契約","Liệu trình"],payroll:["給与（概算）","Lương (nháp)"],settings:["設定","Cài đặt"],report:["集客レポート","Báo cáo kênh"],hoavon:["損益分岐点","Điểm hòa vốn"],mgr:["管理","Quản lý"],myself:["自分","Của tôi"],
  in:["出勤","Vào ca"],brk:["休憩開始","Bắt đầu nghỉ"],back:["休憩終了","Hết nghỉ"],out:["退勤","Ra ca"],
  off:["未出勤","Chưa vào ca"],on:["勤務中","Đang làm"],onb:["休憩中","Đang nghỉ"],
  newR:["新しい伝票","Phiếu mới"],myR:["最近の伝票","Phiếu gần đây"],noR:["まだ伝票はありません","Chưa có phiếu"],shift:["シフト","Ca làm"],noShift:["シフトなし","Không có ca"],
@@ -283,7 +283,7 @@ const S = { token: sessionStorage.getItem("yume_t") || "", me: null, home: null,
 try { S.home = JSON.parse(KS().getItem("yume_home") || "null"); if (S.home) { S.me = S.home.me; S.unread = S.home.unread; S.offset = S.home.now - S.home._at; } } catch (e) {}
 /* Đọc nhanh (stale-while-revalidate): dữ liệu đã xem giữ trong máy suốt phiên; mở lại trang → hiện ngay, máy chủ cập nhật ngầm, chỉ vẽ lại khi có đổi.
    Lệnh ghi (lưu, duyệt…) đánh dấu dữ liệu cũ → lần vẽ sau hiện ngay bản cũ kèm thanh tải, nút tạm khóa tới khi có bản mới. */
-const RD = new Set(["report","menu_anh","home","dash","receipts","receipt_get","day","att_board","staff_list","menu_list","agreements","policies","expenses","packages","commissions","payroll","settings","audit","my_att","notif","my_payslips","sq_bookings","sq_status"]);
+const RD = new Set(["hoa_von","report","menu_anh","home","dash","receipts","receipt_get","day","att_board","staff_list","menu_list","agreements","policies","expenses","packages","commissions","payroll","settings","audit","my_att","notif","my_payslips","sq_bookings","sq_status"]);
 const RC = (() => { try { return JSON.parse(KS().getItem("yume_rc") || "{}"); } catch (e) { return {}; } })();
 const Q = { served: new Set(), used: new Set(), page: [], touched: false }, inflight = {};
 const THEN_NO = new Set(["sq_bookings", "sq_status", "me", "menu_anh", "report"]); // lệnh đọc không gửi kèm sau khi ghi
@@ -426,7 +426,7 @@ const can = p => S.me && (S.me.vai_tro === "owner" || (S.me.quyen || []).indexOf
 function navItems(){
   const st = [["#/home","home","home"],["#/sell","plus","sell"],["#/att","clock","att"],["#/notif","bell","notif"],["#/more","more","more"]];
   const mg = [["#/m/dash","chart","dash","ops"],["#/m/receipts","rc","receipts","ops"],["#/m/close","lock","close","close_day"],["#/m/att","clock","att","ops"],["#/m/staff","users","staff","staff_admin"],
-    ["#/m/menu","list","menu","ops"],["#/m/comp","yen","comp","comp_view"],["#/m/pkg","gift","pkg","package"],["#/m/payroll","wallet","payroll","payroll_review"],["#/m/report","chart","report","report"],["#/m/settings","gear","settings","ops"]].filter(x => can(x[3]));
+    ["#/m/menu","list","menu","ops"],["#/m/comp","yen","comp","comp_view"],["#/m/hoavon","chart","hoavon","comp_view"],["#/m/pkg","gift","pkg","package"],["#/m/payroll","wallet","payroll","payroll_review"],["#/m/report","chart","report","report"],["#/m/settings","gear","settings","ops"]].filter(x => can(x[3]));
   return { st, mg };
 }
 function paintDot(){ document.querySelectorAll("[data-dot]").forEach(x => { x.textContent = S.unread || ""; x.classList.toggle("hide", !S.unread); }); }
@@ -1061,6 +1061,69 @@ document.addEventListener("click", e => {
   const m = e.target.closest("[data-mkt]"); if (m && mktPathOk(m.dataset.mkt)) { window._mktSel = m.dataset.mkt; const el = $("#mkt"); if (el) el.innerHTML = mktHtml(); window.scrollTo(0, 0); mktLoad(); return; }
   if (e.target.closest("[data-mktre]")) { MKT.idx = null; MKT.err = ""; const el = $("#mkt"); if (el) el.innerHTML = mktHtml(); mktLoad(true); }
 });
+/* ===== Điểm hòa vốn: chi phí cố định (chủ nhập) + nhân công (tự lấy từ hồ sơ lương) → doanh thu / khách cần mỗi ngày. Tính ngay trên máy khi sửa số. ===== */
+M.hoavon = async () => { const r = await api("hoa_von"); if (!r.ok) return errCard(r); window._hv = r;
+  const hv = r.hv || {}; window._hvIn = { co_dinh: (hv.co_dinh || []).map(x => Object.assign({}, x)), ngay: hv.ngay || "", bien_bp: hv.bien_bp == null ? "" : hv.bien_bp, ld_bp: hv.ld_bp == null ? "" : hv.ld_bp, tb: hv.tb || "", gio: Object.assign({}, hv.gio || {}), thu_gio: "", thu_luong: "" };
+  return hvHtml(); };
+function hvCalc(){ const r = window._hv, x = window._hvIn, n = v => v === "" || v == null || isNaN(+v) ? null : +v;
+  const coDinh = x.co_dinh.reduce((s, c) => s + (n(c.tien) || 0), 0);
+  const ns = r.staff.map(s => { const gio = n(x.gio[s.uid]) != null ? n(x.gio[s.uid]) : s.ca_gio || 0, src = n(x.gio[s.uid]) != null ? "nhap" : s.ca_gio ? "ca" : "";
+    const tien = s.mo_hinh === "FIXED" ? (s.co_dinh_jpy || 0) : s.mo_hinh === "HOURLY" ? (s.gio_jpy || 0) * gio : 0; return Object.assign({ gio, src, tien }, s); });
+  const thuGio = n(x.thu_gio) || 0, thuLuong = n(x.thu_luong) || 0, thu = thuGio * thuLuong;
+  const luong = ns.reduce((s, a) => s + a.tien, 0) + thu, ld = luong * (n(x.ld_bp) || 0) / 10000, F = coDinh + luong + ld, v = (n(x.bien_bp) || 0) / 10000;
+  const ngay = n(x.ngay) || 30, tb = n(x.tb) || (r.rc30.n >= 5 ? Math.round(r.rc30.tien / r.rc30.n) : r.menu_tb) || null;
+  const R = v < 1 ? Math.ceil(F / (1 - v)) : null, ngayR = R == null ? null : Math.ceil(R / ngay), khach = R != null && tb ? Math.ceil(R / tb) : null, khachNgay = khach != null ? Math.round(khach / ngay * 10) / 10 : null;
+  const gioThang = ns.reduce((s, a) => s + (a.vai_tro === "staff" || a.mo_hinh ? a.gio : 0), 0) + thuGio, phut = r.phut_tb || 60, sucChua = gioThang ? Math.round(gioThang * 60 / phut / ngay * 10) / 10 : null;
+  const d = +r.today.slice(8), tienDuKien = r.thang.tien ? Math.round(r.thang.tien / d * ngay) : 0;
+  return { coDinh, ns, luong, ld, thu, F, v, ngay, tb, R, ngayR, khach, khachNgay, sucChua, gioThang, phut, tienDuKien, d }; }
+function hvHtml(){ const r = window._hv, x = window._hvIn, c = hvCalc(), ro = !r.sua, dis = ro ? "disabled" : "";
+  const kpi = (l, v, s) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`, Y = v => v == null ? "—" : yen(v);
+  const MH = { FIXED: JP("固定給", "Lương cứng"), HOURLY: JP("時給", "Lương giờ"), PROFIT_SHARE: JP("利益の歩合", "% lợi nhuận") };
+  const thieu = c.ns.filter(a => !a.mo_hinh), gioThieu = c.ns.filter(a => a.mo_hinh === "HOURLY" && !a.gio);
+  return `<div class="row" style="margin-bottom:8px"><h1 style="margin:0">${B("hoavon")}</h1></div>
+  <div class="kpis">${kpi(J("毎月の固定費（人件費込み）", "Chi phí mỗi tháng (gồm lương)"), Y(c.F), esc(JP("固定費 ", "Cố định ") + yen(c.coDinh) + " · " + JP("人件費 ", "Lương ") + yen(c.luong + c.ld)))}
+   ${kpi(J("損益分岐の売上／月", "Doanh thu hòa vốn / tháng"), Y(c.R), c.v ? esc(JP("変動費 ", "Chi phí theo doanh thu ") + (c.v * 100).toFixed(1) + "%") : "")}
+   ${kpi(J("1日あたり", "Mỗi ngày"), Y(c.ngayR), esc(c.ngay + JP("日営業", " ngày mở cửa")))}
+   ${kpi(J("必要な来店数／日", "Khách cần / ngày"), c.khachNgay == null ? "—" : c.khachNgay, esc(c.tb ? JP("平均単価 ", "Giá TB ") + yen(c.tb) : JP("平均単価を入力", "Nhập giá TB")))}
+   ${kpi(J("対応できる数／日", "Sức chứa / ngày"), c.sucChua == null ? "—" : c.sucChua, esc(c.gioThang ? Math.round(c.gioThang) + JP("時間／月・1件", " giờ/tháng · ~") + c.phut + JP("分", " phút/khách") : JP("シフト未入力", "Chưa có giờ làm")))}
+   ${kpi(J("今月の売上（見込み）", "Tháng này (dự kiến)"), Y(c.tienDuKien), esc(JP("実績 ", "Đã có ") + yen(r.thang.tien) + " / " + c.d + JP("日", " ngày")) + (c.R ? " · " + esc((c.tienDuKien / c.R * 100).toFixed(0) + "%") : ""))}</div>
+  <div class="card"><h2>${J("判定", "Kết luận")}</h2><ul style="margin:0;padding-left:18px;line-height:1.65">${hvNhanXet(c).map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+  ${thieu.length || gioThieu.length ? `<div class="card err">${thieu.length ? esc(JP("給与未設定: ", "Chưa nhập lương: ") + thieu.map(a => a.ten).join("、")) + `. <a href="#/m/staff">${esc(JP("スタッフで入力", "Nhập ở Nhân sự"))} →</a><br>` : ""}${gioThieu.length ? esc(JP("時給の人に時間がありません（シフト未登録）: ", "Người lương giờ chưa có giờ (chưa xếp ca): ") + gioThieu.map(a => a.ten).join("、") + JP("。下の表で月の予定時間を入力。", ". Nhập giờ dự kiến/tháng ở bảng dưới.")) : ""}</div>` : ""}
+  <div class="grid g2"><div class="card"><h2>${J("固定費（毎月）", "Chi phí cố định (mỗi tháng)")}</h2>
+    ${x.co_dinh.map((cc, i) => `<div class="row" style="flex-wrap:nowrap;margin-bottom:6px"><input class="in" data-hv="co_ten" data-i="${i}" value="${esc(cc.ten || "")}" placeholder="${esc(JP("家賃・光熱費・Wi-Fi", "Nhà, điện nước, wifi"))}" ${dis}><input class="in num" style="width:130px" inputmode="numeric" data-hv="co_tien" data-i="${i}" value="${cc.tien == null ? "" : cc.tien}" placeholder="¥" ${dis}>${ro ? "" : `<button type="button" class="btn ghost sm" data-hvdel="${i}" aria-label="x">${ico("x")}</button>`}</div>`).join("")}
+    ${ro ? "" : `<button type="button" class="btn soft sm" data-hvadd="1">＋ ${esc(JP("項目を追加", "Thêm khoản"))}</button>`}
+    <div class="grid g2" style="margin-top:10px">${[["ngay", JP("月の営業日数", "Ngày mở cửa / tháng"), "30"], ["tb", JP("平均単価（空欄＝実績）", "Giá TB mỗi khách (trống = theo phiếu)"), String(r.rc30.n >= 5 ? Math.round(r.rc30.tien / r.rc30.n) : r.menu_tb || "")], ["bien", JP("変動費 %（材料・決済手数料）", "% chi phí theo doanh thu (vật tư, phí thẻ)"), "0"], ["ld", JP("人件費の上乗せ %（社会保険など）", "% cộng thêm cho lương (bảo hiểm…)"), "0"]].map(f => `<div><label class="f">${esc(f[1])}</label><input class="in num" inputmode="decimal" data-hv="${f[0]}" value="${esc(f[0] === "bien" ? (x.bien_bp === "" ? "" : x.bien_bp / 100) : f[0] === "ld" ? (x.ld_bp === "" ? "" : x.ld_bp / 100) : x[f[0]])}" placeholder="${esc(f[2])}" ${dis}></div>`).join("")}</div>
+    ${ro ? "" : `<div class="err" id="hvErr"></div><button type="button" class="btn block" style="margin-top:10px" id="hvSave">${B("save")}</button>`}</div>
+   <div class="card"><h2>${J("人件費（給与設定から自動）", "Lương nhân viên (tự lấy từ hồ sơ lương)")}</h2><div class="scroll"><table class="tbl"><thead><tr><th></th><th>${J("給与", "Kiểu lương")}</th><th class="r">${J("月の時間", "Giờ/tháng")}</th><th class="r">${J("月額", "Mỗi tháng")}</th></tr></thead><tbody>
+    ${c.ns.map(a => `<tr><td>${esc(a.ten)}</td><td>${esc(MH[a.mo_hinh] || JP("未設定", "Chưa nhập"))}${a.mo_hinh === "HOURLY" ? " " + yen(a.gio_jpy) : a.mo_hinh === "PROFIT_SHARE" ? " " + (a.chia_bp / 100) + "%" : ""}</td>
+      <td class="r">${a.mo_hinh === "HOURLY" || a.mo_hinh === "FIXED" ? `<input class="in num" style="width:80px;text-align:right" inputmode="numeric" data-hv="gio" data-uid="${esc(a.uid)}" value="${x.gio[a.uid] == null ? "" : x.gio[a.uid]}" placeholder="${a.ca_gio || ""}" ${dis}><div class="hint">${esc(a.src === "ca" ? JP("シフトから", "theo lịch ca") : a.src === "nhap" ? JP("予定", "dự kiến") : "")}</div>` : "—"}</td>
+      <td class="r">${a.mo_hinh === "PROFIT_SHARE" ? `<span class="hint">${esc(JP("黒字時のみ", "chỉ khi có lãi"))}</span>` : yen(a.tien)}</td></tr>`).join("")}
+    <tr><td colspan="3"><b>${J("合計", "Tổng")}</b>${c.ld ? ` <span class="hint">(+${esc(JP("上乗せ ", "cộng thêm ") + yen(Math.round(c.ld)))})</span>` : ""}</td><td class="r"><b>${yen(Math.round(c.luong - c.thu + c.ld))}</b></td></tr></tbody></table></div>
+    <div class="hint" style="margin-top:6px">${esc(JP("時給の人の時間は今月のシフト合計。空欄に予定時間を入れると上書き（保存で記憶）。", "Giờ của người lương giờ = tổng ca tháng này; nhập số vào ô để dùng giờ dự kiến (lưu lại khi bấm Lưu)."))}</div></div></div>
+  <div class="card"><h2>${J("スタッフを1人増やしたら？（試算・保存されません）", "Thử: thêm 1 người thì sao? (chỉ tính thử, không lưu)")}</h2><div class="grid g2">
+    <div><label class="f">${esc(JP("時給（円）", "Lương giờ (¥)"))}</label><input class="in num" inputmode="numeric" data-hv="thu_luong" value="${esc(x.thu_luong)}" placeholder="1200"></div>
+    <div><label class="f">${esc(JP("月の時間", "Giờ/tháng"))}</label><input class="in num" inputmode="numeric" data-hv="thu_gio" value="${esc(x.thu_gio)}" placeholder="120"></div></div>
+    ${c.thu ? `<div class="hint" style="margin-top:6px">${esc(JP("人件費 +", "Lương thêm +") + yen(c.thu) + JP("／月 → 損益分岐 ", "/tháng → hòa vốn ") + yen(c.R) + JP("／月、1日 ", "/tháng, mỗi ngày ") + (c.khachNgay == null ? "—" : c.khachNgay) + JP("人", " khách"))}</div>` : ""}</div>
+  <div class="hint" style="margin:4px 2px 12px">${esc(JP("計算式：損益分岐の売上 ＝（固定費＋人件費）÷（1－変動費率）。利益の歩合は黒字のときだけ発生するため含めません。", "Công thức: doanh thu hòa vốn = (chi phí cố định + lương) ÷ (1 − % chi phí theo doanh thu). Lương theo % lợi nhuận chỉ phát sinh khi có lãi nên không tính vào."))}</div>`; }
+function hvNhanXet(c){ const out = [], J2 = (a, b) => JP(a, b);
+  if (!c.coDinh) out.push(J2("固定費（家賃・光熱費など）を入力してください。", "Nhập chi phí cố định (nhà, điện nước…) để tính."));
+  if (c.R != null) out.push(J2(`毎月 ${yen(c.R)}（1日 ${yen(c.ngayR)}）売り上げれば損益ゼロ。`, `Mỗi tháng cần ${yen(c.R)} (mỗi ngày ${yen(c.ngayR)}) là hòa vốn.`));
+  if (c.khachNgay != null) out.push(J2(`平均単価 ${yen(c.tb)} なら 1日 ${c.khachNgay} 人（月 ${c.khach} 人）。`, `Với giá trung bình ${yen(c.tb)}: cần ${c.khachNgay} khách/ngày (${c.khach} khách/tháng).`));
+  if (c.khachNgay != null && c.sucChua) { const pct = Math.round(c.khachNgay / c.sucChua * 100);
+    out.push(pct > 100 ? J2(`今の人員では足りません（必要 ${c.khachNgay} 人／対応可能 ${c.sucChua} 人）。単価アップか営業時間・人員の見直しを。`, `Số thợ hiện tại không đủ (cần ${c.khachNgay}, phục vụ tối đa ${c.sucChua} khách/ngày): tăng giá trung bình hoặc giờ làm / người.`)
+      : J2(`稼働率 ${pct}% で損益分岐（目安70%以下なら余裕あり）。`, `Cần lấp ${pct}% sức chứa để hòa vốn (dưới khoảng 70% là còn dư địa).`)); }
+  if (c.R && c.tienDuKien) out.push(c.tienDuKien >= c.R ? J2(`今月はこのペースで黒字見込み（${yen(c.tienDuKien)}）。`, `Tháng này với nhịp hiện tại dự kiến có lãi (${yen(c.tienDuKien)}).`) : J2(`今月はこのペースだと ${yen(c.R - c.tienDuKien)} 不足。`, `Tháng này với nhịp hiện tại còn thiếu ${yen(c.R - c.tienDuKien)} để hòa vốn.`));
+  return out; }
+document.addEventListener("input", e => { const el = e.target.closest && e.target.closest("[data-hv]"); if (!el || !window._hvIn) return; const x = window._hvIn, k = el.dataset.hv, v = el.value.replace(/[^\d.]/g, "");
+  if (k === "co_ten") x.co_dinh[+el.dataset.i].ten = el.value; else if (k === "co_tien") x.co_dinh[+el.dataset.i].tien = v === "" ? null : +v;
+  else if (k === "gio") { if (v === "") delete x.gio[el.dataset.uid]; else x.gio[el.dataset.uid] = +v; } else if (k === "bien") x.bien_bp = v === "" ? "" : Math.round(+v * 100); else if (k === "ld") x.ld_bp = v === "" ? "" : Math.round(+v * 100); else x[k] = v;
+  clearTimeout(window._hvT); window._hvT = setTimeout(() => { const y = window.scrollY, f = document.activeElement, sel = f && f.dataset ? [f.dataset.hv, f.dataset.i, f.dataset.uid, f.selectionStart] : null; $("#main").innerHTML = hvHtml(); window.scrollTo(0, y);
+    if (sel) { const q = [...document.querySelectorAll(`[data-hv="${sel[0]}"]`)].filter(z => (sel[1] == null || z.dataset.i === sel[1]) && (sel[2] == null || z.dataset.uid === sel[2]))[0]; if (q) { q.focus(); try { q.setSelectionRange(sel[3], sel[3]); } catch (er) {} } } }, 350); });
+document.addEventListener("click", async e => { if (!window._hvIn) return;
+  if (e.target.closest("[data-hvadd]")) { window._hvIn.co_dinh.push({ ten: "", tien: null }); $("#main").innerHTML = hvHtml(); return; }
+  const dl = e.target.closest("[data-hvdel]"); if (dl) { window._hvIn.co_dinh.splice(+dl.dataset.hvdel, 1); $("#main").innerHTML = hvHtml(); return; }
+  const sv = e.target.closest("#hvSave"); if (sv) { const x = window._hvIn; const r = await busy(sv, () => api("hoa_von_save", { co_dinh: x.co_dinh.filter(c => (c.ten || "").trim() && c.tien != null), ngay: x.ngay, bien_bp: x.bien_bp, ld_bp: x.ld_bp, tb: x.tb, gio: x.gio }, newRk()));
+    if (!r.ok) return $("#hvErr").textContent = errText(r); Q.touched = false; toast(P("saved")); render(); } });
 /* ===== Quản lý: phiếu ===== */
 M.receipts = async p => {
   const okD = v => /^\d{4}-\d{2}-\d{2}$/.test(v || ""), st = ["PENDING","APPROVED","REJECTED"].indexOf(p[0]) >= 0 ? p[0] : "";
