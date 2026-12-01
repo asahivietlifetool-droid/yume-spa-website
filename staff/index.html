@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="c5d44b19">
+<meta name="yume-build" content="5ab87b6b">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -114,6 +114,9 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 .mtile .tx{display:flex;flex-direction:column;gap:2px;flex:1;padding:8px 10px 10px}.mtile:not(.img) .tx{padding:0}
 @media(max-width:599px){.mtile .ph{aspect-ratio:16/10}.mtile .n{font-size:13px}.mtile .tx{padding:6px 8px 8px}.mgrid{gap:6px}}
 .mtile:active{transform:scale(.98)}.mtile .badge{z-index:2}
+.mhead{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:14px 2px 2px}.mhead:first-child{margin-top:2px}.mhead b{font-size:15px}
+.mhead .gph{display:flex;gap:8px}.mhead .gph span{display:flex;flex-direction:column;align-items:center;gap:2px;width:72px}.mhead .gph img{width:72px;height:54px;border-radius:10px;object-fit:cover;background:#f3edf1}.mhead .gph small{font-size:10px;color:var(--mute);text-align:center;line-height:1.2}
+.mhead .hint{flex-basis:100%;font-size:11px;margin:0}
 .thumb{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none;background:#f3edf1}
 .mthumbs{display:flex;gap:6px;flex:none}.mthumbs span{position:relative}.mthumbs b{position:absolute;left:3px;bottom:3px;background:rgba(0,0,0,.55);color:#fff;font:700 9px/14px var(--f);padding:0 4px;border-radius:4px}
 .mthumbs .none{width:46px;height:46px;border-radius:10px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:10px}
@@ -176,7 +179,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "19"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "20"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -622,37 +625,47 @@ function menuStep(){
   <div class="mgrid" id="mgrid">${tilesHtml()}</div><div style="height:90px"></div>
   ${s.n ? `<div class="cartbar" data-pos="topay"><div><b class="num">${yen(s.t)}</b><div style="font-size:12px;opacity:.75">${s.n} ${esc(P("items"))}</div></div><div class="go">${B("toPay")} →</div></div>` : ""}`;
 }
+function tileHtml(m, u, ph, cnt){ const cn = (CAT[m.cat] || [m.cat, m.cat])[LANG === "vi" ? 1 : 0];
+  return `<button class="mtile ${ph ? "img" : ""} ${cnt[m.menu_id] ? "sel" : ""}" data-add="${esc(m.menu_id)}">${cnt[m.menu_id] ? `<span class="badge">${cnt[m.menu_id]}</span>` : ""}${u ? `<span class="ph"><img src="${esc(u)}" alt="" loading="lazy" decoding="async"></span>` : ph ? `<span class="ph"><i>${esc(cn)}</i></span>` : ""}<span class="tx"><span class="n">${J(m.ten_ja, m.ten_vi)}</span>
+    <span class="p">${m.che_do === "UNPRICED" ? "—" : yen(m.gia) + (m.che_do === "FROM" ? "〜" : "")}${m.phut ? `<small>${m.phut}${esc(JP("分", "phút"))}</small>` : ""}</span></span></button>`; }
+/* Lưới dịch vụ chia theo nhóm (như website). Ảnh trên từng ô chỉ khi ảnh đó đúng là của dịch vụ đó và không lặp trong nhóm;
+   nhóm dùng chung ảnh (nối móng, art, chân, chăm sóc, da mặt) → ảnh minh họa hiện MỘT lần ở đầu nhóm, ô chỉ ghi chữ (khỏi nhìn ảnh mà chọn nhầm). */
 function tilesHtml(){ const q = R.q.toLowerCase().trim(), cnt = {}; R.d.dong.forEach(l => { if (l.menu_id) cnt[l.menu_id] = (cnt[l.menu_id] || 0) + l.sl; });
   const list = S.home.menu.filter(m => (!R.cat || m.cat === R.cat) && (!q || (m.ten_ja + " " + (m.ten_vi || "") + " " + m.menu_id).toLowerCase().indexOf(q) >= 0));
-  const anyPh = list.some(m => phUrl(m.menu_id)); // trộn ô có ảnh và không ảnh → ô không ảnh có khung màu cùng cỡ cho thẳng hàng
-  return list.map(m => { const u = phUrl(m.menu_id), cn = (CAT[m.cat] || [m.cat, m.cat])[LANG === "vi" ? 1 : 0]; return `<button class="mtile ${u || anyPh ? "img" : ""} ${cnt[m.menu_id] ? "sel" : ""}" data-add="${esc(m.menu_id)}">${cnt[m.menu_id] ? `<span class="badge">${cnt[m.menu_id]}</span>` : ""}${u ? `<span class="ph"><img src="${esc(u)}" alt="" loading="lazy" decoding="async"></span>` : anyPh ? `<span class="ph"><i>${esc(cn)}</i></span>` : ""}<span class="tx"><span class="n">${J(m.ten_ja, m.ten_vi)}</span>
-    <span class="p">${m.che_do === "UNPRICED" ? "—" : yen(m.gia) + (m.che_do === "FROM" ? "〜" : "")}${m.phut ? `<small>${m.phut}${esc(JP("分", "phút"))}</small>` : ""}</span></span></button>`; }).join("") || `<div class="empty" style="grid-column:1/-1">—</div>`; }
-/* ===== Ảnh dịch vụ: đúng ảnh trên website (menu-data.js + assets/img/menu, ghép theo tên); website không có thì ảnh trên Square (máy chủ đọc, chỉ đọc) ===== */
+  if (!list.length) return `<div class="empty" style="grid-column:1/-1">—</div>`;
+  const groups = []; list.forEach(m => { let g = groups.filter(x => x.cat === m.cat)[0]; if (!g) groups.push(g = { cat: m.cat, items: [] }); g.items.push(m); });
+  const head = !R.cat || groups.length > 1, seen = {}; // mỗi ảnh chỉ hiện một lần trên cả trang (vd. nhóm 初回 không lặp ảnh của Nail tay)
+  return groups.map(g => {
+    const urls = g.items.map(m => { const u = phUrl(m.menu_id); if (!u || seen[u]) return ""; seen[u] = 1; return u; });
+    const tileImg = urls.filter(Boolean).length * 2 >= g.items.length; // phần lớn có ảnh riêng → ảnh trên từng ô
+    const gp = tileImg ? [] : (WPH && WPH.g && WPH.g[g.cat] || []);
+    const h = head || gp.length ? `<div class="mhead"><b>${CJ(g.cat)}</b>${gp.length ? `<span class="gph">${gp.slice(0, 4).map(x => `<span><img src="${esc(IMG_BASE + x[0] + "-360.webp")}" alt="" loading="lazy"><small>${esc(LANG === "vi" ? x[2] || x[1] : x[1])}</small></span>`).join("")}</span><span class="hint">${esc(JP("写真はイメージ（グループ共通・個別メニューの写真ではありません）", "Ảnh minh họa chung cho cả nhóm, không phải ảnh riêng của từng dịch vụ"))}</span>` : ""}</div>` : "";
+    return h + g.items.map((m, k) => tileHtml(m, tileImg ? urls[k] : "", tileImg, cnt)).join("");
+  }).join(""); }
+/* ===== Ảnh dịch vụ: đúng ảnh trên website (menu-data.js + assets/img/menu); website không có ảnh riêng thì ảnh trên Square (máy chủ đọc, chỉ đọc) ===== */
 const IMG_BASE = MENU_URL.replace(/js\/menu-data\.js.*$/, "img/menu/");
 let WPH = null, SQPH = null, phBusy = null;
-try { const o = JSON.parse(localStorage.getItem("yume_wph2") || "null"); if (o && o.m) { WPH = o.m; WPH._at = o.at; } } catch (e) {}
-function phUrl(id){ return WPH && WPH[id] ? IMG_BASE + WPH[id] + "-360.webp" : SQPH && SQPH[id] ? SQPH[id] : ""; }
+try { const o = JSON.parse(localStorage.getItem("yume_wph3") || "null"); if (o && o.m) WPH = { m: o.m, g: o.g || {}, _at: o.at }; } catch (e) {}
+function phUrl(id){ return WPH && WPH.m[id] ? IMG_BASE + WPH.m[id] + "-360.webp" : SQPH && SQPH[id] ? SQPH[id] : ""; } // chỉ ảnh riêng của đúng dịch vụ
 function webPhotoMap(Mn){
-  const nm = s => String(s || "").normalize("NFKC").replace(/[\s・()（）]/g, "").toLowerCase(), all = [], m = {};
-  Mn.cats.forEach(c => (c.photos || []).forEach(p => all.push({ k: p[0], n: nm((p[1] || {}).ja), cat: c.id })));
+  const nm = s => String(s || "").normalize("NFKC").replace(/[\s・()（）]/g, "").toLowerCase(), all = [], m = {}, g = {};
+  Mn.cats.forEach(c => { (c.photos || []).forEach(p => all.push({ k: p[0], n: nm((p[1] || {}).ja), cat: c.id })); if ((c.photos || []).length) g[c.id] = c.photos.map(p => [p[0], (p[1] || {}).ja || "", (p[1] || {}).vi || ""]); });
   const lcs = (a, b) => { let best = 0; for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) { let k = 0; while (i + k < a.length && a[i + k] === b[j + k]) k++; if (k > best) best = k; } return best; };
-  const pick = (name, cat) => { const n = nm(name), own = all.filter(p => p.cat === cat); let best = null, sc = 0;
-    own.forEach(p => { const v = lcs(n, p.n) + (p.n && n.indexOf(p.n) >= 0 ? 100 : 0); if (v > sc) { sc = v; best = p; } });
-    if (best && sc >= 2) return best.k; if (own.length) return own[0].k; // nhóm có ảnh: ảnh khớp tên nhất, không thì ảnh đầu nhóm
-    if (cat !== "open") return ""; // phụ kiện, tháo gel: không mượn ảnh nhóm khác cho khỏi nhầm
-    const full = all.filter(p => p.n.length >= 3 && n.indexOf(p.n) >= 0).sort((a, b) => n.indexOf(a.n) - n.indexOf(b.n) || b.n.length - a.n.length)[0]; return full ? full.k : ""; };
+  const strong = (n, p) => p.n && (n.indexOf(p.n) >= 0 || p.n.indexOf(n) >= 0 || lcs(n, p.n) >= Math.max(3, Math.ceil(p.n.length * 0.6))); // tên ảnh thật sự là tên dịch vụ
+  const pick = (name, cat) => { const n = nm(name), pool = cat === "open" ? all : all.filter(p => p.cat === cat); let best = null, sc = 0;
+    pool.filter(p => strong(n, p)).forEach(p => { const v = lcs(n, p.n) + (n.indexOf(p.n) >= 0 ? 100 - n.indexOf(p.n) : 0); if (v > sc) { sc = v; best = p; } }); return best ? best.k : ""; };
   Mn.cats.forEach(c => c.items.forEach((it, i) => { const k = pick((it.n || {}).ja, c.id); if (k) m[c.id + "-" + String(i + 1).padStart(2, "0")] = k; }));
   if (Mn.opening) Mn.opening.items.forEach((it, i) => { const k = pick((it.n || {}).ja, "open"); if (k) m["open-" + String(i + 1).padStart(2, "0")] = k; });
-  return m;
+  return { m, g };
 }
 /* tải ảnh (mỗi ngày đọc lại menu website một lần; ảnh Square theo bộ nhớ đệm như dữ liệu khác) rồi vẽ lại lưới nếu đang mở */
 function loadPhotos(){
   if (phBusy) return phBusy;
   const web = WPH && Date.now() - (WPH._at || 0) < 86400000 ? Promise.resolve() : fetch(MENU_URL + "?t=" + Math.floor(Date.now() / 600000), { cache: "no-store" }).then(r => r.text()).then(txt => {
-    const w = {}; new Function("window", txt)(w); if (!w.YUME_MENU || !w.YUME_MENU.cats) return; const m = webPhotoMap(w.YUME_MENU), at = Date.now();
-    WPH = m; WPH._at = at; try { localStorage.setItem("yume_wph2", JSON.stringify({ at, m })); } catch (e) {} }).catch(() => {});
+    const w = {}; new Function("window", txt)(w); if (!w.YUME_MENU || !w.YUME_MENU.cats) return; const x = webPhotoMap(w.YUME_MENU), at = Date.now();
+    WPH = { m: x.m, g: x.g, _at: at }; try { localStorage.setItem("yume_wph3", JSON.stringify({ at, m: x.m, g: x.g })); } catch (e) {} }).catch(() => {});
   const sq = api("menu_anh").then(r => { if (r && r.ok) SQPH = r.anh || {}; }).catch(() => {});
-  phBusy = Promise.all([web, sq]).then(() => { phBusy = null; const g = $("#mgrid"); if (g && R && R.step === "menu") g.innerHTML = tilesHtml(); });
+  phBusy = Promise.all([web, sq]).then(() => { phBusy = null; const el = $("#mgrid"); if (el && R && R.step === "menu") el.innerHTML = tilesHtml(); });
   return phBusy;
 }
 function payStep(){
@@ -1055,12 +1068,12 @@ function compPayload(d){
 
 /* ===== Quản lý: menu (tự đồng bộ với website = Square; dịch vụ thêm nhập tay) ===== */
 M.menu = async () => { const r = await api("menu_list"); if (!r.ok) return errCard(r); window._menu = r.list; if (!WPH || (S.sq && !SQPH)) loadPhotos().then(() => { if (location.hash === "#/m/menu" && !Q.touched) render(); });
-  const th = id => { const w = WPH && WPH[id] ? IMG_BASE + WPH[id] + "-360.webp" : "", s = SQPH && SQPH[id] || "";
-    return `<span class="mthumbs">${w ? `<span><img class="thumb" src="${esc(w)}" alt="" loading="lazy"><b>Web</b></span>` : `<span class="none">Web —</span>`}${S.sq ? (s ? `<span><img class="thumb" src="${esc(s)}" alt="" loading="lazy"><b>Square</b></span>` : `<span class="none">Sq —</span>`) : ""}</span>`; };
+  const th = m => { const id = m.menu_id, ex = WPH && WPH.m[id], gp = !ex && WPH && WPH.g && (WPH.g[m.cat] || [])[0], w = ex ? IMG_BASE + ex + "-360.webp" : gp ? IMG_BASE + gp[0] + "-360.webp" : "", s = SQPH && SQPH[id] || "";
+    return `<span class="mthumbs">${w ? `<span><img class="thumb" src="${esc(w)}" alt="" loading="lazy" style="${ex ? "" : "opacity:.55"}"><b>${ex ? "Web" : esc(JP("共通", "Nhóm"))}</b></span>` : `<span class="none">Web —</span>`}${S.sq ? (s ? `<span><img class="thumb" src="${esc(s)}" alt="" loading="lazy"><b>Square</b></span>` : `<span class="none">Sq —</span>`) : ""}</span>`; };
   const cats = Array.from(new Set(r.list.map(m => m.cat)));
   return `<div class="row" style="margin-bottom:10px"><h1 style="margin:0">${B("menu")}</h1><span class="sp"></span>${S.sq ? `<button class="btn ghost sm" id="sqCheck">${B("sqCheck")}</button>` : ""}${can("menu_edit") ? `<button class="btn soft sm" id="mSync">↻ ${B("syncMenu")}</button><button class="btn sm" data-medit="">＋ ${B("custom")}</button>` : ""}</div>
   <div class="card" style="background:var(--info-s)"><div class="hint" style="color:var(--info)">${J("メニューと価格はWebサイト（Squareと同じ YumeSpa Menu.docx）から自動で同期されます。追加サービスは「＋メニュー外」、コースは「コース契約」で手入力。", "Menu và giá tự đồng bộ từ website (cùng nguồn YumeSpa Menu.docx với Square). Dịch vụ thêm nhập ở \"＋ Ngoài menu\", liệu trình nhập ở mục \"Liệu trình\".")}</div></div>
-  ${cats.map(c => `<div class="card"><h2>${CJ(c)}</h2>${r.list.filter(m => m.cat === c).map(m => `<div class="li" style="${m.hoat_dong ? "" : "opacity:.45"}">${th(m.menu_id)}<div class="m"><div class="t">${J(m.ten_ja, m.ten_vi)}</div></div>
+  ${cats.map(c => `<div class="card"><h2>${CJ(c)}</h2>${r.list.filter(m => m.cat === c).map(m => `<div class="li" style="${m.hoat_dong ? "" : "opacity:.45"}">${th(m)}<div class="m"><div class="t">${J(m.ten_ja, m.ten_vi)}</div></div>
    <span class="money">${m.gia == null ? "—" : yen(m.gia)}${m.che_do === "FROM" ? "〜" : ""}</span>${can("menu_edit") && !/^[a-z]+-\d{2}$/.test(m.menu_id) ? `<button class="btn ghost sm" data-medit="${esc(m.menu_id)}">${B("edit")}</button>` : `<span class="chip info" title="${esc(JP("Web同期", "Đồng bộ web"))}">Web</span>`}</div>`).join("")}</div>`).join("")}`; };
 document.addEventListener("click", async e => {
   const sy = e.target.closest("#mSync"); if (sy) { const r = await busy(sy, () => syncMenu(true)); if (r && r.ok) { if (!(r.them || r.cap_nhat || r.an)) toast(P("menuSynced")); render(); } else toast(errText(r), true); return; }
