@@ -21,6 +21,21 @@ Soạn 2/12/2026 theo yêu cầu giám đốc: quản trị mọi kênh như m�
 
 Khuyến mãi không quá 1/6 số bài. Mỗi bài chỉ một ý chính.
 
+### Cân đối ba mảng dịch vụ (giám đốc 2/12: "quán không chỉ có móng mà còn da mặt, triệt lông")
+| Mảng | Tỷ lệ bài mỗi kênh (từ 2/12) | Dạng bài hợp nhất |
+|---|---|---|
+| Nail | 60% | mẫu, bình chọn màu, Reels quá trình, nail công sở / Giáng sinh / năm mới / 成人式 |
+| Facial | 25% | mẹo da mùa đông khô lạnh, so sánh gói 40/60/90 phút, "thư giãn sau giờ làm", combo nail + facial |
+| Triệt lông (ムダ毛ケア) | 15% | giới thiệu nhẹ: buổi tư vấn diễn ra thế nào, chuẩn bị da trước, chăm sóc sau, hỏi đáp |
+
+- Triệt lông **chưa có bảng giá trong `assets/js/menu-data.js`** → không ghi giá/thời lượng; mời hỏi qua LINE. Có giá thì giám đốc gửi, sửa menu-data trước rồi mới viết bài giá.
+- Pháp lý: ở Nhật, làm hỏng nang lông bằng năng lượng (laser…) là hành vi y tế. Bài chỉ dùng chữ ムダ毛ケア, không 永久, không 脱毛効果, không tên thiết bị, không hứa "không mọc lại" ([Bộ Y tế 厚生労働省](https://www.mhlw.go.jp/)).
+- ChatGPT (YUME-GROWTH-02) khuyên tháng đầu 70/25/5 để khách nhớ Yume là tiệm nail trước; giám đốc muốn cân đối → chốt 60/25/15, xem số liệu sau 2 tuần rồi chỉnh.
+
+### Mốc địa phương
+- **光の祭典2026** (足立区): 28/11–25/12, điểm chính 元渕江公園, có đèn ở 竹ノ塚駅東口 và 竹の塚けやき大通り ([adachikanko.net](https://www.adachikanko.net/5event_2026)). Làm "nail lên hình đẹp dưới đèn mùa đông", không tự nhận là nhà tài trợ, không ghi giờ thắp đèn khi chưa xác nhận.
+- **成人の日 11/1/2027**: quảng bá 成人式ネイル từ 12/12, nhận lịch trước từ 20/12, cao điểm 4–10/1.
+
 ## 3. Vai trò từng kênh và nhịp đăng
 | Kênh | Vai trò | Nhịp | Giờ |
 |---|---|---|---|

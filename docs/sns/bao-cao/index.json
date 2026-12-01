@@ -1,0 +1,25 @@
+{
+  "_ghichu": "Danh sách báo cáo marketing cho App quản trị (trang Báo cáo kênh đọc tệp này cùng nguồn yumebeautyspa.com). Mới nhất ở đầu. Thêm báo cáo: tạo tệp .md trong thư mục này rồi thêm một dòng vào reports.",
+  "reports": [
+    {
+      "date": "2026-12-02",
+      "title": "Báo cáo marketing 2/12: Instagram mới, chiến lược nội dung, nền tảng mới, lộ trình 30 ngày",
+      "path": "/docs/sns/bao-cao/2026-12-02-marketing.md",
+      "author": "Claude (box SNS/LINE)",
+      "can_giam_doc": [
+        "Bảng giá ムダ毛ケア",
+        "Cách tính thẻ tích điểm",
+        "Phạm vi ưu đãi 50 khách đầu",
+        "Duyệt phí minimo, tờ rơi, quảng cáo ¥3,500",
+        "Giữ hay giảm Instagram 3 bài/ngày sau 19/12",
+        "Chọn lịch tổng chống trùng"
+      ],
+      "viec_giam_doc": [
+        "Thêm link web vào tiểu sử Instagram (app điện thoại)",
+        "Apple Business: tạo Managed Apple Account",
+        "エキテン: điền 企業・連絡先 và gửi",
+        "Tạo tài khoản ジモティー, TikTok"
+      ]
+    }
+  ]
+}
