@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Yume – lớp chữ cho Reels</title>
+<!-- 1080×1920 nền trong suốt (1/12/2026). Dữ liệu: docs/sns/reels/reels.json → reels.js (node tools/sns-reels.mjs).
+     Mở: sns-reel.html?id=r1&lang=ja&layer=a  (a = tiêu đề + dải dưới, hiện từ đầu; b = thẻ giá, hiện sau ~1 giây).
+     Vùng an toàn Reels: chữ quan trọng nằm giữa y 200–1500, tránh cột nút bên phải (x > 940). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: transparent; }
+  body { width: 1080px; height: 1920px; overflow: hidden; position: relative; font-family: "Noto Sans JP", sans-serif; }
+  .shade { position: absolute; left: 0; right: 0; top: 0; height: 760px; background: linear-gradient(180deg, rgba(20,8,6,.72) 0%, rgba(20,8,6,.45) 55%, rgba(20,8,6,0) 100%); }
+  .shade.bot { top: auto; bottom: 0; height: 700px; background: linear-gradient(0deg, rgba(20,8,6,.4) 0%, rgba(20,8,6,.18) 55%, rgba(20,8,6,0) 100%); }
+  .top { position: absolute; left: 64px; right: 140px; top: 200px; color: #fff; }
+  .brand { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+  .brand b { font-family: "Shippori Mincho", serif; font-weight: 700; font-size: 38px; letter-spacing: .03em; color: #FFE7A8; }
+  .brand small { font-size: 24px; color: rgba(255,255,255,.85); white-space: nowrap; }
+  .gold { height: 3px; width: 170px; background: linear-gradient(90deg, #B98A2E, #F0D28A, #B98A2E); margin: 16px 0 26px; }
+  h1, .sub { white-space: pre-line; }
+  h1 { margin: 0; font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 86px; line-height: 1.18; color: #fff; text-shadow: 0 4px 18px rgba(0,0,0,.55); }
+  body.long h1 { font-size: 70px; }
+  .sub { margin-top: 22px; font-size: 38px; font-weight: 700; line-height: 1.4; color: #FFE7A8; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+  .card { position: absolute; left: 64px; width: 860px; top: 1010px; background: #FFFDF8; border: 3px solid #D2AE5E; border-radius: 28px; padding: 30px 36px 32px; box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+  .card .lb { font-size: 34px; font-weight: 700; color: #5A4636; }
+  .card .pr { display: flex; align-items: baseline; gap: 18px; margin-top: 4px; }
+  .card .pr em { font-style: normal; font-family: "Shippori Mincho", serif; font-weight: 800; font-size: 124px; line-height: 1; color: #8E1B1E; }
+  .card .pr small { font-size: 28px; color: #9A7424; font-weight: 700; }
+  .card .pill { display: inline-block; margin-top: 18px; background: linear-gradient(90deg, #8E1B1E, #B3262A); color: #FFF3DA; font-size: 36px; font-weight: 900; padding: 12px 28px; border-radius: 40px; }
+  .card .pill b { color: #FFD77A; }
+  .card.line .pr em { font-family: "Noto Sans JP", sans-serif; font-weight: 900; font-size: 96px; color: #06A04A; }
+  .strip { position: absolute; left: 64px; width: 860px; top: 1352px; background: rgba(142,27,30,.94); border: 2px solid #D2AE5E; border-radius: 22px; padding: 18px 28px; color: #FFF3DA; }
+  .strip b { display: block; font-size: 33px; font-weight: 700; }
+  .strip span { display: block; margin-top: 6px; font-size: 30px; color: #FFE7A8; font-weight: 700; }
+  .note { margin-top: 14px; font-size: 26px; color: rgba(255,255,255,.88); text-shadow: 0 2px 8px rgba(0,0,0,.7); }
+  body.a .card, body.b .top, body.b .strip, body.b .shade { display: none; }
+</style>
+<script src="../docs/sns/reels/reels.js"></script>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search);
+const L = q.get("lang") || "ja", id = q.get("id") || "r1", layer = q.get("layer") || "a";
+const r = window.REELS.reels.find(x => x.id === id), o = r.ov[L];
+document.documentElement.lang = L;
+document.body.className = layer;
+const T = {
+  ja: { st: "竹ノ塚駅東口 徒歩1分", bar: "竹ノ塚駅東口 徒歩1分｜10:00–22:00", line: "LINE @534zwthb ｜ yumebeautyspa.com", note: "※映像はイメージです", tax: "税込",
+        cards: { one: ["ワンカラー（ご新規様）", "¥4,500", "先着50名様 <b>¥4,000</b>"], tips: ["長さ出し10本＋ワンカラー（ご新規様）", "¥9,900", "先着50名様 <b>¥9,400</b>"], simple: ["定額 Simple（ご新規様）", "¥5,500", "先着50名様 <b>¥5,000</b>"] } },
+  vi: { st: "Ga Takenotsuka · 1 phút", bar: "Ga Takenotsuka cửa Đông, 1 phút · 10:00–22:00", line: "LINE @534zwthb · yumebeautyspa.com", note: "Video minh họa", tax: "gồm thuế",
+        cards: { one: ["Gel một màu · lần đầu", "¥4,500", "50 khách đầu <b>¥4,000</b>"], tips: ["Nối 10 móng + gel một màu · lần đầu", "¥9,900", "50 khách đầu <b>¥9,400</b>"], simple: ["Mẫu cố định Simple · lần đầu", "¥5,500", "50 khách đầu <b>¥5,000</b>"] } },
+  en: { st: "Takenotsuka Stn · 1 min", bar: "1 min from Takenotsuka Stn · 10:00–22:00", line: "LINE @534zwthb · yumebeautyspa.com", note: "Stock footage", tax: "tax incl.",
+        cards: { one: ["One colour · first visit", "¥4,500", "First 50 guests <b>¥4,000</b>"], tips: ["10 extensions + one colour · first visit", "¥9,900", "First 50 guests <b>¥9,400</b>"], simple: ["Simple set design · first visit", "¥5,500", "First 50 guests <b>¥5,000</b>"] } }
+}[L];
+if (o.hook.length > (L === "ja" ? 12 : 26)) document.body.classList.add("long");
+const card = r.card === "line"
+  ? `<div class="card line"><div class="lb">LINE</div><div class="pr"><em>@534zwthb</em></div><div class="pill">${o.pill}</div></div>`
+  : (c => `<div class="card"><div class="lb">${c[0]}</div><div class="pr"><em>${c[1]}</em><small>${T.tax}</small></div><div class="pill">${c[2]}</div></div>`)(T.cards[r.card]);
+document.body.insertAdjacentHTML("beforeend", `
+  <div class="shade"></div><div class="shade bot"></div>
+  <div class="top"><div class="brand"><b>Yume Beauty Spa &amp; Nail</b><small>${T.st}</small></div><div class="gold"></div>
+    <h1>${o.hook}</h1><div class="sub">${o.sub}</div><div class="note">${T.note}</div></div>
+  ${card}
+  <div class="strip"><b>${T.bar}</b><span>${T.line}</span></div>`);
+</script>
+</body>
+</html>

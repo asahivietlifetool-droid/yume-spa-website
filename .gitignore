@@ -1,2 +1,6 @@
 node_modules/
 .DS_Store
+# Reels: clip gốc, lớp chữ và video dựng ra (dựng lại bằng node tools/sns-reels.mjs)
+docs/sns/reels/src/
+docs/sns/reels/build/
+docs/sns/reels/out/

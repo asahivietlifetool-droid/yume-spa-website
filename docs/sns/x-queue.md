@@ -3,6 +3,8 @@
 Ảnh: id `a` → `docs/sns/canva/ja-<id>.png`; id `b`, `c` → `docs/sns/posts/<id>-ja.png`. Giờ: a 12:00 (11a 10:00), b 19:30, c 21:30.
 Cách hẹn giờ: x.com/home → ô soạn đầu trang (find: textbox "Post text", file-input) → tải ảnh → gõ chữ → JS bấm `[data-testid=scheduleOption]` → đặt select (0 tháng, 1 ngày, 2 năm, 3 giờ 0–23, 4 phút) bằng setter gốc + sự kiện change → `[data-testid=scheduledConfirmationPrimaryAction]` → kiểm "Will send on … Dec D … at H:MM" → bấm nút "Schedule".
 
+**Reels (video dọc, 1/12):** chữ ở trường `x` của `docs/sns/reels/reels.json`, video `docs/sns/reels/out/<id>-ja.mp4` (dựng bằng `node tools/sns-reels.mjs`). Tải video lên y như ảnh (ô file-input), đợi chữ "<tệp>.mp4: Ready" rồi mới bấm Schedule. Đã hẹn r1 (4/12 17:00), r2 (6/12 17:00), r3 (8/12 17:00), r4 (10/12 17:00), r5–r8 (13–16/12 19:30); r9 (17/12 19:30) xem ghi chú cuối phiên trong BAN-GIAO.
+
 **Đợt 2 13–19/12 (7 bài, 12:00; 19/12 10:00) cũng đã hẹn** – chữ ở trường `x` của id 12a–18a trong `lich-12-2026.json`. Trang Scheduled của X: 40 bài.
 
 **Đã hẹn đủ 33/33 (sáng 1/12)** – trang Scheduled của X liệt kê 33 bài, Dec 2 12:00 → Dec 12 9:30 PM. Nội dung 05c–11c (01a–05b tương tự bản FB rút gọn):
