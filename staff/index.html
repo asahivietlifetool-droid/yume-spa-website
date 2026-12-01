@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="5ab87b6b">
+<meta name="yume-build" content="803004a0">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -179,7 +179,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "20"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "21"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -187,12 +187,12 @@ const I = {
  app:["スタッフ","Nhân viên"],login:["ログイン","Đăng nhập"],uid:["スタッフID","Mã nhân viên"],pw:["パスワード","Mật khẩu"],otp:["認証コード（6桁）","Mã xác thực (6 số)"],
  logout:["ログアウト","Đăng xuất"],home:["ホーム","Trang chính"],sell:["会計","Bán hàng"],att:["勤怠","Chấm công"],notif:["お知らせ","Thông báo"],more:["その他","Khác"],
  dash:["ダッシュボード","Tổng quan"],receipts:["伝票","Phiếu thu"],close:["日次締め","Chốt ngày"],staff:["スタッフ","Nhân sự"],menu:["メニュー","Menu"],
- comp:["報酬・経費","Lương & chi phí"],pkg:["コース契約","Liệu trình"],payroll:["給与（概算）","Lương (nháp)"],settings:["設定","Cài đặt"],mgr:["管理","Quản lý"],myself:["自分","Của tôi"],
+ comp:["報酬・経費","Lương & chi phí"],pkg:["コース契約","Liệu trình"],payroll:["給与（概算）","Lương (nháp)"],settings:["設定","Cài đặt"],report:["集客レポート","Báo cáo kênh"],mgr:["管理","Quản lý"],myself:["自分","Của tôi"],
  in:["出勤","Vào ca"],brk:["休憩開始","Bắt đầu nghỉ"],back:["休憩終了","Hết nghỉ"],out:["退勤","Ra ca"],
  off:["未出勤","Chưa vào ca"],on:["勤務中","Đang làm"],onb:["休憩中","Đang nghỉ"],
  newR:["新しい伝票","Phiếu mới"],myR:["最近の伝票","Phiếu gần đây"],noR:["まだ伝票はありません","Chưa có phiếu"],shift:["シフト","Ca làm"],noShift:["シフトなし","Không có ca"],
  search:["メニューを検索","Tìm dịch vụ"],all:["すべて","Tất cả"],custom:["メニュー外","Ngoài menu"],cart:["カート","Giỏ"],toPay:["会計へ","Thanh toán"],items:["点","món"],
- cust:["お客様（呼び名）","Khách (tên gọi)"],src:["来店経路","Khách đến từ"],perf:["担当","Người làm"],time:["開始時刻","Giờ bắt đầu"],
+ cust:["お客様（呼び名）","Khách (tên gọi)"],src:["来店のきっかけ","Khách biết quán qua"],perf:["担当","Người làm"],time:["開始時刻","Giờ bắt đầu"],
  price:["金額","Giá"],reason:["理由","Lý do"],reasonNeed:["理由を入力","Ghi lý do"],disc:["値引き","Giảm giá"],discR:["値引きの理由","Lý do giảm"],
  pay:["お支払い","Thanh toán"],remain:["残り全額","Toàn bộ còn lại"],total:["合計","Tổng"],recv:["受取","Đã nhận"],bal:["未収","Còn nợ"],change:["おつり","Tiền thối"],tendered:["お預かり","Khách đưa"],
  exact:["ちょうど","Vừa đủ"],note:["メモ","Ghi chú"],photo:["伝票・レシートを撮影","Chụp hóa đơn"],photoHint:["カード番号が写らないように（最大3枚）","Không để lộ số thẻ (tối đa 3 ảnh)"],
@@ -202,7 +202,7 @@ const I = {
  PENDING:["承認待ち","Chờ duyệt"],APPROVED:["承認済","Đã duyệt"],REJECTED:["差戻し","Bị trả lại"],SUPERSEDED:["旧版","Bản cũ"],PAID:["支払済","Đã thu đủ"],PARTIAL:["一部未収","Thu một phần"],UNPAID:["未収","Chưa thu"],
  DRAFT:["下書き","Nháp"],REVIEW:["確認中","Đang xem"],SIGNED:["契約済","Đã ký"],CANCELLED:["解約","Đã hủy"],CLOSED:["締め済","Đã chốt"],REOPENED:["再開","Mở lại"],
  cash:["現金","Tiền mặt"],card:["カード","Thẻ"],paypay:["PayPay","PayPay"],emoney:["電子マネー","Tiền điện tử"],qr:["QR決済","QR"],bank:["振込","Chuyển khoản"],other:["その他","Khác"],
- walkin:["来店","Vãng lai"],square:["Square予約","Square"],hotpepper:["ホットペッパー","Hot Pepper"],line:["LINE","LINE"],phone:["電話","Điện thoại"],
+ walkin:["来店","Vãng lai"],square:["Square予約","Square"],hotpepper:["ホットペッパー","Hot Pepper"],line:["LINE","LINE"],phone:["電話","Điện thoại"],google:["Google・マップ","Google / Maps"],instagram:["Instagram","Instagram"],facebook:["Facebook","Facebook"],referral:["ご紹介","Bạn giới thiệu"],flyer:["チラシ・看板・カード","Tờ rơi · biển · thẻ"],
  month:["今月の勤務時間","Giờ làm tháng này"],hours:["時間","giờ"],reqAtt:["打刻修正を依頼","Yêu cầu sửa giờ"],date:["日付","Ngày"],content:["内容","Nội dung"],send:["送信","Gửi"],myReq:["自分の依頼","Yêu cầu của tôi"],
  readAll:["すべて既読","Đọc hết"],noN:["お知らせはありません","Không có thông báo"],payslip:["給与明細（概算）","Phiếu lương (ước tính)"],noPay:["表示できる明細はありません","Chưa có phiếu lương"],
  camPerm:["カメラの許可","Quyền camera"],camTest:["カメラを許可・テスト","Cấp quyền & thử camera"],shot:["撮影","Chụp"],flip:["切替","Đổi camera"],
@@ -223,6 +223,7 @@ const I = {
  bkNoRc:["予約あり・伝票なし","Có lịch hẹn nhưng chưa có phiếu"],sqConnect:["接続","Kết nối"],sqCheck:["Squareと照合","Đối chiếu Square"],fromBk:["予約から","Từ lịch hẹn"]
 };
 const ERR = {
+  line_rejected: ["LINEがこのトークンを受け付けませんでした", "LINE không nhận mã này (kiểm lại mã truy cập kênh)"],
  auth:["ログインが必要です","Cần đăng nhập"],bad_login:["IDまたはパスワードが違います","Sai mã hoặc mật khẩu"],locked:["失敗が続いたため15分後に再試行してください","Sai nhiều lần, thử lại sau 15 phút"],
  otp_required:["認証コードを入力してください","Nhập mã xác thực"],otp_sent:["コードをメールに送信しました","Đã gửi mã qua email"],bad_otp:["認証コードが違います","Mã xác thực sai"],expired:["期限切れです。もう一度","Hết hạn, làm lại"],
  forbidden:["この操作の権限がありません","Bạn không có quyền làm việc này"],
@@ -280,10 +281,10 @@ const S = { token: sessionStorage.getItem("yume_t") || "", me: null, home: null,
 try { S.home = JSON.parse(KS().getItem("yume_home") || "null"); if (S.home) { S.me = S.home.me; S.unread = S.home.unread; S.offset = S.home.now - S.home._at; } } catch (e) {}
 /* Đọc nhanh (stale-while-revalidate): dữ liệu đã xem giữ trong máy suốt phiên; mở lại trang → hiện ngay, máy chủ cập nhật ngầm, chỉ vẽ lại khi có đổi.
    Lệnh ghi (lưu, duyệt…) đánh dấu dữ liệu cũ → lần vẽ sau hiện ngay bản cũ kèm thanh tải, nút tạm khóa tới khi có bản mới. */
-const RD = new Set(["menu_anh","home","dash","receipts","receipt_get","day","att_board","staff_list","menu_list","agreements","policies","expenses","packages","commissions","payroll","settings","audit","my_att","notif","my_payslips","sq_bookings","sq_status"]);
+const RD = new Set(["report","menu_anh","home","dash","receipts","receipt_get","day","att_board","staff_list","menu_list","agreements","policies","expenses","packages","commissions","payroll","settings","audit","my_att","notif","my_payslips","sq_bookings","sq_status"]);
 const RC = (() => { try { return JSON.parse(KS().getItem("yume_rc") || "{}"); } catch (e) { return {}; } })();
 const Q = { served: new Set(), used: new Set(), page: [], touched: false }, inflight = {};
-const THEN_NO = new Set(["sq_bookings", "sq_status", "me", "menu_anh"]); // lệnh đọc không gửi kèm sau khi ghi
+const THEN_NO = new Set(["sq_bookings", "sq_status", "me", "menu_anh", "report"]); // lệnh đọc không gửi kèm sau khi ghi
 let rcSaveT = null;
 function rcSave(){ clearTimeout(rcSaveT); rcSaveT = setTimeout(() => { try { let ks = Object.keys(RC); if (JSON.stringify(RC).length > 1500000) ks.sort((a, b) => RC[a].at - RC[b].at).slice(0, ks.length >> 1).forEach(k => delete RC[k]); KS().setItem("yume_rc", JSON.stringify(RC)); } catch (e) {} }, 400); }
 const rcKey = (op, d) => (S.me ? S.me.uid : "") + "|" + op + "|" + JSON.stringify(d || {});
@@ -423,7 +424,7 @@ const can = p => S.me && (S.me.vai_tro === "owner" || (S.me.quyen || []).indexOf
 function navItems(){
   const st = [["#/home","home","home"],["#/sell","plus","sell"],["#/att","clock","att"],["#/notif","bell","notif"],["#/more","more","more"]];
   const mg = [["#/m/dash","chart","dash","ops"],["#/m/receipts","rc","receipts","ops"],["#/m/close","lock","close","close_day"],["#/m/att","clock","att","ops"],["#/m/staff","users","staff","staff_admin"],
-    ["#/m/menu","list","menu","ops"],["#/m/comp","yen","comp","comp_view"],["#/m/pkg","gift","pkg","package"],["#/m/payroll","wallet","payroll","payroll_review"],["#/m/settings","gear","settings","ops"]].filter(x => can(x[3]));
+    ["#/m/menu","list","menu","ops"],["#/m/comp","yen","comp","comp_view"],["#/m/pkg","gift","pkg","package"],["#/m/payroll","wallet","payroll","payroll_review"],["#/m/report","chart","report","report"],["#/m/settings","gear","settings","ops"]].filter(x => can(x[3]));
   return { st, mg };
 }
 function paintDot(){ document.querySelectorAll("[data-dot]").forEach(x => { x.textContent = S.unread || ""; x.classList.toggle("hide", !S.unread); }); }
@@ -681,7 +682,7 @@ function payStep(){
     <div class="grid g2" style="margin-top:4px"><div><label class="f">${B("disc")}</label><input class="in num" inputmode="numeric" data-k="giam" value="${d.giam || ""}" placeholder="¥0"></div><div><label class="f">${B("discR")}</label><input class="in" data-k="ly_do_giam" value="${esc(d.ly_do_giam)}"></div></div></div>
   <div class="card"><h2>${B("perf")}</h2><div class="row">${h.staff.map(x => `<button type="button" class="btn sm ${d.nguoi_lam.indexOf(x.uid) >= 0 ? "" : "ghost"}" data-perf="${esc(x.uid)}">${esc(x.ten)}</button>`).join("")}</div>
     <div class="grid g3"><div><label class="f">${B("cust")}</label><input class="in" data-k="khach" value="${esc(d.khach)}" maxlength="60" placeholder="${esc(JP("例：田中様", "VD: chị Lan"))}"></div>
-    <div><label class="f">${B("src")}</label><select class="in" data-k="nguon">${["walkin","square","hotpepper","line","phone","other"].map(x => `<option value="${x}" ${d.nguon === x ? "selected" : ""}>${esc(P(x))}</option>`).join("")}</select></div>
+    <div><label class="f">${B("src")}</label><select class="in" data-k="nguon">${["walkin","google","instagram","facebook","line","square","hotpepper","referral","flyer","phone","other"].map(x => `<option value="${x}" ${d.nguon === x ? "selected" : ""}>${esc(P(x))}</option>`).join("")}</select></div>
     <div><label class="f">${B("time")}</label><input class="in" type="time" data-k="gio" value="${esc(d.gio)}"></div></div></div>
   <div class="card"><h2>${B("pay")}</h2><div class="pmgrid">${TENDERS.map(p => `<button type="button" class="pm" data-tender="${p}">${B(p)}</button>`).join("")}</div>
     <div id="pays">${paysHtml()}</div></div>
@@ -870,6 +871,138 @@ function barChart(rows){ if (!rows || !rows.length) return `<div class="empty">�
   const lbl = rows.map((r, i) => i % 2 ? "" : `<text x="${P0 + i * step + step / 2}" y="${H - 3}" font-size="10" text-anchor="middle" fill="#8b8692">${r.ngay.slice(8)}</text>`).join("");
   return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(P("receipts"))}">${grid}${bars}${lbl}</svg></div>`; }
 
+/* ===== Báo cáo kênh thu hút khách (chủ + quản lý được cấp quyền "report"). Tự cập nhật mỗi phút khi đang mở. ===== */
+const KENH = { gmaps: ["Googleマップ", "Google Maps"], google: ["Google検索", "Google tìm kiếm"], instagram: ["Instagram", "Instagram"], facebook: ["Facebook", "Facebook"], line: ["LINE", "LINE"],
+  x: ["X", "X"], threads: ["Threads", "Threads"], tiktok: ["TikTok", "TikTok"], offline: ["QR・チラシ・ショップカード", "QR · tờ rơi · danh thiếp"], search: ["その他の検索", "Tìm kiếm khác"],
+  other: ["その他のサイト", "Trang web khác"], direct: ["直接アクセス・ブックマーク", "Gõ thẳng / đã lưu"] };
+const NTAY = { gmaps: ["Googleマップ（ビジネスプロフィール）", "Google Maps (hồ sơ Google)", "business.google.com →「パフォーマンス」/ Hiệu suất"],
+  instagram: ["Instagram", "Instagram", "Instagram →「プロフェッショナルダッシュボード」/ Bảng chuyên nghiệp"], facebook: ["Facebook（3ページ）", "Facebook (3 Trang)", "Meta Business Suite →「インサイト」/ Thông tin chi tiết"],
+  line: ["LINE公式アカウント", "LINE chính thức", "LINE Official Account Manager →「分析」/ Phân tích"], x: ["X", "X", "X →「アナリティクス」/ Phân tích"], tiktok: ["TikTok", "TikTok", "TikTok →「アナリティクス」"] };
+let rpTimer = null;
+M.report = async () => {
+  const r = await api("report"); if (!r.ok) return errCard(r); window._rp = r;
+  clearInterval(rpTimer); rpTimer = setInterval(() => { if (location.hash.indexOf("#/m/report") !== 0) { clearInterval(rpTimer); return; }
+    if (!$("#sheet") && !Q.touched && document.visibilityState === "visible") { Q.fresh = true; render().finally(() => { Q.fresh = false; }); } }, 60000);
+  return reportHtml(r);
+};
+function rpDays(r, n){ const out = []; for (let i = n - 1; i >= 0; i--) out.push(tokyo(r.now - i * 86400000).slice(0, 10)); return out; }
+function rpWeb(r, days){ const by = {}, tot = { s: 0, v: 0, b: 0, l: 0, t: 0, m: 0 };
+  days.forEach(d => { const c = r.web[d] || {}; Object.keys(c).forEach(k => { const p = k.split("|"); if (p[0].charAt(0) === "_" || !(p[1] in tot)) return; const o = by[p[0]] = by[p[0]] || { s: 0, v: 0, b: 0, l: 0, t: 0, m: 0 }; o[p[1]] += c[k]; tot[p[1]] += c[k]; }); });
+  return { by, tot }; }
+function rpBan(r, days){ const by = {}; let n = 0, tien = 0; days.forEach(d => { const o = r.ban[d] || {}; Object.keys(o).forEach(k => { const g = by[k] = by[k] || { n: 0, tien: 0 }; g.n += o[k].n; g.tien += o[k].tien; n += o[k].n; tien += o[k].tien; }); }); return { by, n, tien }; }
+function rpSq(r, days){ const t = { n: 0, online: 0, google: 0, quan: 0, api: 0, huy: 0, vang: 0 }; if (!r.sq || !r.sq.ngay) return t; days.forEach(d => { const o = r.sq.ngay[d]; if (o) Object.keys(t).forEach(k => t[k] += o[k] || 0); }); return t; }
+function cntChart(rows, label){ if (!rows.length || !rows.some(x => x.v)) return `<div class="empty">${esc(JP("まだデータがありません", "Chưa có số liệu"))}</div>`;
+  const W = 420, H = 150, P0 = 26, max = Math.max.apply(null, rows.map(x => x.v)) || 1, step = (W - P0) / rows.length, bw = Math.max(4, Math.min(16, step - 4));
+  const bars = rows.map((x, i) => { const h = x.v ? Math.max(3, x.v / max * (H - 30)) : 0, xx = P0 + i * step + (step - bw) / 2, y = H - 18 - h;
+    return `<g><title>${esc(x.d)} · ${x.v} ${esc(label)}</title><rect x="${xx - 2}" y="8" width="${bw + 4}" height="${H - 26}" fill="transparent"/>${h ? `<path d="M${xx},${H - 18}V${y + 3}q0,-3 3,-3h${bw - 6}q3,0 3,3V${H - 18}z" fill="#c2416f"/>` : ""}</g>`; }).join("");
+  const grid = [0, .5, 1].map(f => { const v = Math.round(max * f), y = H - 18 - f * (H - 30); return `<line x1="${P0}" x2="${W}" y1="${y}" y2="${y}" stroke="#ece9f0"/><text x="${P0 - 4}" y="${y + 4}" font-size="10" text-anchor="end" fill="#8b8692">${v}</text>`; }).join("");
+  const lbl = rows.map((x, i) => i % 5 ? "" : `<text x="${P0 + i * step + step / 2}" y="${H - 3}" font-size="10" text-anchor="middle" fill="#8b8692">${x.d.slice(5).replace("-", "/")}</text>`).join("");
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${grid}${bars}${lbl}</svg></div>`; }
+const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 + "%" : "—";
+function reportHtml(r){
+  const ky = window._rpKy || 7, days = rpDays(r, ky), d7 = rpDays(r, 7), d30 = rpDays(r, 30);
+  const w = rpWeb(r, days), b = rpBan(r, days), s = rpSq(r, days), w7 = rpWeb(r, d7), s30 = rpSq(r, d30);
+  const sap = r.sq && r.sq.ngay ? Object.keys(r.sq.ngay).filter(d => d > r.today).reduce((a, d) => a + r.sq.ngay[d].n, 0) : null;
+  const kpi = (l, v, sub) => `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div>${sub ? `<div class="s">${sub}</div>` : ""}</div>`;
+  const nm = (o, k) => esc(LANG === "vi" ? (o[k] || [k, k])[1] : (o[k] || [k])[0]);
+  const srcRows = Object.keys(w.by).sort((a, c) => w.by[c].s - w.by[a].s || w.by[c].v - w.by[a].v);
+  const banRows = Object.keys(b.by).sort((a, c) => b.by[c].tien - b.by[a].tien);
+  const latest = nt => { const l = (r.tay[nt] || []); return { a: l[l.length - 1], p: l[l.length - 2] }; };
+  const ntCard = nt => { const f = r.truong[nt] || [], x = latest(nt), auto = nt === "line" && r.line && r.line.on && r.line.ban != null;
+    const val = k => { if (auto && k === "ban") return r.line.ban; if (auto && k === "chan") return r.line.chan; return x.a && x.a.so[k] != null ? x.a.so[k] : null; };
+    const dlt = k => { if (!x.a || !x.p || x.a.so[k] == null || x.p.so[k] == null) return ""; const dd = Math.round((x.a.so[k] - x.p.so[k]) * 10) / 10; return dd ? `<small style="color:${dd > 0 ? "var(--ok,#2e7d4f)" : "var(--bad,#b3261e)"}">${dd > 0 ? "+" : ""}${dd}</small>` : `<small class="hint">±0</small>`; };
+    return `<div class="card"><div class="row"><h2 style="margin:0">${J(NTAY[nt][0], NTAY[nt][1])}</h2><span class="sp"></span><button class="btn soft sm" data-kt="${nt}">${esc(JP("数値を入力", "Nhập số"))}</button></div>
+      <div class="hint" style="margin:4px 0 8px">${auto ? esc(JP("自動取得", "Tự động") + " · " + r.line.ngay) : x.a ? esc(JP("最終入力 ", "Nhập lần cuối ") + x.a.ngay) : esc(JP("未入力", "Chưa nhập"))} · ${esc(NTAY[nt][2])}</div>
+      <div class="kpis" style="margin:0">${f.map(k => kpi(esc(LANG === "vi" ? k[2] : k[1]), val(k[0]) == null ? "—" : Number(val(k[0])).toLocaleString("ja-JP"), dlt(k[0]))).join("")}</div>
+      ${nt === "line" && S.me.vai_tro === "owner" ? (r.line && r.line.on ? `<div class="row" style="margin-top:8px"><span class="chip ok">${esc(JP("LINE連携中", "Đã nối LINE"))}${r.line.loi ? " · " + esc(JP("取得エラー", "lỗi đọc số")) + " " + r.line.loi : ""}</span><span class="sp"></span><button class="btn ghost sm" id="lineOff">${esc(JP("連携を解除", "Ngắt nối"))}</button></div>`
+        : `<form id="fLine" class="row" style="margin-top:8px;flex-wrap:nowrap"><input class="in" name="token" type="password" autocomplete="off" placeholder="${esc(JP("チャネルアクセストークン（長期）", "Mã truy cập kênh (dài hạn)"))}"><button class="btn sm">${esc(JP("連携", "Nối"))}</button></form><div class="hint">${esc(JP("LINE Developers → Messaging API → チャネルアクセストークン。友だち数を毎日自動取得します（読み取りのみ）。", "LINE Developers → Messaging API → Channel access token. App tự lấy số bạn bè mỗi ngày (chỉ đọc)."))}</div>`) : ""}</div>`; };
+  return `<div class="row" style="margin-bottom:8px"><h1 style="margin:0">${B("report")}</h1><span class="sp"></span><span class="hint">● ${esc(JP("自動更新", "Tự cập nhật"))} ${esc(tokyo(r.now).slice(11, 16))}</span></div>
+  <div class="tabs" style="margin-bottom:10px">${[[1, JP("今日", "Hôm nay")], [7, JP("7日", "7 ngày")], [30, JP("30日", "30 ngày")]].map(x => `<button data-rpky="${x[0]}" class="${ky === x[0] ? "on" : ""}">${esc(x[1])}</button>`).join("")}</div>
+  <div class="kpis">${kpi(J("ウェブ訪問", "Khách vào website"), w.tot.s, esc(JP("ページ閲覧 ", "Lượt xem trang ") + w.tot.v))}${kpi(J("予約ボタン", "Bấm đặt lịch"), w.tot.b, esc(JP("訪問の ", "Tỉ lệ ") + pct(w.tot.b, w.tot.s)))}
+   ${kpi(J("LINE・電話・ルート", "LINE · gọi · chỉ đường"), w.tot.l + w.tot.t + w.tot.m, esc("LINE " + w.tot.l + " · TEL " + w.tot.t + " · MAP " + w.tot.m))}
+   ${kpi(J("Square予約", "Lịch Square"), r.sq && r.sq.on ? s.n : "—", r.sq && r.sq.on ? esc("Google " + s.google + " · Web " + s.online + " · " + JP("店舗", "Quán") + " " + s.quan) : esc(JP("未連携", "Chưa nối")))}
+   ${kpi(J("伝票", "Phiếu thu"), b.n, esc(yen(b.tien)))}${kpi(J("今後14日の予約", "Lịch 14 ngày tới"), sap == null ? "—" : sap, "")}</div>
+  <div class="card"><h2>${J("気づき（自動）", "Nhận xét (tự động)")}</h2><ul style="margin:0;padding-left:18px;line-height:1.6">${rpNhanXet(r, w7, s30).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+  <div class="grid g2"><div class="card"><h2>${J("ウェブ訪問（30日）", "Khách vào website (30 ngày)")}</h2>${cntChart(d30.map(d => ({ d, v: rpWeb(r, [d]).tot.s })), JP("訪問", "lượt"))}</div>
+   <div class="card"><h2>${J("Square予約（30日・来店日）", "Lịch Square (30 ngày, theo ngày hẹn)")}</h2>${r.sq && r.sq.on ? cntChart(d30.map(d => ({ d, v: (r.sq.ngay[d] || {}).n || 0 })), JP("件", "lịch")) : `<div class="empty">${esc(JP("Square未連携", "Chưa nối Square"))}</div>`}</div></div>
+  <div class="card"><h2>${J("どこから来たか（ウェブ）", "Khách vào website từ đâu")}</h2>${srcRows.length ? `<div class="scroll"><table class="tbl"><thead><tr><th></th><th class="r">${J("訪問", "Lượt vào")}</th><th class="r">${J("閲覧", "Xem trang")}</th><th class="r">${J("予約", "Đặt lịch")}</th><th class="r">LINE</th><th class="r">${J("電話・ルート", "Gọi · đường")}</th><th class="r">${J("反応率", "Tỉ lệ bấm")}</th></tr></thead><tbody>
+    ${srcRows.map(k => { const o = w.by[k]; return `<tr><td>${nm(KENH, k)}</td><td class="r">${o.s}</td><td class="r">${o.v}</td><td class="r">${o.b}</td><td class="r">${o.l}</td><td class="r">${o.t + o.m}</td><td class="r">${pct(o.b + o.l + o.t + o.m, o.s)}</td></tr>`; }).join("")}</tbody></table></div>` : `<div class="empty">${esc(JP("この期間の訪問はまだありません", "Chưa có lượt vào trong khoảng này"))}</div>`}
+    <div class="hint" style="margin-top:6px">${esc(JP("ウェブサイトの匿名カウンター（Cookieなし・個人情報なし）", "Bộ đếm ẩn danh trên website (không cookie, không thông tin cá nhân)"))}${r.web_tu ? esc(JP("・計測開始 ", " · đo từ ") + r.web_tu) : ""}</div></div>
+  <div class="grid g2"><div class="card"><h2>${J("来店のきっかけ（伝票）", "Khách biết quán qua (phiếu thu)")}</h2>${banRows.length ? `<table class="tbl"><tbody>${banRows.map(k => `<tr><td>${esc(P(k))}</td><td class="r">${b.by[k].n}${esc(JP("件", " phiếu"))}</td><td class="r">${yen(b.by[k].tien)}</td><td class="r">${pct(b.by[k].tien, b.tien)}</td></tr>`).join("")}</tbody></table>` : `<div class="empty">—</div>`}
+    <div class="hint" style="margin-top:6px">${esc(JP("会計時に「来店のきっかけ」を選ぶと集計されます", "Nhân viên chọn \"khách biết quán qua\" khi thu tiền là có số"))}</div></div>
+   <div class="card"><h2>${J("Square予約の経路", "Lịch Square đặt qua đâu")}</h2>${r.sq && r.sq.on ? `<table class="tbl"><tbody>
+    <tr><td>${J("Googleマップの「予約」", "Nút Đặt trước trên Google Maps")}</td><td class="r">${s.google}</td></tr><tr><td>${J("ウェブ予約（サイト・Square）", "Đặt online (website / Square)")}</td><td class="r">${s.online}</td></tr>
+    <tr><td>${J("店舗で入力", "Quán tự nhập")}</td><td class="r">${s.quan + s.api}</td></tr><tr><td>${J("キャンセル", "Hủy")}</td><td class="r">${s.huy}</td></tr><tr><td>${J("無断キャンセル", "Không đến")}</td><td class="r">${s.vang}</td></tr></tbody></table>` : `<div class="empty">${esc(JP("Square未連携", "Chưa nối Square"))}</div>`}</div></div>
+  <h2 style="margin:16px 2px 6px">${J("各プラットフォームの数値", "Số liệu từng nền tảng")}</h2>
+  <div class="hint" style="margin:0 2px 8px">${esc(JP("Googleマップ・Instagram・Facebook・X・TikTok は自動取得の許可（API）がないため、週1回（月曜）画面の数値を入力してください。前回との差が表示されます。", "Google Maps, Instagram, Facebook, X, TikTok chưa cho đọc số tự động (chưa có API), nên mỗi tuần (thứ Hai) nhập số đang hiện trên trang của nền tảng; báo cáo tự so với lần trước."))}</div>
+  <div class="grid g2">${Object.keys(NTAY).map(ntCard).join("")}</div>
+  ${rpKeHoach()}`;
+}
+function rpNhanXet(r, w7, s30){
+  const out = [], J2 = (ja, vi) => JP(ja, vi), nm = k => LANG === "vi" ? (KENH[k] || [k, k])[1] : (KENH[k] || [k])[0], by = w7.by, tot = w7.tot;
+  if (!r.web_tu) out.push(J2("ウェブのカウンターは今日から計測します。数日後に流入元が分かります。", "Bộ đếm website bắt đầu đo từ hôm nay; vài ngày nữa sẽ thấy khách đến từ đâu."));
+  else if (!tot.s) out.push(J2("直近7日、ウェブ訪問がありません。SNS・Googleの投稿にサイトのリンクを入れましょう。", "7 ngày qua chưa có lượt vào website. Gắn link website vào bài đăng mạng xã hội và Google."));
+  else { const top = Object.keys(by).sort((a, c) => by[c].s - by[a].s)[0]; out.push(J2(`直近7日の訪問 ${tot.s}件。いちばん多い流入元は ${nm(top)}（${pct(by[top].s, tot.s)}）。`, `7 ngày qua có ${tot.s} lượt vào website; nhiều nhất từ ${nm(top)} (${pct(by[top].s, tot.s)}).`));
+    const act = k => by[k].b + by[k].l + by[k].t + by[k].m, ok = Object.keys(by).filter(k => by[k].s >= 5).sort((a, c) => act(c) / by[c].s - act(a) / by[a].s);
+    if (ok.length) out.push(J2(`予約・LINE・電話につながりやすいのは ${nm(ok[0])}（反応率 ${pct(act(ok[0]), by[ok[0]].s)}）。この経路の投稿を増やしましょう。`, `Nguồn dễ ra đặt lịch / LINE / gọi nhất: ${nm(ok[0])} (tỉ lệ bấm ${pct(act(ok[0]), by[ok[0]].s)}). Nên tăng bài cho kênh này.`));
+    const kem = Object.keys(by).filter(k => by[k].s >= 10 && !act(k)); if (kem.length) out.push(J2(`${kem.map(nm).join("・")} は見られているのに予約ボタンが押されていません。投稿の文面・価格・リンク先（予約ページ）を見直しましょう。`, `${kem.map(nm).join(", ")}: nhiều người xem nhưng không ai bấm đặt lịch. Xem lại nội dung bài, giá, và link dẫn thẳng tới trang đặt lịch.`));
+    if (tot.s >= 10 && tot.b / tot.s < .03) out.push(J2(`予約ボタンの押下率が ${pct(tot.b, tot.s)} と低めです（目安5%）。初回価格と「WEB予約」を画面上部に。`, `Tỉ lệ bấm đặt lịch ${pct(tot.b, tot.s)} còn thấp (mục tiêu 5%). Đưa giá lần đầu và nút "Đặt lịch" lên đầu trang/bài.`)); }
+  if (!by.gmaps || !by.gmaps.s) out.push(J2("Googleマップからのサイト訪問がまだ計測できていません。ビジネスプロフィールのウェブサイト欄を https://yumebeautyspa.com/?utm_source=google_maps に変更すると分かるようになります。", "Chưa đo được khách vào web từ Google Maps. Đổi ô Website trên hồ sơ Google thành https://yumebeautyspa.com/?utm_source=google_maps là app tách riêng được."));
+  if (r.sq && r.sq.on) { if (s30.google) out.push(J2(`Googleマップの「予約」から30日で ${s30.google}件。口コミと写真を増やすとさらに伸びます。`, `Nút Đặt trước trên Google Maps mang lại ${s30.google} lịch trong 30 ngày. Thêm đánh giá và ảnh thật để tăng tiếp.`));
+    const tong = s30.n + s30.huy; if (tong >= 5 && s30.huy / tong >= .2) out.push(J2(`キャンセル率 ${pct(s30.huy, tong)}。前日のリマインドとLINEでの確認を。`, `Tỉ lệ hủy ${pct(s30.huy, tong)}: nhắc lịch hôm trước và xác nhận qua LINE.`)); }
+  const b30 = rpBan(r, rpDays(r, 30)); if (b30.n >= 5) { const k = Object.keys(b30.by).sort((a, c) => b30.by[c].n - b30.by[a].n)[0];
+    out.push(J2(`30日の伝票 ${b30.n}件、最多のきっかけは「${P(k)}」（${pct(b30.by[k].n, b30.n)}）。`, `30 ngày có ${b30.n} phiếu; khách biết quán nhiều nhất qua "${P(k)}" (${pct(b30.by[k].n, b30.n)}).`));
+    if ((b30.by.other || { n: 0 }).n / b30.n > .3) out.push(J2("「その他」が多いです。会計時にきっかけを正しく選ぶようスタッフに声かけを。", "Mục \"Khác\" quá nhiều: nhắc nhân viên chọn đúng nguồn khách khi thu tiền.")); }
+  Object.keys(NTAY).forEach(nt => { if (nt === "line" && r.line && r.line.on) return; const l = r.tay[nt] || [], a = l[l.length - 1];
+    if (!a) out.push(J2(`${NTAY[nt][0]} の数値が未入力です。`, `Chưa nhập số của ${NTAY[nt][1]}.`)); else if (a.ngay < tokyo(r.now - 8 * 86400000).slice(0, 10)) out.push(J2(`${NTAY[nt][0]} の数値が古いです（最終 ${a.ngay}）。`, `Số của ${NTAY[nt][1]} đã cũ (lần cuối ${a.ngay}).`)); });
+  if (!(r.line && r.line.on) && S.me.vai_tro === "owner") out.push(J2("LINEを連携すると友だち数が毎日自動で入ります（下のLINEカード）。", "Nối LINE (thẻ LINE bên dưới) để số bạn bè tự cập nhật mỗi ngày."));
+  return out;
+}
+function rpKeHoach(){
+  const sec = (t, items) => `<div class="card"><h2>${J(t[0], t[1])}</h2><ul style="margin:0;padding-left:18px;line-height:1.65">${items.map(x => `<li>${J(x[0], x[1])}</li>`).join("")}</ul></div>`;
+  return `<h2 style="margin:18px 2px 6px">${J("集客プラン", "Kế hoạch thu hút khách")}</h2><div class="grid g2">
+  ${sec(["① Googleマップ（最優先・近所のお客様）", "① Google Maps (ưu tiên số 1, khách quanh khu)"], [
+    ["ウェブサイト欄を …/?utm_source=google_maps に変更し、効果を計測", "Đổi ô Website trên hồ sơ thành …/?utm_source=google_maps để đo được hiệu quả"],
+    ["満足いただいたお客様に会計時にQRで口コミをお願い（特典と引き換えは不可・Googleの規約）", "Khách hài lòng: mời đánh giá bằng QR lúc thanh toán (không tặng quà đổi đánh giá – Google cấm)"],
+    ["口コミには24時間以内に返信", "Trả lời mọi đánh giá trong 24 giờ"],
+    ["オープンまで毎日投稿、その後は週2〜3回。実際の店内・作品写真を追加", "Đăng bài mỗi ngày tới khai trương, sau đó 2–3 bài/tuần; thêm ảnh thật của tiệm và mẫu nail thật"],
+    ["目標：1か月で口コミ10件、プロフィール閲覧 毎週+20%", "Mục tiêu: 10 đánh giá tháng đầu, lượt xem hồ sơ +20%/tuần"]])}
+  ${sec(["② ウェブサイト・予約", "② Website & đặt lịch"], [
+    ["予約ボタン押下率 5%以上を目標。初回価格と「WEB予約」を上部に", "Mục tiêu tỉ lệ bấm đặt lịch ≥5%; giá lần đầu và nút đặt lịch ở đầu trang"],
+    ["反応率の低い流入元は、投稿のリンク先を予約ページ（/#booking）に", "Nguồn có tỉ lệ bấm thấp: cho link trong bài dẫn thẳng tới mục đặt lịch (/#booking)"],
+    ["Search Console で検索キーワードを毎月確認（竹ノ塚 ネイル など）", "Mỗi tháng xem từ khóa trên Search Console (竹ノ塚 ネイル…)"]])}
+  ${sec(["③ Instagram・Threads・TikTok", "③ Instagram · Threads · TikTok"], [
+    ["リールを毎日1本（予約キュー済み）、地域ハッシュタグ5つ", "Mỗi ngày 1 Reel (đã có hàng đợi), 5 hashtag địa phương"],
+    ["プロフィールのリンクに ?utm_source=instagram を付ける", "Link trong tiểu sử gắn ?utm_source=instagram"],
+    ["実際の施術写真が撮れたらAI画像と差し替え", "Có ảnh làm thật thì thay dần ảnh minh họa"]])}
+  ${sec(["④ Facebook・X", "④ Facebook · X"], [
+    ["3ページは予約投稿で継続。地域グループは規約を守り1日1グループまで", "3 Trang chạy theo lịch hẹn giờ; nhóm cộng đồng đúng nội quy, tối đa 1 nhóm/ngày"],
+    ["広告は社長の承認後のみ（1ページ ¥3,500まで・半径3〜5km）", "Quảng cáo chỉ khi giám đốc duyệt (tối đa ¥3,500/Trang, bán kính 3–5 km)"],
+    ["リンクに ?utm_source=facebook / x を付けて効果を比較", "Gắn ?utm_source=facebook / x vào link để so sánh hiệu quả"]])}
+  ${sec(["⑤ LINE・リピーター", "⑤ LINE & khách quay lại"], [
+    ["レジ横とショップカードのQRで友だち追加（目標：最初の1週間で10〜25人）", "QR ở quầy và trên danh thiếp để thêm bạn (mục tiêu 10–25 bạn tuần đầu)"],
+    ["スタンプカード（10・20回目 ¥500、30回目 ¥1,000 引き）で再来店を促す", "Thẻ tích điểm (lần 10 và 20 giảm ¥500, lần 30 giảm ¥1,000) để khách quay lại"],
+    ["次回予約をその場で取る。前日にLINEでリマインド", "Hẹn lịch lần sau ngay tại quầy; nhắc qua LINE hôm trước"]])}
+  ${sec(["⑥ 店頭・地域（竹ノ塚周辺）", "⑥ Tại tiệm & khu vực (quanh 竹ノ塚)"], [
+    ["ポスター・ショップカードのQRは ?utm_source=card（計測済み）", "QR trên poster / danh thiếp dùng ?utm_source=card (đã đo được)"],
+    ["重点エリア：竹の塚・伊興・保木間・六月・島根・谷塚・西新井", "Vùng ưu tiên: 竹の塚, 伊興, 保木間, 六月, 島根, 谷塚, 西新井"],
+    ["紹介特典は消費者庁のガイドラインを確認してから実施", "Ưu đãi giới thiệu bạn bè chỉ làm sau khi kiểm hướng dẫn của Cục Tiêu dùng (消費者庁)"],
+    ["毎週月曜：このページで数値を入力・確認（5分）", "Mỗi thứ Hai: nhập và xem số trên trang này (5 phút)"]])}
+  </div>`;
+}
+document.addEventListener("click", async e => {
+  const k = e.target.closest("[data-rpky]"); if (k) { window._rpKy = +k.dataset.rpky; if (window._rp) paintMain(reportHtml(window._rp), true); return; }
+  const kt = e.target.closest("[data-kt]"); if (kt && window._rp) { const nt = kt.dataset.kt, f = window._rp.truong[nt] || [], l = (window._rp.tay[nt] || []).slice(-1)[0];
+    sheet(`<h2>${J(NTAY[nt][0], NTAY[nt][1])}</h2><div class="hint">${esc(NTAY[nt][2])}</div><form id="fKt"><input type="hidden" name="nen_tang" value="${nt}">${fld(B("date"), "ngay", today(), { type: "date" })}
+      <div class="grid g2">${f.map(x => fld(esc(LANG === "vi" ? x[2] : x[1]), "so_" + x[0], "", { num: 1, ph: l && l.so[x[0]] != null ? String(l.so[x[0]]) : "" })).join("")}</div>
+      <div class="hint">${esc(JP("空欄は保存しません。前回の値を薄く表示しています。", "Ô để trống thì bỏ qua. Số mờ là số lần trước."))}</div><div class="err" id="fErr"></div><button class="btn block" style="margin-top:10px">${B("save")}</button></form>`); return; }
+  const off = e.target.closest("#lineOff"); if (off) { if (!confirm(JP("LINE連携を解除しますか？", "Ngắt nối LINE?"))) return; const r = await busy(off, () => api("line_disconnect", {}, newRk())); if (!r.ok) return toast(errText(r), true); toast(P("saved")); render(); }
+});
+FORMS.fKt = async (f, d, btn) => { const so = {}; Object.keys(d).filter(k => k.indexOf("so_") === 0 && String(d[k]).trim() !== "").forEach(k => so[k.slice(3)] = Number(String(d[k]).replace(/[^\d.]/g, "")));
+  if (!Object.keys(so).length) return $("#fErr").textContent = JP("数値を1つ以上入力してください", "Nhập ít nhất một số");
+  const r = await busy(btn, () => api("kenh_tay_save", { nen_tang: d.nen_tang, ngay: d.ngay, so }, newRk())); if (!r.ok) return $("#fErr").textContent = errText(r); closeSheet(); toast(P("saved")); render(); };
+FORMS.fLine = async (f, d, btn) => { const r = await busy(btn, () => api("line_connect", { token: (d.token || "").trim() }, newRk())); f.token.value = ""; if (!r.ok) return toast(errText(r), true); toast(JP("LINEを連携しました ", "Đã nối LINE ") + (r.ten || "")); render(); };
+
 /* ===== Quản lý: phiếu ===== */
 M.receipts = async p => {
   const okD = v => /^\d{4}-\d{2}-\d{2}$/.test(v || ""), st = ["PENDING","APPROVED","REJECTED"].indexOf(p[0]) >= 0 ? p[0] : "";
@@ -957,9 +1090,9 @@ const PERM = {
   expense: ["経費の入力・承認", "Nhập & duyệt chi phí"], comp_view: ["給与・手当を見る", "Xem lương & hoa hồng"], comp_edit: ["給与・手当を入力", "Nhập lương & hoa hồng"],
   comp_approve: ["給与条件を承認", "Duyệt điều kiện lương"], commission_approve: ["コース手当を承認", "Duyệt hoa hồng liệu trình"],
   payroll_review: ["給与（概算）を計算・確認", "Tính & xem lương nháp"], payroll_approve: ["給与を確定・支払済にする", "Chốt lương, đánh dấu đã trả"],
-  export: ["給与CSVを出力", "Xuất file lương (CSV)"], audit: ["操作履歴を見る", "Xem nhật ký thao tác"] };
+  export: ["給与CSVを出力", "Xuất file lương (CSV)"], audit: ["操作履歴を見る", "Xem nhật ký thao tác"], report: ["集客レポートを見る・数値を入力", "Xem báo cáo kênh, nhập số liệu"] };
 const PERM_GROUPS = [[["日々の店舗運営", "Vận hành hằng ngày"], ["ops", "approve_rev", "refund", "close_day", "menu_edit", "package"]], [["スタッフ", "Nhân sự"], ["staff_admin"]],
-  [["お金・給与", "Tiền & lương"], ["expense", "comp_view", "comp_edit", "comp_approve", "commission_approve", "payroll_review", "payroll_approve", "export"]], [["確認", "Kiểm tra"], ["audit"]]];
+  [["お金・給与", "Tiền & lương"], ["expense", "comp_view", "comp_edit", "comp_approve", "commission_approve", "payroll_review", "payroll_approve", "export"]], [["確認", "Kiểm tra"], ["audit"]], [["集客", "Thu hút khách"], ["report"]]];
 const PERM_DEF = ["ops", "approve_rev", "refund", "close_day", "menu_edit", "package"];
 function permBox(a){
   const has = a.uid && a.vai_tro === "manager" ? a.quyen : PERM_DEF, all = (window._staff && window._staff.perms) || Object.keys(PERM);

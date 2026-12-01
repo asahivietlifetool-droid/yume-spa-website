@@ -115,6 +115,7 @@ ${extra || ""}</head>
     <p class="n-photo">${esc(u.photo)}</p>
 ${cta(up)}
   </main>
+<script src="${up}assets/js/stats.js" defer></script>
 </body>
 </html>
 `);
@@ -161,6 +162,7 @@ ${cta(up)}
       <p class="n-all"><a href="../">${esc(u.all)} →</a></p>
     </section>
   </main>
+<script src="${up}assets/js/stats.js" defer></script>
 </body>
 </html>
 `);
