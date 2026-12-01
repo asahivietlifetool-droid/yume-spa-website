@@ -1,0 +1,76 @@
+/* Yume Spa – trang Tin làm đẹp / 美容コラム / Beauty notes (news/). Màu theo menu.css: silk, gold, petal, ink. */
+:root {
+  --silk: #FFFFFF;
+  --petal-soft: #F6F3EF;
+  --gold: #B89585;
+  --ink: #1F1F1F;
+  --ink-soft: #5F5A57;
+  --line: #E4DED8;
+  --mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --body: "Noto Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #F6F3EF; color: var(--ink); font-family: var(--body); line-height: 1.8; font-feature-settings: "palt"; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+
+.n-tools { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1rem; padding: .6rem 1rem; background: rgba(31, 31, 31, .96); color: #fff; font-size: .85rem; }
+.n-tools a { color: #fff; text-decoration: none; }
+.n-langs { display: inline-flex; gap: .2rem; }
+.n-langs a { padding: .2rem .6rem; border: 1px solid rgba(255, 255, 255, .35); }
+.n-langs a[aria-current] { background: rgba(255, 255, 255, .18); }
+
+.n-sheet { width: min(820px, 100%); margin: 1.5rem auto; padding: 2.4rem clamp(1.1rem, 4vw, 2.6rem) 2rem; background: var(--silk); box-shadow: 0 10px 40px rgba(42, 36, 48, .12);
+  background-image: radial-gradient(520px 300px at 100% 0%, var(--petal-soft) 0, transparent 70%); }
+
+.n-top { text-align: center; padding-bottom: 1.4rem; border-bottom: 1px solid var(--line); margin-bottom: 1.6rem; }
+.n-logo { width: 46px; margin: 0 auto .3rem; }
+.n-brand { font-family: var(--mincho); font-size: 1.9rem; letter-spacing: .06em; line-height: 1.1; margin: 0; }
+.n-title { display: flex; align-items: center; justify-content: center; gap: 1rem; font-family: var(--mincho); font-weight: 500; font-size: 1.35rem; letter-spacing: .18em; margin: .8rem 0 .5rem; }
+.n-title::before, .n-title::after { content: ""; flex: 0 0 50px; height: 1px; background: var(--line); }
+.n-lead { color: var(--ink-soft); font-size: .92rem; margin: .3rem 0 0; }
+
+.n-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.n-card a { display: grid; grid-template-columns: 150px 1fr; gap: 1.1rem; align-items: start; text-decoration: none; padding: .9rem; border: 1px solid var(--line); background: #fff; transition: border-color .2s, box-shadow .2s; }
+.n-card a:hover, .n-card a:focus-visible { border-color: var(--gold); box-shadow: 0 6px 18px rgba(42, 36, 48, .08); }
+.n-card img { width: 150px; aspect-ratio: 4 / 5; object-fit: cover; }
+.n-card-body { display: grid; gap: .35rem; }
+.n-card b { font-family: var(--mincho); font-weight: 600; font-size: 1.12rem; line-height: 1.5; }
+.n-desc { color: var(--ink-soft); font-size: .88rem; line-height: 1.7; }
+.n-meta { display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: center; font-size: .78rem; color: var(--ink-soft); margin: 0; }
+.n-cat { color: #fff; background: var(--gold); padding: .05rem .55rem; letter-spacing: .05em; }
+.n-photo { font-size: .75rem; color: var(--ink-soft); margin: 1rem 0 0; text-align: right; }
+
+.n-crumbs { font-size: .8rem; color: var(--ink-soft); display: flex; gap: .5rem; margin-bottom: 1.2rem; }
+.n-crumbs a { text-underline-offset: .2em; }
+.n-article header h1 { font-family: var(--mincho); font-weight: 600; font-size: clamp(1.4rem, 4.2vw, 1.9rem); line-height: 1.45; margin: .6rem 0 .6rem; }
+.n-hero { margin: 1.4rem 0 1.6rem; }
+.n-hero img { width: 100%; max-height: 460px; object-fit: cover; }
+.n-hero figcaption { font-size: .72rem; color: var(--ink-soft); text-align: right; margin-top: .3rem; }
+.n-body { font-size: 1rem; }
+.n-body p { margin: 0 0 1.1rem; }
+.n-body h2 { font-family: var(--mincho); font-weight: 600; font-size: 1.2rem; margin: 1.8rem 0 .7rem; padding-left: .7rem; border-left: 3px solid var(--gold); }
+.n-body ul, .n-body ol { margin: 0 0 1.2rem; padding-left: 1.4rem; }
+.n-body li { margin: .35rem 0; }
+.n-prices { list-style: none; padding: 0 !important; border-top: 1px solid var(--line); }
+.n-prices li { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; margin: 0 !important; border-bottom: 1px solid var(--line); }
+.n-prices b { font-family: var(--mincho); font-weight: 600; font-size: 1.1rem; white-space: nowrap; }
+
+.n-cta { margin: 2rem 0; padding: 1.4rem; text-align: center; background: #1F1F1F; color: #fff; }
+.n-cta-h { font-family: var(--mincho); font-size: 1.2rem; letter-spacing: .12em; margin: 0; }
+.n-cta-sub { font-size: .82rem; opacity: .85; margin: .3rem 0 1rem; }
+.n-cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 0; }
+.n-btn { display: inline-block; padding: .65rem 1.2rem; background: var(--gold); color: #1F1F1F; text-decoration: none; font-weight: 500; }
+.n-btn.n-line { background: #06C755; color: #fff; }
+.n-btn.n-ghost { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .5); }
+
+.n-more h2 { font-family: var(--mincho); font-weight: 600; font-size: 1.15rem; margin: 0 0 .9rem; }
+.n-all { text-align: right; margin: .9rem 0 0; font-size: .9rem; }
+
+@media (max-width: 560px) {
+  .n-card a { grid-template-columns: 100px 1fr; gap: .8rem; padding: .7rem; }
+  .n-card img { width: 100px; }
+  .n-desc { display: none; }
+  .n-brand { font-size: 1.5rem; }
+}

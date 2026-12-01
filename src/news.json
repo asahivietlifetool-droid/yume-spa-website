@@ -1,0 +1,371 @@
+{
+ "_ghichu": "Bài 'Tin làm đẹp / 美容コラム / Beauty notes' (1/12/2026). Dựng bằng node tools/build.mjs → news/, vi/news/, en/news/ (mỗi ngôn ngữ một trang). Giá KHÔNG gõ tay: dùng mã {op0}…{op5} (giá lần đầu trong menu-data.js, theo thứ tự opening.items), {opening-list} (cả bảng giá lần đầu), {min:hand.1} (thời gian, cat.id.vị trí). Ảnh: assets/img/menu/<img>-720.webp (ảnh minh họa). Không dùng từ cấm (治療・改善・美白・医療…), không hứa kết quả trên da, không giá gạch. Khối nội dung: chuỗi = đoạn văn; {\"h\":…} = tiêu đề nhỏ; {\"ul\":[…]} = danh sách; {\"ol\":[…]} = danh sách đánh số.",
+ "cats": {
+  "news": { "ja": "お知らせ", "vi": "Tin của tiệm", "en": "Salon news" },
+  "care": { "ja": "ケアのコツ", "vi": "Mẹo chăm sóc", "en": "Care tips" },
+  "guide": { "ja": "はじめての方へ", "vi": "Cho người mới", "en": "First visit" },
+  "trend": { "ja": "デザイン・トレンド", "vi": "Mẫu & xu hướng", "en": "Designs & trends" }
+ },
+ "articles": [
+  {
+   "slug": "grand-opening",
+   "date": "2026-12-01",
+   "cat": "news",
+   "img": "one",
+   "title": {
+    "ja": "12月12日ご来店受付開始・12月19日グランドオープンのお知らせ",
+    "vi": "Yume đón khách từ 12/12, khai trương 19/12",
+    "en": "Guests welcome from 12 December, grand opening on the 19th"
+   },
+   "desc": {
+    "ja": "竹ノ塚駅東口から徒歩1分のネイル＆フェイシャルサロンがオープンします。初回限定価格と先着50名様500円引きのご案内です。",
+    "vi": "Tiệm nail và chăm sóc da mặt cách ga Takenotsuka cửa Đông 1 phút đi bộ. Giá lần đầu và ưu đãi trừ thêm ¥500 cho 50 khách đầu.",
+    "en": "A nail and facial salon 1 minute from Takenotsuka Station East Exit. First-visit prices and ¥500 off for our first 50 guests."
+   },
+   "body": {
+    "ja": [
+     "竹ノ塚駅東口から徒歩1分の場所に、ネイルとフェイシャルケアのサロン「Yume Beauty Spa & Nail」がオープンします。12月12日（土）からご来店いただけます。グランドオープンは12月19日（土）です。",
+     { "h": "営業時間" },
+     "毎日10:00〜22:00（最終受付20:30）。お仕事帰りにも立ち寄りやすい時間まで営業しています。",
+     { "h": "オープン記念の初回限定価格（税込）" },
+     "{opening-list}",
+     "先着50名様（12月12日以降のご来店順）は、初回限定価格を含むすべてのメニューからさらに500円引きいたします。ご新規様は、他店で付けたソフトジェルの付け替えオフも無料です。",
+     { "h": "ご予約・ご相談" },
+     "WEB予約またはLINE（@534zwthb）で承ります。日本語・ベトナム語でご案内し、英語でのご相談もお受けしています。"
+    ],
+    "vi": [
+     "Yume Beauty Spa & Nail mở ở ngay cửa Đông ga Takenotsuka (竹ノ塚), đi bộ 1 phút. Tiệm bắt đầu đón khách từ thứ Bảy 12/12, khai trương chính thức thứ Bảy 19/12.",
+     { "h": "Giờ mở cửa" },
+     "Mỗi ngày 10:00–22:00 (nhận khách cuối 20:30), tan làm ghé vẫn kịp.",
+     { "h": "Giá lần đầu dịp khai trương (đã gồm thuế)" },
+     "{opening-list}",
+     "50 khách đầu tiên (tính theo thứ tự đến tiệm từ 12/12) được trừ thêm ¥500 cho mọi dịch vụ, kể cả giá lần đầu. Khách mới đang có gel mềm của tiệm khác thì được tháo miễn phí khi làm bộ mới.",
+     { "h": "Đặt lịch, hỏi đáp" },
+     "Đặt lịch online hoặc nhắn LINE @534zwthb. Tụi mình nói tiếng Việt và tiếng Nhật, hỏi bằng tiếng Anh cũng được."
+    ],
+    "en": [
+     "Yume Beauty Spa & Nail is opening 1 minute's walk from the East Exit of Takenotsuka Station. We start welcoming guests on Saturday 12 December, and the grand opening is on Saturday 19 December.",
+     { "h": "Opening hours" },
+     "Every day, 10:00–22:00 (last entry 20:30), so you can still come in after work.",
+     { "h": "Grand opening prices for first visits (tax included)" },
+     "{opening-list}",
+     "Our first 50 guests (in order of visit from 12 December) get a further ¥500 off any service, including first-visit prices. First-time guests wearing soft gel from another salon get it removed free when they have a new set done.",
+     { "h": "Booking and questions" },
+     "Book online or message us on LINE (@534zwthb). We speak Japanese and Vietnamese, and we can help in English too."
+    ]
+   }
+  },
+  {
+   "slug": "gel-nail-lasting-tips",
+   "date": "2026-12-01",
+   "cat": "care",
+   "img": "glitter",
+   "title": {
+    "ja": "ジェルネイルを長持ちさせる6つのコツ",
+    "vi": "6 mẹo giữ móng gel bền đẹp",
+    "en": "Six ways to make your gel nails last"
+   },
+   "desc": {
+    "ja": "付けた当日の過ごし方から、家事のときの注意、付け替えの目安まで。毎日の小さな習慣でジェルネイルはきれいに保てます。",
+    "vi": "Từ ngày đầu sau khi làm, lúc làm việc nhà, tới khi nào nên làm lại: vài thói quen nhỏ giúp móng gel giữ đẹp lâu hơn.",
+    "en": "From the first day after your appointment to housework and refill timing: small daily habits that keep gel nails looking good."
+   },
+   "body": {
+    "ja": [
+     "せっかく整えた指先は、できるだけきれいなまま過ごしたいものです。サロンでよくいただくご質問をもとに、毎日の中で気をつけたいことをまとめました。",
+     { "ol": [
+      "付けた当日は、長風呂や熱いお湯に手を長くつけるのを控えめにする。",
+      "缶のプルタブやシール剥がしなど、爪を道具代わりにしない。",
+      "食器洗いや掃除のときはゴム手袋を使う。",
+      "キューティクルオイルとハンドクリームで、爪のまわりの乾燥を防ぐ。",
+      "浮いてきても自分で剥がさない。自爪の表面まで一緒に剥がれてしまうことがあります。",
+      "3〜4週間を目安に付け替える。"
+     ] },
+     "浮きや欠けが気になったら、早めにご相談ください。当店のワンカラーはご新規様{op0}（税込）です。"
+    ],
+    "vi": [
+     "Bộ móng mới làm thì ai cũng muốn giữ đẹp càng lâu càng tốt. Đây là những điều khách hay hỏi tụi mình nhất:",
+     { "ol": [
+      "Ngày đầu tiên đừng ngâm tay lâu trong nước nóng hay tắm bồn quá lâu.",
+      "Đừng dùng móng thay dụng cụ, như bật nắp lon hay cạy miếng dán.",
+      "Rửa chén, lau dọn thì đeo găng tay cao su.",
+      "Dùng dầu dưỡng viền móng và kem dưỡng tay để vùng quanh móng không bị khô.",
+      "Gel bị bong thì đừng tự lột ra, vì có thể lột luôn lớp mặt móng thật.",
+      "Khoảng 3–4 tuần thì làm lại một lần."
+     ] },
+     "Thấy móng bong hay mẻ thì nhắn tụi mình sớm nha. Gel một màu lần đầu ở Yume là {op0} (đã gồm thuế)."
+    ],
+    "en": [
+     "Once your nails are done, you want them to stay that way. Here is what we tell guests who ask how to keep gel looking good:",
+     { "ol": [
+      "On the first day, avoid long hot baths or keeping your hands in hot water for a long time.",
+      "Don't use your nails as tools, for example to open cans or peel off stickers.",
+      "Wear rubber gloves for washing up and cleaning.",
+      "Use cuticle oil and hand cream so the skin around your nails doesn't dry out.",
+      "If the gel starts to lift, don't peel it off yourself. It can take the top layer of your natural nail with it.",
+      "Plan a refill every 3–4 weeks."
+     ] },
+     "If you notice lifting or chips, get in touch early. One-colour gel for first-time guests is {op0} (tax included)."
+    ]
+   }
+  },
+  {
+   "slug": "refill-timing",
+   "date": "2026-12-01",
+   "cat": "care",
+   "img": "care",
+   "title": {
+    "ja": "ネイルの付け替えは何週間ごと？目安は3〜4週間",
+    "vi": "Bao lâu nên làm lại móng gel? Khoảng 3–4 tuần",
+    "en": "How often should you refill gel nails? About every 3–4 weeks"
+   },
+   "desc": {
+    "ja": "爪は毎日少しずつ伸びています。付け替えの目安と、そのままにしておくと起こりやすいことをまとめました。",
+    "vi": "Móng mọc thêm mỗi ngày. Khi nào nên làm lại, và để lâu quá thì dễ gặp chuyện gì.",
+    "en": "Your nails grow every day. When to refill, and what tends to happen if you leave it too long."
+   },
+   "body": {
+    "ja": [
+     "手の爪は1か月でおよそ3mmほど伸びるといわれています。ジェルは爪と一緒に先へ移動するので、時間がたつと根元に自爪が見え、ネイル全体の重心も先端寄りになります。",
+     { "h": "3〜4週間で付け替えたい理由" },
+     { "ul": [
+      "根元の伸びた部分が目立ってくる",
+      "先端に重さがかかり、欠けたり折れたりしやすくなる",
+      "ジェルの端が浮きやすくなる"
+     ] },
+     "浮いたまま過ごすと、すき間に水や汚れが入りやすくなります。長く置きすぎず、早めのお直しがおすすめです。",
+     { "h": "付け替えのときは" },
+     "当店ではご新規様のソフトジェル付け替えオフが無料です。今の爪の状態がわからないときは、写真をLINE（@534zwthb）に送っていただければ、来店の目安をお伝えします。"
+    ],
+    "vi": [
+     "Móng tay thường dài thêm khoảng 3 mm mỗi tháng. Lớp gel dài ra theo móng, nên lâu dần phần gốc lộ móng thật và trọng lượng bộ móng dồn ra phía đầu.",
+     { "h": "Vì sao nên làm lại sau 3–4 tuần" },
+     { "ul": [
+      "Phần gốc mọc dài nhìn thấy rõ",
+      "Đầu móng chịu lực nhiều hơn nên dễ mẻ, dễ gãy",
+      "Mép gel dễ bị bong"
+     ] },
+     "Để gel bong lâu thì nước và bụi dễ lọt vào khe hở. Nên sửa sớm, đừng để quá lâu.",
+     { "h": "Khi làm lại" },
+     "Khách mới ở Yume được tháo gel mềm miễn phí. Không chắc móng mình đang thế nào thì chụp ảnh gửi LINE @534zwthb, tụi mình xem rồi báo nên ghé lúc nào."
+    ],
+    "en": [
+     "Fingernails are often said to grow about 3 mm a month. The gel moves forward with the nail, so after a while your natural nail shows at the base and the weight of the nail shifts towards the tip.",
+     { "h": "Why refill every 3–4 weeks" },
+     { "ul": [
+      "The grown-out area at the base becomes noticeable",
+      "More weight sits on the tip, so nails chip or break more easily",
+      "The edges of the gel lift more easily"
+     ] },
+     "If lifted gel is left on, water and dirt can get into the gap. It's better to have it fixed early.",
+     { "h": "When you come in" },
+     "Soft gel removal is free for first-time guests at Yume. Not sure what state your nails are in? Send a photo to LINE (@534zwthb) and we'll tell you when to come in."
+    ]
+   }
+  },
+  {
+   "slug": "winter-hand-care",
+   "date": "2026-12-01",
+   "cat": "care",
+   "img": "clear",
+   "title": {
+    "ja": "冬の手元ケア：手洗いのあとのひと手間",
+    "vi": "Chăm tay mùa đông: một bước nhỏ sau khi rửa tay",
+    "en": "Winter hand care: one small step after washing"
+   },
+   "desc": {
+    "ja": "空気が乾燥し、手洗いや消毒の回数も増える冬。指先のうるおいを保つための、毎日できるケアをご紹介します。",
+    "vi": "Mùa đông không khí khô, lại rửa tay, sát khuẩn nhiều. Vài việc nhỏ mỗi ngày để tay và viền móng đỡ khô.",
+    "en": "Dry air and frequent hand washing make winter hard on hands. Simple daily habits to keep fingertips moisturised."
+   },
+   "body": {
+    "ja": [
+     "冬は空気が乾燥するうえ、手洗いやアルコール消毒の回数も増えるため、指先がかさつきやすい季節です。ネイルをしていてもいなくても、毎日のひと手間で手元の印象は変わります。",
+     { "ul": [
+      "手を洗ったら、指の間や爪のまわりまで水気をしっかり拭き取る。",
+      "ハンドクリームは手の甲だけでなく、指先と爪のまわりまでなじませる。",
+      "寝る前に、キューティクルオイルを爪の根元に1滴。",
+      "水仕事のときはゴム手袋を使う。"
+     ] },
+     "※化粧品の使い方は商品ごとに異なります。お肌に合わないときは使用をおやめください。",
+     "当店のハンドネイルには、基本の甘皮ケアと爪の形整えが含まれています。指先を整えたいときは、お気軽にご相談ください。"
+    ],
+    "vi": [
+     "Mùa đông không khí khô, lại phải rửa tay và xịt cồn nhiều hơn, nên đầu ngón tay rất dễ khô ráp. Có làm móng hay không thì vài bước nhỏ mỗi ngày cũng giúp tay nhìn khác hẳn.",
+     { "ul": [
+      "Rửa tay xong lau thật khô, cả kẽ ngón và quanh móng.",
+      "Thoa kem dưỡng tay cả đầu ngón và viền móng, đừng chỉ mu bàn tay.",
+      "Trước khi ngủ nhỏ 1 giọt dầu dưỡng vào gốc móng.",
+      "Rửa chén, giặt giũ thì đeo găng tay cao su."
+     ] },
+     "Lưu ý: mỗi sản phẩm có cách dùng riêng. Thấy da không hợp thì ngưng dùng.",
+     "Làm nail tay ở Yume đã gồm chăm sóc da quanh móng và tạo dáng móng cơ bản. Muốn chỉnh lại đầu ngón tay thì cứ nhắn tụi mình."
+    ],
+    "en": [
+     "In winter the air is dry and we wash and sanitise our hands more often, so fingertips get rough easily. With or without nail art, a few small daily habits make a visible difference.",
+     { "ul": [
+      "After washing, dry your hands well, including between your fingers and around your nails.",
+      "Work hand cream into your fingertips and around your nails, not just the backs of your hands.",
+      "Before bed, put one drop of cuticle oil at the base of each nail.",
+      "Wear rubber gloves for washing up."
+     ] },
+     "Note: follow the directions for each product, and stop using it if it doesn't suit your skin.",
+     "Hand nail services at Yume include basic cuticle care and nail shaping. If you'd like your fingertips tidied up, just ask."
+    ]
+   }
+  },
+  {
+   "slug": "first-gel-nail-guide",
+   "date": "2026-12-01",
+   "cat": "guide",
+   "img": "simple",
+   "title": {
+    "ja": "はじめてのジェルネイル：当日の流れと所要時間",
+    "vi": "Lần đầu làm móng gel: quy trình và thời gian",
+    "en": "Your first gel manicure: what happens and how long it takes"
+   },
+   "desc": {
+    "ja": "カウンセリングから仕上げまで、ジェルネイルの施術の流れをご紹介します。ワンカラーなら約{min:hand.1}分が目安です。",
+    "vi": "Từ lúc tư vấn tới khi xong, một buổi làm gel diễn ra thế nào. Gel một màu mất khoảng {min:hand.1} phút.",
+    "en": "From consultation to finish, here is how a gel appointment goes. One colour takes about {min:hand.1} minutes."
+   },
+   "body": {
+    "ja": [
+     "ジェルネイルがはじめての方から、「どのくらい時間がかかるの？」「何を準備すればいい？」というご質問をよくいただきます。当店での流れはこちらです。",
+     { "ol": [
+      "カウンセリング：色やデザイン、長さ、普段のお仕事や家事についてお伺いします。",
+      "オフ：ジェルが付いている場合は落とします。",
+      "甘皮ケア・形を整える：爪のまわりを整え、お好みの形に整えます。",
+      "ジェルを塗る：ベース、カラー、トップの順に塗り、ライトで1層ずつ固めます。",
+      "仕上げ：オイルで保湿して完成です。"
+     ] },
+     { "h": "所要時間と料金" },
+     "ハンドのワンカラーで約{min:hand.1}分が目安です（オフがある場合は少し長くなります）。オープン記念の初回限定価格は{op0}（税込）です。",
+     { "h": "持ち物" },
+     "特に必要ありません。気になるデザインの写真があれば、事前にLINE（@534zwthb）で送っていただくと、料金と時間の目安をお伝えできます。"
+    ],
+    "vi": [
+     "Khách lần đầu làm gel hay hỏi tụi mình: mất bao lâu, cần chuẩn bị gì. Ở Yume một buổi làm sẽ như sau:",
+     { "ol": [
+      "Tư vấn: chọn màu, mẫu, độ dài, và hỏi qua công việc, việc nhà hằng ngày của bạn.",
+      "Tháo gel cũ: nếu đang có gel thì tháo ra trước.",
+      "Chăm sóc viền móng, tạo dáng: làm sạch quanh móng và dũa theo dáng bạn thích.",
+      "Sơn gel: lớp nền, lớp màu, lớp phủ, mỗi lớp đều hơ đèn cho khô cứng.",
+      "Hoàn thiện: thoa dầu dưỡng là xong."
+     ] },
+     { "h": "Thời gian và giá" },
+     "Gel một màu tay mất khoảng {min:hand.1} phút (có tháo gel cũ thì lâu hơn chút). Giá lần đầu dịp khai trương là {op0} (đã gồm thuế).",
+     { "h": "Cần mang gì" },
+     "Không cần mang gì. Có ảnh mẫu thích thì gửi trước qua LINE @534zwthb, tụi mình báo giá và thời gian trước cho bạn."
+    ],
+    "en": [
+     "First-time guests often ask how long gel takes and whether they need to bring anything. Here is how an appointment at Yume goes:",
+     { "ol": [
+      "Consultation: we talk about colour, design and length, and about your work and daily routine.",
+      "Removal: if you're wearing gel, we take it off first.",
+      "Cuticle care and shaping: we tidy the skin around your nails and file them to the shape you like.",
+      "Gel: base, colour and top coat, each layer set under a lamp.",
+      "Finish: a little oil to moisturise, and you're done."
+     ] },
+     { "h": "Time and price" },
+     "One colour on your hands takes about {min:hand.1} minutes (a little longer if we remove old gel). The grand opening price for first visits is {op0} (tax included).",
+     { "h": "What to bring" },
+     "Nothing in particular. If you have a photo of a design you like, send it to LINE (@534zwthb) beforehand and we'll tell you the rough price and time."
+    ]
+   }
+  },
+  {
+   "slug": "magnet-nail",
+   "date": "2026-12-01",
+   "cat": "trend",
+   "img": "magnet",
+   "title": {
+    "ja": "マグネットネイルとは？光で表情が変わるネイル",
+    "vi": "Nail mắt mèo là gì? Móng đổi sắc theo ánh sáng",
+    "en": "What is magnet (cat-eye) gel?"
+   },
+   "desc": {
+    "ja": "磁石で模様をつくるマグネットネイル。仕組みと、冬に合わせやすい色、料金をご紹介します。",
+    "vi": "Nail mắt mèo tạo vệt sáng bằng nam châm. Cách làm, màu hợp mùa đông và giá ở Yume.",
+    "en": "Magnet gel uses a magnet to draw a band of light. How it works, winter colours, and our prices."
+   },
+   "body": {
+    "ja": [
+     "マグネットネイルは、磁石に反応する細かな粉が入ったジェルを使うデザインです。塗ったあとに磁石を近づけると粉が集まり、光の帯のような模様が浮かび上がります。",
+     "手を動かすたびに光の位置が変わるので、ワンカラーでも華やかに見えるのが特徴です。磁石の当て方で、光を細く入れたり、ふんわり広げたりできます。",
+     { "h": "冬に合わせやすい色" },
+     "ボルドーやネイビー、グレージュ、シルバーなど深めの色は、光の帯がきれいに出やすく、ニットやコートにもなじみます。",
+     { "h": "料金" },
+     "マグネット・フラッシュは、オープン記念の初回限定価格で{op1}（税込）です。先着50名様はさらに500円引きいたします。"
+    ],
+    "vi": [
+     "Nail mắt mèo dùng loại gel có bột nhũ li ti hút được nam châm. Sơn xong, đưa nam châm lại gần thì bột tụ lại thành một vệt sáng như dải lụa.",
+     "Mỗi lần cử động tay vệt sáng lại chạy theo, nên chỉ một màu thôi nhìn cũng nổi. Tùy cách đặt nam châm mà vệt sáng mảnh hay loang rộng.",
+     { "h": "Màu hợp mùa đông" },
+     "Đỏ rượu, xanh navy, xám be, bạc: màu đậm cho vệt sáng rõ đẹp, mặc áo len áo khoác cũng hợp.",
+     { "h": "Giá" },
+     "Mắt mèo · flash giá lần đầu dịp khai trương là {op1} (đã gồm thuế). 50 khách đầu được trừ thêm ¥500."
+    ],
+    "en": [
+     "Magnet gel (often called cat-eye) contains fine particles that respond to a magnet. After the gel goes on, we hold a magnet close and the particles gather into a band of light.",
+     "The band moves as your hand moves, so even a single colour looks striking. Depending on how the magnet is held, the light can be a thin line or a soft glow.",
+     { "h": "Colours for winter" },
+     "Deeper shades like burgundy, navy, greige and silver show the band clearly and go well with knitwear and coats.",
+     { "h": "Price" },
+     "Magnet · flash is {op1} (tax included) at our grand opening price for first visits. Our first 50 guests get a further ¥500 off."
+    ]
+   }
+  },
+  {
+   "slug": "year-end-nail-colors",
+   "date": "2026-12-01",
+   "cat": "trend",
+   "img": "gradient",
+   "title": {
+    "ja": "年末年始のネイル、色選びのヒント",
+    "vi": "Gợi ý chọn màu nail dịp cuối năm",
+    "en": "Choosing a nail colour for the holidays"
+   },
+   "desc": {
+    "ja": "忘年会、帰省、お正月。予定に合わせた色の選び方と、迷ったときの定額デザインをご紹介します。",
+    "vi": "Tiệc cuối năm, về quê, Tết: chọn màu theo dịp, và gói mẫu cố định khi chưa biết chọn gì.",
+    "en": "Year-end parties, trips home, New Year: picking a colour for the occasion, and set designs if you can't decide."
+   },
+   "body": {
+    "ja": [
+     "12月から1月は、忘年会や帰省、お正月と予定が続く季節です。予定に合わせて色を選ぶと、迷いにくくなります。",
+     { "ul": [
+      "赤・ボルドー：指先がぱっと明るく見え、冬の装いにも合わせやすい色。",
+      "ゴールド・ラメ：パーティーや写真を撮る日に。照明できらっと光ります。",
+      "パールピンク・ベージュ：お仕事の日やご家族との集まりにも。",
+      "ネイビー×ゴールド：落ち着いた中にお正月らしさを添えたいときに。"
+     ] },
+     { "h": "迷ったら定額デザイン" },
+     "店内のサンプルから選べる定額デザインもご用意しています。アート2本程度のSimpleは、オープン記念の初回限定価格で{op2}（税込）です。色の変更は無料です。"
+    ],
+    "vi": [
+     "Từ tháng 12 tới tháng 1 lịch kín: tiệc cuối năm, về quê, đón năm mới. Chọn màu theo dịp sẽ đỡ phân vân hơn.",
+     { "ul": [
+      "Đỏ, đỏ rượu: tay nhìn tươi hẳn, hợp đồ mùa đông.",
+      "Vàng ánh kim, nhũ: cho hôm đi tiệc, hôm chụp ảnh, lên đèn lấp lánh.",
+      "Hồng ngọc trai, be: đi làm hay họp mặt gia đình đều hợp.",
+      "Xanh navy phối vàng: nhẹ nhàng mà vẫn có không khí năm mới."
+     ] },
+     { "h": "Phân vân thì chọn mẫu cố định" },
+     "Ở tiệm có sẵn bảng mẫu cố định để chọn. Gói Simple (khoảng 2 móng vẽ) giá lần đầu dịp khai trương là {op2} (đã gồm thuế), đổi màu miễn phí."
+    ],
+    "en": [
+     "December and January fill up fast: year-end parties, trips home, New Year. Choosing a colour for the occasion makes the decision easier.",
+     { "ul": [
+      "Red or burgundy: brightens your hands and goes with winter clothes.",
+      "Gold or glitter: for parties and photo days, it catches the light.",
+      "Pearl pink or beige: works for the office and family gatherings.",
+      "Navy with gold: calm, with a touch of New Year."
+     ] },
+     { "h": "Can't decide? Try a set design" },
+     "We have set designs you can choose from our in-salon samples. Simple (about 2 art nails) is {op2} (tax included) at our grand opening price for first visits, and colour changes are free."
+    ]
+   }
+  }
+ ]
+}

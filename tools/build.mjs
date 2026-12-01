@@ -11,6 +11,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { menuPage } from "./menu-page.mjs";
+import { newsPages } from "./news-page.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Địa chỉ gốc của website. Đổi tên miền thì sửa đúng một dòng này rồi dựng lại.
@@ -162,21 +163,21 @@ function page(lang) {
   return html.replace(/^(<!doctype html>\n)/i, "$1" + note + "\n");
 }
 
-function sitemap() {
-  const urls = LANGS.map((l) => {
-    const links = LANGS.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${BASE}${a.dir}"/>`).join("\n");
-    return `  <url>\n    <loc>${BASE}${l.dir}</loc>\n${links}\n  </url>`;
+function sitemap(extra) {
+  const group = (sub) => LANGS.map((l) => {
+    const links = LANGS.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${BASE}${a.dir}${sub}"/>`).join("\n");
+    return `  <url>\n    <loc>${BASE}${l.dir}${sub}</loc>\n${links}\n  </url>`;
   }).join("\n");
-  const menus = LANGS.map((l) => {
-    const links = LANGS.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${BASE}${a.dir}menu/"/>`).join("\n");
-    return `  <url>\n    <loc>${BASE}${l.dir}menu/</loc>\n${links}\n  </url>`;
-  }).join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n${menus}\n</urlset>\n`;
+  const subs = ["", "menu/", ...extra];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${subs.map(group).join("\n")}\n</urlset>\n`;
 }
 
 const outputs = new Map(LANGS.map((l) => [l.dir + "index.html", page(l.code)]));
 for (const l of LANGS) outputs.set(l.dir + "menu/index.html", menuPage(l.code, { Y, M, t, esc, escAttr, yen, BASE, LANGS }));
-outputs.set("sitemap.xml", sitemap());
+// Tin làm đẹp (src/news.json): news/, news/<slug>/ cho từng ngôn ngữ
+const news = newsPages(ROOT, { Y, M, esc, escAttr, yen, BASE, LANGS });
+for (const [file, html] of news.pages) outputs.set(file, html);
+outputs.set("sitemap.xml", sitemap(["news/", ...news.slugs.map((s) => `news/${s}/`)]));
 outputs.set("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
 // Trang 404 có thể hiện ở bất kỳ độ sâu thư mục nào, nên mọi đường dẫn trong đó là địa chỉ đầy đủ theo BASE.
 outputs.set("404.html", fs.readFileSync(path.join(ROOT, "src/404.html"), "utf8").replaceAll("__BASE__", BASE));
