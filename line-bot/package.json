@@ -8,6 +8,8 @@
     "test": "node --test \"test/*.test.js\"",
     "kb": "node tools/build-kb.mjs",
     "kb:check": "node tools/build-kb.mjs --check",
+    "consult": "node tools/build-consult.mjs",
+    "consult:check": "node tools/build-consult.mjs --check",
     "faq": "node tools/export-faq.mjs",
     "transcript": "node tools/transcript.mjs",
     "e2e": "node tools/e2e-miniflare.mjs",
@@ -16,7 +18,7 @@
     "richmenu:apply": "node tools/richmenu.mjs --apply",
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "check": "node tools/build-kb.mjs --check && node --test \"test/*.test.js\""
+    "check": "node tools/build-kb.mjs --check && node tools/build-consult.mjs --check && node --test \"test/*.test.js\""
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0"

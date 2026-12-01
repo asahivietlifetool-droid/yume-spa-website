@@ -74,13 +74,35 @@ Trên máy nhà, trong PowerShell:
 cd D:\DU_LIEU_GOC\03_CHUNG\GITHUB\yume-line-ai\line-bot
 powershell -ExecutionPolicy Bypass -File tools\trien-khai.ps1
 ```
-Script tự: kiểm giá khớp `menu-data.js` + chạy 92 test → cài thư viện → ☐ **mở trình duyệt để giám đốc đăng nhập Cloudflare** → deploy → ☐ **hỏi Channel secret** (dán từ B1) → ☐ **hỏi Channel access token** (dán từ B2) → tự tạo mật khẩu trang `/admin` của chủ và in ra **một lần** (giám đốc lưu vào trình quản lý mật khẩu).
+Script tự: kiểm giá khớp `menu-data.js` + chạy 105 test → cài thư viện → ☐ **mở trình duyệt để giám đốc đăng nhập Cloudflare** → deploy → ☐ **hỏi Channel secret** (dán từ B1) → ☐ **hỏi Channel access token** (dán từ B2) → tự tạo mật khẩu trang `/admin` của chủ và in ra **một lần** (giám đốc lưu vào trình quản lý mật khẩu).
 Kết quả: địa chỉ dạng `https://yume-line-bot.<tên>.workers.dev`.
-(Tùy chọn) Mật khẩu riêng cho từng nhân viên vào `/admin` – nhân viên chỉ nhận/trả khách, không đổi chế độ toàn bộ, không xóa dữ liệu, nhật ký ghi đúng tên:
+### B4b. Khai nhân viên và kỹ năng (chia khách móng / da mặt theo ngôn ngữ)
+Mỗi nhân viên có mật khẩu riêng vào `/admin` và khai mình phụ trách **chủ đề** nào và **ngôn ngữ** nào. Danh sách nằm trong secret `ADMIN_USERS` trên Cloudflare (không nằm trong GitHub).
+
+Mỗi người một mục, các mục cách nhau bằng dấu phẩy:
+```
+ten:matkhau:kynang
+```
+- **ten**: chữ thường không dấu, số, `-` `_` (tối đa 20 ký tự), vd. `lan`, `minh`, `quanly`. Không dùng `owner`.
+- **matkhau**: tự đặt, **≥ 12 ký tự**, chỉ chữ và số (không có `:` hay `,`), đưa riêng từng người.
+- **kynang**: nối bằng `+`. Chủ đề `nail` (móng) / `skin` (da mặt); ngôn ngữ `ja` `vi` `en` `tl`. Không ghi chủ đề = cả hai; không ghi ngôn ngữ = cả bốn; `all` = tất cả.
+
+Ví dụ (thay `<mk…>` bằng mật khẩu thật):
+```
+lan:<mk1>:nail+vi+ja,minh:<mk2>:skin+ja+en,quanly:<mk3>:all
+```
+= Lan: khách hỏi móng nói tiếng Việt hoặc tiếng Nhật · Minh: khách hỏi da mặt nói tiếng Nhật hoặc tiếng Anh · Quản lý: mọi khách.
+
+Đặt (hoặc sửa) danh sách:
 ```powershell
 npx wrangler secret put ADMIN_USERS
 ```
-dán dạng `quanly:<mật khẩu ≥12 ký tự>,naila:<mật khẩu>` (tự đặt, đưa riêng từng người).
+→ dán **toàn bộ** danh sách (lệnh này ghi đè, không cộng thêm) → Enter. Không cần deploy lại.
+
+**Thêm nhân viên mới:** dán lại danh sách cũ + `,ten:matkhau:kynang` của người mới. **Cho nghỉ:** dán lại danh sách bỏ người đó – mật khẩu hết hiệu lực ngay, khách đang giao cho người đó tự về hộp chung. Danh sách đầy đủ nên lưu trong trình quản lý mật khẩu của giám đốc (Cloudflare không cho xem lại secret).
+
+Kiểm tra: đăng nhập `/admin` bằng mật khẩu chủ → bảng **担当者 / Nhân viên và kỹ năng** liệt kê từng người và kỹ năng; mục khai sai (mật khẩu ngắn, kỹ năng lạ) hiện dòng đỏ `ADMIN_USERS: …`.
+Quyền nhân viên: nhận / trả / giao khách. Chỉ chủ (`ADMIN_TOKEN`) đổi chế độ toàn bộ và xóa dữ liệu. Mọi thao tác ghi nhật ký đúng tên.
 
 ### B5. Liên kết webhook (bước "chỉ cần liên kết là xong")
 ☐ LINE Developers → kênh → **Messaging API設定**:
@@ -123,12 +145,16 @@ Sửa `wrangler.toml`: `AI_PROVIDER = "anthropic"`, `BOT_MODE = "ai"` → `npx w
 ## Vận hành hằng ngày: tiếp quản chat (PC và điện thoại)
 
 1. Khách gõ **スタッフ / nhân viên / human / tao po** hoặc bấm **スタッフに相談** → bot báo "đã chuyển nhân viên" kèm **受付番号** 4 số (không hứa giờ trả lời; ngoài giờ báo "đã nhận tin, ngày làm việc tiếp theo") và **ngừng trả lời khách đó**.
-2. Trang `https://yume-line-bot.<tên>.workers.dev/admin` (PC hoặc điện thoại) hiện khách ở trạng thái **未対応** (vàng; **đỏ** nếu chờ quá 15 phút trong giờ mở cửa).
-3. Người trả lời bấm **対応開始** trước (để PC và điện thoại không cùng trả lời một khách) → mở chat (PC: chat.line.biz · điện thoại: app LINE公式アカウント) → trả lời tay. Bot **không chen vào** dù khách nhắn tiếp.
-4. Xong việc: `/admin` → **自動応答に戻す**. Khách bấm nút "自動応答の再開を依頼" thì chỉ hiện **再開依頼** (xanh dương) – bot chưa tự bật lại, nhân viên xem rồi bấm. Trong lúc chờ, các nút rich menu (giá, giờ, địa chỉ…) vẫn trả lời khách.
-5. Nhân viên muốn tự nhận một khách (khách không bấm gì): `/admin` → **名前を表示** để khớp tên LINE → **スタッフ対応にする**.
-6. Dừng khẩn cấp toàn bộ bot (chỉ chủ): `/admin` → **停止**, hoặc OA Manager → 応答設定 → Webhook **オフ** (chat tay vẫn chạy bình thường).
-7. Mọi thao tác ở `/admin` được ghi nhật ký (ai, lúc nào, làm gì, mã khách) 90 ngày.
+   Khách bấm **tư vấn móng / da mặt** (ネイルの相談 · 肌の相談 · Tư vấn móng · Tư vấn da mặt · Nail advice · Skin advice · Tungkol sa kuko · Tungkol sa balat) → bot gửi đúng 2 bong bóng của giai đoạn A bằng ngôn ngữ của khách, rồi cũng chuyển sang nhân viên, có ghi **chủ đề**.
+2. Trang `https://yume-line-bot.<tên>.workers.dev/admin` (PC hoặc điện thoại). Nhân viên mở ra là tab **自分の担当 / Khách của tôi**: khách giao cho mình + khách chưa giao có chủ đề và ngôn ngữ đúng kỹ năng của mình + khách không ai có kỹ năng phù hợp (để không sót). Tab **すべて / Tất cả** thấy hết; ô **Chủ đề / Ngôn ngữ** để lọc. Mỗi dòng ghi chủ đề (ネイル / Móng · 肌 / Da mặt · chưa rõ), ngôn ngữ và người phụ trách. Khách chờ hiện **未対応** (vàng; **đỏ** nếu chờ quá 15 phút trong giờ mở cửa).
+3. Người trả lời bấm **対応開始** trước (để PC và điện thoại không cùng trả lời một khách; người bấm thành **người phụ trách**) → mở chat (PC: chat.line.biz · điện thoại: app LINE公式アカウント) → trả lời tay. Bot **không chen vào** dù khách nhắn tiếp. Khách vào từ nút tư vấn không có 受付番号 trong chat → bấm **名前を表示** để tìm đúng cuộc chat.
+4. Không đúng người (vd. khách hỏi da mặt mà mình phụ trách móng): chọn tên ở ô **担当変更 / Giao** → khách sang hộp người đó, chờ người đó bấm **対応開始**. Chọn "Chưa giao" để trả về hộp chung.
+5. Xong việc: `/admin` → **自動応答に戻す** (người phụ trách được giữ cho lần sau). Khách bấm nút "自動応答の再開を依頼" thì chỉ hiện **再開依頼** (xanh dương) – bot chưa tự bật lại, nhân viên xem rồi bấm. Trong lúc chờ, các nút rich menu (giá, giờ, địa chỉ…) vẫn trả lời khách.
+6. Nhân viên muốn tự nhận một khách (khách không bấm gì): `/admin` → **名前を表示** để khớp tên LINE → **スタッフ対応にする**.
+7. Dừng khẩn cấp toàn bộ bot (chỉ chủ): `/admin` → **停止**, hoặc OA Manager → 応答設定 → Webhook **オフ** (chat tay vẫn chạy bình thường).
+8. Mọi thao tác ở `/admin` được ghi nhật ký (ai, lúc nào, làm gì, mã khách) 90 ngày.
+
+Ngôn ngữ của khách: khách bấm chọn ngôn ngữ (nút 日本語 / Tiếng Việt / English / Tagalog trong lời chào) thì bot giữ đúng ngôn ngữ đó; chưa chọn thì bot đoán theo câu khách viết, chưa viết gì thì theo ngôn ngữ cài trong LINE của khách. Chủ đề: nút tư vấn ghi chắc chắn; câu khách tự gõ (gel, ネイル, 肌, da mặt, skin, kuko…) chỉ ghi khi khách chưa có chủ đề.
 
 Bot **không** tự biết nhân viên đã trả lời trong LINE (LINE không báo cho bot) → trạng thái tiếp quản luôn rõ ràng qua 受付番号 và trang `/admin`. Mặc định không tự bật lại AI theo thời gian (`HANDOFF_AUTO_RESUME_HOURS = "0"`). Muốn khách tự bật lại ngay như trước: `CUSTOMER_RESUME = "direct"`.
 
@@ -136,3 +162,4 @@ Bot **không** tự biết nhân viên đã trả lời trong LINE (LINE không 
 - Giá: sửa `assets/js/menu-data.js` (nguồn duy nhất) → `node line-bot/tools/build-kb.mjs` → `cd line-bot; npm test` → `npx wrangler deploy`.
 - Địa chỉ, giờ, thanh toán, link đặt lịch: `line-bot/src/facts.js` (hoặc `BOOKING_URL` trong `wrangler.toml` khi có link Square chính thức).
 - Câu trả lời giai đoạn A: `node line-bot/tools/export-faq.mjs` rồi dán lại vào 応答メッセージ.
+- Câu tư vấn móng / da mặt và câu chọn ngôn ngữ của bot = nguyên văn `docs/line/tra-loi-tu-dong.json` (repo web). Sửa JSON đó → `cd line-bot; node tools/build-consult.mjs` (tự lấy `docs/line/tra-loi-tu-dong.json` khi có trong cùng repo; nhánh chưa có thì thêm `--from <đường dẫn tệp JSON>`) → `npm run check` → `npx wrangler deploy`. `npm run check` báo lỗi nếu bot lệch với JSON.

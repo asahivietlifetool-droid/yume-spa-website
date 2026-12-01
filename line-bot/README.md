@@ -17,20 +17,22 @@ Trả lời 日本語 · Tiếng Việt · English · Tagalog; giá chỉ lấy 
 | `src/bot.js` | Chống trùng → chống spam → HUMAN_HANDOFF → định tuyến → AI → trả lời |
 | `src/intents.js`, `src/text.js`, `src/lang.js` | Hiểu câu hỏi 4 thứ tiếng (sai chính tả, không dấu, trộn tiếng), không cần AI |
 | `src/answers.js` | Câu trả lời cố định 4 thứ tiếng, giá/thời gian lấy từ dữ liệu |
+| `src/consult.js`, `src/consult-data.js` | Nút chọn ngôn ngữ + tư vấn móng / da mặt: **nguyên văn** `docs/line/tra-loi-tu-dong.json` (giai đoạn A). `consult-data.js` **tự sinh** (`node tools/build-consult.mjs`), bản sao nguồn ở `data/` |
 | `src/kb-data.js` | **Tự sinh** từ `assets/js/menu-data.js` (`node tools/build-kb.mjs`) – không sửa tay |
 | `src/facts.js` | Địa chỉ, giờ, thanh toán, link (có ghi nguồn) |
 | `src/safety.js` | Chặn thông tin nhạy cảm khỏi AI, từ cấm, kiểm câu AI (giá/giờ/link/ngôn ngữ) |
 | `src/ai.js` | Gọi Claude API `claude-sonnet-5-5` (mặc định tắt), không suy nghĩ mở rộng, cache, hết giờ chờ → câu dự phòng |
 | `src/store.js` | Durable Object (SQLite, gói Free): trạng thái tối thiểu, chống trùng, trần chi tiêu AI theo yên (tháng/ngày) |
-| `src/admin.js` | Trang `/admin` cho PC/điện thoại: bật/tắt AI từng cuộc trò chuyện, dừng khẩn cấp |
+| `src/admin.js` | Trang `/admin` cho PC/điện thoại: hộp "Khách của tôi" / "Tất cả" theo chủ đề + ngôn ngữ, giao khách, nhận/trả khách, dừng khẩn cấp |
 | `richmenu/` | Thiết kế + ảnh PNG 4 ngôn ngữ + JSON Messaging API |
-| `test/` | 92 test (77 kịch bản + 15 kiểm dữ liệu/quy tắc/tham số AI), chạy bằng Node 20+, không cần cài gì |
-| `tools/e2e-miniflare.mjs` | 17 kiểm tra trong runtime thật của Cloudflare (workerd), không ra mạng |
+| `test/` | 105 test (77 kịch bản + 15 kiểm dữ liệu/quy tắc/tham số AI + 13 chia khách theo chủ đề/ngôn ngữ), chạy bằng Node 20+, không cần cài gì |
+| `tools/e2e-miniflare.mjs` | 19 kiểm tra trong runtime thật của Cloudflare (workerd), không ra mạng |
 
 ## Lệnh
 ```powershell
 node tools/build-kb.mjs          # sinh lại dữ liệu giá sau khi sửa menu-data.js
-npm run check                    # kiểm giá khớp menu-data.js + 92 test (không cần npm install)
+node tools/build-consult.mjs     # sinh lại câu tư vấn / chọn ngôn ngữ sau khi sửa docs/line/tra-loi-tu-dong.json
+npm run check                    # kiểm giá khớp menu-data.js + câu tư vấn khớp JSON + 105 test (không cần npm install)
 npm install                      # một lần: wrangler + Anthropic SDK
 node tools/e2e-miniflare.mjs     # thử trong workerd (LINE/AI giả lập)
 node tools/render-richmenu.mjs   # xuất lại ảnh rich menu (Chrome chạy ẩn)

@@ -90,6 +90,20 @@ const W = {
   ],
   menu: ["メニュー", "料金表", "価格表", "一覧", "menu", "bang gia", "price list", "prices", "dich vu", "listahan", "services", "service list"],
   consult: ["相談", "そうだん", "tu van", "consult", "consultation", "advice", "konsulta"],
+  // --- Chủ đề để chia khách cho nhân viên (móng / da mặt) – chỉ dùng để gắn nhãn, không đổi câu trả lời ---
+  // Không dùng "da" / "mong" đứng một mình: "dạ" (vâng), "mong muốn", "mỏng" trùng sau khi bỏ dấu ("dạ em…" ≠ "da em").
+  nailTopic: [
+    "ネイル", "ジェル", "爪", "つめ", "マニキュア", "ペディキュア", "スカルプ", "チップ", "長さ出し",
+    "mong tay", "mong chan", "lam mong", "lam nail", "son mong", "son gel", "noi mong", "up mong", "dap mong", "mong cua", "mong bi",
+    "nail", "nails", "gel", "manicure", "pedicure", "extension", "extensions",
+    "kuko", "manikyur", "pedikyur",
+  ],
+  skinTopic: [
+    "肌", "フェイシャル", "スキンケア", "毛穴", "乾燥肌", "敏感肌", "ニキビ", "顔",
+    "da mat", "lan da", "lam da", "cham soc da", "da kho", "da dau", "da nhay cam", "loai da", "tinh trang da", "mun", "lo chan long",
+    "skin", "facial", "face", "pores", "skincare", "skin care",
+    "balat", "mukha", "tagihawat",
+  ],
   greeting: [
     "こんにちは", "こんばんは", "おはよう", "はじめまして", "もしもし",
     "xin chao", "chao", "chao shop", "chao tiem",
@@ -261,11 +275,38 @@ function isShort(a, n = 20) {
   return a.flat.trim().length <= n;
 }
 
+// Nhóm dịch vụ → chủ đề. Set 2–4 có cả móng lẫn facial → không gắn.
+const CAT_TOPIC = { hand: "nail", fixed: "nail", custom: "nail", tips: "nail", foot: "nail", care: "nail", addon: "nail", off: "nail", offonly: "nail", facial: "skin" };
+const ITEM_TOPIC = { "set.1": "nail" };
+
+/**
+ * Chủ đề khách đang hỏi: "nail" | "skin" | null (không rõ hoặc cả hai).
+ * Dùng để /admin chia khách cho đúng nhân viên phụ trách; không ảnh hưởng câu bot trả lời.
+ */
+export function topicOf(a, items = [], cat = null) {
+  const found = new Set();
+  for (const id of items) {
+    const t = ITEM_TOPIC[id] || (id.startsWith("set.") ? null : CAT_TOPIC[id.split(".")[0]]);
+    if (t) found.add(t);
+  }
+  if (cat && CAT_TOPIC[cat]) found.add(CAT_TOPIC[cat]);
+  if (has(a, "nailTopic")) found.add("nail");
+  if (has(a, "skinTopic") || has(a, "facial")) found.add("skin");
+  return found.size === 1 ? [...found][0] : null;
+}
+
 /**
  * @param {string} text câu khách gửi
  * @returns {{intent: string, items: string[], cat: string|null, q: {price:boolean,duration:boolean,last:boolean}, a: object, flags: object}}
  */
 export function route(text) {
+  const res = routeIntent(text);
+  const fixedTopic = { consultNail: "nail", consultFacial: "skin" }[res.intent];
+  res.topic = fixedTopic || topicOf(res.a, res.items, res.cat);
+  return res;
+}
+
+function routeIntent(text) {
   const a = analyze(text);
   const q = { price: has(a, "price"), duration: has(a, "duration"), last: has(a, "last") };
   const flags = { off: has(a, "off"), foot: has(a, "foot"), custom: has(a, "custom"), tips: has(a, "tips") };
@@ -297,9 +338,10 @@ export function route(text) {
   if (has(a, "booking") && !q.price && !q.duration) return r("booking", { items, cat: catId });
   if (has(a, "opening") && !items.length) return r("opening");
   if (items.length) return r("service", { items });
-  if (has(a, "consult")) {
-    const fa = has(a, "facial");
-    const na = has(a, "nail") || flags.tips || flags.foot || flags.custom;
+  // "相談…いくら？" là hỏi giá → trả bảng giá (chủ đề vẫn được ghi), không chuyển sang tư vấn với nhân viên
+  if (has(a, "consult") && !q.price && !q.duration) {
+    const fa = has(a, "facial") || has(a, "skinTopic");
+    const na = has(a, "nail") || has(a, "nailTopic") || flags.tips || flags.foot || flags.custom;
     if (fa && na) return r("consult");
     if (fa) return r("consultFacial");
     if (na) return r("consultNail");

@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 import * as MF from "miniflare";
 const { Miniflare } = MF;
 import { hmacBase64 } from "../src/line-api.js";
+import { CONSULT } from "../src/consult-data.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const BOT = path.resolve(HERE, "..");
@@ -94,6 +95,14 @@ try {
   check("sau khi bật lại → bot trả lời", /¥5,500/.test((await say("UE5", "ワンカラーはいくら？")) || ""));
   const login = await mf.dispatchFetch("https://bot.example/admin");
   check("trang /admin có form đăng nhập", /ADMIN_TOKEN/.test(await login.text()) && /frame-ancestors 'none'/.test(login.headers.get("content-security-policy") || ""));
+  // Chia khách theo chủ đề / ngôn ngữ (giám đốc 1/12): nút tư vấn → nguyên văn 2 bong bóng, lưu chủ đề + ngôn ngữ, chờ nhân viên
+  const e6 = ev("UE6", "Tư vấn móng");
+  await post([e6]);
+  await replyFor(e6.replyToken);
+  const m6 = outbound.find((o) => o.url.endsWith("/message/reply") && o.body.replyToken === e6.replyToken)?.body.messages || [];
+  check("tư vấn móng (vi) → đúng 2 bong bóng giai đoạn A", m6.length === 2 && m6[0].text.endsWith(CONSULT.nail.vi.bubbles[0]) && m6[1].text === CONSULT.nail.vi.bubbles[1]);
+  const row6 = (await admin({ act: "list" })).rows.find((r) => r.topic === "nail" && r.lang === "vi");
+  check("lưu chủ đề + ngôn ngữ, khách chờ nhân viên", row6?.handoffStatus === "waiting" && row6?.mode === "human", row6 && `${row6.code} ${row6.topic}/${row6.lang}`);
   check("không có fetch nào ngoài api.line.me", outbound.every((o) => o.url.startsWith("https://api.line.me/")));
 
   // --- Giai đoạn B: bật AI (Claude API giả lập), kiểm SDK chạy được trong workerd và tham số gửi đi ---

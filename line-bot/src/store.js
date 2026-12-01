@@ -1,4 +1,5 @@
-// Lưu trạng thái tối thiểu: ngôn ngữ, chế độ (bot / nhân viên), bộ đếm chống spam, mã sự kiện đã xử lý, hạn mức AI.
+// Lưu trạng thái tối thiểu: ngôn ngữ, chủ đề (móng / da mặt), người phụ trách, chế độ (bot / nhân viên),
+// bộ đếm chống spam, mã sự kiện đã xử lý, hạn mức AI.
 // Một Durable Object duy nhất ("main") → nhất quán tuyệt đối khi khách nhắn từ PC và điện thoại cùng lúc,
 // và khi nhân viên bật/tắt AI từ hai máy. Không lưu tên, số điện thoại, ảnh hay nội dung tin nhắn
 // (trừ ngữ cảnh ngắn cho AI nếu CONTEXT_TURNS > 0, tự xóa sau CONTEXT_TTL_MIN phút).
@@ -92,7 +93,8 @@ export class StoreCore {
     const u = await this.s.get(`u:${userId}`);
     if (!u) return null;
     const allowed = [
-      "lang", "langSource", "mode", "handoffAt", "handoffBy", "handoffNoticeAt", "handoffStatus", "acceptedAt", "acceptedBy", "resumeRequestedAt",
+      "lang", "langSource", "langAt", "topic", "topicSource", "topicAt",
+      "mode", "handoffAt", "handoffBy", "handoffNoticeAt", "handoffStatus", "acceptedAt", "acceptedBy", "resumeRequestedAt",
       "ctx", "disclosedAt", "richLang", "lastItems", "lastItemsAt", "aiConsent", "pendingQ",
     ];
     for (const k of allowed) if (k in patch) u[k] = patch[k];
@@ -122,16 +124,33 @@ export class StoreCore {
     if (!userId) return { ok: false, error: "not_found" };
     const u = await this.s.get(`u:${userId}`);
     if (!u) return { ok: false, error: "not_found" };
+    // Người nhận khách (対応開始 / スタッフ対応にする) thành người phụ trách khách đó
+    const named = by && by !== "api" && by !== "staff";
+    const take = named ? { assignee: by, assignedAt: now, assignedBy: by } : {};
     if (mode === "accept") {
       if (u.mode !== "human") return { ok: false, error: "not_waiting" };
-      Object.assign(u, { handoffStatus: "active", acceptedAt: now, acceptedBy: by });
+      Object.assign(u, { handoffStatus: "active", acceptedAt: now, acceptedBy: by }, take);
     } else if (mode === "human") {
-      Object.assign(u, { mode: "human", handoffAt: now, handoffBy: by, handoffStatus: "active", acceptedAt: now, acceptedBy: by, handoffNoticeAt: null, resumeRequestedAt: null });
+      Object.assign(u, { mode: "human", handoffAt: now, handoffBy: by, handoffStatus: "active", acceptedAt: now, acceptedBy: by, handoffNoticeAt: null, resumeRequestedAt: null }, take);
     } else {
+      // Kết thúc hỗ trợ: bật lại tự động. Giữ người phụ trách để lần sau khách quay lại vẫn về đúng người.
       Object.assign(u, { mode: "bot", handoffAt: null, handoffBy: null, handoffStatus: null, acceptedAt: null, acceptedBy: null, handoffNoticeAt: null, resumeRequestedAt: null });
     }
     await this.s.put(`u:${userId}`, u);
-    return { ok: true, code: u.code, mode: u.mode, status: u.handoffStatus || null };
+    return { ok: true, code: u.code, mode: u.mode, status: u.handoffStatus || null, assignee: u.assignee || null };
+  }
+
+  /** Giao khách cho nhân viên khác bằng tay (to = "" → bỏ giao, khách về hộp chung theo chủ đề/ngôn ngữ). */
+  async assign({ code, to, now, by }) {
+    const userId = await this.byCode({ code });
+    const u = userId ? await this.s.get(`u:${userId}`) : null;
+    if (!u) return { ok: false, error: "not_found" };
+    const name = to ? String(to) : null;
+    Object.assign(u, { assignee: name, assignedAt: name ? now : null, assignedBy: name ? by : null });
+    // Đang xử lý mà đổi người → người mới phải bấm 対応開始 lại (tránh 2 người cùng trả lời)
+    if (u.mode === "human" && u.handoffStatus === "active" && u.acceptedBy !== name) Object.assign(u, { handoffStatus: "waiting", acceptedAt: null, acceptedBy: null });
+    await this.s.put(`u:${userId}`, u);
+    return { ok: true, code: u.code, assignee: name, status: u.handoffStatus || null };
   }
 
   async listUsers({ now, sinceDays = 14 }) {
@@ -140,7 +159,9 @@ export class StoreCore {
     for (const [key, u] of all) {
       if (now - (u.lastActive || 0) > sinceDays * DAY) continue;
       rows.push({
-        userId: key.slice(2), code: u.code, lang: u.lang, mode: u.mode, lastActive: u.lastActive,
+        userId: key.slice(2), code: u.code, lang: u.lang, langSource: u.langSource || null, mode: u.mode, lastActive: u.lastActive,
+        topic: u.topic || null, topicSource: u.topicSource || null, topicAt: u.topicAt || null,
+        assignee: u.assignee || null, assignedAt: u.assignedAt || null,
         handoffAt: u.handoffAt || null, handoffBy: u.handoffBy || null, handoffStatus: u.handoffStatus || null,
         acceptedBy: u.acceptedBy || null, resumeRequestedAt: u.resumeRequestedAt || null,
       });
@@ -300,7 +321,7 @@ export class StoreCore {
   }
 }
 
-export const STORE_METHODS = ["begin", "getUser", "updateUser", "deleteUser", "byCode", "setModeByCode", "listUsers", "getGlobal", "setGlobal", "reserveAI", "recordAIUsage", "usage", "loginAttempt", "purge", "stat", "stats", "audit", "auditList"];
+export const STORE_METHODS = ["begin", "getUser", "updateUser", "deleteUser", "byCode", "setModeByCode", "assign", "listUsers", "getGlobal", "setGlobal", "reserveAI", "recordAIUsage", "usage", "loginAttempt", "purge", "stat", "stats", "audit", "auditList"];
 
 // ---------- Bộ nhớ trong RAM (test cục bộ) ----------
 export class MemoryStorage {

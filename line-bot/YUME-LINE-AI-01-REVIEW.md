@@ -78,7 +78,7 @@ Số token là ước lượng; chi phí thật được cộng từ `usage` c�
 
 ## 3. Các chức năng đã kiểm thử
 
-Chạy: `npm run check` (= `node tools/build-kb.mjs --check` + `node --test "test/*.test.js"`) → **92/92 đạt** (77 kịch bản webhook có chữ ký thật + 15 kiểm dữ liệu/quy tắc/tham số AI) và `node tools/e2e-miniflare.mjs` → **17/17 đạt trong runtime thật của Cloudflare (workerd)**, Durable Object SQLite thật, LINE/Claude API giả lập, không ra mạng.
+Chạy: `npm run check` (= `node tools/build-kb.mjs --check` + `node tools/build-consult.mjs --check` + `node --test "test/*.test.js"`) → **105/105 đạt** (77 kịch bản webhook có chữ ký thật + 15 kiểm dữ liệu/quy tắc/tham số AI + 13 chia khách theo chủ đề/ngôn ngữ) và `node tools/e2e-miniflare.mjs` → **19/19 đạt trong runtime thật của Cloudflare (workerd)**, Durable Object SQLite thật, LINE/Claude API giả lập, không ra mạng.
 Lần chạy workerd đã bắt được 1 lỗi mà test Node không thấy (gọi `fetch` sai ngữ cảnh → bot không gửi được trả lời trên Cloudflare); đã sửa và thêm test hồi quy U11.
 
 | Yêu cầu của giám đốc (mục 7) | Test | Kết quả |
@@ -101,7 +101,8 @@ Lần chạy workerd đã bắt được 1 lỗi mà test Node không thấy (g�
 | Quy tắc nội dung | U3: 1.596 câu trả lời (mọi loại × mọi dịch vụ × 4 ngôn ngữ) không emoji, không từ cấm (美白/永久/治療/エステ…), không "tụi mình", không quảng cáo thẻ · U4 mọi số tiền có trong menu · U1 dữ liệu khớp menu-data.js · U9 rich menu hợp lệ · U10 lời dặn AI cố định | Đạt |
 | Chi phí AI ≤ ¥1,000/tháng (giám đốc 1/12) | 63 chạm trần tháng → về FAQ + nút nhân viên + cảnh báo /admin · 64 chạm trần ngày, hôm sau chạy lại · 65 câu FAQ không gọi AI · 66 hai câu lạ cùng lúc không cùng lọt trần · 67 chi phí theo `cache_read_input_tokens` · U12 tham số mặc định Sonnet 5.5 · U13 đổi model/suy nghĩ/cache qua biến môi trường · U14 refusal / bị cắt → câu dự phòng · U15 ước tính tháng < ¥1,000 | Đạt |
 | Sửa theo rà soát ChatGPT 1/12 | 29 nút khách chỉ gửi yêu cầu bật lại · 29b chế độ direct · 31 /admin 未対応 → 対応開始 → 自動応答に戻す + nhật ký · 59 ngoài giờ không hứa giờ · 68 hỏi đồng ý trước khi dùng AI, đồng ý xong trả lời luôn câu vừa hỏi · 69 từ chối → không bao giờ gọi AI, đổi phiên bản → hỏi lại · 70 chưa có PRIVACY_URL → AI không chạy · 71 sự kiện cũ/gửi lại → không gọi AI, AI chờ tối đa 25 giây · 72 FAQ mới (sửa móng, đá, đến muộn, móng ngắn, gel giữ bao lâu, chỉ tháo gel) · 73 nhạy cảm mới (số thẻ, mã bưu chính, chảy máu) · 74 giá lần đầu không ghi kiểu giảm giá · 75 tài khoản nhân viên không đổi được chế độ/xóa dữ liệu, cookie giả bị chặn · 76 báo đỏ khách chờ quá 15 phút | Đạt |
-| Runtime Cloudflare (workerd) | giá JA/VI, trùng webhook, chữ ký sai, chuyển nhân viên + im lặng + bật lại, /admin, chỉ gọi api.line.me; AI: hỏi đồng ý trước, đồng ý xong mới gọi Claude `claude-sonnet-5-5` + `between_tools` + effort low + 600 token + cache + fallback, không gửi tin nhạy cảm | 17/17 đạt |
+| Chia khách theo chủ đề / ngôn ngữ (giám đốc 1/12 "Ok giao box line") | R1 câu tư vấn = nguyên văn `docs/line/tra-loi-tu-dong.json`, đúng 2 bong bóng · R2–R4 nút tư vấn 4 ngôn ngữ (chữ nút + postback) → 2 bong bóng + chuyển nhân viên, có chủ đề · R5 nhận chủ đề từ câu tự gõ, không nhầm "dạ em"/"mỏng" · R6 nút ghi đè, câu tự do không ghi đè · R7 ưu tiên chọn ngôn ngữ > đoán > hồ sơ LINE · R8 ADMIN_USERS có kỹ năng + cảnh báo · R9 "Khách của tôi" / "Tất cả" / lọc · R10 対応開始 → người phụ trách, giao tay, bỏ giao, nhật ký · R11 API · R12 nhân viên đã xóa · R13 xóa dữ liệu | Đạt |
+| Runtime Cloudflare (workerd) | giá JA/VI, trùng webhook, chữ ký sai, chuyển nhân viên + im lặng + bật lại, /admin, chỉ gọi api.line.me; tư vấn móng (vi) → đúng 2 bong bóng + lưu chủ đề/ngôn ngữ; AI: hỏi đồng ý trước, đồng ý xong mới gọi Claude `claude-sonnet-5-5` + `between_tools` + effort low + 600 token + cache + fallback, không gửi tin nhạy cảm | 19/19 đạt |
 
 **Chưa kiểm được (cần tài khoản thật, làm ở bước B7):** gửi/nhận trên LINE thật; Webhook Verify thật; deploy Cloudflare thật; gọi Claude API thật; hiển thị rich menu trên điện thoại thật; câu bot gửi có hiện trong màn hình chat của OA Manager hay không; 応答メッセージ chạy cùng lúc với chat tay ở giai đoạn A.
 
@@ -115,7 +116,8 @@ Lần chạy workerd đã bắt được 1 lỗi mà test Node không thấy (g�
   1. Mặc định (theo rà soát ChatGPT): nút của khách chỉ **gửi yêu cầu** "自動応答の再開を依頼" → hiện **再開依頼** ở /admin; nhân viên bấm **自動応答に戻す** mới bật lại → AI không chen vào lúc nhân viên đang trả lời. (`CUSTOMER_RESUME = "direct"` nếu muốn khách tự bật lại.)
   2. Nhân viên tự nhận khách chưa bấm gì: /admin → **名前を表示** (hỏi LINE tại chỗ, không lưu) → **スタッフ対応にする**.
   3. Tùy chọn tự bật lại sau N giờ: `HANDOFF_AUTO_RESUME_HOURS` (mặc định 0 = không tự bật).
-- **Phân quyền + nhật ký:** chủ đăng nhập bằng ADMIN_TOKEN (đổi chế độ toàn bộ, xóa dữ liệu); nhân viên dùng mật khẩu riêng trong `ADMIN_USERS` (chỉ nhận/trả khách); mọi thao tác ghi nhật ký 90 ngày; cookie 12 giờ, ký HMAC, chống sửa tên người dùng.
+- **Chia khách cho đúng người (giám đốc 1/12):** OA Manager cho mọi người có quyền chat thấy hết khách, không chia phòng được → bot ghi cho từng khách **ngôn ngữ** (khách bấm chọn > đoán từ câu > hồ sơ LINE), **chủ đề** (móng / da mặt: nút tư vấn, hoặc câu tự gõ khi chưa có) và **người phụ trách**. Nút tư vấn móng / da mặt gửi nguyên văn 2 bong bóng giai đoạn A rồi chuyển khách sang **未対応** có chủ đề. `/admin` của nhân viên mở tab **Khách của tôi** (khách giao cho mình + khách chưa giao khớp kỹ năng + khách không ai có kỹ năng phù hợp), có tab **Tất cả**, lọc chủ đề / ngôn ngữ, **担当変更** để giao tay. Người bấm 対応開始 thành người phụ trách; giao cho người khác thì người mới phải 対応開始 lại. Chủ luôn thấy tất cả.
+- **Phân quyền + nhật ký:** chủ đăng nhập bằng ADMIN_TOKEN (đổi chế độ toàn bộ, xóa dữ liệu); nhân viên dùng mật khẩu riêng + kỹ năng trong `ADMIN_USERS` (vd. `lan:<mk>:nail+vi+ja`; chỉ nhận/trả/giao khách); mọi thao tác ghi nhật ký 90 ngày; cookie 12 giờ, ký HMAC, chống sửa tên người dùng.
 - **Dừng khẩn cấp:** /admin → 停止 (bot im toàn bộ) hoặc OA Manager → 応答設定 → Webhook オフ.
 
 ## 5. Kết quả thử bốn ngôn ngữ
@@ -195,6 +197,7 @@ Tagalog: câu khung do AI dịch, tên dịch vụ để tiếng Anh (menu-data.
 - ☐ B2 LINE Developers → phát hành Channel access token (dài hạn)
 - ☐ B3 Tạo tài khoản Cloudflare miễn phí (email quán, không nhập thẻ)
 - ☐ B4 Chạy `tools\trien-khai.ps1`: đăng nhập Cloudflare trên trình duyệt + dán Channel secret + access token; lưu mật khẩu /admin
+- ☐ B4b Khai nhân viên + kỹ năng: `npx wrangler secret put ADMIN_USERS` → dán `ten:matkhau:kynang,…` (vd. `lan:<mk>:nail+vi+ja`); đưa mật khẩu riêng từng người; kiểm bảng "Nhân viên và kỹ năng" trong /admin
 - ☐ B5 Dán Webhook URL `…workers.dev/webhook` → 検証 → bật Webhook, 再送, エラー統計; OA Manager: Webhook オン, チャット オン, 応答メッセージ オフ
 - ☐ B6 (nên làm) Rich Menu 4 ngôn ngữ: `node tools/richmenu.mjs --apply`, rồi kết thúc rich menu tạo ở A5
 - ☐ B7 Chạy lại bảng thử mục 3 trên LINE thật (tài khoản thử, PC + điện thoại)

@@ -3,6 +3,7 @@
 import { FACTS } from "./facts.js";
 import { KB } from "./kb-data.js";
 import { item, itemsOf, nameOf, catName, catNote, priceText, durText, lastStart, yen } from "./kb.js";
+import { bubbles, buttonLabel } from "./consult.js";
 
 // ---------- Tiện ích ----------
 const L = (o, lang) => o[lang] ?? o.en;
@@ -56,8 +57,9 @@ const QR = {
   resumeReq: { label: { ja: "自動応答の再開を依頼", vi: "Xin bật lại tự động", en: "Ask to resume bot", tl: "Auto-reply ulit" }, data: "a=resume" },
   aiYes: { label: { ja: "AIで回答する", vi: "Dùng AI trả lời", en: "Answer with AI", tl: "Sagot gamit ang AI" }, data: "a=aic&v=1" },
   aiNo: { label: { ja: "AIを使わない", vi: "Không dùng AI", en: "Don't use AI", tl: "Huwag gumamit ng AI" }, data: "a=aic&v=0" },
-  nail: { label: { ja: "ネイルの相談", vi: "Tư vấn nail", en: "Nail advice", tl: "Tungkol sa nails" }, data: "a=nail" },
-  facial: { label: { ja: "フェイシャルの相談", vi: "Tư vấn da mặt", en: "Facial advice", tl: "Tungkol sa facial" }, data: "a=facial" },
+  // Nhãn = chữ nút giai đoạn A (docs/line/tra-loi-tu-dong.json) để khách thấy cùng một tên nút
+  nail: { label: Object.fromEntries(["ja", "vi", "en", "tl"].map((l) => [l, buttonLabel("nail", l)])), data: "a=nail" },
+  facial: { label: Object.fromEntries(["ja", "vi", "en", "tl"].map((l) => [l, buttonLabel("skin", l)])), data: "a=facial" },
   offer: { label: { ja: "初回限定価格", vi: "Ưu đãi lần đầu", en: "First-visit offers", tl: "Alok sa unang bisita" }, data: "a=opening" },
   off: { label: { ja: "オフ料金", vi: "Giá tháo gel", en: "Gel removal", tl: "Pagtanggal ng gel" }, data: "a=off" },
 };
@@ -82,6 +84,14 @@ function msg(ctx, text, keys = DEFAULT_QR) {
   const qr = quickReply(ctx, keys);
   if (qr) m.quickReply = qr;
   return [m];
+}
+
+/** Nhiều bong bóng nguyên văn (giai đoạn A); nút trả lời nhanh gắn vào bong bóng cuối. */
+function bubbleMsgs(ctx, texts, keys = DEFAULT_QR) {
+  const out = texts.map((t) => ({ type: "text", text: t.slice(0, 4900) }));
+  const qr = quickReply(ctx, keys);
+  if (qr && out.length) out[out.length - 1].quickReply = qr;
+  return out;
 }
 
 // ---------- Câu dùng chung ----------
@@ -465,50 +475,25 @@ export const A = {
     return msg(ctx, join(L(OFF_INTRO, lang), offLines(lang), fill(L(OFF_ONLY, lang), { price: yen(minOnly) }), fill(L(T.notOnline, lang), { phone: FACTS.phone }), L(T.confirm, lang), fill(L(T.bookLine, lang), { url: bookingUrl(ctx) })), ["menu", "offer", "book", "staff"]);
   },
 
+  // Giám đốc 1/12 ("Ok giao box line"): tư vấn dùng NGUYÊN VĂN câu giai đoạn A (docs/line/tra-loi-tu-dong.json).
+  // Menu tư vấn: chữ của mục, ảnh {rich} thay bằng nút trả lời nhanh móng / da mặt.
   consult(ctx) {
-    return msg(ctx, L({
-      ja: "ネイルとフェイシャル、どちらのご相談ですか。下のボタンからお選びください。画像を見ながらのご相談は、スタッフが承ります。",
-      vi: "Bạn muốn tư vấn nail hay chăm sóc da mặt? Chọn bằng nút bên dưới nhé. Nếu muốn gửi ảnh mẫu, nhân viên sẽ tư vấn trực tiếp.",
-      en: "Would you like advice on nails or facials? Choose below. If you'd like to share a picture, our staff will help directly.",
-      tl: "Tungkol po ba sa nails o facial? Pumili sa ibaba. Kung may larawan kayong ipapakita, ang staff po ang tutulong.",
-    }, ctx.lang), ["nail", "facial", "staff"]);
+    return bubbleMsgs(ctx, bubbles("menu", ctx.lang), ["nail", "facial", "staff"]);
   },
 
+  /** Tư vấn móng: đúng 2 bong bóng của mục, bằng ngôn ngữ khách. Bot chuyển khách sang nhân viên phụ trách móng (bot.js). */
   consultNail(ctx) {
-    const lang = ctx.lang;
-    const one = item("hand.2");
-    const guide = {
-      ja: `料金の目安：${nameOf(one, lang)} ${yen(one.price)}（${durText(one.min, lang)}）、${catName("fixed", lang)} ${yen(minPrice("fixed"))}〜、${catName("tips", lang)} ${yen(minPrice("tips"))}〜（税込）`,
-      vi: `Giá tham khảo: ${nameOf(one, lang)} ${yen(one.price)} (${durText(one.min, lang)}), ${catName("fixed", lang)} từ ${yen(minPrice("fixed"))}, ${catName("tips", lang)} từ ${yen(minPrice("tips"))} (đã gồm thuế).`,
-      en: `Price guide: ${nameOf(one, lang)} ${yen(one.price)} (${durText(one.min, lang)}), ${catName("fixed", lang)} from ${yen(minPrice("fixed"))}, ${catName("tips", lang)} from ${yen(minPrice("tips"))} (tax included).`,
-      tl: `Gabay sa presyo: ${nameOf(one, lang)} ${yen(one.price)} (${durText(one.min, lang)}), ${catName("fixed", lang)} mula ${yen(minPrice("fixed"))}, ${catName("tips", lang)} mula ${yen(minPrice("tips"))} (kasama ang buwis).`,
-    };
-    const ask = {
-      ja: "ネイルのご相談ですね。次の点を教えていただくと、ご案内がスムーズです。\n・ご希望のデザイン（ワンカラー、定額デザイン、持ち込みデザインなど）\n・いまジェルが付いているか（当店・他店）\n・長さ出しをご希望か",
-      vi: "Tư vấn nail: bạn cho Yume biết mấy điều này để tư vấn nhanh hơn nhé:\n- Mẫu muốn làm (một màu, mẫu cố định, mẫu riêng...)\n- Móng hiện có gel không (làm tại Yume hay tiệm khác)\n- Có muốn nối móng không",
-      en: "Nail advice: it helps if you let us know:\n- The design you'd like (one colour, set design, your own design...)\n- Whether you have gel on now (from Yume or another salon)\n- Whether you'd like extensions",
-      tl: "Tungkol sa nails: makakatulong kung sasabihin ninyo:\n- Ang gusto ninyong design (one colour, set design, sariling design...)\n- Kung may gel pa kayo ngayon (galing Yume o ibang salon)\n- Kung gusto ninyo ng extension",
-    };
-    const pic = {
-      ja: "画像を見ながらのご相談は「スタッフに相談」からどうぞ。",
-      vi: "Muốn gửi ảnh mẫu, bạn bấm \"Gặp nhân viên\" nhé.",
-      en: "To share a picture, tap \"Talk to staff\".",
-      tl: "Para magpadala ng larawan, pindutin ang \"Kausapin ang staff\".",
-    };
-    return msg(ctx, join(L(ask, lang), L(guide, lang), L(T.confirm, lang), L(pic, lang)), ["menu", "off", "offer", "staff"]);
+    return bubbleMsgs(ctx, bubbles("nail", ctx.lang), ["menu", "book", "access", "hours"]);
   },
 
+  /** Tư vấn da mặt: đúng 2 bong bóng của mục. Bot chuyển khách sang nhân viên phụ trách da mặt. */
   consultFacial(ctx) {
-    const lang = ctx.lang;
-    const head = lang === "ja" ? `${catName("facial", lang)}（税込）` : `${catName("facial", lang)}${TAX[lang]}:`;
-    const lines = itemsOf("facial").map((i) => line(i, lang));
-    const skin = {
-      ja: "肌の状態についてのご相談は、自動応答では判断いたしかねます。施術前にスタッフへお伝えください。",
-      vi: "Trợ lý tự động không đánh giá được tình trạng da. Bạn vui lòng trao đổi với nhân viên trước khi làm nhé.",
-      en: "The automated assistant can't assess your skin. Please tell our staff about it before your service.",
-      tl: "Hindi po kayang suriin ng automated assistant ang inyong balat. Pakisabi po sa staff bago ang serbisyo.",
-    };
-    return msg(ctx, join(head, lines, noteOf("facial", lang), L(skin, lang), fill(L(T.bookLine, lang), { url: bookingUrl(ctx) })), ["book", "menu", "staff"]);
+    return bubbleMsgs(ctx, bubbles("skin", ctx.lang), ["menu", "book", "access", "hours"]);
+  },
+
+  /** Khách bấm chọn ngôn ngữ (nút giai đoạn A): câu chào của ngôn ngữ đó. */
+  langPick(ctx) {
+    return bubbleMsgs(ctx, bubbles("lang", ctx.lang));
   },
 
   // ChatGPT rà soát 1/12: không hứa giờ trả lời cụ thể; ngoài giờ nói rõ "đã nhận tin, ngày làm việc tiếp theo".

@@ -237,7 +237,9 @@ test("U13 Đổi model / suy nghĩ / cache qua biến môi trường", async () 
   assert.equal(d.privacyUrl, "");
   assert.equal(d.botMode, "faq");
   assert.equal(d.aiProvider, "none");
-  assert.deepEqual(readConfig({ ADMIN_USERS: "quanly:abcdefghijkl,owner:abcdefghijkl,x:short,Bad Name:abcdefghijkl" }).adminUsers, [{ name: "quanly", token: "abcdefghijkl" }]);
+  assert.deepEqual(readConfig({ ADMIN_USERS: "quanly:abcdefghijkl,owner:abcdefghijkl,x:short,Bad Name:abcdefghijkl" }).adminUsers, [
+    { name: "quanly", token: "abcdefghijkl", topics: ["nail", "skin"], langs: ["ja", "vi", "en", "tl"] },
+  ]);
 });
 
 test("U14 stop_reason refusal / max_tokens → không gửi câu dở, dùng câu dự phòng", async () => {

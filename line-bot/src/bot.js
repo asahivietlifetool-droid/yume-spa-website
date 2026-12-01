@@ -6,16 +6,18 @@ import { sensitiveKind, validateAiReply } from "./safety.js";
 import { estimateUsd, worstCaseUsd, withTimeout } from "./ai.js";
 import { sha256Hex } from "./line-api.js";
 import { analyze } from "./text.js";
+import { matchButton, BUTTON_INTENT, TOPIC_OF_INTENT, BUTTON_FLATS } from "./consult.js";
 
 const MIN = 60_000;
 
 // Chữ cố định của nút (rich menu giai đoạn A, nút trả lời nhanh) – không dùng để đoán ngôn ngữ khách.
-const BUTTON_TEXTS = new Set(
-  [
+const BUTTON_TEXTS = new Set([
+  ...[
     ...Object.values(QR_LABELS).flatMap((q) => Object.values(q.label)),
     "メニュー・料金", "WEB予約", "アクセス", "営業時間", "ネイル・フェイシャル相談", "スタッフに相談",
-  ].map((s) => analyze(s).flat.trim())
-);
+  ].map((s) => analyze(s).flat.trim()),
+  ...BUTTON_FLATS,
+]);
 
 const POSTBACK_INTENT = {
   menu: "menu", book: "booking", access: "access", hours: "hours", handoff: "handoff", resume: "resume",
@@ -67,15 +69,30 @@ export async function handleEvent(ev, deps) {
       profileLang = null;
     }
   }
+  // Thứ tự ưu tiên (giám đốc 1/12): khách bấm chọn ngôn ngữ > đoán từ câu khách viết > ngôn ngữ hồ sơ LINE.
   const baseLang = user.lang || profileLang || "ja";
   let lang = baseLang;
   const text = ev.type === "message" && ev.message?.type === "text" ? String(ev.message.text || "").slice(0, 1000) : null;
-  if (text && !BUTTON_TEXTS.has(analyze(text).flat.trim())) {
-    const d = detectLang(text, user.lang || profileLang);
-    lang = d.lang;
-    if (d.confident) patch.langSource = "msg";
+  const btn = text !== null ? matchButton(text) : null; // chữ của nút giai đoạn A (chọn ngôn ngữ / tư vấn)
+  if (btn?.kind === "lang") {
+    lang = btn.lang;
+    patch.langSource = "pick";
+  } else if (btn) {
+    // Nút tư vấn có chữ của một ngôn ngữ → khách đang đọc ngôn ngữ đó (trừ khi khách đã tự chọn ngôn ngữ)
+    if (user.langSource !== "pick") {
+      lang = btn.lang;
+      patch.langSource = "msg";
+    }
+  } else if (text && !BUTTON_TEXTS.has(analyze(text).flat.trim())) {
+    if (user.langSource === "pick" && user.lang) {
+      lang = user.lang; // đã tự chọn → giữ, muốn đổi thì bấm chọn lại
+    } else {
+      const d = detectLang(text, user.lang || profileLang);
+      lang = d.lang;
+      if (d.confident) patch.langSource = "msg";
+    }
   }
-  if (lang !== user.lang) patch.lang = lang;
+  if (lang !== user.lang || patch.langSource === "pick") Object.assign(patch, { lang, langAt: t0 });
   if (!user.lang && !patch.langSource) patch.langSource = profileLang ? "profile" : "default";
 
   const ctx = { lang, now: t0, code: user.code, bookingUrl: cfg.bookingUrl, flags: {}, items: [], cat: null, customerResume: cfg.customerResume, privacyUrl: cfg.privacyUrl };
@@ -134,8 +151,24 @@ export async function handleEvent(ev, deps) {
       ctx.items = user.lastItems;
       intent = r.q.last ? "lastStart" : "service";
     }
+    if (btn) {
+      intent = BUTTON_INTENT[btn.kind];
+      ctx.items = [];
+      ctx.cat = null;
+    }
   } else {
     intent = ["image", "video", "audio", "file"].includes(ev.message?.type) ? "image" : "ignore";
+  }
+
+  // --- Chủ đề (móng / da mặt) để /admin chia khách cho đúng nhân viên phụ trách ---
+  // Khách bấm / xin tư vấn móng, da mặt → ghi luôn. Câu tự do (gel, ネイル, 肌, da mặt, skin…) chỉ ghi khi khách
+  // chưa có chủ đề, hoặc chủ đề cũ cũng chỉ đoán từ câu và khách không đang được nhân viên xử lý.
+  const pickedTopic = TOPIC_OF_INTENT[intent] || null;
+  const textTopic = pickedTopic ? null : r?.topic || null;
+  if (pickedTopic && (pickedTopic !== user.topic || user.topicSource !== "pick")) {
+    Object.assign(patch, { topic: pickedTopic, topicSource: "pick", topicAt: t0 });
+  } else if (textTopic && textTopic !== user.topic && (!user.topic || (user.topicSource !== "pick" && user.mode !== "human"))) {
+    Object.assign(patch, { topic: textTopic, topicSource: "msg", topicAt: t0 });
   }
 
   // --- HUMAN_HANDOFF: nhân viên đang xử lý → AI không chen vào ---
@@ -160,8 +193,8 @@ export async function handleEvent(ev, deps) {
       patch.handoffNoticeAt = t0;
       return finish(await send(A.handoffActive(ctx), { intent }));
     }
-    // Chỉ trả lời khi khách bấm nút thông tin cố định (không phải AI, không phải chat tự do).
-    if (ev.type === "postback" && A[intent]) return finish(await send(A[intent](ctx), { intent, human: true }));
+    // Chỉ trả lời khi khách bấm nút thông tin cố định (postback, hoặc chữ của nút giai đoạn A) – không AI, không chat tự do.
+    if ((ev.type === "postback" || btn) && A[intent]) return finish(await send(A[intent](ctx), { intent, human: true }));
     return finish({ intent, skip: "human_mode" });
   }
 
@@ -195,6 +228,11 @@ export async function handleEvent(ev, deps) {
     return L({ lang, ...res });
   }
   if (intent === "image") return finish(await send(A.image(ctx), { intent }));
+  if (intent === "langPick") return finish(await send(A.langPick(ctx), { intent }));
+
+  // Khách bấm nút tư vấn móng / da mặt (hoặc postback): đúng 2 bong bóng giai đoạn A + chuyển sang nhân viên phụ trách.
+  const consultTopic = intent === "consultNail" || intent === "consultFacial";
+  if (consultTopic && (btn || ev.type === "postback")) return finish(await consultHandoff({ intent, ctx, patch, send, t0 }));
 
   if (text !== null) {
     const kind = sensitiveKind(text);
@@ -206,6 +244,9 @@ export async function handleEvent(ev, deps) {
 
   if (ctx.items.length) Object.assign(patch, { lastItems: ctx.items, lastItemsAt: t0 });
 
+  // Câu tự do xin tư vấn móng / da mặt ("ネイルの相談をしたい", "tư vấn móng tay"…), không nhạy cảm → như bấm nút
+  if (consultTopic) return finish(await consultHandoff({ intent, ctx, patch, send, t0 }));
+
   if (intent === "unknown") return finish(await askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0, ev }));
   if (!A[intent]) return finish(await send(A.unknown(ctx), { intent: "unknown_intent" }));
   return finish(await send(A[intent](ctx), { intent }));
@@ -213,6 +254,15 @@ export async function handleEvent(ev, deps) {
 
 /** Khách xin gặp nhân viên: trạng thái 未対応 (chờ nhân viên bấm 対応開始 ở /admin). */
 const HANDOFF_PATCH = (t0) => ({ mode: "human", handoffAt: t0, handoffBy: "customer", handoffNoticeAt: t0, handoffStatus: "waiting", acceptedAt: null, acceptedBy: null, resumeRequestedAt: null, ctx: [], pendingQ: null });
+
+/**
+ * Tư vấn móng / da mặt: gửi nguyên văn 2 bong bóng giai đoạn A ("…担当スタッフより順番にご返信いたします"),
+ * rồi chuyển khách sang nhân viên (未対応, có chủ đề) để bot không chen vào lúc khách gửi ảnh / chi tiết.
+ */
+async function consultHandoff({ intent, ctx, patch, send, t0 }) {
+  Object.assign(patch, HANDOFF_PATCH(t0), { handoffBy: "consult" });
+  return send(A[intent](ctx), { intent, handoff: "consult" });
+}
 
 async function askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0, ev }) {
   const { cfg, store, line, ai } = deps;

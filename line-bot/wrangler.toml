@@ -4,7 +4,8 @@
 #   LINE_CHANNEL_SECRET         (LINE Developers > kênh Messaging API > Basic settings > Channel secret)
 #   LINE_CHANNEL_ACCESS_TOKEN   (LINE Developers > Messaging API > Channel access token (long-lived) > Issue)
 #   ADMIN_TOKEN                 (mật khẩu trang /admin của CHỦ – tự đặt, ≥ 24 ký tự ngẫu nhiên)
-#   ADMIN_USERS                 (tùy chọn) mật khẩu riêng từng nhân viên: "quanly:matkhau1,naila:matkhau2" (mỗi mật khẩu ≥ 12 ký tự)
+#   ADMIN_USERS                 (tùy chọn) nhân viên + kỹ năng: "ten:matkhau:kynang,..." vd. "lan:<mk>:nail+vi+ja,minh:<mk>:skin+ja+en"
+#                               (mật khẩu ≥ 12 ký tự, không chứa ":" hay ","; kỹ năng: nail / skin + ja / vi / en / tl; bỏ trống = tất cả)
 #   LOG_SALT                    (chuỗi ngẫu nhiên để băm mã khách trong log)
 #   ANTHROPIC_API_KEY           (CHỈ giai đoạn B, sau khi giám đốc duyệt chi phí AI)
 

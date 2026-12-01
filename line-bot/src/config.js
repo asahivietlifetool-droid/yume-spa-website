@@ -2,20 +2,56 @@
 const num = (v, d) => (v === undefined || v === "" || Number.isNaN(Number(v)) ? d : Number(v));
 const bool = (v, d) => (v === undefined || v === "" ? d : ["1", "true", "yes", "on"].includes(String(v).toLowerCase()));
 
+export const ALL_TOPICS = ["nail", "skin"];
+export const ALL_LANGS = ["ja", "vi", "en", "tl"];
+const TOPIC_WORDS = { nail: "nail", nails: "nail", mong: "nail", "móng": "nail", "ネイル": "nail", skin: "skin", facial: "skin", da: "skin", "肌": "skin", "フェイシャル": "skin" };
+const LANG_WORDS = { ja: "ja", jp: "ja", vi: "vi", vn: "vi", en: "en", tl: "tl", fil: "tl" };
+
 /**
- * Tài khoản nhân viên cho /admin (secret ADMIN_USERS): "quanly:matkhau1,nailA:matkhau2".
- * Nhân viên chỉ nhận/trả khách; ADMIN_TOKEN (chủ) mới đổi chế độ toàn bộ và xóa dữ liệu.
+ * Tài khoản nhân viên cho /admin (secret ADMIN_USERS), mỗi người một mục, cách nhau bằng dấu phẩy:
+ *   ten:matkhau[:kynang]   vd. "lan:Xk29fPq7Lm3a:nail+vi+ja,minh:Rt8wQz4nB6yc:skin+ja+en,quanly:Pa5sV9eT2kLm"
+ * Kỹ năng (không bắt buộc): chủ đề nail / skin và ngôn ngữ ja / vi / en / tl, nối bằng "+".
+ * Không ghi chủ đề → mọi chủ đề; không ghi ngôn ngữ → mọi ngôn ngữ; "all" → tất cả.
+ * Mật khẩu ≥ 12 ký tự, không chứa ":" hay ",". Nhân viên chỉ nhận/trả/giao khách; ADMIN_TOKEN (chủ) mới đổi chế độ toàn bộ và xóa dữ liệu.
+ * @returns {{users: {name, token, topics: string[], langs: string[]}[], warnings: string[]}}
  */
-function parseUsers(s) {
-  const out = [];
-  for (const part of String(s || "").split(",")) {
-    const i = part.indexOf(":");
-    if (i < 1) continue;
-    const name = part.slice(0, i).trim().toLowerCase();
-    const token = part.slice(i + 1).trim();
-    if (/^[a-z0-9_-]{1,20}$/.test(name) && token.length >= 12 && name !== "owner") out.push({ name, token });
+export function parseUsers(s) {
+  const users = [];
+  const warnings = [];
+  for (const part of String(s || "").split(/[,;\n]+/)) {
+    if (!part.trim()) continue;
+    const f = part.split(":").map((x) => x.trim());
+    const name = (f[0] || "").toLowerCase();
+    const token = f[1] || "";
+    if (!/^[a-z0-9_-]{1,20}$/.test(name) || name === "owner") {
+      warnings.push(`Tên không hợp lệ: "${name.slice(0, 20)}" (chỉ a-z, 0-9, _ -, tối đa 20 ký tự, không dùng "owner")`);
+      continue;
+    }
+    if (token.length < 12) {
+      warnings.push(`${name}: mật khẩu ngắn hơn 12 ký tự → bỏ qua`);
+      continue;
+    }
+    if (users.some((u) => u.name === name)) {
+      warnings.push(`${name}: trùng tên → chỉ dùng mục đầu`);
+      continue;
+    }
+    const topics = new Set();
+    const langs = new Set();
+    let all = false;
+    for (const w of f.slice(2).join("+").toLowerCase().split(/[+\s/|]+/).filter(Boolean)) {
+      if (w === "all" || w === "*") all = true;
+      else if (TOPIC_WORDS[w]) topics.add(TOPIC_WORDS[w]);
+      else if (LANG_WORDS[w]) langs.add(LANG_WORDS[w]);
+      else warnings.push(`${name}: không hiểu kỹ năng "${w}" (dùng nail, skin, ja, vi, en, tl, all)`);
+    }
+    users.push({
+      name,
+      token,
+      topics: all || !topics.size ? [...ALL_TOPICS] : ALL_TOPICS.filter((t) => topics.has(t)),
+      langs: all || !langs.size ? [...ALL_LANGS] : ALL_LANGS.filter((l) => langs.has(l)),
+    });
   }
-  return out;
+  return { users, warnings };
 }
 
 export function readConfig(env = {}) {
@@ -66,7 +102,10 @@ export function readConfig(env = {}) {
     customerResume: env.CUSTOMER_RESUME === "direct" ? "direct" : "request",
     // Cảnh báo đỏ ở /admin khi khách chờ nhân viên quá N phút trong giờ mở cửa
     waitAlertMin: num(env.HANDOFF_ALERT_MIN, 15),
-    adminUsers: parseUsers(env.ADMIN_USERS),
+    ...(() => {
+      const p = parseUsers(env.ADMIN_USERS);
+      return { adminUsers: p.users, adminUserWarnings: p.warnings };
+    })(),
     contextTurns: num(env.CONTEXT_TURNS, 2),
     contextTtlMin: num(env.CONTEXT_TTL_MIN, 30),
     retentionDays: num(env.DATA_RETENTION_DAYS, 30),
