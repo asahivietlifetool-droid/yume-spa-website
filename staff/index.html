@@ -200,7 +200,10 @@ const I = {
  role:["役割","Vai trò"],staffRole:["スタッフ","Nhân viên"],managerRole:["マネージャー","Quản lý"],ownerRole:["オーナー","Chủ"],
  employee:["正社員","Chính thức"],part_time:["パート・アルバイト","Bán thời gian"],contractor:["業務委託","Hợp đồng dịch vụ"],unset:["未設定","Chưa đặt"],
  sheetsHint:["スタッフの追加・パスワードはGoogleスプレッドシートの「Nhân viên」タブでも入力できます","Có thể thêm nhân viên và đặt mật khẩu ngay ở tab \"Nhân viên\" trong Google Sheets"],
- cases:["件","phiếu"],avg:["客単価","TB/phiếu"],min:["分","phút"]
+ cases:["件","phiếu"],avg:["客単価","TB/phiếu"],min:["分","phút"],
+ bkToday:["本日の予約","Lịch hẹn hôm nay"],noBk:["本日の予約はありません","Hôm nay chưa có lịch hẹn"],checkout:["会計","Thu tiền"],
+ ACCEPTED:["確定","Đã xác nhận"],CANCELLED_BY_CUSTOMER:["お客様キャンセル","Khách hủy"],CANCELLED_BY_SELLER:["店舗キャンセル","Tiệm hủy"],DECLINED:["お断り","Đã từ chối"],NO_SHOW:["無断キャンセル","Khách không đến"],
+ bkNoRc:["予約あり・伝票なし","Có lịch hẹn nhưng chưa có phiếu"],sqConnect:["接続","Kết nối"],sqCheck:["Squareと照合","Đối chiếu Square"],fromBk:["予約から","Từ lịch hẹn"]
 };
 const ERR = {
  auth:["ログインが必要です","Cần đăng nhập"],bad_login:["IDまたはパスワードが違います","Sai mã hoặc mật khẩu"],locked:["失敗が続いたため15分後に再試行してください","Sai nhiều lần, thử lại sau 15 phút"],
@@ -219,7 +222,8 @@ const ERR = {
  package_line_locked:["コース消化行は変更できません","Không sửa được dòng dùng liệu trình"],
  no_kiosk_code:["このアカウントは打刻できません","Tài khoản này không chấm công"],not_found:["見つかりません","Không tìm thấy"],bad_input:["入力が正しくありません","Dữ liệu không đúng"],
  bad_date:["日付が正しくありません","Ngày không hợp lệ"],not_closed:["締めていない日です","Ngày chưa chốt"],rk_required:["もう一度お試しください","Thử lại"],bad_tender:["支払方法が不正","Phương thức sai"],
- no_card_data:["カード番号は入力できません","Không được ghi số thẻ"]
+ no_card_data:["カード番号は入力できません","Không được ghi số thẻ"],
+ square_auth:["Squareのアクセストークンが無効です（設定で貼り直し）","Mã truy cập Square không hợp lệ (dán lại ở Cài đặt)"],square_error:["Squareに接続できません。しばらくして再試行","Không kết nối được Square, thử lại sau"]
 };
 const FIELD = {reason_required:["理由が必要","cần lý do"],missing_price:["金額未入力","chưa nhập giá"],bad_price:["金額が不正","giá sai"],menu_unknown:["メニュー無効","dịch vụ không còn"],
  performer_required:["担当者を選択","chọn người làm"],overpaid:["受取が合計を超過","nhận quá tổng"],no_lines:["メニューを追加","thêm dịch vụ"],no_card_data:["カード番号は入力不可","không ghi số thẻ"],
@@ -375,7 +379,7 @@ async function render(){
   const fn = parts[0] === "m" && isMgr() ? (M[parts[1]] || M.dash) : (V[parts[0]] || V.home), args = parts[0] === "m" ? parts.slice(2) : parts.slice(1);
   if (!main.firstChild || main.dataset.route !== location.hash) main.innerHTML = sk(90) + sk(60, 3);
   main.dataset.route = location.hash;
-  try { const html = await fn(args); if (html != null && seq === renderSeq) main.innerHTML = html; } catch (e) { if (seq === renderSeq) main.innerHTML = `<div class="card err">${esc(e && e.message || e)}</div>`; }
+  try { const html = await fn(args); if (html != null && seq === renderSeq) { main.innerHTML = html; afterPaint(); } } catch (e) { if (seq === renderSeq) main.innerHTML = `<div class="card err">${esc(e && e.message || e)}</div>`; }
 }
 window.addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); });
 /* bấm lại đúng trang đang mở (VD "Phiếu tiếp" khi đang ở #/sell) vẫn phải mở lại trang */
@@ -426,13 +430,14 @@ function homeHtml(h){
     <div class="state s-${st}"><i></i>${st === "off" ? B("off") : (st === "in" ? B("on") : B("onb")) + " · " + esc(a.since)}</div>
     ${canPunch ? `<div class="punchrow" id="punchRow">${btns}</div><div class="err" id="punchErr"></div>` : `<div class="hint" style="margin-top:10px">${B("no_kiosk_code")}</div>`}</div>
   <div class="tiles"><a class="tile" href="#/sell">${ico("plus")}${B("newR")}</a><a class="tile" href="#/att">${ico("clock")}${B("att")}</a><a class="tile" href="#/notif">${ico("bell")}${B("notif")}</a><a class="tile" href="#/more">${ico("more")}${B("more")}</a></div>
+  ${bkCard()}
   <div class="card"><h2>${B("myR")}</h2>${h.receipts.length ? h.receipts.map(rcRow).join("") : `<div class="empty">${B("noR")}</div>`}</div>`;
 }
 const rcRow = x => `<a class="li" href="#/r/${esc(x.id)}"><div class="m"><div class="t">${esc(x.id)} <span class="chip acc">REV${x.rev}</span></div><div class="d">${esc(x.khach || "—")} · ${esc(x.dich_vu)}</div></div>
   <div class="rt"><div class="money">${yen(x.tong)}</div><div>${chip(x.trang_thai)}${x.pay_state !== "PAID" ? chip(x.pay_state) : ""}</div></div></a>`;
 V.home = async () => {
   const route = location.hash;
-  if (S.home) { api("home").then(r => { if (r.ok) { setHome(r); if (location.hash === route && $("#main") && !$("#punchRow [disabled]") && !$("#sheet")) $("#main").innerHTML = homeHtml(r); } }); return homeHtml(S.home); }
+  if (S.home) { api("home").then(r => { if (r.ok) { setHome(r); if (location.hash === route && $("#main") && !$("#punchRow [disabled]") && !$("#sheet")) { $("#main").innerHTML = homeHtml(r); afterPaint(); } } }); return homeHtml(S.home); }
   const r = await api("home"); if (!r.ok) return errCard(r); setHome(r); return homeHtml(r);
 };
 document.addEventListener("click", async e => {
@@ -444,14 +449,14 @@ document.addEventListener("click", async e => {
   const go = async () => { const r = await api("punch", { type, eid, ua: navigator.userAgent.slice(0, 40), photo });
     const rw = $("#punchRow"); if (!rw) return;
     if (!r.ok) { rw.innerHTML = prev; $("#punchErr").innerHTML = esc(errText(r)) + ` <button class="btn sm ghost" id="pRetry">${B("retry")}</button>`; $("#pRetry").onclick = () => { $("#punchErr").textContent = ""; rw.innerHTML = `<button class="pbtn full" disabled style="background:var(--line);color:var(--ink2)">${B("saving")}</button>`; go(); }; return; }
-    S.home.att = r.att; setHome(S.home); $("#main").innerHTML = homeHtml(S.home);
+    S.home.att = r.att; setHome(S.home); $("#main").innerHTML = homeHtml(S.home); afterPaint();
     toast(`✓ ${P(type === "break" ? "brk" : type)} ${r.time}${r.hours ? " · " + r.hours + "h" : ""}`); if (r.warn) setTimeout(() => toast("⚠ " + r.warn, true), 2300); };
   go();
 });
 
 /* ===== Bán hàng kiểu POS: chọn dịch vụ → giỏ → thanh toán → xong ===== */
 let R = null;
-const blankR = () => ({ khach:"", nguon:"walkin", gio: tokyo(Date.now() + S.offset).slice(11, 16), nguoi_lam:[S.me.uid], dong:[], tt:[], giam:0, ly_do_giam:"", ghi_chu:"" });
+const blankR = () => ({ khach:"", nguon:"walkin", hen:"", gio: tokyo(Date.now() + S.offset).slice(11, 16), nguoi_lam:[S.me.uid], dong:[], tt:[], giam:0, ly_do_giam:"", ghi_chu:"" });
 async function ensureHome(){ if (!S.home) { const r = await api("home"); if (r.ok) setHome(r); } return S.home; }
 V.sell = async () => { const h = await ensureHome(); if (!h) return errCard({ err: "net" }); if (!R || R.mode !== "new" || R.done) R = { mode:"new", rk:newRk(), d:blankR(), cat:"", q:"", step:"menu", photos:[] }; return posHtml(); };
 V.edit = async p => { const h = await ensureHome(); if (!h) return errCard({ err: "net" }); const r = await api("receipt_get", { id: p[0] }); if (!r.ok) return errCard(r);
@@ -551,12 +556,13 @@ document.addEventListener("click", async e => {
     const s = tot(); $("#rErr").textContent = "";
     await busy(el, async () => {
       for (const p of R.photos) if (!p.id) { const u = await api("photo_up", { data: p.data }, newRk()); if (!u.ok) { $("#rErr").textContent = errText(u); return; } p.id = u.id; }
-      const phieu = { khach: d.khach, nguon: d.nguon, gio: d.gio, nguoi_lam: d.nguoi_lam, ghi_chu: d.ghi_chu, giam: d.giam || 0, ly_do_giam: d.ly_do_giam, anh: R.photos.map(p => p.id),
+      const phieu = { khach: d.khach, nguon: d.nguon, hen: d.hen || "", gio: d.gio, nguoi_lam: d.nguoi_lam, ghi_chu: d.ghi_chu, giam: d.giam || 0, ly_do_giam: d.ly_do_giam, anh: R.photos.map(p => p.id),
         dong: d.dong.map(l => ({ menu_id: l.menu_id || undefined, ten: l.ten, sl: l.sl, don_gia: l.don_gia, ly_do: l.ly_do, loai: l.loai, pkg_id: l.pkg_id })),
         tt: d.tt.map(p => ({ pt: p.pt, so_tien: p._so, ma: p.ma || "" })).filter(p => p.so_tien > 0) };
       const r = R.mode === "new" ? await api("receipt_create", { rk: R.rk, phieu }, R.rk) : await api("receipt_revise", { id: R.id, base_rev: R.base, ly_do: R.ly_do, rk: R.rk, phieu }, R.rk);
       if (!r.ok) { if ($("#rErr")) $("#rErr").textContent = errText(r); if (R.mode === "edit" && r.err !== "net" && r.err !== "busy") R.rk = newRk(); return; }
       R.done = true; const doi = s.doi;
+      if (d.hen && BK) BK.list.forEach(b => { if (b.id === d.hen) b.receipt_id = r.id; });
       if (S.home) { S.home.receipts = [{ id: r.id, rev: r.rev, trang_thai: "PENDING", tong: r.tong, pay_state: r.pay_state, khach: d.khach, dich_vu: d.dong.map(l => l._n || l.ten).join("・") }].concat((S.home.receipts || []).filter(x => x.id !== r.id)); setHome(S.home); }
       $("#main").innerHTML = `<div class="card okscreen"><div class="c">✓</div><div class="hint">${B("okSub")}</div><div class="id">${esc(r.id)} <span class="chip acc" style="font-size:15px;vertical-align:middle">REV${r.rev}</span></div>
         <div class="totals" style="max-width:300px;margin:14px auto 0;text-align:left"><span>${B("total")}</span><span class="money">${yen(r.tong)}</span><span>${B("recv")}</span><span class="money">${yen(r.da_thu)}</span>
@@ -646,6 +652,7 @@ M.dash = async () => {
    <div class="kpi"><div class="l">${B("appr")}</div><div class="v num">${yen(d.duyet.tong)}</div><div class="s">${B("bal")} ${yen(d.tam.con_no)}</div></div>
    <a class="kpi" href="#/m/receipts/PENDING" style="color:inherit"><div class="l">${B("pend")}</div><div class="v" style="color:${r.cho_duyet ? "var(--warn)" : "inherit"}">${r.cho_duyet}</div><div class="s">REV ›</div></a>
    <a class="kpi" href="#/m/att" style="color:inherit"><div class="l">${B("onShift")}</div><div class="v">${r.dang_lam.length}</div><div class="s">${B("reqs")} ${r.yeu_cau} ›</div></a></div>
+  ${bkCard()}
   <div class="grid g2"><div class="card"><h2>${J("直近14日の売上（仮計上）", "Doanh thu 14 ngày (tạm tính)")}</h2>${barChart(r.by_day)}</div>
    <div class="card"><h2>${J("支払方法（本日）", "Theo phương thức (hôm nay)")}</h2>${Object.keys(d.tam.pt).filter(k => d.tam.pt[k]).map(k => `<div class="li" style="min-height:44px"><div class="m">${B(k)}</div><span class="money">${yen(d.tam.pt[k])}</span></div>`).join("") || `<div class="empty">—</div>`}
    <div class="hint" style="margin-top:6px">${J("レジ現金 見込", "Tiền mặt két kỳ vọng")} ${yen(d.tien_mat_ky_vong)} · AirPAY ${yen(d.airpay_ky_vong)}</div></div></div>
@@ -706,6 +713,7 @@ M.close = async p => {
     <div class="card"><h2>${J("② AirPAY と照合して締める", "② Đối chiếu AirPAY và chốt")}</h2><form id="fClose"><input type="hidden" name="ngay" value="${esc(ngay)}"><input type="hidden" name="tien_mat_dem" id="cashIn" value="0">
     ${fld("AirPAY " + J("売上総額（手数料差引前）", "tổng gross (trước phí)"), "airpay_gross", "", { num: 1, req: 1 })}${fld(B("explain"), "giai_trinh", "", { area: 1 })}
     <div id="cmp" class="hint"></div><div class="err" id="fErr"></div><button class="btn block" style="margin-top:10px">${ico("lock")} ${B("close")}</button></form></div>`}
+  <div id="bkClose" data-ngay="${esc(ngay)}"></div>
   <div class="card"><h2>${B("history")}</h2>${d.chot.map(c => `<div class="li"><div class="m"><div class="t">#${c.lan} ${B(c.trang_thai)} · ${esc(c.nguoi)}</div><div class="d">${esc(c.luc)} · ${esc(c.giai_trinh || "")}</div></div>${c.trang_thai === "CLOSED" ? `<span class="chip ${c.chenh_tien_mat || c.chenh_airpay ? "warn" : "ok"}">${yen(c.chenh_tien_mat)} / ${yen(c.chenh_airpay)}</span>` : ""}</div>`).join("") || `<div class="empty">—</div>`}</div>`;
 };
 document.addEventListener("input", e => { if (e.target.dataset.den == null) return; let s = 0; document.querySelectorAll("[data-den]").forEach(x => { const v = (+x.dataset.den) * (parseInt(x.value || 0, 10) || 0); s += v; const t = $("#dn" + x.dataset.den); if (t) t.textContent = v ? yen(v) : ""; }); $("#cashSum").textContent = yen(s); $("#cashIn").value = s; });
@@ -765,7 +773,7 @@ FORMS.fStaff = async (f, d, btn) => { const q = Object.keys(d).filter(k => k.ind
 /* ===== Quản lý: menu (tự đồng bộ với website = Square; dịch vụ thêm nhập tay) ===== */
 M.menu = async () => { const r = await api("menu_list"); if (!r.ok) return errCard(r); window._menu = r.list;
   const cats = Array.from(new Set(r.list.map(m => m.cat)));
-  return `<div class="row" style="margin-bottom:10px"><h1 style="margin:0">${B("menu")}</h1><span class="sp"></span>${can("menu_edit") ? `<button class="btn soft sm" id="mSync">↻ ${B("syncMenu")}</button><button class="btn sm" data-medit="">＋ ${B("custom")}</button>` : ""}</div>
+  return `<div class="row" style="margin-bottom:10px"><h1 style="margin:0">${B("menu")}</h1><span class="sp"></span>${S.sq ? `<button class="btn ghost sm" id="sqCheck">${B("sqCheck")}</button>` : ""}${can("menu_edit") ? `<button class="btn soft sm" id="mSync">↻ ${B("syncMenu")}</button><button class="btn sm" data-medit="">＋ ${B("custom")}</button>` : ""}</div>
   <div class="card" style="background:var(--info-s)"><div class="hint" style="color:var(--info)">${J("メニューと価格はWebサイト（Squareと同じ YumeSpa Menu.docx）から自動で同期されます。追加サービスは「＋メニュー外」、コースは「コース契約」で手入力。", "Menu và giá tự đồng bộ từ website (cùng nguồn YumeSpa Menu.docx với Square). Dịch vụ thêm nhập ở \"＋ Ngoài menu\", liệu trình nhập ở mục \"Liệu trình\".")}</div></div>
   ${cats.map(c => `<div class="card"><h2>${CJ(c)}</h2>${r.list.filter(m => m.cat === c).map(m => `<div class="li" style="${m.hoat_dong ? "" : "opacity:.45"}"><div class="m"><div class="t">${esc(m.ten_ja)}</div>${vs(m.ten_vi)}</div>
    <span class="money">${m.gia == null ? "—" : yen(m.gia)}${m.che_do === "FROM" ? "〜" : ""}</span>${can("menu_edit") && !/^[a-z]+-\d{2}$/.test(m.menu_id) ? `<button class="btn ghost sm" data-medit="${esc(m.menu_id)}">${B("edit")}</button>` : `<span class="chip info" title="${esc(JP("Web同期", "Đồng bộ web"))}">Web</span>`}</div>`).join("")}</div>`).join("")}`; };
@@ -893,7 +901,7 @@ FORMS.fPrMove = async (f, d, btn) => { const r = await busy(btn, () => api("payr
 /* ===== Quản lý: cài đặt ===== */
 M.settings = async () => {
   const r = await api("settings"); if (!r.ok) return errCard(r); const s = r.st, o = r.owner, au = can("audit") ? await api("audit") : null;
-  return `<h1>${B("settings")}</h1><div class="card"><form id="fSet"><fieldset ${o ? "" : "disabled"} style="border:0;padding:0;margin:0">
+  return `<h1>${B("settings")}</h1><div class="card" id="sqCard"><h2>Square 予約 <span class="vi">${esc(JP("予約の読み取り連携", "Nối đọc lịch hẹn"))}</span></h2><div id="sqSt">${sk(40)}</div></div><div class="card"><form id="fSet"><fieldset ${o ? "" : "disabled"} style="border:0;padding:0;margin:0">
    ${fld(J("ログイン時の認証コード", "Mã xác thực khi đăng nhập"), "mfa", String(!!s.mfa), { sel: [["false", JP("使わない（パスワードのみ）", "Không dùng (chỉ mật khẩu)")], ["true", JP("使う", "Dùng")]] })}
    <div class="grid g3">${fld(J("時間外割増率 %", "Phụ trội quá giờ %"), "ot", s.ot_bp == null ? "" : s.ot_bp / 100)}${fld(J("深夜割増率 %", "Phụ trội đêm %"), "dem", s.dem_bp == null ? "" : s.dem_bp / 100)}${fld(J("最低賃金 ¥/h", "Lương tối thiểu ¥/giờ"), "min_jpy", s.min_jpy, { num: 1 })}</div>
    <div class="grid g3">${fld(J("締め日（0=月末）", "Ngày chốt kỳ (0 = cuối tháng)"), "ky_chot", s.ky_chot, { num: 1 })}${fld(J("スタッフに明細表示", "Nhân viên xem phiếu lương"), "phieu_luong_nv", String(!!s.phieu_luong_nv), { sel: ONOFF })}${fld(J("Airペイ経由の支払方法", "Phương thức qua Airペイ"), "airpay_pt", (s.airpay_pt || []).join(","), { hint: "card,emoney,qr,paypay" })}</div>
@@ -904,6 +912,82 @@ M.settings = async () => {
 FORMS.fSet = async (f, d, btn) => { const pct = v => v === "" || v == null ? null : Math.round(parseFloat(v) * 100);
   const r = await busy(btn, () => api("settings_save", { mfa: d.mfa === "true", ot_bp: pct(d.ot), dem_bp: pct(d.dem), min_jpy: intOr(d.min_jpy), ky_chot: intOr(d.ky_chot) || 0, phieu_luong_nv: d.phieu_luong_nv === "true", airpay_pt: String(d.airpay_pt || "").split(",").map(x => x.trim()).filter(Boolean), da_duyet: d.da_duyet === "true", ly_do: d.ly_do }, newRk()));
   if (!r.ok) return $("#fErr").textContent = errText(r); toast(P("saved")); render(); };
+
+/* ===== Square 予約 (chỉ đọc): lịch hẹn hôm nay → thu tiền 1 chạm, chốt ngày báo lịch chưa có phiếu ===== */
+const BK_OFF = ["CANCELLED_BY_CUSTOMER", "CANCELLED_BY_SELLER", "DECLINED", "NO_SHOW"];
+let BK = null;
+async function loadBookings(force, ngay){
+  const day = ngay || today();
+  if (!force && BK && BK.ngay === day && Date.now() - BK.at < 60000) return BK;
+  const r = await api("sq_bookings", ngay ? { ngay } : {}); if (!r.ok) return { err: r };
+  S.sq = !!r.on; const o = { ngay: r.ngay || day, on: r.on, list: r.list || [], at: Date.now() }; if (o.ngay === today()) BK = o; return o;
+}
+const bkCard = () => S.sq === false ? "" : `<div class="card" id="bkCard"><div class="row"><h2 style="margin:0">${B("bkToday")}</h2><span class="chip info">Square</span><span class="sp"></span><button type="button" class="iconbtn" style="width:34px;height:34px" data-bkre aria-label="${esc(P("retry"))}">↻</button></div><div id="bkBox">${sk(50, 2)}</div></div>`;
+function bkHtml(b, canGo){ const off = BK_OFF.indexOf(b.trang_thai) >= 0;
+  return `<div class="li" style="${off ? "opacity:.5" : ""}"><div class="money" style="min-width:48px">${esc(b.gio)}</div><div class="m"><div class="t">${esc(b.khach || "—")} · ${esc(b.dv.map(x => x.ten).join("・"))}</div>
+   <div class="d">${esc(b.dv.map(x => x.nv).filter(Boolean).join("・"))}${b.trang_thai === "PENDING" ? " · " + esc(P("PENDING")) : ""}${b.ghi_chu ? " · " + esc(JP("お客様メモあり（Squareで確認）", "Khách có ghi chú (xem trên Square)")) : ""}</div></div>
+   <div class="rt">${b.receipt_id ? `<a class="btn ghost sm" href="#/${isMgr() ? "m/rc" : "r"}/${esc(b.receipt_id)}">✓ ${esc(b.receipt_id)}</a>` : off ? `<span class="chip">${B(b.trang_thai)}</span>` : canGo !== false ? `<button type="button" class="btn sm" data-bk="${esc(b.id)}">${B("checkout")}</button>` : `<span class="chip warn">${B("UNPAID")}</span>`}</div></div>`; }
+async function fillBookings(force){
+  const box = $("#bkBox"); if (!box) return;
+  if (force) box.innerHTML = sk(50, 2);
+  const r = await loadBookings(force); const b2 = $("#bkBox"); if (!b2) return;
+  if (r.err) { b2.innerHTML = `<div class="hint">${esc(errText(r.err))}</div>`; return; }
+  if (!r.on) { const c = $("#bkCard"); if (c) c.remove(); return; }
+  b2.innerHTML = r.list.length ? r.list.map(b => bkHtml(b)).join("") : `<div class="empty">${B("noBk")}</div>`;
+}
+async function fillCloseBk(){
+  const el = $("#bkClose"); if (!el || S.sq === false) return; const ngay = el.dataset.ngay;
+  const r = await loadBookings(true, ngay); const e2 = $("#bkClose"); if (!e2 || r.err || !r.on) return;
+  const miss = r.list.filter(b => !b.receipt_id && BK_OFF.indexOf(b.trang_thai) < 0);
+  e2.innerHTML = `<div class="card" style="${miss.length ? "box-shadow:inset 0 0 0 2px #f2dcb3,var(--sh)" : ""}"><div class="row"><h2 style="margin:0">${miss.length ? "⚠ " : "✓ "}${B("bkNoRc")}</h2><span class="chip info">Square</span><span class="sp"></span><b>${miss.length} / ${r.list.filter(b => BK_OFF.indexOf(b.trang_thai) < 0).length}</b></div>
+   ${miss.map(b => bkHtml(b, ngay === today())).join("") || `<div class="hint" style="margin-top:6px">${J("すべての予約に伝票があります", "Mọi lịch hẹn đều đã có phiếu")}</div>`}</div>`;
+}
+function afterPaint(){ if ($("#bkBox")) fillBookings(); if ($("#bkClose")) fillCloseBk(); if ($("#sqSt")) fillSqStatus(); }
+/* Lịch hẹn → phiếu mới đã điền sẵn khách, giờ, người làm, dịch vụ (giá theo menu app = website) */
+document.addEventListener("click", async e => {
+  if (e.target.closest("[data-bkre]")) { fillBookings(true); return; }
+  const b = e.target.closest("[data-bk]"); if (!b) return;
+  const bk = (BK && BK.list || []).filter(x => x.id === b.dataset.bk)[0]; if (!bk) return;
+  await ensureHome(); const d = blankR(), mm = {}; (S.home.menu || []).forEach(m => mm[m.menu_id] = m);
+  d.khach = bk.khach; d.nguon = "square"; d.hen = bk.id; d.gio = bk.gio;
+  const who = Array.from(new Set(bk.dv.map(x => x.uid).filter(Boolean))); if (who.length) d.nguoi_lam = who;
+  d.dong = bk.dv.map(x => { const m = mm[x.menu_id]; return m ? { menu_id: m.menu_id, sl: 1, don_gia: m.che_do === "UNPRICED" ? null : m.gia, ly_do: "", _g: m.gia, _m: m.che_do, _n: m.ten_ja, _v: m.ten_vi }
+    : { menu_id: "", ten: x.ten, sl: 1, don_gia: Number.isInteger(x.gia) ? x.gia : null, ly_do: "Square: " + x.ten }; });
+  R = { mode: "new", rk: newRk(), d, cat: "", q: "", step: "pay", photos: [] };
+  if (location.hash === "#/sell") render(); else location.hash = "#/sell";
+  setTimeout(() => toast(P("fromBk") + " · " + bk.gio + " " + (bk.khach || "")), 300);
+});
+/* Cài đặt: trạng thái + chủ dán mã truy cập Square */
+async function fillSqStatus(){
+  const el = $("#sqSt"); if (!el) return; const r = await api("sq_status"); const e2 = $("#sqSt"); if (!e2) return;
+  if (!r.ok) { e2.innerHTML = `<div class="err">${esc(errText(r))}</div>`; return; }
+  S.sq = !!r.on; const owner = S.me.vai_tro === "owner";
+  const st = !r.on ? `<span class="chip">${esc(JP("未接続", "Chưa kết nối"))}</span>` : r.loi ? `<span class="chip bad">${esc(errText({ err: r.loi }))}</span>` : `<span class="chip ok">✓ ${esc(JP("接続中", "Đang kết nối"))}</span> <b>${esc(r.ten)}</b>`;
+  e2.innerHTML = `<div class="row">${st}<span class="hint">Location ${esc(r.loc)}</span></div>
+   <div class="hint" style="margin-top:8px">${J("予約・メニュー・スタッフ名を読み取るだけで、Squareには何も書き込みません。お客様は姓のみ表示し、保存しません。", "Chỉ đọc lịch hẹn, menu, tên nhân viên; không ghi gì lên Square. Khách chỉ hiện họ, không lưu lại.")}</div>
+   ${owner ? `<details style="margin-top:10px" ${r.on && !r.loi ? "" : "open"}><summary class="hint" style="cursor:pointer;font-weight:700">${J("アクセストークンの取得方法", "Cách lấy mã truy cập (access token)")}</summary>
+     <ol class="hint" style="padding-left:18px;margin:8px 0">
+      <li>${J("PCで developer.squareup.com を開き、Squareのアカウントでサインイン", "Trên máy tính mở developer.squareup.com, đăng nhập bằng tài khoản Square của tiệm")}</li>
+      <li>${J("「Applications」→「＋」で新しいアプリを作成（名前例：Yume Staff）", "Vào \"Applications\" → \"+\" tạo ứng dụng mới (tên ví dụ: Yume Staff)")}</li>
+      <li>${J("画面上部を「Production」に切り替え →「Credentials」→ Production Access token の「Show」→ コピー", "Chuyển nút trên cùng sang \"Production\" → \"Credentials\" → Production Access token bấm \"Show\" → sao chép")}</li>
+      <li>${J("下の欄に貼り付けて「接続」。トークンはサーバーだけに保存され、画面には二度と表示されません。", "Dán vào ô dưới, bấm \"Kết nối\". Mã chỉ lưu trên máy chủ, không hiện lại trên màn hình.")}</li></ol>
+     <div class="hint" style="color:var(--warn)">${J("トークンはパスワードと同じです。LINEやメールで送らないでください。", "Mã này như mật khẩu: không gửi qua LINE hay email.")}</div></details>
+    <form id="fSq" autocomplete="off"><label class="f">Production Access token</label><input class="in" name="token" type="password" autocomplete="new-password" spellcheck="false" required placeholder="EAAA…">
+     <label class="f">Location ID</label><input class="in" name="loc" value="${esc(r.loc)}" spellcheck="false">
+     <div class="err" id="sqErr"></div><div class="row" style="margin-top:10px"><button class="btn">${B("sqConnect")}</button>${r.on ? `<button type="button" class="btn bad sm" id="sqOff">${J("接続を解除", "Ngắt kết nối")}</button>` : ""}</div></form>` : `<div class="hint" style="margin-top:6px">${J("接続はオーナーのみ", "Chỉ chủ được kết nối")}</div>`}`;
+}
+FORMS.fSq = async (f, d, btn) => { const r = await busy(btn, () => api("sq_connect", { token: d.token.trim(), loc: d.loc.trim() }, newRk())); f.token.value = "";
+  if (!r.ok) return $("#sqErr").textContent = errText(r); BK = null; S.sq = true; toast("✓ Square: " + r.ten); fillSqStatus(); };
+document.addEventListener("click", async e => {
+  const off = e.target.closest("#sqOff"); if (off) { const r = await busy(off, () => api("sq_disconnect", {}, newRk())); if (!r.ok) return toast(errText(r), true); BK = null; S.sq = false; toast(P("saved")); fillSqStatus(); return; }
+  const ck = e.target.closest("#sqCheck"); if (!ck) return;
+  const r = await busy(ck, () => api("sq_check")); if (!r.ok) return toast(errText(r), true);
+  const row = x => `<tr><td>${esc(x.ten)}</td><td class="r">${yen(x.sq_gia)}${x.gia_lech ? " ⚠" : ""}</td><td class="r">${yen(x.menu_gia)}</td><td class="r">${x.sq_phut || "—"}${x.phut_lech ? " ⚠" : ""} / ${x.menu_phut || "—"}</td></tr>`;
+  sheet(`<h2>${B("sqCheck")}</h2><div class="row"><span class="chip ok">✓ ${r.khop} ${esc(JP("一致", "khớp"))}</span><span class="chip ${r.lech.length ? "warn" : "ok"}">${r.lech.length} ${esc(JP("差異", "lệch"))}</span><span class="chip ${r.thieu.length ? "warn" : "ok"}">${r.thieu.length} ${esc(JP("Webにない", "không có trên web"))}</span></div>
+   ${r.lech.length ? `<h2 style="margin-top:12px">${J("価格・時間の差異", "Lệch giá / thời gian")}</h2><div class="scroll"><table class="tbl"><thead><tr><th></th><th class="r">Square</th><th class="r">Web</th><th class="r">${J("分", "phút")}</th></tr></thead><tbody>${r.lech.map(row).join("")}</tbody></table></div>` : ""}
+   ${r.thieu.length ? `<h2 style="margin-top:12px">${J("Webメニューにない（Square側を確認）", "Có trên Square nhưng không có trên web (kiểm tra Square)")}</h2>${r.thieu.map(x => `<div class="hint">· ${esc(x.ten)} ${yen(x.gia)}</div>`).join("")}` : ""}
+   <p class="hint">${J("正しい価格は YumeSpa Menu.docx（＝Webサイト）。Square側の修正はSquareの管理画面で行ってください。", "Giá đúng là YumeSpa Menu.docx (= website). Sửa bên Square trong trang quản lý Square.")}</p><button class="btn ghost block" data-closesheet>${B("close_")}</button>`);
+});
 
 render();
 </script>
