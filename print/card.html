@@ -9,7 +9,9 @@
      card.html?bleed    → 2 trang 97×61 mm = 91×55 + lề tràn 3 mm mỗi cạnh (塗り足し) – GỬI TIỆM IN (ラクスル, プリントパック…)
      card.html?a4       → A4: trang 1 = 10 mặt trước, trang 2 = 10 mặt sau (in 2 mặt, lật cạnh dài) – in ở nhà rồi cắt
      PDF: print/card-91x55-bleed.pdf (gửi in), print/card-91x55.pdf, print/card-a4-10up.pdf. QR đặt lịch có utm_source=card.
-     Chữ quan trọng nằm cách mép thành phẩm ≥ 4 mm; cỡ chữ nhỏ nhất 2,1 mm (~6pt). -->
+     Chữ quan trọng nằm cách mép thành phẩm ≥ 4 mm; cỡ chữ nhỏ nhất 2,1 mm (~6pt).
+     Thẻ PHÁT TẠI QUÁN (giám đốc 2/12): mặt sau có ô 次回ご予約 ghi tay + QR đặt lịch lần sau; không in ưu đãi lần đầu
+     (khách đã đến rồi, ưu đãi lại hết hạn sau đợt khai trương). Đặt in nên chọn giấy マット để ghi bút bi. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
@@ -39,17 +41,18 @@
   .front dd { margin: 0; }
   /* mặt sau */
   .back { padding: calc(4mm + var(--b)) calc(5mm + var(--b)) calc(3.6mm + var(--b)); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr auto; gap: 1.2mm 4mm; }
-  .back .first { grid-column: 1 / 3; text-align: center; font-size: 2.4mm; line-height: 1.35; }
-  .back .first .tag { display: inline-block; background: #1F1F1F; color: #fff; font-size: 2.1mm; padding: .3mm 1.4mm; margin-right: 1mm; vertical-align: .4mm; }
-  .back .first b { font-family: "Shippori Mincho", serif; font-size: 4.4mm; color: #8A6620; margin: 0 .6mm; }
-  .back .first small { display: block; font-size: 2.1mm; color: #5F5A57; }
+  /* ô 次回ご予約: nhân viên ghi tay (nên in giấy マット để bút bi không lem) */
+  .back .memo { grid-column: 1 / 3; border: .25mm solid #C8A04A; border-radius: 1mm; padding: 2.2mm 3mm 2mm; font-size: 2.6mm; display: flex; align-items: flex-end; white-space: nowrap; }
+  .back .memo .ttl { font-family: "Shippori Mincho", serif; font-weight: 700; color: #8A6620; font-size: 2.8mm; margin-right: 3mm; }
+  .back .memo i { display: inline-block; width: 7mm; height: 4.2mm; border-bottom: .2mm solid #8C8580; margin: 0 .8mm; }
+  .back .memo i.s { width: 4.5mm; }
+  .back .memo i.t { width: 6mm; margin-left: 2.5mm; }
   .back .q { text-align: center; }
-  .back .q img { width: 21.5mm; height: 21.5mm; display: block; margin: 0 auto .7mm; }
+  .back .q img { width: 21mm; height: 21mm; display: block; margin: 0 auto .7mm; }
   .back .q b { font-size: 2.6mm; display: block; line-height: 1.3; }
   .back .q.line b { color: #06A847; }
   .back .q small { font-size: 2.1mm; color: #5F5A57; }
   .back .foot { grid-column: 1 / 3; text-align: center; font-size: 2.1mm; color: #5F5A57; line-height: 1.35; }
-  .back .foot .vi { font-family: "Segoe UI", "Arial", sans-serif; } /* BIZ UD không có dấu tiếng Việt */
   .back .foot b { font-family: "Shippori Mincho", serif; font-weight: 500; color: #1F1F1F; font-size: 2.4mm; letter-spacing: .03em; }
   /* A4 10 thẻ: 2 cột × 5 hàng, có viền cắt mảnh */
   .a4 { width: 210mm; height: 297mm; padding: 11mm 14mm; display: grid; grid-template-columns: 91mm 91mm; grid-auto-rows: 55mm; justify-content: center; align-content: center; }
@@ -76,10 +79,10 @@
 </template>
 <template id="back">
   <div class="card back">
-    <div class="first"><span class="tag">オープン記念</span>初回ワンカラー<b>¥4,500</b>（税込）<small>ご新規様・お一人様1回。期間限定（終了日はWEBでお知らせします）</small></div>
-    <div class="q"><img src="qr-web-card.svg" alt=""><b>WEB予約・メニュー</b><small>24時間受付</small></div>
-    <div class="q line"><img src="qr-line.svg" alt=""><b>LINEでご相談</b><small>お友だち追加はこちら</small></div>
-    <div class="foot"><b>Yume Beauty Spa &amp; Nail</b>　ベトナム語対応スタッフ在籍<br><span class="vi" lang="vi">Có nhân viên người Việt hỗ trợ</span></div>
+    <div class="memo"><span class="ttl">次回ご予約</span><i></i>月<i></i>日（<i class="s"></i>）<i class="t"></i>：<i class="s"></i>〜</div>
+    <div class="q"><img src="qr-web-card.svg" alt=""><b>WEB予約</b><small>24時間受付・メニューもこちら</small></div>
+    <div class="q line"><img src="qr-line.svg" alt=""><b>LINEでご予約・ご相談</b><small>お友だち追加はこちら</small></div>
+    <div class="foot"><b>Yume Beauty Spa &amp; Nail</b>　TEL 070-2813-6693</div>
   </div>
 </template>
 <script>
