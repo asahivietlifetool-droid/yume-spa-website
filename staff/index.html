@@ -920,17 +920,24 @@ async function loadBookings(force, ngay){
   const day = ngay || today();
   if (!force && BK && BK.ngay === day && Date.now() - BK.at < 60000) return BK;
   const r = await api("sq_bookings", ngay ? { ngay } : {}); if (!r.ok) return { err: r };
-  S.sq = !!r.on; const o = { ngay: r.ngay || day, on: r.on, list: r.list || [], at: Date.now() }; if (o.ngay === today()) BK = o; return o;
+  S.sq = !!r.on; if (typeof r.unread === "number") { S.unread = r.unread; paintDot(); }
+  const o = { ngay: r.ngay || day, on: r.on, list: r.list || [], at: Date.now() }; if (o.ngay === today()) BK = o; return o;
 }
+/* Đang mở app: cứ 60 giây làm mới lịch hẹn (chỉ khi màn hình đang hiện, không làm khi đang mở bảng trượt) */
+setInterval(() => { if (document.visibilityState === "visible" && S.token && $("#bkBox") && !$("#sheet")) fillBookings(true, true); }, 60000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && S.token && $("#bkBox") && BK && Date.now() - BK.at > 60000) fillBookings(true, true); });
 const bkCard = () => S.sq === false ? "" : `<div class="card" id="bkCard"><div class="row"><h2 style="margin:0">${B("bkToday")}</h2><span class="chip info">Square</span><span class="sp"></span><button type="button" class="iconbtn" style="width:34px;height:34px" data-bkre aria-label="${esc(P("retry"))}">↻</button></div><div id="bkBox">${sk(50, 2)}</div></div>`;
 function bkHtml(b, canGo){ const off = BK_OFF.indexOf(b.trang_thai) >= 0;
   return `<div class="li" style="${off ? "opacity:.5" : ""}"><div class="money" style="min-width:48px">${esc(b.gio)}</div><div class="m"><div class="t">${esc(b.khach || "—")} · ${esc(b.dv.map(x => x.ten).join("・"))}</div>
    <div class="d">${esc(b.dv.map(x => x.nv).filter(Boolean).join("・"))}${b.trang_thai === "PENDING" ? " · " + esc(P("PENDING")) : ""}${b.ghi_chu ? " · " + esc(JP("お客様メモあり（Squareで確認）", "Khách có ghi chú (xem trên Square)")) : ""}</div></div>
    <div class="rt">${b.receipt_id ? `<a class="btn ghost sm" href="#/${isMgr() ? "m/rc" : "r"}/${esc(b.receipt_id)}">✓ ${esc(b.receipt_id)}</a>` : off ? `<span class="chip">${B(b.trang_thai)}</span>` : canGo !== false ? `<button type="button" class="btn sm" data-bk="${esc(b.id)}">${B("checkout")}</button>` : `<span class="chip warn">${B("UNPAID")}</span>`}</div></div>`; }
-async function fillBookings(force){
+async function fillBookings(force, silent){
   const box = $("#bkBox"); if (!box) return;
-  if (force) box.innerHTML = sk(50, 2);
+  if (force && !silent) box.innerHTML = sk(50, 2);
+  const before = BK ? BK.list.map(b => b.id + b.trang_thai + b.gio).join() : null;
   const r = await loadBookings(force); const b2 = $("#bkBox"); if (!b2) return;
+  if (silent && !r.err && r.on && before !== null && before === r.list.map(b => b.id + b.trang_thai + b.gio).join()) return; // không đổi → không vẽ lại
+  if (silent && !r.err && r.on && before !== null) toast("🔔 " + JP("予約が更新されました", "Lịch hẹn vừa cập nhật"));
   if (r.err) { b2.innerHTML = `<div class="hint">${esc(errText(r.err))}</div>`; return; }
   if (!r.on) { const c = $("#bkCard"); if (c) c.remove(); return; }
   b2.innerHTML = r.list.length ? r.list.map(b => bkHtml(b)).join("") : `<div class="empty">${B("noBk")}</div>`;
@@ -964,6 +971,7 @@ async function fillSqStatus(){
   S.sq = !!r.on; const owner = S.me.vai_tro === "owner";
   const st = !r.on ? `<span class="chip">${esc(JP("未接続", "Chưa kết nối"))}</span>` : r.loi ? `<span class="chip bad">${esc(errText({ err: r.loi }))}</span>` : `<span class="chip ok">✓ ${esc(JP("接続中", "Đang kết nối"))}</span> <b>${esc(r.ten)}</b>`;
   e2.innerHTML = `<div class="row">${st}<span class="hint">Location ${esc(r.loc)}</span></div>
+   ${r.on && !r.loi ? `<div class="hint" style="margin-top:6px">${r.theo_doi ? "✓ " + J("5分ごとに予約を自動確認し、新規・確定・変更・キャンセルをお知らせします", "Tự kiểm tra lịch hẹn 5 phút/lần, báo khi có lịch mới / xác nhận / đổi giờ / hủy") + (r.luc ? ` <span class="chip">${esc(r.luc.slice(5, 16))}</span>` : "") : J("自動確認がオフです", "Chưa bật tự kiểm tra")}</div>` : ""}
    <div class="hint" style="margin-top:8px">${J("予約・メニュー・スタッフ名を読み取るだけで、Squareには何も書き込みません。お客様は姓のみ表示し、保存しません。", "Chỉ đọc lịch hẹn, menu, tên nhân viên; không ghi gì lên Square. Khách chỉ hiện họ, không lưu lại.")}</div>
    ${owner ? `<details style="margin-top:10px" ${r.on && !r.loi ? "" : "open"}><summary class="hint" style="cursor:pointer;font-weight:700">${J("アクセストークンの取得方法", "Cách lấy mã truy cập (access token)")}</summary>
      <ol class="hint" style="padding-left:18px;margin:8px 0">
