@@ -66,8 +66,15 @@
   .x .contact { font-size: 17px; margin-top: 12px; }
   .fb .svc div { width: 160px; }
   .x .wm { width: 420px; }
+  /* Ảnh đại diện theo avatar Instagram yumebeautyspanail (logo.png trên nền tròn kem) */
+  .avatar { width: 720px; height: 720px; background: radial-gradient(circle at 50% 44%, #FFFEFB 0%, #FBF3EA 48%, #F1E2D0 100%); }
+  .avatar .av { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
+  .avatar .av img { width: 430px; height: auto; filter: drop-shadow(0 6px 14px rgba(152,115,51,.18)); }
+  .avatar .av small { margin-top: 16px; font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 27px; letter-spacing: .38em; padding-left: .38em; color: var(--gold2); }
   /* Google 16:9 */
-  .gbp .wrap { top: 200px; transform: scale(1.32); transform-origin: top center; }
+  .gbp .wrap { top: 230px; transform: scale(1.5); transform-origin: top center; }
+  /* Google tự loại ảnh bìa nhiều chữ/QR/số điện thoại → bản Google chỉ logo, tên, câu, 4 dịch vụ */
+  .gbp .side, .gbp .contact, .gbp .open { display: none; }
   .gbp .wm { width: 760px; } .gbp .wm.l { left: -120px; top: 120px; } .gbp .wm.r { right: -140px; top: 260px; }
 </style>
 </head>
@@ -96,7 +103,9 @@ const ICON = [
   '<svg viewBox="0 0 64 64"><path d="M25 5c-1 13 0 24 2 33 1 5 0 10-4 15-2 3 0 5 3 5h13c2 0 3-2 1-4-3-3-4-7-3-12 2-11 3-24 2-37"/><path d="M48 18v6M45 21h6M47 34v4M45 36h4"/></svg>',
   '<svg viewBox="0 0 64 64"><path d="M22 59V38l-5-8c-2-3 2-6 4-3l5 6V16c0-3 5-3 5 0v14-17c0-3 5-3 5 0v17-15c0-3 5-3 5 0v16-11c0-3 5-3 5 0v20c0 12-6 19-14 19h-6"/><path d="M50 6c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z"/></svg>'
 ];
-document.body.insertAdjacentHTML("beforeend", `
+if (V === "avatar") {
+  document.body.insertAdjacentHTML("beforeend", `<div class="av"><img src="../assets/img/logo.png" alt=""><small>BEAUTY SPA &amp; NAIL</small></div>`);
+} else document.body.insertAdjacentHTML("beforeend", `
   <img class="wm l" src="../assets/img/icon-gold.svg" alt=""><img class="wm r" src="../assets/img/icon-gold.svg" alt="">
   <div class="wrap">
     <img class="logo" src="../assets/img/icon-gold.svg" alt="">
