@@ -34,7 +34,7 @@ PC và điện thoại xem **cùng một hộp chat**; trả lời ở máy nào
 
 | Ô | Chữ trên ảnh | Loại (タイプ) | Nội dung |
 |---|---|---|---|
-| A | 01 メニュー・料金 | リンク | https://yumebeautyspa.com/menu/ |
+| A | 01 メニュー・料金 | リンク | https://yumebeautyspa.com/#menu-list (bảng menu trượt trên trang chủ; **không** dùng /menu/ – trang bản in / tải PDF, giám đốc 1/12) |
 | B | 02 WEB予約 | リンク | https://yumebeautyspa.com/#booking |
 | C | 03 アクセス | リンク | https://www.google.com/maps?cid=10276560440520517902 |
 | D | 04 営業時間 | テキスト | 営業時間 |
@@ -45,7 +45,7 @@ PC và điện thoại xem **cùng một hộp chat**; trả lời ở máy nào
 (Ảnh tiếng Việt/Anh/Tagalog `richmenu-vi|en|tl.png` dùng ở giai đoạn B, bot tự đổi theo ngôn ngữ khách.)
 
 ### A6. Câu trả lời tự động theo từ khóa
-☐ 応答メッセージ → 作成 → bật キーワード応答 → nhập từ khóa và dán các bong bóng chữ đúng như `docs/GIAI-DOAN-A-tra-loi-tu-dong.md` (mỗi ngôn ngữ một bong bóng, đã kiểm ≤ 500 chữ).
+☐ 応答メッセージ → 作成 → bật キーワード応答 → nhập từ khóa và dán các bong bóng chữ. **Nguồn hiện dùng:** `docs/line/tra-loi-tu-dong.json` trong repo web (4 ngôn ngữ, khách tự chọn, đã áp dụng trên LINE 1/12; link menu = `#menu-list`). `docs/GIAI-DOAN-A-tra-loi-tu-dong.md` là bản nháp cũ, không dùng nữa.
 Lưu ý: LINE chỉ khớp khi khách gửi **đúng nguyên câu** từ khóa (vd. bấm nút D/E/F). Câu khách tự gõ → nhân viên trả lời tay.
 
 ### A7. Thử bằng tài khoản thử (không dùng khách thật)
@@ -118,7 +118,7 @@ Lúc này bot chạy chế độ **FAQ** (câu trả lời cố định, chưa c
 $env:LINE_CHANNEL_ACCESS_TOKEN = "<dán token B2>"
 node tools/richmenu.mjs --apply
 ```
-Script tạo 4 rich menu (ja/vi/en/tl), đặt bản tiếng Nhật làm mặc định và in dòng `RICHMENU_IDS = '...'` → dán vào `wrangler.toml`, đổi `RICHMENU_PER_LANGUAGE = "true"` → `npx wrangler deploy`. Đóng cửa sổ PowerShell sau khi xong (xóa token khỏi bộ nhớ).
+Script tạo 4 rich menu (ja/vi/en/tl; ô メニュー・料金 mở thẳng bảng menu trượt `#menu-list` của trang chủ đúng ngôn ngữ, như rich menu giai đoạn A), đặt bản tiếng Nhật làm mặc định và in dòng `RICHMENU_IDS = '...'` → dán vào `wrangler.toml`, đổi `RICHMENU_PER_LANGUAGE = "true"` → `npx wrangler deploy`. Đóng cửa sổ PowerShell sau khi xong (xóa token khỏi bộ nhớ).
 ☐ Rồi vào OA Manager → リッチメニュー → kết thúc (終了) rich menu tạo ở A5 (LINE khuyên mỗi rich menu chỉ quản lý ở một nơi).
 
 ### B7. Thử thật bằng tài khoản thử (trước khi cho khách dùng)

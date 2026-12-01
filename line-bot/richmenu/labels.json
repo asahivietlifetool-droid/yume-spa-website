@@ -1,11 +1,11 @@
 {
-  "_note": "Nhãn 6 ô Rich Menu theo ngôn ngữ. Sửa ở đây rồi chạy: node tools/render-richmenu.mjs (ảnh) và node tools/richmenu.mjs (JSON). Không dùng icon/emoji.",
+  "_note": "Nhãn 6 ô Rich Menu theo ngôn ngữ. Sửa ở đây rồi chạy: node tools/render-richmenu.mjs (ảnh) và node tools/richmenu.mjs (JSON). Không dùng icon/emoji. Ô uri: \"url\" = khóa trong src/facts.js (menuUrl = bảng menu trượt trang chủ #menu-list, giám đốc 1/12; bookingUrl = khung đặt lịch).",
   "chatBar": { "ja": "メニュー", "vi": "Menu", "en": "Menu", "tl": "Menu" },
   "cells": [
-    { "key": "menu", "action": "postback", "data": "a=menu",
+    { "key": "menu", "action": "uri", "url": "menuUrl",
       "label": { "ja": "メニュー・料金", "vi": "Bảng giá", "en": "Menu & prices", "tl": "Menu at presyo" },
       "sub": { "ja": "Menu & Prices", "vi": "メニュー・料金", "en": "メニュー・料金", "tl": "メニュー・料金" } },
-    { "key": "book", "action": "uri",
+    { "key": "book", "action": "uri", "url": "bookingUrl",
       "label": { "ja": "WEB予約", "vi": "Đặt lịch online", "en": "Book online", "tl": "Mag-book online" },
       "sub": { "ja": "Book online", "vi": "WEB予約", "en": "WEB予約", "tl": "WEB予約" } },
     { "key": "access", "action": "postback", "data": "a=access",

@@ -31,9 +31,10 @@ export function buildMenu(lang) {
     chatBarText: labels.chatBar[lang],
     areas: labels.cells.map((c, i) => {
       const label = c.label[lang];
+      // Ô "メニュー・料金" mở thẳng bảng menu trượt trên trang chủ (#menu-list) như rich menu giai đoạn A (giám đốc 1/12)
       const action =
         c.action === "uri"
-          ? { type: "uri", label, uri: FACTS.bookingUrl[lang] }
+          ? { type: "uri", label, uri: FACTS[c.url || "bookingUrl"][lang] }
           : { type: "postback", label, data: c.data, displayText: label };
       return { bounds: bounds(i), action };
     }),

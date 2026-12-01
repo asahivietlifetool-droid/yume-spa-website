@@ -15,10 +15,9 @@
         "height": 843
       },
       "action": {
-        "type": "postback",
+        "type": "uri",
         "label": "Menu at presyo",
-        "data": "a=menu",
-        "displayText": "Menu at presyo"
+        "uri": "https://yumebeautyspa.com/en/#menu-list"
       }
     },
     {

@@ -53,11 +53,12 @@ export const FACTS = {
     en: "https://yumebeautyspa.com/en/",
     tl: "https://yumebeautyspa.com/en/",
   },
+  // Giám đốc 1/12: menu cho khách = bảng menu trượt trên trang chủ (#menu-list), không phải /menu/ (trang bản in A4 / tải PDF).
   menuUrl: {
-    ja: "https://yumebeautyspa.com/menu/",
-    vi: "https://yumebeautyspa.com/vi/menu/",
-    en: "https://yumebeautyspa.com/en/menu/",
-    tl: "https://yumebeautyspa.com/en/menu/",
+    ja: "https://yumebeautyspa.com/#menu-list",
+    vi: "https://yumebeautyspa.com/vi/#menu-list",
+    en: "https://yumebeautyspa.com/en/#menu-list",
+    tl: "https://yumebeautyspa.com/en/#menu-list",
   },
   // Square: chưa có URL đặt lịch công khai đã kiểm thử → dẫn về khung đặt lịch trên website (đúng như website đang làm).
   bookingUrl: {

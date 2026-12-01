@@ -40,7 +40,7 @@ LINE Reply API (miễn phí, không tính vào hạn mức tin) → khách
 - Không dùng Push API (tốn hạn mức) → bot chỉ trả lời khi khách nhắn. Tin quảng cáo vẫn do nhân viên gửi tay trong OA Manager.
 - Khóa (Channel secret, access token, ADMIN_TOKEN, ANTHROPIC_API_KEY) chỉ nằm trong **Cloudflare Secrets**, không có trong GitHub/HTML (`wrangler.toml` chỉ có giá trị giả/để trống).
 - Chế độ toàn cục: `off` (bot im, nhân viên chat tay hết) · `faq` (mặc định, không AI, ¥0) · `ai`.
-- Rich Menu 6 ô × 4 ngôn ngữ; giai đoạn B bot tự gắn rich menu đúng ngôn ngữ khách.
+- Rich Menu 6 ô × 4 ngôn ngữ; giai đoạn B bot tự gắn rich menu đúng ngôn ngữ khách. Ô メニュー・料金 và mọi link menu trong câu trả lời mở bảng menu trượt trên trang chủ (`#menu-list`), không dẫn tới `/menu/` (trang bản in / tải PDF) – giám đốc 1/12.
 
 ## 2. Chi phí
 

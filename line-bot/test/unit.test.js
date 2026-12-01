@@ -86,6 +86,8 @@ test("U3 Mọi câu trả lời cố định (4 ngôn ngữ): không emoji/icon,
       assert.equal(hasPictograph(m.text), false, `emoji trong ${where}`);
       assert.deepEqual(findForbidden(m.text), [], `từ cấm trong ${where}: ${m.text}`);
       assert.doesNotMatch(m.text, /美白|永久|治療|エステ|クレジット|VISA|au PAY|tụi mình/, where);
+      // Giám đốc 1/12: link menu = bảng menu trượt trang chủ (#menu-list), không dẫn tới /menu/ (bản in A4 / PDF)
+      assert.doesNotMatch(m.text, /yumebeautyspa\.com\/(?:(?:vi|en)\/)?menu\//, `link /menu/ trong ${where}`);
       assert.ok(m.text.length < 5000, `quá dài ${where}`);
       for (const q of m.quickReply?.items || []) assert.ok([...q.action.label].length <= 20, `nhãn nút quá 20 ký tự ${where}`);
       assert.ok((m.quickReply?.items || []).length <= 13);
@@ -168,9 +170,10 @@ test("U9 Rich Menu: 4 ngôn ngữ, 2500×1686, 6 ô không chồng nhau, ảnh P
       assert.ok(b.x >= 0 && b.y >= 0 && b.x + b.width <= 2500 && b.y + b.height <= 1686);
       area += b.width * b.height;
       assert.ok([...a.action.label].length <= 20, a.action.label);
-      if (a.action.type === "uri") assert.match(a.action.uri, /^https:\/\/yumebeautyspa\.com\//);
+      if (a.action.type === "uri") assert.match(a.action.uri, /^https:\/\/yumebeautyspa\.com\/((vi|en)\/)?#(booking|menu-list)$/);
     }
     assert.equal(area, 2500 * 1686);
+    assert.match(m.areas[0].action.uri, /#menu-list$/, "ô メニュー・料金 mở bảng menu trượt trang chủ");
     const png = fs.readFileSync(path.join(HERE, `../richmenu/richmenu-${lang}.png`));
     assert.equal(png.readUInt32BE(16), 2500);
     assert.equal(png.readUInt32BE(20), 1686);

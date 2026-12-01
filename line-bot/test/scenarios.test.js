@@ -748,7 +748,8 @@ test("74 Giá lần đầu: không ghi kiểu giảm giá (通常価格/今だ�
   const r = await h.say("U74", "ワンカラーはいくらですか");
   assert.match(r, /初回限定メニューもございます/);
   assert.match(r, /対象メニューとご利用条件はメニューページ/);
-  assert.ok(r.includes("https://yumebeautyspa.com/menu/"));
+  assert.ok(r.includes("https://yumebeautyspa.com/#menu-list")); // bảng menu trượt trên trang chủ (giám đốc 1/12), không phải /menu/ (bản in / PDF)
+  assert.ok(!r.includes("yumebeautyspa.com/menu/"));
   assert.doesNotMatch(r, /通常価格|今だけ|残りわずか|あと\d+名|→/);
 });
 
