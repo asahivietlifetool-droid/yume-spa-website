@@ -146,6 +146,12 @@ test("U8 Phát hiện thông tin nhạy cảm, không nhầm ngày giờ là s�
   assert.equal(sensitiveKind("buntis po ako, puwede ba?"), "health");
   assert.equal(sensitiveKind("2026-12-12 15:00に予約したい"), null);
   assert.equal(sensitiveKind("ワンカラー5500円ですか"), null);
+  assert.equal(sensitiveKind("card: 4111-1111-1111-1111"), "pii");
+  assert.equal(sensitiveKind("số tài khoản của mình là"), "pii");
+  assert.equal(sensitiveKind("〒123-4567に住んでいます"), "pii");
+  assert.equal(sensitiveKind("móng bị chảy máu"), "health");
+  assert.equal(sensitiveKind("子ども連れでも大丈夫ですか"), null); // câu hỏi bình thường không bị chặn
+  assert.equal(sensitiveKind("住所は？"), null); // hỏi địa chỉ quán không phải thông tin cá nhân
 });
 
 test("U9 Rich Menu: 4 ngôn ngữ, 2500×1686, 6 ô không chồng nhau, ảnh PNG < 1MB", () => {
@@ -224,6 +230,14 @@ test("U13 Đổi model / suy nghĩ / cache qua biến môi trường", async () 
   assert.equal("cache_control" in off.sent[0].params.system[0], false);
   assert.equal(off.sent[0].params.max_tokens, 400);
   assert.equal(readConfig({ AI_EFFORT: "xhigh" }).aiEffort, "low"); // between_tools chỉ hợp lệ ở effort ≤ high
+  // Mặc định an toàn theo rà soát ChatGPT 1/12
+  const d = readConfig({});
+  assert.equal(d.customerResume, "request");
+  assert.equal(d.aiConsent, "required");
+  assert.equal(d.privacyUrl, "");
+  assert.equal(d.botMode, "faq");
+  assert.equal(d.aiProvider, "none");
+  assert.deepEqual(readConfig({ ADMIN_USERS: "quanly:abcdefghijkl,owner:abcdefghijkl,x:short,Bad Name:abcdefghijkl" }).adminUsers, [{ name: "quanly", token: "abcdefghijkl" }]);
 });
 
 test("U14 stop_reason refusal / max_tokens → không gửi câu dở, dùng câu dự phòng", async () => {

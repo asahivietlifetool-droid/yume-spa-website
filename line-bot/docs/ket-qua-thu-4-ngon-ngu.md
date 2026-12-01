@@ -18,7 +18,7 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 
 > ハンドネイルの「ワンカラー」は¥5,500（税込）、所要時間は約60分です。
 > 基本の甘皮ケア・爪の形整えを含みます。
-> 初めてご来店の方は、初回限定「ワンカラー・ラメグラ」¥4,500（税込）でご利用いただけます（条件がございます）。
+> 初めてご来店のお客様には、初回限定メニューもございます（「ワンカラー・ラメグラ」¥4,500・税込）。対象メニューとご利用条件はメニューページをご確認ください：https://yumebeautyspa.com/menu/
 > ご予約：https://yumebeautyspa.com/#booking
 >
 > *[nút: 初回限定価格 | オフ料金 | WEB予約 | スタッフに相談]*
@@ -46,6 +46,7 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 > ・他店フット付替オフ ¥1,650
 > ・大型パーツ・埋め尽くしオフ（1本） ¥330〜
 > オフのみの場合は¥2,750〜です。
+> オフのみ・ケアのみのご予約は、現在WEB予約の対象外です。お電話（070-2813-6693）または「スタッフに相談」からお問い合わせください。
 > オフやパーツ、持ち込みデザインなどがある場合は、施術前に内容と合計金額をご確認いただいてから始めます。
 > ご予約：https://yumebeautyspa.com/#booking
 >
@@ -57,7 +58,7 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 > 最終受付の目安：19:30
 > 標準Mサイズのチップ10本分を含みます。長さ出し料金を重複してご請求することはございません。
 > チップのサイズを長くする場合（10本）：L ¥1,100／XL ¥1,650／2XL ¥2,200／3XL ¥3,300／5XL ¥4,400
-> 初めてご来店の方は、初回限定「長さ出し10本＋ワンカラー」¥9,900（税込）でご利用いただけます（条件がございます）。
+> 初めてご来店のお客様には、初回限定メニューもございます（「長さ出し10本＋ワンカラー」¥9,900・税込）。対象メニューとご利用条件はメニューページをご確認ください：https://yumebeautyspa.com/menu/
 > ご予約：https://yumebeautyspa.com/#booking
 >
 > *[nút: 初回限定価格 | オフ料金 | WEB予約 | スタッフに相談]*
@@ -109,22 +110,22 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 
 **Khách:** スタッフと話したい
 
-> スタッフにおつなぎします。営業時間内（10:00〜22:00）に、スタッフが順番にご返信いたします。
-> スタッフが対応しているあいだ、自動応答はお休みします。
+> スタッフにおつなぎいたします。営業時間内にスタッフがメッセージを確認し、順番にご返信いたします。
+> スタッフ対応中は自動応答を停止いたします。
 > 受付番号：3054
-> 自動応答に戻す場合は、下の「自動応答に戻す」を押してください。
+> 自動応答の再開をご希望の場合は、下の「自動応答の再開を依頼」を押してください。スタッフが確認のうえ再開いたします。
 >
-> *[nút: 自動応答に戻す]*
+> *[nút: 自動応答の再開を依頼]*
 
 **Khách:** （スタッフ対応中に）まだですか？
 
 > *(bot không trả lời — nhân viên đang xử lý)*
 
-**Khách:** *(bấm nút 自動応答に戻す)*
+**Khách:** *(bấm nút 自動応答の再開を依頼)*
 
-> 自動応答に戻りました。メニュー・料金、ご予約の方法、アクセス、営業時間などをお気軽にお尋ねください。
+> 自動応答の再開をスタッフに依頼しました（受付番号：3054）。スタッフが確認のうえ再開いたします。それまでの間も、下のメニュー（料金・アクセス・営業時間など）はご利用いただけます。
 >
-> *[nút: メニュー・料金 | WEB予約 | アクセス | 営業時間 | スタッフに相談]*
+> *[nút: メニュー・料金 | アクセス | 営業時間]*
 
 ## Tiếng Việt (vi)
 
@@ -141,7 +142,7 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 
 > Dạ, Nail tay – Gel một màu: giá ¥5,500 (đã gồm thuế), làm khoảng 60 phút ạ.
 > Đã gồm chăm sóc da quanh móng và tạo dáng móng cơ bản.
-> Khách lần đầu: ưu đãi "Gel một màu · ombre nhũ" ¥4,500 (đã gồm thuế, có điều kiện).
+> Khách lần đầu có thêm menu dành riêng cho lần đầu ("Gel một màu · ombre nhũ" ¥4,500, đã gồm thuế). Dịch vụ áp dụng và điều kiện xem tại trang bảng giá: https://yumebeautyspa.com/vi/menu/
 > Đặt lịch: https://yumebeautyspa.com/vi/#booking
 >
 > *[nút: Ưu đãi lần đầu | Giá tháo gel | Đặt lịch online | Gặp nhân viên]*
@@ -169,6 +170,7 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 > - Tháo gel chân của tiệm khác: ¥1,650
 > - Tháo phụ kiện lớn, móng đính kín (1 móng): từ ¥330
 > Chỉ tháo gel (không làm bộ mới): từ ¥2,750.
+> Chỉ tháo gel hoặc chỉ chăm sóc móng hiện chưa đặt online được. Bạn gọi 070-2813-6693 hoặc bấm "Gặp nhân viên" nhé.
 > Nếu có tháo gel, đính đá/phụ kiện hay làm theo mẫu riêng, nhân viên sẽ xác nhận nội dung và tổng tiền với bạn trước khi làm.
 > Đặt lịch: https://yumebeautyspa.com/vi/#booking
 >
@@ -180,7 +182,7 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 > Giờ nhận khách cuối khoảng 19:30.
 > Đã gồm 10 móng tip cỡ M tiêu chuẩn; không tính phí nối hai lần.
 > Nếu muốn tip dài hơn (10 móng): L ¥1,100, XL ¥1,650, 2XL ¥2,200, 3XL ¥3,300, 5XL ¥4,400.
-> Khách lần đầu: ưu đãi "Nối 10 móng + gel một màu" ¥9,900 (đã gồm thuế, có điều kiện).
+> Khách lần đầu có thêm menu dành riêng cho lần đầu ("Nối 10 móng + gel một màu" ¥9,900, đã gồm thuế). Dịch vụ áp dụng và điều kiện xem tại trang bảng giá: https://yumebeautyspa.com/vi/menu/
 > Đặt lịch: https://yumebeautyspa.com/vi/#booking
 >
 > *[nút: Ưu đãi lần đầu | Giá tháo gel | Đặt lịch online | Gặp nhân viên]*
@@ -214,7 +216,7 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 
 **Khách:** Có nhân viên nói tiếng Việt không?
 
-> Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ. Tại tiệm phục vụ bằng tiếng Nhật và tiếng Việt (tiếng Anh hỗ trợ bằng công cụ dịch). Trợ lý tự động trên LINE trả lời được tiếng Nhật, tiếng Việt, tiếng Anh và tiếng Tagalog.
+> Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ. Tại tiệm phục vụ bằng tiếng Nhật và tiếng Việt (tiếng Anh hỗ trợ bằng công cụ dịch); tùy ca làm việc, có lúc bạn cần chờ nhân viên phù hợp. Trợ lý tự động trên LINE trả lời được tiếng Nhật, tiếng Việt, tiếng Anh và tiếng Tagalog.
 >
 > *[nút: Bảng giá | Đặt lịch online | Địa chỉ | Giờ mở cửa | Gặp nhân viên]*
 
@@ -227,12 +229,12 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 
 **Khách:** nhân viên
 
-> Dạ, Yume sẽ chuyển bạn sang nhân viên. Nhân viên sẽ trả lời lần lượt trong giờ mở cửa (10:00–22:00).
+> Dạ, Yume sẽ chuyển bạn sang nhân viên. Trong giờ mở cửa, nhân viên sẽ xem tin nhắn và trả lời lần lượt.
 > Trong lúc nhân viên hỗ trợ, trợ lý tự động sẽ tạm dừng.
 > Mã hỗ trợ: 3054
-> Muốn quay lại trả lời tự động, bạn bấm "Bật lại tự động" bên dưới.
+> Muốn quay lại trả lời tự động, bạn bấm "Xin bật lại tự động" bên dưới; nhân viên sẽ xác nhận rồi bật lại.
 >
-> *[nút: Bật lại tự động]*
+> *[nút: Xin bật lại tự động]*
 
 ## English (en)
 
@@ -249,7 +251,7 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 
 > Hand nails – One colour: ¥5,500 (tax included), about 60 min.
 > Basic cuticle care and nail shaping included.
-> First-time guests: "One colour · glitter gradient" for ¥4,500 (tax included, conditions apply).
+> First-time guests also have a first-visit menu ("One colour · glitter gradient" ¥4,500, tax included). See our menu page for eligible services and conditions: https://yumebeautyspa.com/en/menu/
 > Book: https://yumebeautyspa.com/en/#booking
 >
 > *[nút: First-visit offers | Gel removal | Book online | Talk to staff]*
@@ -277,6 +279,7 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 > - Foot gel from another salon: ¥1,650
 > - Large parts or fully covered nail (per nail): from ¥330
 > Removal only (no new set): from ¥2,750.
+> Removal-only or care-only visits can't be booked online at the moment. Please call 070-2813-6693 or tap "Talk to staff".
 > If your visit includes removal, parts or your own design, we confirm the details and total price with you before we start.
 > Book: https://yumebeautyspa.com/en/#booking
 >
@@ -288,7 +291,7 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 > Latest start: around 19:30.
 > Includes 10 standard M-size tips; the extension fee is never charged twice.
 > Longer tip sizes (10 nails): L ¥1,100, XL ¥1,650, 2XL ¥2,200, 3XL ¥3,300, 5XL ¥4,400.
-> First-time guests: "10 extensions + one colour" for ¥9,900 (tax included, conditions apply).
+> First-time guests also have a first-visit menu ("10 extensions + one colour" ¥9,900, tax included). See our menu page for eligible services and conditions: https://yumebeautyspa.com/en/menu/
 > Book: https://yumebeautyspa.com/en/#booking
 >
 > *[nút: First-visit offers | Gel removal | Book online | Talk to staff]*
@@ -332,12 +335,12 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 
 **Khách:** human
 
-> We'll pass you to a member of staff. Staff reply in order during opening hours (10:00–22:00).
+> We'll pass you to a member of staff. During opening hours, our staff will read your message and reply in order.
 > While staff are helping you, the automated replies are paused.
 > Reference number: 3054
-> To switch the automated replies back on, tap "Back to auto-reply" below.
+> If you'd like the automated replies back, tap "Ask to resume bot" below; our staff will switch them back on.
 >
-> *[nút: Back to auto-reply]*
+> *[nút: Ask to resume bot]*
 
 ## Tagalog (tl)
 
@@ -354,19 +357,16 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 
 > Hand nails – One colour: ¥5,500 (kasama ang buwis), mga 60 minuto po.
 > Kasama na ang basic na pag-aalaga ng cuticle at paghubog ng kuko.
-> Para sa unang bisita: "One colour · glitter gradient" sa ¥4,500 (kasama ang buwis, may kondisyon).
+> May first-visit menu din po para sa unang bisita ("One colour · glitter gradient" ¥4,500, kasama ang buwis). Tingnan ang menu page para sa mga kondisyon: https://yumebeautyspa.com/en/menu/
 > Mag-book: https://yumebeautyspa.com/en/#booking
 >
 > *[nút: Alok sa unang bisita | Pagtanggal ng gel | Mag-book online | Kausapin ang staff]*
 
 **Khách:** Gaano katagal po ang Premium design?
 
-> Set designs – Premium (mga 6–10 kuko na may art; pang-bridal, wanghong style): ¥9,900 (kasama ang buwis), mga 120 minuto po.
-> Pinakahuling simula: mga 19:30.
-> Pumili mula sa mga sample sa salon. Libre ang pagpapalit ng kulay; may dagdag na bayad ang parts na wala sa sample.
-> Mag-book: https://yumebeautyspa.com/en/#booking
+> Iba-iba ang tagal ng gel sa bawat tao, kaya hindi kami makapangako ng bilang ng araw. Bilang gabay, libre ang pagtanggal ng hand gel na ginawa sa Yume kapag magpapagawa ng bagong set sa loob ng 4 na linggo. Ibabahagi ng staff ang mga tip sa pag-aalaga pagkatapos ng serbisyo.
 >
-> *[nút: Menu at presyo | Mag-book online | Lokasyon | Oras | Kausapin ang staff]*
+> *[nút: Menu at presyo | Pagtanggal ng gel | Kausapin ang staff]*
 
 **Khách:** Magkano po ang pagtanggal ng gel galing ibang salon?
 
@@ -382,6 +382,7 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 > - Foot gel from another salon: ¥1,650
 > - Large parts or fully covered nail (per nail): mula ¥330
 > Pagtanggal lang (walang bagong set): mula ¥2,750.
+> Hindi pa po puwedeng i-book online ang pagtanggal lang o care lang. Tumawag po sa 070-2813-6693 o pindutin ang "Kausapin ang staff".
 > Kung may pagtanggal ng gel, dagdag na parts o sariling design, kukumpirmahin po muna namin ang detalye at kabuuang presyo bago magsimula.
 > Mag-book: https://yumebeautyspa.com/en/#booking
 >
@@ -393,7 +394,7 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 > Pinakahuling simula: mga 19:30.
 > Kasama na ang 10 standard na M-size na tip; hindi kailanman sisingilin nang dalawang beses ang extension fee.
 > Mas mahabang tip (10 kuko): L ¥1,100, XL ¥1,650, 2XL ¥2,200, 3XL ¥3,300, 5XL ¥4,400.
-> Para sa unang bisita: "10 extensions + one colour" sa ¥9,900 (kasama ang buwis, may kondisyon).
+> May first-visit menu din po para sa unang bisita ("10 extensions + one colour" ¥9,900, kasama ang buwis). Tingnan ang menu page para sa mga kondisyon: https://yumebeautyspa.com/en/menu/
 > Mag-book: https://yumebeautyspa.com/en/#booking
 >
 > *[nút: Alok sa unang bisita | Pagtanggal ng gel | Mag-book online | Kausapin ang staff]*
@@ -433,12 +434,12 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 
 **Khách:** tao po
 
-> Ipapasa po namin kayo sa staff. Sasagot ang staff ayon sa pagkakasunod-sunod sa oras ng salon (10:00–22:00).
+> Ipapasa po namin kayo sa staff. Sa oras ng salon, babasahin ng staff ang inyong mensahe at sasagot ayon sa pagkakasunod-sunod.
 > Habang tinutulungan kayo ng staff, hihinto muna ang automated na sagot.
 > Reference number: 3054
-> Para ibalik ang automated na sagot, pindutin ang "Balik sa auto-reply" sa ibaba.
+> Kung gusto ninyong ibalik ang automated na sagot, pindutin ang "Auto-reply ulit" sa ibaba; ibabalik ito ng staff.
 >
-> *[nút: Balik sa auto-reply]*
+> *[nút: Auto-reply ulit]*
 
 ## Đổi ngôn ngữ giữa chừng
 
@@ -447,7 +448,7 @@ Người bản xứ (VI/EN/TL) nên đọc lại câu chữ trước khi bật c
 > こちらはYume Beauty Spa & Nailの自動応答です。
 > ハンドネイルの「ワンカラー」は¥5,500（税込）、所要時間は約60分です。
 > 基本の甘皮ケア・爪の形整えを含みます。
-> 初めてご来店の方は、初回限定「ワンカラー・ラメグラ」¥4,500（税込）でご利用いただけます（条件がございます）。
+> 初めてご来店のお客様には、初回限定メニューもございます（「ワンカラー・ラメグラ」¥4,500・税込）。対象メニューとご利用条件はメニューページをご確認ください：https://yumebeautyspa.com/menu/
 > ご予約：https://yumebeautyspa.com/#booking
 >
 > *[nút: 初回限定価格 | オフ料金 | WEB予約 | スタッフに相談]*

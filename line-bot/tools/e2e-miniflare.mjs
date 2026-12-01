@@ -98,9 +98,14 @@ try {
 
   // --- Giai đoạn B: bật AI (Claude API giả lập), kiểm SDK chạy được trong workerd và tham số gửi đi ---
   await mf.dispose();
-  mf = makeMf({ BOT_MODE: "ai", AI_PROVIDER: "anthropic", ANTHROPIC_API_KEY: "sk-ant-e2e-not-real" });
-  const ai = await say("UE9", "竹ノ塚駅はどちらの出口が近いですか？");
-  check("AI trả lời câu lạ (qua kiểm duyệt)", /東口から徒歩1分/.test(ai || ""), ai?.split("\n").at(-1));
+  mf = makeMf({ BOT_MODE: "ai", AI_PROVIDER: "anthropic", ANTHROPIC_API_KEY: "sk-ant-e2e-not-real", PRIVACY_URL: "https://yumebeautyspa.com/privacy/" });
+  const askTxt = await say("UE9", "竹ノ塚駅はどちらの出口が近いですか？");
+  check("hỏi khách đồng ý trước khi dùng AI (chưa gọi Claude)", /Anthropic社（米国）/.test(askTxt || "") && !outbound.some((o) => o.url.startsWith("https://api.anthropic.com/")));
+  n++;
+  const pb = { type: "postback", mode: "active", timestamp: Date.now(), source: { type: "user", userId: "UE9" }, webhookEventId: `E2E${n}${Date.now()}`, deliveryContext: { isRedelivery: false }, replyToken: `rt${n}`, postback: { data: "a=aic&v=1" } };
+  await post([pb]);
+  const ai = await replyFor(pb.replyToken);
+  check("khách bấm đồng ý → AI trả lời câu vừa hỏi (qua kiểm duyệt)", /東口から徒歩1分/.test(ai || ""), ai?.split("\n").at(-1));
   const call = outbound.find((o) => o.url.startsWith("https://api.anthropic.com/v1/messages"));
   check(
     "gọi Claude: sonnet-5-5, thinking between_tools, effort low, 600 token, cache",

@@ -34,11 +34,16 @@ const W = {
   ],
   // --- Đặt lịch ---
   cancel: [
-    "キャンセル", "取り消", "取消", "予約の変更", "予約を変更", "日程の変更", "日時の変更", "時間の変更", "変更したい", "遅れ", "遅刻",
-    "huy lich", "huy hen", "huy dat", "doi lich", "doi gio", "doi ngay", "den tre", "toi tre", "den muon",
-    "cancel", "cancellation", "reschedule", "change my booking", "change my appointment", "change the time", "change the date", "running late", "be late",
-    "kanselahin", "i cancel", "ipa cancel", "palitan ang oras", "palitan ang schedule", "ilipat ang schedule", "male po",
+    "キャンセル", "取り消", "取消", "予約の変更", "予約を変更", "日程の変更", "日時の変更", "時間の変更", "変更したい",
+    "huy lich", "huy hen", "huy dat", "doi lich", "doi gio", "doi ngay",
+    "cancel", "cancellation", "reschedule", "change my booking", "change my appointment", "change the time", "change the date",
+    "kanselahin", "i cancel", "ipa cancel", "palitan ang oras", "palitan ang schedule", "ilipat ang schedule",
   ],
+  // --- Câu hay gặp ở tiệm nail (góp ý ChatGPT 1/12) ---
+  late: ["遅れ", "遅刻", "間に合わ", "den tre", "toi tre", "den muon", "bi tre", "running late", "be late", "i'll be late", "im late", "male po", "mahuhuli", "late po"],
+  repair: ["亀裂", "ヒビ", "ひび", "割れ", "折れ", "欠け", "補修", "リペア", "sua mong", "mong bi gay", "mong gay", "mong nut", "nut mong", "gay mong", "bi gay", "bi nut", "bi me", "broken nail", "cracked", "crack", "repair", "basag", "sira ang kuko"],
+  nailCondition: ["噛み爪", "深爪", "短い爪", "爪が短", "爪が薄", "薄い爪", "二枚爪", "mong ngan", "can mong", "mong mong", "short nails", "bitten nails", "bite my nails", "thin nails", "maikli ang kuko", "kinakagat"],
+  longevity: ["持ちますか", "もちますか", "持ちは", "何日持", "何週間持", "長持ち", "giu duoc bao lau", "ben bao lau", "duoc bao lau", "giu bao lau", "how long does it last", "how long will it last", "how long do gel nails last", "how long does gel last", "gaano katagal tatagal", "tatagal"],
   availStrong: [
     "空いて", "空き", "あいてます", "あいてる", "空いてる",
     "con cho", "con trong", "con slot", "con lich", "trong lich", "con nhan khach",
@@ -217,6 +222,10 @@ export function findItems(a) {
   if (fixedCtx && hasAny(a, ["simple", "シンプル"])) add("fixed.1");
   if (fixedCtx && hasAny(a, ["trend", "トレンド"])) add("fixed.2");
   if (fixedCtx && has(a, "premium") && !hasAny(a, ["アート", "art"])) add("fixed.3");
+  // Đá, phụ kiện, 3D (tùy chọn)
+  if (hasAny(a, ["ストーン", "stone", "stones", "rhinestone", "da dinh", "dinh da"])) add("addon.6");
+  if (hasAny(a, ["大型パーツ", "large part", "large parts", "phu kien lon"])) add("addon.7");
+  if (hasAny(a, ["3Dアート", "3d art", "ve 3d", "3d"])) add("addon.8");
   // Chăm sóc
   if (has(a, "cuticle")) add("care.2");
   if (has(a, "careset")) add("care.3");
@@ -272,7 +281,11 @@ export function route(text) {
   if (has(a, "deleteData")) return r("deleteData");
   if (lang) return r("language");
   if (has(a, "handoffWeak") && (isShort(a, 14) || has(a, "handoffVerb"))) return r("handoff");
+  if (has(a, "late")) return r("late");
   if (has(a, "cancel")) return r("cancel");
+  if (has(a, "longevity")) return r("longevity");
+  if (has(a, "repair")) return r("repair");
+  if (has(a, "nailCondition")) return r("nailCondition");
 
   const items = findItems(a);
   const catId = items.length ? null : findCategory(a);

@@ -74,8 +74,13 @@ Trên máy nhà, trong PowerShell:
 cd D:\DU_LIEU_GOC\03_CHUNG\GITHUB\yume-line-ai\line-bot
 powershell -ExecutionPolicy Bypass -File tools\trien-khai.ps1
 ```
-Script tự: kiểm giá khớp `menu-data.js` + chạy 82 test → cài thư viện → ☐ **mở trình duyệt để giám đốc đăng nhập Cloudflare** → deploy → ☐ **hỏi Channel secret** (dán từ B1) → ☐ **hỏi Channel access token** (dán từ B2) → tự tạo mật khẩu trang `/admin` và in ra **một lần** (giám đốc lưu vào trình quản lý mật khẩu).
+Script tự: kiểm giá khớp `menu-data.js` + chạy 92 test → cài thư viện → ☐ **mở trình duyệt để giám đốc đăng nhập Cloudflare** → deploy → ☐ **hỏi Channel secret** (dán từ B1) → ☐ **hỏi Channel access token** (dán từ B2) → tự tạo mật khẩu trang `/admin` của chủ và in ra **một lần** (giám đốc lưu vào trình quản lý mật khẩu).
 Kết quả: địa chỉ dạng `https://yume-line-bot.<tên>.workers.dev`.
+(Tùy chọn) Mật khẩu riêng cho từng nhân viên vào `/admin` – nhân viên chỉ nhận/trả khách, không đổi chế độ toàn bộ, không xóa dữ liệu, nhật ký ghi đúng tên:
+```powershell
+npx wrangler secret put ADMIN_USERS
+```
+dán dạng `quanly:<mật khẩu ≥12 ký tự>,naila:<mật khẩu>` (tự đặt, đưa riêng từng người).
 
 ### B5. Liên kết webhook (bước "chỉ cần liên kết là xong")
 ☐ LINE Developers → kênh → **Messaging API設定**:
@@ -109,21 +114,23 @@ Sửa `wrangler.toml`: `AI_PROVIDER = "anthropic"`, `BOT_MODE = "ai"` → `npx w
 - Câu hỏi bot trả lời cố định được (giá, giờ, địa chỉ, đặt lịch…) **không** gọi AI → ¥0.
 - Ước tính ~¥560/tháng với ~2.700 tin khách (~540 lần cần AI). Đổi model: sửa `AI_MODEL` (`claude-haiku-5-5` rẻ hơn ~20 lần).
 - Tuần đầu: xem `/admin` mục chi phí (yên hôm nay / tháng, % cache trúng) để so với ước tính.
-⚠ Trước khi bật AI: đăng thông báo quyền riêng tư (`docs/QUYEN-RIENG-TU.md`) vì câu hỏi của khách sẽ được gửi tới máy chủ Anthropic ở nước ngoài.
+- **Quyền riêng tư (bắt buộc, theo rà soát ChatGPT 1/12):** ☐ đăng trang chính sách quyền riêng tư 4 ngôn ngữ trên website (nháp: `docs/QUYEN-RIENG-TU.md`; nhờ người hiểu luật xem) → điền link vào `PRIVACY_URL` trong `wrangler.toml`. **Chưa có `PRIVACY_URL` thì AI không chạy** (trang `/admin` báo đỏ). Khi có: lần đầu khách hỏi câu lạ, bot gửi thông báo "dùng AI thì tin nhắn gửi tới Anthropic (Mỹ)" kèm 2 nút **AIで回答する / AIを使わない**; chỉ khách bấm đồng ý mới được AI trả lời (bot trả lời luôn câu vừa hỏi). Đổi nội dung thông báo → tăng `AI_CONSENT_VERSION` để hỏi lại.
+- ☐ Kiểm trong Anthropic Console: Spend limit là giới hạn cứng hay chỉ cảnh báo; thời gian lưu dữ liệu API (thường tới 30 ngày; Zero Data Retention phải xin riêng) → ghi vào trang chính sách.
+- Lộ trình ChatGPT đề xuất: 12/12 chỉ FAQ + rich menu + chat tay → 12–18/12 theo dõi → 19/12 vẫn FAQ; AI chạy thử giới hạn khi đủ điều kiện → đánh giá sau 2–4 tuần.
 
 ---
 
 ## Vận hành hằng ngày: tiếp quản chat (PC và điện thoại)
 
-1. Khách gõ **スタッフ / nhân viên / human / tao po** hoặc bấm **スタッフに相談** → bot báo "sẽ chuyển nhân viên" kèm **受付番号** 4 số và **ngừng trả lời khách đó**.
-2. Nhân viên mở chat (PC: chat.line.biz · điện thoại: app LINE公式アカウント) → thấy cả tin của khách lẫn câu bot đã gửi → trả lời tay. Bot **không chen vào** dù khách nhắn tiếp.
-3. Xong việc, bật lại tự động bằng **một trong hai cách**:
-   - Khách bấm nút **自動応答に戻す** (bot đã gửi sẵn nút này), hoặc
-   - Nhân viên mở `https://yume-line-bot.<tên>.workers.dev/admin` (PC hoặc điện thoại) → tìm 受付番号 → **自動応答に戻す**.
-4. Nhân viên muốn tự nhận một khách (khách không bấm gì): `/admin` → **名前を表示** để khớp tên LINE → **スタッフ対応にする**.
-5. Dừng khẩn cấp toàn bộ bot: `/admin` → **停止**, hoặc OA Manager → 応答設定 → Webhook **オフ** (chat tay vẫn chạy bình thường).
+1. Khách gõ **スタッフ / nhân viên / human / tao po** hoặc bấm **スタッフに相談** → bot báo "đã chuyển nhân viên" kèm **受付番号** 4 số (không hứa giờ trả lời; ngoài giờ báo "đã nhận tin, ngày làm việc tiếp theo") và **ngừng trả lời khách đó**.
+2. Trang `https://yume-line-bot.<tên>.workers.dev/admin` (PC hoặc điện thoại) hiện khách ở trạng thái **未対応** (vàng; **đỏ** nếu chờ quá 15 phút trong giờ mở cửa).
+3. Người trả lời bấm **対応開始** trước (để PC và điện thoại không cùng trả lời một khách) → mở chat (PC: chat.line.biz · điện thoại: app LINE公式アカウント) → trả lời tay. Bot **không chen vào** dù khách nhắn tiếp.
+4. Xong việc: `/admin` → **自動応答に戻す**. Khách bấm nút "自動応答の再開を依頼" thì chỉ hiện **再開依頼** (xanh dương) – bot chưa tự bật lại, nhân viên xem rồi bấm. Trong lúc chờ, các nút rich menu (giá, giờ, địa chỉ…) vẫn trả lời khách.
+5. Nhân viên muốn tự nhận một khách (khách không bấm gì): `/admin` → **名前を表示** để khớp tên LINE → **スタッフ対応にする**.
+6. Dừng khẩn cấp toàn bộ bot (chỉ chủ): `/admin` → **停止**, hoặc OA Manager → 応答設定 → Webhook **オフ** (chat tay vẫn chạy bình thường).
+7. Mọi thao tác ở `/admin` được ghi nhật ký (ai, lúc nào, làm gì, mã khách) 90 ngày.
 
-Bot **không** tự biết nhân viên đã trả lời trong LINE (LINE không báo cho bot) → trạng thái tiếp quản luôn rõ ràng qua 受付番号 và trang `/admin`. Mặc định không tự bật lại AI theo thời gian (`HANDOFF_AUTO_RESUME_HOURS = "0"`); muốn tự bật lại sau 48 giờ thì đặt `"48"`.
+Bot **không** tự biết nhân viên đã trả lời trong LINE (LINE không báo cho bot) → trạng thái tiếp quản luôn rõ ràng qua 受付番号 và trang `/admin`. Mặc định không tự bật lại AI theo thời gian (`HANDOFF_AUTO_RESUME_HOURS = "0"`). Muốn khách tự bật lại ngay như trước: `CUSTOMER_RESUME = "direct"`.
 
 ## Khi đổi giá / thông tin
 - Giá: sửa `assets/js/menu-data.js` (nguồn duy nhất) → `node line-bot/tools/build-kb.mjs` → `cd line-bot; npm test` → `npx wrangler deploy`.

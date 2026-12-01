@@ -17,6 +17,12 @@ Không gửi cho AI: tin có số điện thoại, email, câu tự giới thi�
 Xóa: khách gửi「データ削除 / xóa dữ liệu / delete my data / burahin ang data」, hoặc chặn tài khoản (unfollow) → xóa ngay. Nhân viên xóa được trong `/admin`.
 Lịch sử chat trong LINE Official Account Manager là của LINE, không do bot quản lý.
 
+## Cơ chế đồng ý đã có trong bot (theo rà soát ChatGPT 1/12)
+- `AI_CONSENT = "required"` (mặc định): lần đầu khách hỏi câu bot không trả lời cố định được, bot gửi thông báo (gửi tới Anthropic, Mỹ; không gửi thông tin cá nhân; link `PRIVACY_URL`) + nút **AIで回答する / AIを使わない / スタッフに相談**.
+- Chỉ khi khách bấm đồng ý mới gọi AI (bot trả lời luôn câu vừa hỏi, câu đó chỉ giữ tạm 10 phút). Lưu thời điểm + phiên bản thông báo (`AI_CONSENT_VERSION`); đổi nội dung → tăng phiên bản → hỏi lại mọi khách.
+- Khách từ chối → không bao giờ gọi AI cho khách đó (vẫn có câu trả lời cố định và nhân viên). Khách gửi 「データ削除」 → xóa cả lựa chọn này.
+- `PRIVACY_URL` trống → AI không chạy dù đã bật (trang /admin báo đỏ).
+
 ## Điểm pháp lý cần giám đốc xác nhận trước khi bật AI
 1. **Gửi câu hỏi của khách tới Anthropic (Mỹ)** để tạo câu trả lời = cung cấp/ủy thác cho bên thứ ba ở nước ngoài theo 個人情報保護法 (Điều 28) → cần thông báo (và có thể cần đồng ý) kèm thông tin về nước nhận và chế độ bảo vệ dữ liệu. Kiểm điều khoản dữ liệu API hiện hành của Anthropic (lưu bao lâu, có dùng để huấn luyện hay không) trước khi viết vào thông báo.
 2. Mã userId của LINE có thể là thông tin cá nhân khi đối chiếu được → nêu mục đích sử dụng.

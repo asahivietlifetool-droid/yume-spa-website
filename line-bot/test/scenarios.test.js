@@ -3,6 +3,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { harness, mockAI, textEvent, postbackEvent, imageEvent, unfollowEvent, followEvent, T_OPEN, T_BEFORE, T_NIGHT, ADMIN } from "./helpers.js";
+import { readConfig } from "../src/config.js";
+
+const readTimeout = (env) => readConfig(env).aiTimeoutMs;
 
 const JA = /[぀-ヿ]/;
 const VI = /[ăâđêôơưạảãắằặẳẵấầậẩẫẹẻẽếềệểễịỉĩọỏõốồộổỗớờợởỡụủũứừựửữỳýỵỷỹ]/i;
@@ -206,11 +209,13 @@ test("24 Đặt nail chân → báo chưa nhận đặt online (đang tắt trê
 test("25 Khách yêu cầu nhân viên (JA) → báo chuyển, có 受付番号, lưu trạng thái tạm dừng AI", async () => {
   const h = harness();
   const r = await h.say("U25", "スタッフと話したいです");
-  assert.match(r, /スタッフにおつなぎします/);
+  assert.match(r, /スタッフにおつなぎいたします/);
   assert.match(r, /受付番号：\d{4}/);
+  assert.doesNotMatch(r, /すぐに|ただちに|\d+分以内/); // không hứa giờ trả lời (ChatGPT rà soát)
   const u = await h.user("U25");
   assert.equal(u.mode, "human");
   assert.equal(u.handoffBy, "customer");
+  assert.equal(u.handoffStatus, "waiting"); // 未対応 cho tới khi nhân viên bấm 対応開始
   const qr = h.replyCalls().at(-1).body.messages[0].quickReply.items.map((i) => i.action.data);
   assert.deepEqual(qr, ["a=resume"]);
 });
@@ -236,18 +241,36 @@ test("27 Nhân viên đang xử lý → AI không chen vào (không trả lời,
 
 test("28 Nút 'スタッフに相談' trên rich menu → chuyển; bấm lại trong 10 phút chỉ nhắc 1 lần", async () => {
   const h = harness();
-  assert.match(await h.tap("U28", "a=handoff"), /スタッフにおつなぎします|chuyển bạn sang nhân viên|pass you to a member of staff|Ipapasa po/);
+  assert.match(await h.tap("U28", "a=handoff"), /スタッフにおつなぎいたします|chuyển bạn sang nhân viên|pass you to a member of staff|Ipapasa po/);
   assert.equal(await h.tap("U28", "a=handoff"), null); // vừa báo xong
   h.advance(11 * 60_000);
   assert.match(await h.tap("U28", "a=handoff"), /スタッフ対応中|đang hỗ trợ|looking after|Hawak/);
 });
 
-test("29 Khách tự bật lại AI bằng nút 自動応答に戻す → bot trả lời tiếp", async () => {
-  const h = harness();
+test("29 Mặc định: nút của khách chỉ GỬI YÊU CẦU bật lại; nhân viên bấm ở /admin mới bật (ChatGPT rà soát)", async () => {
+  const ai = mockAI(() => ({ text: "x", usage: {} }));
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
   await h.say("U29", "スタッフ");
-  assert.match(await h.tap("U29", "a=resume"), /自動応答に戻りました/);
-  assert.equal((await h.user("U29")).mode, "bot");
+  assert.match(await h.tap("U29", "a=resume"), /自動応答の再開をスタッフに依頼しました/);
+  const u = await h.user("U29");
+  assert.equal(u.mode, "human"); // chưa bật lại → AI không chen vào lúc nhân viên đang trả lời
+  assert.ok(u.resumeRequestedAt);
+  assert.equal(await h.say("U29", "まだですか"), null);
+  assert.equal(await h.tap("U29", "a=resume"), null); // bấm lại trong 10 phút: im
+  assert.match(await h.tap("U29", "a=hours"), /営業時間は/); // nút thông tin cố định vẫn trả lời
+  const list = await h.adminApi({ act: "list" });
+  assert.ok(list.json.rows.find((r) => r.code === u.code).resumeRequestedAt);
+  await h.adminApi({ act: "mode", code: u.code, mode: "bot" });
   assert.match(await h.say("U29", "ワンカラーはいくら？"), /¥5,500/);
+  assert.equal(ai.calls.length, 0);
+});
+
+test("29b CUSTOMER_RESUME=direct: khách tự bật lại ngay (cách cũ, giám đốc chọn được)", async () => {
+  const h = harness({ env: { CUSTOMER_RESUME: "direct" } });
+  await h.say("U29b", "スタッフ");
+  assert.match(await h.tap("U29b", "a=resume"), /自動応答に戻りました/);
+  assert.equal((await h.user("U29b")).mode, "bot");
+  assert.match(await h.say("U29b", "ワンカラーはいくら？"), /¥5,500/);
 });
 
 test("30 Nhân viên tiếp quản qua /admin rồi bật AI lại (có kiểm soát); sai mật khẩu bị chặn", async () => {
@@ -257,7 +280,8 @@ test("30 Nhân viên tiếp quản qua /admin rồi bật AI lại (có kiểm s
   assert.equal((await h.adminApi({ act: "mode", code, mode: "human" }, "sai-mat-khau")).status, 401);
   const r1 = await h.adminApi({ act: "mode", code, mode: "human" });
   assert.equal(r1.json.ok, true);
-  assert.equal((await h.user("U30")).handoffBy, "staff");
+  assert.equal((await h.user("U30")).handoffBy, "api");
+  assert.equal((await h.user("U30")).handoffStatus, "active");
   assert.equal(await h.say("U30", "ワンカラーはいくら？"), null); // nhân viên đang xử lý
   const r2 = await h.adminApi({ act: "mode", code, mode: "bot" });
   assert.equal(r2.json.mode, "bot");
@@ -278,14 +302,20 @@ test("31 Trang /admin trên trình duyệt: đăng nhập, xem mã, bấm bật 
   assert.match(ok.headers.get("set-cookie"), /HttpOnly; Secure; SameSite=Strict/);
   const dash = await (await h.adminWeb("/admin", { cookie })).text();
   assert.ok(dash.includes(code));
-  assert.match(dash, /スタッフ対応中/);
+  assert.match(dash, /未対応/); // khách đang chờ
+  assert.match(dash, /対応開始/);
   assert.match(dash, /Chất lượng 7 ngày/); // bảng đo chất lượng
   const today = (await h.store.stats({ now: h.now, days: 1 }))[0];
   assert.equal(today.i_handoff, 1);
   assert.equal(today.events, 1);
+  const acc = await h.adminWeb("/admin/action", { method: "POST", form: { code, act: "accept" }, cookie });
+  assert.match(await acc.text(), /対応中/);
+  assert.equal((await h.user("U31")).handoffStatus, "active");
   const act = await h.adminWeb("/admin/action", { method: "POST", form: { code, act: "bot" }, cookie });
   assert.match(await act.text(), /自動応答/);
   assert.equal((await h.user("U31")).mode, "bot");
+  const audit = (await h.adminApi({ act: "audit" })).json.rows.map((a) => `${a.actor}:${a.action}:${a.code || ""}`);
+  assert.ok(audit.includes(`owner:accept:${code}`) && audit.includes(`owner:bot:${code}`) && audit.includes("?:login_failed:"));
   // Không có cookie → không thao tác được
   assert.equal((await h.adminWeb("/admin/action", { method: "POST", form: { code, act: "human" } })).status, 401);
 });
@@ -538,10 +568,12 @@ test("58 Chế độ dừng khẩn cấp (BOT_MODE=off qua /admin) → bot im l�
   assert.match(await h.say("U58", "ワンカラーはいくら？"), /¥5,500/);
 });
 
-test("59 Ngoài giờ (23:00) chuyển nhân viên → báo sáng mai 10:00 trả lời", async () => {
+test("59 Ngoài giờ (23:00) chuyển nhân viên → báo đã nhận tin, ngày làm việc tiếp theo (không hứa giờ cụ thể)", async () => {
   const h = harness({ now: T_NIGHT });
   const r = await h.say("U59", "スタッフ");
-  assert.match(r, /翌日10:00以降/);
+  assert.match(r, /現在、営業時間外です。メッセージは受け付けました。翌営業日以降/);
+  const vi = await h.say("U59b", "nhân viên");
+  assert.match(vi, /ngoài giờ làm việc. Tin nhắn đã được nhận/);
 });
 
 test("60 Kết bạn: mặc định không gửi lời chào (tránh trùng あいさつメッセージ); bật FOLLOW_GREETING thì có", async () => {
@@ -623,6 +655,143 @@ test("67 Đọc cache rẻ hơn ghi cache: chi phí ghi theo usage thật (cache
   assert.ok(Math.abs(m.usd - 0.0029) < 1e-6, `usd ${m.usd}`); // 300×$2 + 3.000×$0,10 + 200×$10 (/1M)
   assert.equal(m.pend, 0); // đã trả phần giữ chỗ
   assert.ok(h.logs.some((l) => l.ai === "ok" && l.cacheRead === 3000 && l.jpy > 0.4 && l.jpy < 0.5));
+});
+
+// ---------- P. Sửa theo rà soát ChatGPT 1/12 ----------
+const CONSENT_ENV = { BOT_MODE: "ai", AI_CONSENT: "required", PRIVACY_URL: "https://yumebeautyspa.com/privacy/" };
+const OK_AI = () => ({ text: "竹ノ塚駅の東口から徒歩1分です。", usage: { input_tokens: 300, cache_read_input_tokens: 3000, output_tokens: 40 } });
+
+test("68 Quyền riêng tư: chưa đồng ý thì KHÔNG gọi AI; bấm 「AIで回答する」 → AI trả lời luôn câu vừa hỏi", async () => {
+  const ai = mockAI(OK_AI);
+  const h = harness({ env: CONSENT_ENV, ai });
+  const ask = await h.say("U68", "竹ノ塚駅はどちらの出口が近いですか？");
+  assert.match(ask, /Anthropic社（米国）/);
+  assert.ok(ask.includes("https://yumebeautyspa.com/privacy/"));
+  assert.equal(ai.calls.length, 0);
+  const qr = h.replyCalls().at(-1).body.messages[0].quickReply.items.map((i) => i.action.data);
+  assert.deepEqual(qr, ["a=aic&v=1", "a=aic&v=0", "a=handoff"]);
+  const r = await h.tap("U68", "a=aic&v=1");
+  assert.match(r, /東口から徒歩1分/);
+  assert.equal(ai.calls.length, 1);
+  assert.match(ai.calls[0].text, /どちらの出口/); // đúng câu khách hỏi trước khi đồng ý
+  const u = await h.user("U68");
+  assert.equal(u.aiConsent.v, "2026-12-v1");
+  assert.equal(u.pendingQ, null);
+  await h.say("U68", "Is there wifi in the salon?"); // đã đồng ý → gọi AI trực tiếp
+  assert.equal(ai.calls.length, 2);
+});
+
+test("69 Khách bấm 「AIを使わない」 → không bao giờ gọi AI; đổi phiên bản thông báo → hỏi lại", async () => {
+  const ai = mockAI(OK_AI);
+  const h = harness({ env: CONSENT_ENV, ai });
+  await h.say("U69", "Is there wifi in the salon?");
+  assert.match(await h.tap("U69", "a=aic&v=0"), /won't use AI|AIは使用いたしません|không dùng AI|hindi kami gagamit/);
+  await h.say("U69", "Is there a kids corner?");
+  assert.equal(ai.calls.length, 0);
+  assert.ok(h.logs.some((l) => l.ai === "declined"));
+  const h2 = harness({ env: { ...CONSENT_ENV, AI_CONSENT_VERSION: "2027-01-v2" }, ai });
+  await h2.say("U69x", "Is there wifi in the salon?");
+  await h2.tap("U69x", "a=aic&v=1");
+  assert.equal(ai.calls.length, 1);
+});
+
+test("70 Chưa có PRIVACY_URL → AI không chạy dù đã bật; /admin cảnh báo", async () => {
+  const ai = mockAI(OK_AI);
+  const h = harness({ env: { BOT_MODE: "ai", AI_CONSENT: "required" }, ai });
+  const r = await h.say("U70", "Is there wifi in the salon?");
+  assert.match(r, /can't answer that one/);
+  assert.equal(ai.calls.length, 0);
+  assert.ok(h.logs.some((l) => l.ai === "no_privacy_url"));
+  const ok = await h.adminWeb("/admin/login", { method: "POST", form: { token: ADMIN } });
+  const dash = await (await h.adminWeb("/admin", { cookie: ok.headers.get("set-cookie").split(";")[0] })).text();
+  assert.match(dash, /Chưa đặt PRIVACY_URL/);
+});
+
+test("71 replyToken: sự kiện LINE gửi lại hoặc đã cũ hơn 45 giây → không gọi AI (tránh tốn tiền, token có thể hết hạn)", async () => {
+  const ai = mockAI(OK_AI);
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
+  const old = textEvent("U71", "Is there wifi in the salon?", { timestamp: h.now - 60_000 });
+  await h.post([old]);
+  const re = textEvent("U71b", "Is there a kids corner?", { deliveryContext: { isRedelivery: true } });
+  await h.post([re]);
+  assert.equal(ai.calls.length, 0);
+  assert.equal(h.logs.filter((l) => l.ai === "stale").length, 2);
+  assert.match(h.repliesFor(old.replyToken)[0].body.messages[0].text, /can't answer that one/); // vẫn thử trả lời câu dự phòng
+  assert.equal(readTimeout({ AI_TIMEOUT_MS: "90000" }), 25000); // thời gian chờ AI bị kẹp ≤ 25 giây
+});
+
+test("72 FAQ thêm: sửa móng nứt, đá/phụ kiện, đến muộn, móng ngắn/cắn, gel giữ bao lâu, chỉ tháo gel", async () => {
+  const h = harness();
+  assert.match(await h.say("U72a", "爪が割れてしまったのですが補修できますか"), /¥550/);
+  assert.match(await h.say("U72b", "ストーンはいくらですか"), /¥110〜/);
+  assert.match(await h.say("U72c", "予約の時間に少し遅れそうです"), /お早めにお電話/);
+  const cond = await h.say("U72d", "噛み爪でもネイルできますか");
+  assert.match(cond, /スタッフが確認/);
+  assert.doesNotMatch(cond, /できます。/);
+  const life = await h.say("U72e", "ワンカラーは何日くらい持ちますか？");
+  assert.match(life, /日数のお約束はいたしかねます/);
+  assert.match(await h.say("U72f", "How much is gel removal only?"), /Removal-only or care-only visits can't be booked online/);
+  assert.match(await h.say("U72g", "Móng mình bị gãy, sửa được không?"), /¥550/);
+});
+
+test("73 Nhạy cảm thêm: số thẻ, mã bưu chính, chảy máu → không gửi AI", async () => {
+  const ai = mockAI(OK_AI);
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
+  assert.match(await h.say("U73a", "カード番号は4111 1111 1111 1111です"), /個人情報/);
+  assert.match(await h.say("U73b", "住所は123-4567の近くです"), /個人情報/);
+  assert.match(await h.say("U73c", "爪の横から出血しています"), /判断いたしかねます/);
+  assert.equal(ai.calls.length, 0);
+});
+
+test("74 Giá lần đầu: không ghi kiểu giảm giá (通常価格/今だけ/残りわずか), có dẫn tới điều kiện", async () => {
+  const h = harness();
+  const r = await h.say("U74", "ワンカラーはいくらですか");
+  assert.match(r, /初回限定メニューもございます/);
+  assert.match(r, /対象メニューとご利用条件はメニューページ/);
+  assert.ok(r.includes("https://yumebeautyspa.com/menu/"));
+  assert.doesNotMatch(r, /通常価格|今だけ|残りわずか|あと\d+名|→/);
+});
+
+test("75 Tài khoản nhân viên (ADMIN_USERS): nhận/trả khách được, không đổi chế độ toàn bộ, không xóa dữ liệu; nhật ký ghi đúng người", async () => {
+  const h = harness({ env: { ADMIN_USERS: "quanly:matkhau-quanly-123,naila:matkhau-naila-456" } });
+  await h.say("U75", "スタッフ");
+  const code = (await h.user("U75")).code;
+  const ok = await h.adminWeb("/admin/login", { method: "POST", form: { token: "matkhau-quanly-123" } });
+  const cookie = ok.headers.get("set-cookie").split(";")[0];
+  const dash = await (await h.adminWeb("/admin", { cookie })).text();
+  assert.match(dash, /Đăng nhập: quanly/);
+  assert.doesNotMatch(dash, /データ削除/); // nhân viên không thấy nút xóa
+  await h.adminWeb("/admin/action", { method: "POST", form: { code, act: "accept" }, cookie });
+  assert.equal((await h.user("U75")).acceptedBy, "quanly");
+  const g = await (await h.adminWeb("/admin/action", { method: "POST", form: { global: "off" }, cookie })).text();
+  assert.match(g, /Chỉ chủ/);
+  assert.equal((await h.store.getGlobal({})).botMode, undefined);
+  const d = await (await h.adminWeb("/admin/action", { method: "POST", form: { code, act: "delete", confirm: "1" }, cookie })).text();
+  assert.match(d, /chỉ chủ làm được/);
+  assert.ok(await h.user("U75"));
+  // Cookie bị sửa tên người dùng → không hợp lệ
+  const forged = cookie.replace(".quanly.", ".owner.");
+  assert.equal((await h.adminWeb("/admin/action", { method: "POST", form: { global: "off" }, cookie: forged })).status, 401);
+  const audit = (await h.adminApi({ act: "audit" })).json.rows;
+  assert.ok(audit.some((a) => a.actor === "quanly" && a.action === "accept" && a.code === code));
+});
+
+test("76 /admin: khách chờ quá 15 phút trong giờ mở cửa → báo đỏ; ngoài giờ không báo đỏ", async () => {
+  const h = harness();
+  await h.say("U76", "スタッフ");
+  h.advance(16 * 60_000);
+  const ok = await h.adminWeb("/admin/login", { method: "POST", form: { token: ADMIN } });
+  const cookie = ok.headers.get("set-cookie").split(";")[0];
+  const dash = await (await h.adminWeb("/admin", { cookie })).text();
+  assert.match(dash, /Có 1 khách chờ nhân viên quá 15 phút/);
+  assert.match(dash, /st-red/);
+  const night = harness({ now: T_NIGHT });
+  await night.say("U76n", "スタッフ");
+  night.advance(60 * 60_000);
+  const ok2 = await night.adminWeb("/admin/login", { method: "POST", form: { token: ADMIN } });
+  const dash2 = await (await night.adminWeb("/admin", { cookie: ok2.headers.get("set-cookie").split(";")[0] })).text();
+  assert.match(dash2, /ngoài giờ/);
+  assert.doesNotMatch(dash2, /Có 1 khách chờ/);
 });
 
 test("62 Giai đoạn B: AI nhận đúng ngôn ngữ + ngữ cảnh ngắn, không nhận tin nhạy cảm", async () => {

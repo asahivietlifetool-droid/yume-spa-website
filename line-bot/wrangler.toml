@@ -3,7 +3,8 @@
 # KHÔNG ghi khóa thật vào tệp này. Khóa đặt bằng:  npx wrangler secret put <TÊN>
 #   LINE_CHANNEL_SECRET         (LINE Developers > kênh Messaging API > Basic settings > Channel secret)
 #   LINE_CHANNEL_ACCESS_TOKEN   (LINE Developers > Messaging API > Channel access token (long-lived) > Issue)
-#   ADMIN_TOKEN                 (mật khẩu trang /admin – tự đặt, ≥ 24 ký tự ngẫu nhiên)
+#   ADMIN_TOKEN                 (mật khẩu trang /admin của CHỦ – tự đặt, ≥ 24 ký tự ngẫu nhiên)
+#   ADMIN_USERS                 (tùy chọn) mật khẩu riêng từng nhân viên: "quanly:matkhau1,naila:matkhau2" (mỗi mật khẩu ≥ 12 ký tự)
 #   LOG_SALT                    (chuỗi ngẫu nhiên để băm mã khách trong log)
 #   ANTHROPIC_API_KEY           (CHỈ giai đoạn B, sau khi giám đốc duyệt chi phí AI)
 
@@ -28,7 +29,14 @@ AI_EFFORT = "low"
 AI_MAX_TOKENS = "600"
 # Cache phần dữ liệu quán: 5m (mặc định) · 1h · off
 AI_CACHE = "5m"
+# Thời gian chờ AI tối đa (bị kẹp ≤ 25000 vì reply token LINE chỉ dùng được ~1 phút)
 AI_TIMEOUT_MS = "15000"
+# Quyền riêng tư (rà soát ChatGPT 1/12): AI chỉ chạy với khách đã bấm 「AIで回答する」 sau khi đọc thông báo.
+# PRIVACY_URL = trang chính sách quyền riêng tư trên website – CHƯA có thì AI không chạy dù đã bật.
+# Đổi nội dung thông báo → tăng AI_CONSENT_VERSION để hỏi lại mọi khách.
+AI_CONSENT = "required"
+AI_CONSENT_VERSION = "2026-12-v1"
+PRIVACY_URL = ""
 # Trần chi tiêu tính bằng YÊN (cộng dồn theo usage thật từng lần gọi). Chạm trần → bot tự về FAQ + mời gặp nhân viên,
 # /admin hiện cảnh báo. Lớp chặn thứ hai: Spend limit trong Anthropic Console (xem hướng dẫn B8).
 AI_USD_JPY = "160"
@@ -41,8 +49,13 @@ AI_PER_USER_DAILY = "15"
 # Chống spam (mỗi khách)
 RATE_PER_MINUTE = "8"
 RATE_PER_HOUR = "40"
-# 0 = chỉ bật lại AI khi khách bấm "自動応答に戻す" hoặc nhân viên bấm trong /admin (không tự bật lại)
+# 0 = không tự bật lại theo thời gian; nhân viên bấm "自動応答に戻す" trong /admin
 HANDOFF_AUTO_RESUME_HOURS = "0"
+# request = nút của khách chỉ GỬI YÊU CẦU bật lại, nhân viên duyệt ở /admin (mặc định, rà soát ChatGPT 1/12)
+# direct  = khách tự bật lại ngay
+CUSTOMER_RESUME = "request"
+# /admin báo đỏ khi khách chờ nhân viên quá N phút trong giờ mở cửa
+HANDOFF_ALERT_MIN = "15"
 # Ngữ cảnh ngắn cho AI (số lượt hỏi–đáp, tự xóa sau N phút). 0 = không lưu nội dung tin nhắn.
 CONTEXT_TURNS = "2"
 CONTEXT_TTL_MIN = "30"

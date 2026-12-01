@@ -84,6 +84,8 @@ export function harness({ env = {}, now = T_OPEN, ai = null, replyStatus = 200, 
     BOT_MODE: "faq",
     AI_PROVIDER: "none",
     LOG_LEVEL: "off",
+    // Các test AI cũ gọi AI trực tiếp; luồng đồng ý (mặc định "required") có test riêng
+    AI_CONSENT: "off",
     ...env,
   };
   const deps = { store, fetch: fetchMock, now: () => clock, log: (o) => logs.push(o), ai };
@@ -96,6 +98,8 @@ export function harness({ env = {}, now = T_OPEN, ai = null, replyStatus = 200, 
   }
 
   async function post(events, { signature, raw } = {}) {
+    // Sự kiện LINE mang thời điểm gửi (ms); test không ghi thì lấy đồng hồ giả hiện tại
+    for (const e of events) if (!e.timestamp) e.timestamp = clock;
     const body = raw ?? JSON.stringify({ destination: "Ubot", events });
     const sig = signature ?? (await hmacBase64(SECRET, body));
     return request(new Request("https://yume-line-bot.example.workers.dev/webhook", { method: "POST", headers: { "x-line-signature": sig, "content-type": "application/json" }, body }));

@@ -53,6 +53,9 @@ const QR = {
   hours: { label: { ja: "営業時間", vi: "Giờ mở cửa", en: "Hours", tl: "Oras" }, data: "a=hours" },
   staff: { label: { ja: "スタッフに相談", vi: "Gặp nhân viên", en: "Talk to staff", tl: "Kausapin ang staff" }, data: "a=handoff" },
   resume: { label: { ja: "自動応答に戻す", vi: "Bật lại tự động", en: "Back to auto-reply", tl: "Balik sa auto-reply" }, data: "a=resume" },
+  resumeReq: { label: { ja: "自動応答の再開を依頼", vi: "Xin bật lại tự động", en: "Ask to resume bot", tl: "Auto-reply ulit" }, data: "a=resume" },
+  aiYes: { label: { ja: "AIで回答する", vi: "Dùng AI trả lời", en: "Answer with AI", tl: "Sagot gamit ang AI" }, data: "a=aic&v=1" },
+  aiNo: { label: { ja: "AIを使わない", vi: "Không dùng AI", en: "Don't use AI", tl: "Huwag gumamit ng AI" }, data: "a=aic&v=0" },
   nail: { label: { ja: "ネイルの相談", vi: "Tư vấn nail", en: "Nail advice", tl: "Tungkol sa nails" }, data: "a=nail" },
   facial: { label: { ja: "フェイシャルの相談", vi: "Tư vấn da mặt", en: "Facial advice", tl: "Tungkol sa facial" }, data: "a=facial" },
   offer: { label: { ja: "初回限定価格", vi: "Ưu đãi lần đầu", en: "First-visit offers", tl: "Alok sa unang bisita" }, data: "a=opening" },
@@ -103,17 +106,25 @@ const T = {
     en: "Foot nails can't be booked online at the moment. Please call {phone} or tap \"Talk to staff\".",
     tl: "Hindi pa po puwedeng i-book online ang foot nails. Tumawag po sa {phone} o pindutin ang \"Kausapin ang staff\".",
   },
+  // Square chưa có dịch vụ "chỉ tháo gel / chỉ chăm sóc / tùy chọn" (BAN-GIAO mục 2) → không đặt online riêng được
+  notOnline: {
+    ja: "オフのみ・ケアのみのご予約は、現在WEB予約の対象外です。お電話（{phone}）または「スタッフに相談」からお問い合わせください。",
+    vi: "Chỉ tháo gel hoặc chỉ chăm sóc móng hiện chưa đặt online được. Bạn gọi {phone} hoặc bấm \"Gặp nhân viên\" nhé.",
+    en: "Removal-only or care-only visits can't be booked online at the moment. Please call {phone} or tap \"Talk to staff\".",
+    tl: "Hindi pa po puwedeng i-book online ang pagtanggal lang o care lang. Tumawag po sa {phone} o pindutin ang \"Kausapin ang staff\".",
+  },
   customOnline: {
     ja: "持ち込みデザインは現在WEB予約の対象外です。「スタッフに相談」を押してから、デザインの画像をお送りください。",
     vi: "Mẫu riêng bạn mang đến hiện chưa nhận đặt online. Bạn bấm \"Gặp nhân viên\" rồi gửi ảnh mẫu để nhân viên báo giá nhé.",
     en: "Bring-your-own designs can't be booked online at the moment. Tap \"Talk to staff\", then send a picture of the design.",
     tl: "Hindi pa po puwedeng i-book online ang sariling design. Pindutin ang \"Kausapin ang staff\", saka ipadala ang larawan ng design.",
   },
+  // ChatGPT rà soát 1/12: không ghi kiểu giảm giá (通常価格→, 今だけ, 残りわずか); nói rõ là menu riêng cho lần đầu + dẫn tới điều kiện
   opening1: {
-    ja: "初めてご来店の方は、初回限定「{name}」{price}（税込）でご利用いただけます（条件がございます）。",
-    vi: "Khách lần đầu: ưu đãi \"{name}\" {price} (đã gồm thuế, có điều kiện).",
-    en: "First-time guests: \"{name}\" for {price} (tax included, conditions apply).",
-    tl: "Para sa unang bisita: \"{name}\" sa {price} (kasama ang buwis, may kondisyon).",
+    ja: "初めてご来店のお客様には、初回限定メニューもございます（「{name}」{price}・税込）。対象メニューとご利用条件はメニューページをご確認ください：{url}",
+    vi: "Khách lần đầu có thêm menu dành riêng cho lần đầu (\"{name}\" {price}, đã gồm thuế). Dịch vụ áp dụng và điều kiện xem tại trang bảng giá: {url}",
+    en: "First-time guests also have a first-visit menu (\"{name}\" {price}, tax included). See our menu page for eligible services and conditions: {url}",
+    tl: "May first-visit menu din po para sa unang bisita (\"{name}\" {price}, kasama ang buwis). Tingnan ang menu page para sa mga kondisyon: {url}",
   },
   lastHint: {
     ja: "最終受付の目安：{time}",
@@ -208,10 +219,10 @@ export const A = {
     );
     const o = KB.opening.items[0];
     const offer = {
-      ja: `初めてご来店の方には、オープン記念の初回限定価格（${o.n.ja} ${yen(o.price)} など）がございます。`,
-      vi: `Khách lần đầu có giá ưu đãi khai trương (ví dụ ${o.n.vi.toLowerCase()} ${yen(o.price)}).`,
-      en: `First-time guests can use our opening offers (for example ${o.n.en.toLowerCase()} for ${yen(o.price)}).`,
-      tl: `May opening offer para sa unang bisita (halimbawa, ${o.n.en.toLowerCase()} sa ${yen(o.price)}).`,
+      ja: `初めてご来店のお客様には、初回限定メニューもございます（例：「${o.n.ja}」${yen(o.price)}・税込。ご利用条件はメニューページをご確認ください）。`,
+      vi: `Khách lần đầu có thêm menu dành riêng cho lần đầu (ví dụ "${o.n.vi}" ${yen(o.price)}, đã gồm thuế; điều kiện xem tại trang bảng giá).`,
+      en: `First-time guests also have a first-visit menu (for example "${o.n.en}" ${yen(o.price)}, tax included; see the menu page for conditions).`,
+      tl: `May first-visit menu din para sa unang bisita (halimbawa, "${o.n.en}" ${yen(o.price)}, kasama ang buwis; tingnan ang menu page para sa kondisyon).`,
     };
     const ask = {
       ja: "知りたいメニュー名をお送りいただければ、料金と時間をお答えいたします。",
@@ -235,6 +246,7 @@ export const A = {
     if (c === "custom") extra.push(L(T.confirm, lang), L(T.customOnline, lang));
     if (c === "addon") extra.push(L(T.confirm, lang));
     if (c === "off") extra.push(L(T.confirm, lang));
+    if (c === "care" || c === "offonly") extra.push(fill(L(T.notOnline, lang), { phone: FACTS.phone }));
     const book = ["foot", "custom"].includes(c) ? "" : fill(L(T.bookLine, lang), { url: bookingUrl(ctx) });
     return msg(ctx, join(head, lines, noteOf(c, lang), extra, book), c === "tips" ? ["offer", "off", "book", "staff"] : DEFAULT_QR);
   },
@@ -276,7 +288,7 @@ export const A = {
     if (cats.has("tips")) parts.push(sizesLine(lang));
     for (const it of its) {
       const o = openingItem(it.id);
-      if (o) parts.push(fill(L(T.opening1, lang), { name: L(o.n, lang === "tl" ? "en" : lang), price: yen(o.price) }));
+      if (o) parts.push(fill(L(T.opening1, lang), { name: L(o.n, lang === "tl" ? "en" : lang), price: yen(o.price), url: L(FACTS.menuUrl, lang) }));
     }
     const isFoot = cats.has("foot");
     const isCustom = cats.has("custom");
@@ -391,7 +403,7 @@ export const A = {
   language(ctx) {
     return msg(ctx, L({
       ja: "店内では日本語・ベトナム語でご案内いたします（英語は翻訳ツールを使ってご案内いたします）。このLINEの自動応答は、日本語・ベトナム語・英語・タガログ語でお答えできます。",
-      vi: "Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ. Tại tiệm phục vụ bằng tiếng Nhật và tiếng Việt (tiếng Anh hỗ trợ bằng công cụ dịch). Trợ lý tự động trên LINE trả lời được tiếng Nhật, tiếng Việt, tiếng Anh và tiếng Tagalog.",
+      vi: "Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ. Tại tiệm phục vụ bằng tiếng Nhật và tiếng Việt (tiếng Anh hỗ trợ bằng công cụ dịch); tùy ca làm việc, có lúc bạn cần chờ nhân viên phù hợp. Trợ lý tự động trên LINE trả lời được tiếng Nhật, tiếng Việt, tiếng Anh và tiếng Tagalog.",
       en: "At the salon we serve guests in Japanese and Vietnamese, and help in English with a translation tool. This automated LINE assistant can reply in Japanese, Vietnamese, English and Tagalog.",
       tl: "Sa salon, Japanese at Vietnamese po ang gamit namin, at tumutulong kami sa English gamit ang translation tool. Ang automated assistant sa LINE ay sumasagot sa Japanese, Vietnamese, English at Tagalog.",
     }, ctx.lang));
@@ -450,7 +462,7 @@ export const A = {
   off(ctx) {
     const lang = ctx.lang;
     const minOnly = Math.min(...itemsOf("offonly").map((i) => i.price));
-    return msg(ctx, join(L(OFF_INTRO, lang), offLines(lang), fill(L(OFF_ONLY, lang), { price: yen(minOnly) }), L(T.confirm, lang), fill(L(T.bookLine, lang), { url: bookingUrl(ctx) })), ["menu", "offer", "book", "staff"]);
+    return msg(ctx, join(L(OFF_INTRO, lang), offLines(lang), fill(L(OFF_ONLY, lang), { price: yen(minOnly) }), fill(L(T.notOnline, lang), { phone: FACTS.phone }), L(T.confirm, lang), fill(L(T.bookLine, lang), { url: bookingUrl(ctx) })), ["menu", "offer", "book", "staff"]);
   },
 
   consult(ctx) {
@@ -499,21 +511,26 @@ export const A = {
     return msg(ctx, join(head, lines, noteOf("facial", lang), L(skin, lang), fill(L(T.bookLine, lang), { url: bookingUrl(ctx) })), ["book", "menu", "staff"]);
   },
 
+  // ChatGPT rà soát 1/12: không hứa giờ trả lời cụ thể; ngoài giờ nói rõ "đã nhận tin, ngày làm việc tiếp theo".
   handoff(ctx) {
     const lang = ctx.lang;
     const ti = timeInfo(ctx);
+    const req = ctx.customerResume !== "direct";
     const when = {
-      open: { ja: `営業時間内（${FACTS.open}〜${FACTS.close}）に、スタッフが順番にご返信いたします。`, vi: `Nhân viên sẽ trả lời lần lượt trong giờ mở cửa (${FACTS.open}–${FACTS.close}).`, en: `Staff reply in order during opening hours (${FACTS.open}–${FACTS.close}).`, tl: `Sasagot ang staff ayon sa pagkakasunod-sunod sa oras ng salon (${FACTS.open}–${FACTS.close}).` },
-      before: { ja: `${FACTS.open}以降、スタッフが順番にご返信いたします。`, vi: `Từ ${FACTS.open}, nhân viên sẽ trả lời lần lượt.`, en: `Staff will reply in order from ${FACTS.open}.`, tl: `Sasagot ang staff simula ${FACTS.open}.` },
-      after: { ja: `本日の営業は終了いたしました。翌日${FACTS.open}以降、スタッフが順番にご返信いたします。`, vi: `Hôm nay tiệm đã hết giờ làm việc. Từ ${FACTS.open} ngày mai, nhân viên sẽ trả lời lần lượt.`, en: `We're closed for today. Staff will reply in order from ${FACTS.open} tomorrow.`, tl: `Sarado na po kami ngayong araw. Sasagot ang staff simula ${FACTS.open} bukas.` },
+      open: { ja: "営業時間内にスタッフがメッセージを確認し、順番にご返信いたします。", vi: "Trong giờ mở cửa, nhân viên sẽ xem tin nhắn và trả lời lần lượt.", en: "During opening hours, our staff will read your message and reply in order.", tl: "Sa oras ng salon, babasahin ng staff ang inyong mensahe at sasagot ayon sa pagkakasunod-sunod." },
+      before: { ja: `現在、営業時間前です。メッセージは受け付けました。営業時間（${FACTS.open}〜${FACTS.close}）にスタッフが確認のうえ、順番にご返信いたします。`, vi: `Hiện tiệm chưa đến giờ mở cửa. Tin nhắn đã được nhận; trong giờ mở cửa (${FACTS.open}–${FACTS.close}) nhân viên sẽ xem và trả lời lần lượt.`, en: `We're not open yet. Your message has been received, and our staff will read it and reply in order during opening hours (${FACTS.open}–${FACTS.close}).`, tl: `Hindi pa po bukas ang salon. Natanggap na ang inyong mensahe; sa oras ng salon (${FACTS.open}–${FACTS.close}) babasahin ito ng staff at sasagot ayon sa pagkakasunod-sunod.` },
+      after: { ja: "現在、営業時間外です。メッセージは受け付けました。翌営業日以降、スタッフが確認のうえ、順番にご返信いたします。", vi: "Hiện tiệm đã ngoài giờ làm việc. Tin nhắn đã được nhận; nhân viên sẽ xem vào ngày làm việc tiếp theo và trả lời lần lượt.", en: "We're closed now. Your message has been received, and our staff will read it from the next business day and reply in order.", tl: "Sarado na po kami ngayon. Natanggap na ang inyong mensahe; babasahin ito ng staff sa susunod na araw ng trabaho at sasagot ayon sa pagkakasunod-sunod." },
     }[ti.phase];
+    const resumeLine = req
+      ? { ja: "自動応答の再開をご希望の場合は、下の「自動応答の再開を依頼」を押してください。スタッフが確認のうえ再開いたします。", vi: "Muốn quay lại trả lời tự động, bạn bấm \"Xin bật lại tự động\" bên dưới; nhân viên sẽ xác nhận rồi bật lại.", en: "If you'd like the automated replies back, tap \"Ask to resume bot\" below; our staff will switch them back on.", tl: "Kung gusto ninyong ibalik ang automated na sagot, pindutin ang \"Auto-reply ulit\" sa ibaba; ibabalik ito ng staff." }
+      : { ja: "自動応答に戻す場合は、下の「自動応答に戻す」を押してください。", vi: "Muốn quay lại trả lời tự động, bạn bấm \"Bật lại tự động\" bên dưới.", en: "To switch the automated replies back on, tap \"Back to auto-reply\" below.", tl: "Para ibalik ang automated na sagot, pindutin ang \"Balik sa auto-reply\" sa ibaba." };
     const text = {
-      ja: `スタッフにおつなぎします。${when.ja}\nスタッフが対応しているあいだ、自動応答はお休みします。\n受付番号：${ctx.code}\n自動応答に戻す場合は、下の「自動応答に戻す」を押してください。`,
-      vi: `Dạ, Yume sẽ chuyển bạn sang nhân viên. ${when.vi}\nTrong lúc nhân viên hỗ trợ, trợ lý tự động sẽ tạm dừng.\nMã hỗ trợ: ${ctx.code}\nMuốn quay lại trả lời tự động, bạn bấm "Bật lại tự động" bên dưới.`,
-      en: `We'll pass you to a member of staff. ${when.en}\nWhile staff are helping you, the automated replies are paused.\nReference number: ${ctx.code}\nTo switch the automated replies back on, tap "Back to auto-reply" below.`,
-      tl: `Ipapasa po namin kayo sa staff. ${when.tl}\nHabang tinutulungan kayo ng staff, hihinto muna ang automated na sagot.\nReference number: ${ctx.code}\nPara ibalik ang automated na sagot, pindutin ang "Balik sa auto-reply" sa ibaba.`,
+      ja: `スタッフにおつなぎいたします。${when.ja}\nスタッフ対応中は自動応答を停止いたします。\n受付番号：${ctx.code}\n${resumeLine.ja}`,
+      vi: `Dạ, Yume sẽ chuyển bạn sang nhân viên. ${when.vi}\nTrong lúc nhân viên hỗ trợ, trợ lý tự động sẽ tạm dừng.\nMã hỗ trợ: ${ctx.code}\n${resumeLine.vi}`,
+      en: `We'll pass you to a member of staff. ${when.en}\nWhile staff are helping you, the automated replies are paused.\nReference number: ${ctx.code}\n${resumeLine.en}`,
+      tl: `Ipapasa po namin kayo sa staff. ${when.tl}\nHabang tinutulungan kayo ng staff, hihinto muna ang automated na sagot.\nReference number: ${ctx.code}\n${resumeLine.tl}`,
     };
-    return msg(ctx, L(text, lang), ["resume"]);
+    return msg(ctx, L(text, lang), [req ? "resumeReq" : "resume"]);
   },
 
   handoffActive(ctx) {
@@ -522,7 +539,91 @@ export const A = {
       vi: `Nhân viên đang hỗ trợ bạn (mã hỗ trợ: ${ctx.code}). Bạn vui lòng chờ nhân viên trả lời nhé.`,
       en: `A member of staff is looking after your chat (reference number: ${ctx.code}). Please wait for their reply.`,
       tl: `Hawak na po ng staff ang inyong chat (reference number: ${ctx.code}). Pakihintay po ang kanilang sagot.`,
-    }, ctx.lang), ["resume"]);
+    }, ctx.lang), [ctx.customerResume !== "direct" ? "resumeReq" : "resume"]);
+  },
+
+  /** Khách bấm "xin bật lại" khi nhân viên đang xử lý: chỉ ghi yêu cầu, nhân viên bật lại ở /admin. */
+  resumeRequested(ctx) {
+    return msg(ctx, L({
+      ja: `自動応答の再開をスタッフに依頼しました（受付番号：${ctx.code}）。スタッフが確認のうえ再開いたします。それまでの間も、下のメニュー（料金・アクセス・営業時間など）はご利用いただけます。`,
+      vi: `Đã gửi yêu cầu bật lại trả lời tự động cho nhân viên (mã hỗ trợ: ${ctx.code}). Nhân viên sẽ xác nhận rồi bật lại. Trong lúc chờ, bạn vẫn dùng được các nút menu bên dưới (bảng giá, địa chỉ, giờ mở cửa...).`,
+      en: `We've asked our staff to switch the automated replies back on (reference number: ${ctx.code}). They'll do it once they've checked. Meanwhile, the menu buttons below (prices, access, hours and more) still work.`,
+      tl: `Hiniling na po namin sa staff na ibalik ang automated na sagot (reference number: ${ctx.code}). Ibabalik nila ito pagkatapos tingnan. Habang naghihintay, gumagana pa rin ang mga button ng menu sa ibaba (presyo, lokasyon, oras at iba pa).`,
+    }, ctx.lang), ["menu", "access", "hours"]);
+  },
+
+  /** Hỏi đồng ý trước khi gửi câu hỏi tới AI (ChatGPT rà soát 1/12, 個人情報保護法 Điều 28). */
+  aiConsentAsk(ctx) {
+    const url = ctx.privacyUrl;
+    return msg(ctx, fill(L({
+      ja: "このご質問には、AIを使ってお答えできます。AIを使う場合、回答作成のため、お客様のメッセージがAnthropic社（米国）のサービスに送信されます。お名前・お電話番号・健康に関する内容などはお送りにならないでください。詳しくはプライバシーポリシーをご確認ください：{url}\nAIを使わない場合は、スタッフがお答えいたします。",
+      vi: "Câu này trợ lý có thể dùng AI để trả lời. Khi dùng AI, tin nhắn của bạn sẽ được gửi tới dịch vụ của công ty Anthropic (Mỹ) để soạn câu trả lời. Bạn vui lòng không gửi tên, số điện thoại hay thông tin sức khỏe. Chi tiết xem chính sách quyền riêng tư: {url}\nNếu không muốn dùng AI, nhân viên sẽ trả lời bạn.",
+      en: "We can answer this with AI. If you choose AI, your message is sent to a service run by Anthropic (USA) to write the reply. Please don't send your name, phone number or health information. See our privacy policy: {url}\nIf you'd rather not use AI, our staff will answer.",
+      tl: "Masasagot po namin ito gamit ang AI. Kapag pinili ang AI, ipapadala ang inyong mensahe sa serbisyo ng Anthropic (USA) para gumawa ng sagot. Huwag pong magpadala ng pangalan, numero ng telepono o impormasyon tungkol sa kalusugan. Tingnan ang aming privacy policy: {url}\nKung ayaw ninyong gumamit ng AI, ang staff ang sasagot.",
+    }, ctx.lang), { url }), ["aiYes", "aiNo", "staff"]);
+  },
+
+  aiConsentThanks(ctx) {
+    return msg(ctx, L({
+      ja: "ありがとうございます。AIでの回答を開始します。ご質問をもう一度お送りください。",
+      vi: "Cảm ơn bạn. Bạn gửi lại câu hỏi để trợ lý trả lời bằng AI nhé.",
+      en: "Thank you. Please send your question again and we'll answer with AI.",
+      tl: "Salamat po. Paki-send ulit ang inyong tanong at sasagutin namin gamit ang AI.",
+    }, ctx.lang));
+  },
+
+  aiDeclined(ctx) {
+    return msg(ctx, L({
+      ja: "承知いたしました。AIは使用いたしません。ご質問にはスタッフがお答えしますので、「スタッフに相談」を押してください。料金・アクセス・営業時間などは下のボタンからご覧いただけます。",
+      vi: "Dạ, trợ lý sẽ không dùng AI. Câu hỏi của bạn nhân viên sẽ trả lời, bạn bấm \"Gặp nhân viên\" nhé. Bảng giá, địa chỉ, giờ mở cửa bạn vẫn xem được bằng các nút bên dưới.",
+      en: "Understood, we won't use AI. Tap \"Talk to staff\" and our staff will answer. Prices, access and hours are still available with the buttons below.",
+      tl: "Sige po, hindi kami gagamit ng AI. Pindutin ang \"Kausapin ang staff\" at sasagot ang staff. Makikita pa rin ang presyo, lokasyon at oras gamit ang mga button sa ibaba.",
+    }, ctx.lang));
+  },
+
+  // --- FAQ thêm theo góp ý ChatGPT (câu hay gặp ở tiệm nail Nhật) ---
+  repair(ctx) {
+    const lang = ctx.lang;
+    const it = item("addon.9");
+    return msg(ctx, join(
+      lang === "ja" ? `爪の亀裂・割れの補修（1本）は${priceText(it, lang)}（税込）です。` : L({ vi: `Sửa móng nứt/gãy (1 móng): ${priceText(it, lang)} (đã gồm thuế).`, en: `Crack repair (per nail): ${priceText(it, lang)} (tax included).`, tl: `Pag-ayos ng basag na kuko (bawat kuko): ${priceText(it, lang)} (kasama ang buwis).` }, lang),
+      L({
+        ja: "爪の状態によって施術方法が変わるため、施術前にスタッフが確認いたします。ご予約のメニューと一緒に、当日スタッフへお伝えください。",
+        vi: "Tùy tình trạng móng mà cách làm sẽ khác, nhân viên sẽ xem trước khi làm. Bạn đặt dịch vụ chính rồi báo nhân viên khi đến nhé.",
+        en: "How we repair it depends on the nail, so our staff will check before starting. Book your main service and let us know when you arrive.",
+        tl: "Depende sa kondisyon ng kuko ang paraan, kaya titingnan muna ng staff bago magsimula. Mag-book ng pangunahing serbisyo at sabihin sa staff pagdating.",
+      }, lang),
+      L(T.confirm, lang)
+    ), ["book", "menu", "staff"]);
+  },
+
+  late(ctx) {
+    return msg(ctx, fill(L({
+      ja: "ご予約の時間に遅れそうな場合は、お早めにお電話（{phone}）でご連絡ください。自動応答ではご予約の変更はいたしかねます。",
+      vi: "Nếu có thể đến trễ giờ hẹn, bạn gọi sớm cho tiệm qua số {phone} nhé. Trợ lý tự động không đổi lịch giúp được.",
+      en: "If you're running late for your appointment, please call us as early as you can on {phone}. The automated assistant can't change bookings.",
+      tl: "Kung male-late po kayo sa appointment, tumawag po agad sa {phone}. Hindi kayang baguhin ng automated assistant ang booking.",
+    }, ctx.lang), { phone: FACTS.phone }), ["staff", "access"]);
+  },
+
+  nailCondition(ctx) {
+    return msg(ctx, L({
+      ja: "爪の長さや状態（短い爪・噛み爪・薄い爪など）によって、できるデザインや方法が変わります。自動応答では判断いたしかねますので、施術前にスタッフが確認いたします。事前にご相談になりたい場合は「スタッフに相談」を押してください（画像もお送りいただけます）。",
+      vi: "Tùy độ dài và tình trạng móng (móng ngắn, móng hay cắn, móng mỏng...) mà mẫu và cách làm sẽ khác. Trợ lý tự động không đánh giá được, nhân viên sẽ xem trước khi làm. Muốn hỏi trước, bạn bấm \"Gặp nhân viên\" (gửi kèm ảnh cũng được).",
+      en: "What we can do depends on your nail length and condition (short, bitten or thin nails, for example). The automated assistant can't judge this, so our staff will check before your service. To ask in advance, tap \"Talk to staff\" (you can send a photo).",
+      tl: "Depende sa haba at kondisyon ng kuko (maikli, kinakagat o manipis, halimbawa) ang puwedeng design at paraan. Hindi ito masusuri ng automated assistant, kaya titingnan muna ng staff bago ang serbisyo. Para magtanong nang maaga, pindutin ang \"Kausapin ang staff\" (puwedeng magpadala ng larawan).",
+    }, ctx.lang), ["staff", "menu"]);
+  },
+
+  longevity(ctx) {
+    const lang = ctx.lang;
+    const own = item("off.2");
+    return msg(ctx, L({
+      ja: `ジェルネイルの持ちには個人差があるため、日数のお約束はいたしかねます。目安として、当店で施術したハンドジェルは、4週間以内の付け替えオフが${priceText(own, lang)}です。長持ちさせるコツは、施術後にスタッフがお伝えいたします。`,
+      vi: `Độ bền của gel tùy từng người nên tiệm không hứa số ngày cụ thể. Tham khảo: gel tay làm tại Yume được tháo miễn phí khi làm bộ mới trong vòng 4 tuần. Cách giữ móng đẹp lâu, nhân viên sẽ hướng dẫn sau khi làm.`,
+      en: `How long gel lasts varies from person to person, so we can't promise a number of days. As a guide, removal of hand gel done at Yume is free with a new set within 4 weeks. Our staff will share care tips after your service.`,
+      tl: `Iba-iba ang tagal ng gel sa bawat tao, kaya hindi kami makapangako ng bilang ng araw. Bilang gabay, libre ang pagtanggal ng hand gel na ginawa sa Yume kapag magpapagawa ng bagong set sa loob ng 4 na linggo. Ibabahagi ng staff ang mga tip sa pag-aalaga pagkatapos ng serbisyo.`,
+    }, lang), ["menu", "off", "staff"]);
   },
 
   resume(ctx) {

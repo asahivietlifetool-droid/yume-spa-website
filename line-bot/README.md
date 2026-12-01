@@ -8,6 +8,7 @@ Trả lời 日本語 · Tiếng Việt · English · Tagalog; giá chỉ lấy 
 - Câu trả lời giai đoạn A (dán vào OA Manager): [`docs/GIAI-DOAN-A-tra-loi-tu-dong.md`](docs/GIAI-DOAN-A-tra-loi-tu-dong.md)
 - Hội thoại mẫu 4 ngôn ngữ: [`docs/ket-qua-thu-4-ngon-ngu.md`](docs/ket-qua-thu-4-ngon-ngu.md)
 - Quyền riêng tư (nháp): [`docs/QUYEN-RIENG-TU.md`](docs/QUYEN-RIENG-TU.md)
+- Rà soát ChatGPT 1/12 và việc đã sửa: [`docs/chatgpt-ket-qua-YUME-LINE-AI-01.md`](docs/chatgpt-ket-qua-YUME-LINE-AI-01.md)
 
 ## Cấu trúc
 | Tệp | Việc |
@@ -23,13 +24,13 @@ Trả lời 日本語 · Tiếng Việt · English · Tagalog; giá chỉ lấy 
 | `src/store.js` | Durable Object (SQLite, gói Free): trạng thái tối thiểu, chống trùng, trần chi tiêu AI theo yên (tháng/ngày) |
 | `src/admin.js` | Trang `/admin` cho PC/điện thoại: bật/tắt AI từng cuộc trò chuyện, dừng khẩn cấp |
 | `richmenu/` | Thiết kế + ảnh PNG 4 ngôn ngữ + JSON Messaging API |
-| `test/` | 82 test (67 kịch bản + 15 kiểm dữ liệu/quy tắc/tham số AI), chạy bằng Node 20+, không cần cài gì |
-| `tools/e2e-miniflare.mjs` | 16 kiểm tra trong runtime thật của Cloudflare (workerd), không ra mạng |
+| `test/` | 92 test (77 kịch bản + 15 kiểm dữ liệu/quy tắc/tham số AI), chạy bằng Node 20+, không cần cài gì |
+| `tools/e2e-miniflare.mjs` | 17 kiểm tra trong runtime thật của Cloudflare (workerd), không ra mạng |
 
 ## Lệnh
 ```powershell
 node tools/build-kb.mjs          # sinh lại dữ liệu giá sau khi sửa menu-data.js
-npm run check                    # kiểm giá khớp menu-data.js + 82 test (không cần npm install)
+npm run check                    # kiểm giá khớp menu-data.js + 92 test (không cần npm install)
 npm install                      # một lần: wrangler + Anthropic SDK
 node tools/e2e-miniflare.mjs     # thử trong workerd (LINE/AI giả lập)
 node tools/render-richmenu.mjs   # xuất lại ảnh rich menu (Chrome chạy ẩn)

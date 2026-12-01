@@ -91,7 +91,10 @@ export class StoreCore {
   async updateUser({ userId, patch }) {
     const u = await this.s.get(`u:${userId}`);
     if (!u) return null;
-    const allowed = ["lang", "langSource", "mode", "handoffAt", "handoffBy", "handoffNoticeAt", "ctx", "disclosedAt", "richLang", "lastItems", "lastItemsAt"];
+    const allowed = [
+      "lang", "langSource", "mode", "handoffAt", "handoffBy", "handoffNoticeAt", "handoffStatus", "acceptedAt", "acceptedBy", "resumeRequestedAt",
+      "ctx", "disclosedAt", "richLang", "lastItems", "lastItemsAt", "aiConsent", "pendingQ",
+    ];
     for (const k of allowed) if (k in patch) u[k] = patch[k];
     await this.s.put(`u:${userId}`, u);
     return u;
@@ -108,18 +111,27 @@ export class StoreCore {
     return (await this.s.get(`c:${String(code)}`)) || null;
   }
 
-  /** Nhân viên / quản lý đổi chế độ một cuộc trò chuyện theo mã hỗ trợ. */
+  /**
+   * Nhân viên / quản lý đổi trạng thái một cuộc trò chuyện theo mã hỗ trợ:
+   *  human  = nhân viên nhận khách (chuyển sang nhân viên, trạng thái 対応中)
+   *  accept = nhân viên bấm 対応開始 cho khách đang chờ (未対応 → 対応中)
+   *  bot    = kết thúc hỗ trợ, bật lại tự động
+   */
   async setModeByCode({ code, mode, now, by = "staff" }) {
     const userId = await this.byCode({ code });
     if (!userId) return { ok: false, error: "not_found" };
     const u = await this.s.get(`u:${userId}`);
     if (!u) return { ok: false, error: "not_found" };
-    u.mode = mode === "human" ? "human" : "bot";
-    u.handoffAt = u.mode === "human" ? now : null;
-    u.handoffBy = u.mode === "human" ? by : null;
-    u.handoffNoticeAt = null;
+    if (mode === "accept") {
+      if (u.mode !== "human") return { ok: false, error: "not_waiting" };
+      Object.assign(u, { handoffStatus: "active", acceptedAt: now, acceptedBy: by });
+    } else if (mode === "human") {
+      Object.assign(u, { mode: "human", handoffAt: now, handoffBy: by, handoffStatus: "active", acceptedAt: now, acceptedBy: by, handoffNoticeAt: null, resumeRequestedAt: null });
+    } else {
+      Object.assign(u, { mode: "bot", handoffAt: null, handoffBy: null, handoffStatus: null, acceptedAt: null, acceptedBy: null, handoffNoticeAt: null, resumeRequestedAt: null });
+    }
     await this.s.put(`u:${userId}`, u);
-    return { ok: true, code: u.code, mode: u.mode };
+    return { ok: true, code: u.code, mode: u.mode, status: u.handoffStatus || null };
   }
 
   async listUsers({ now, sinceDays = 14 }) {
@@ -127,10 +139,29 @@ export class StoreCore {
     const all = await this.s.list({ prefix: "u:" });
     for (const [key, u] of all) {
       if (now - (u.lastActive || 0) > sinceDays * DAY) continue;
-      rows.push({ userId: key.slice(2), code: u.code, lang: u.lang, mode: u.mode, lastActive: u.lastActive, handoffAt: u.handoffAt || null, handoffBy: u.handoffBy || null });
+      rows.push({
+        userId: key.slice(2), code: u.code, lang: u.lang, mode: u.mode, lastActive: u.lastActive,
+        handoffAt: u.handoffAt || null, handoffBy: u.handoffBy || null, handoffStatus: u.handoffStatus || null,
+        acceptedBy: u.acceptedBy || null, resumeRequestedAt: u.resumeRequestedAt || null,
+      });
     }
-    rows.sort((a, b) => (b.mode === "human") - (a.mode === "human") || b.lastActive - a.lastActive);
+    // Khách đang chờ (chưa ai nhận) lên đầu, rồi khách có yêu cầu bật lại, rồi đang hỗ trợ, rồi theo thời gian
+    const rank = (r) => (r.mode !== "human" ? 0 : r.handoffStatus !== "active" ? 3 : r.resumeRequestedAt ? 2 : 1);
+    rows.sort((a, b) => rank(b) - rank(a) || (a.mode === "human" ? (a.handoffAt || 0) - (b.handoffAt || 0) : b.lastActive - a.lastActive));
     return rows;
+  }
+
+  /** Nhật ký thao tác trang quản lý (ai, lúc nào, làm gì, mã khách nào) – giữ 90 ngày, tối đa 300 dòng. */
+  async audit({ now, actor, action, code = null }) {
+    const list = (await this.s.get("g:audit")) || [];
+    list.push({ at: now, actor, action, code });
+    const cut = now - 90 * DAY;
+    await this.s.put("g:audit", list.filter((x) => x.at >= cut).slice(-300));
+    return true;
+  }
+
+  async auditList({ limit = 30 }) {
+    return ((await this.s.get("g:audit")) || []).slice(-limit).reverse();
   }
 
   async getGlobal() {
@@ -269,7 +300,7 @@ export class StoreCore {
   }
 }
 
-export const STORE_METHODS = ["begin", "getUser", "updateUser", "deleteUser", "byCode", "setModeByCode", "listUsers", "getGlobal", "setGlobal", "reserveAI", "recordAIUsage", "usage", "loginAttempt", "purge", "stat", "stats"];
+export const STORE_METHODS = ["begin", "getUser", "updateUser", "deleteUser", "byCode", "setModeByCode", "listUsers", "getGlobal", "setGlobal", "reserveAI", "recordAIUsage", "usage", "loginAttempt", "purge", "stat", "stats", "audit", "auditList"];
 
 // ---------- Bộ nhớ trong RAM (test cục bộ) ----------
 export class MemoryStorage {

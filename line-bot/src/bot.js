@@ -20,9 +20,13 @@ const BUTTON_TEXTS = new Set(
 const POSTBACK_INTENT = {
   menu: "menu", book: "booking", access: "access", hours: "hours", handoff: "handoff", resume: "resume",
   nail: "consultNail", facial: "consultFacial", consult: "consult", opening: "opening", off: "off", cat: "category",
+  aic: "aiConsent",
 };
 
 const FOLLOW_UP_WINDOW = 30 * MIN;
+const PENDING_Q_TTL = 10 * MIN;
+// Reply token LINE dùng được khoảng 1 phút → sự kiện cũ hơn mức này không gọi AI (tốn tiền mà có thể không gửi được)
+const STALE_EVENT_MS = 45_000;
 
 export async function handleEvent(ev, deps) {
   const { cfg, store, line, now = Date.now, log = () => {} } = deps;
@@ -74,7 +78,7 @@ export async function handleEvent(ev, deps) {
   if (lang !== user.lang) patch.lang = lang;
   if (!user.lang && !patch.langSource) patch.langSource = profileLang ? "profile" : "default";
 
-  const ctx = { lang, now: t0, code: user.code, bookingUrl: cfg.bookingUrl, flags: {}, items: [], cat: null };
+  const ctx = { lang, now: t0, code: user.code, bookingUrl: cfg.bookingUrl, flags: {}, items: [], cat: null, customerResume: cfg.customerResume, privacyUrl: cfg.privacyUrl };
   const send = async (messages, extra = {}) => {
     let out = messages;
     const showDisclosure = !user.disclosedAt || t0 - user.disclosedAt > 30 * 24 * 60 * MIN;
@@ -112,10 +116,12 @@ export async function handleEvent(ev, deps) {
   // --- Xác định ý định ---
   let r = null;
   let intent = null;
+  let consentValue = null;
   if (ev.type === "postback") {
     const p = new URLSearchParams(ev.postback?.data || "");
     intent = POSTBACK_INTENT[p.get("a")] || null;
     if (intent === "category") ctx.cat = p.get("c");
+    if (intent === "aiConsent") consentValue = p.get("v") === "1";
     if (!intent) return finish({ skip: "postback_unknown" });
   } else if (text !== null) {
     r = route(text);
@@ -133,14 +139,21 @@ export async function handleEvent(ev, deps) {
   }
 
   // --- HUMAN_HANDOFF: nhân viên đang xử lý → AI không chen vào ---
+  const BACK_TO_BOT = { mode: "bot", handoffAt: null, handoffBy: null, handoffNoticeAt: null, handoffStatus: null, acceptedAt: null, acceptedBy: null, resumeRequestedAt: null };
   if (user.mode === "human" && cfg.handoffAutoResumeHours > 0 && t0 - (user.handoffAt || 0) > cfg.handoffAutoResumeHours * 60 * MIN) {
     user.mode = "bot";
-    Object.assign(patch, { mode: "bot", handoffAt: null, handoffBy: null });
+    Object.assign(patch, BACK_TO_BOT);
   }
   if (user.mode === "human") {
     if (intent === "resume") {
-      Object.assign(patch, { mode: "bot", handoffAt: null, handoffBy: null, handoffNoticeAt: null });
-      return finish(await send(A.resume(ctx), { intent }));
+      if (cfg.customerResume === "direct") {
+        Object.assign(patch, BACK_TO_BOT);
+        return finish(await send(A.resume(ctx), { intent }));
+      }
+      // Mặc định (ChatGPT rà soát 1/12): khách chỉ gửi YÊU CẦU; nhân viên bật lại ở /admin → AI không chen vào lúc nhân viên đang trả lời.
+      if (user.resumeRequestedAt && t0 - user.resumeRequestedAt < 10 * MIN) return finish({ intent: "resume_request", skip: "human_mode" });
+      patch.resumeRequestedAt = t0;
+      return finish(await send(A.resumeRequested(ctx), { intent: "resume_request" }));
     }
     if (intent === "handoff") {
       if (user.handoffNoticeAt && t0 - user.handoffNoticeAt < 10 * MIN) return finish({ intent, skip: "human_mode" });
@@ -156,10 +169,26 @@ export async function handleEvent(ev, deps) {
   if (intent === "ignore") return finish({ skip: "message_type" });
   if (intent === "empty") return finish({ skip: "empty" });
   if (intent === "handoff") {
-    Object.assign(patch, { mode: "human", handoffAt: t0, handoffBy: "customer", handoffNoticeAt: t0, ctx: [] });
+    Object.assign(patch, HANDOFF_PATCH(t0));
     return finish(await send(A.handoff(ctx), { intent }));
   }
   if (intent === "resume") return finish(await send(A.resume(ctx), { intent }));
+  if (intent === "aiConsent") {
+    if (!consentValue) {
+      Object.assign(patch, { aiConsent: { v: cfg.aiConsentVersion, declined: true, at: t0 }, pendingQ: null });
+      return finish(await send(A.aiDeclined(ctx), { intent: "ai_consent_no" }));
+    }
+    patch.aiConsent = { v: cfg.aiConsentVersion, at: t0 };
+    user.aiConsent = patch.aiConsent;
+    const pq = user.pendingQ;
+    patch.pendingQ = null;
+    if (pq && t0 - pq.at < PENDING_Q_TTL) {
+      // Trả lời luôn câu hỏi khách đã gửi trước khi đồng ý
+      const qctx = { ...ctx, lang: pq.lang || ctx.lang };
+      return finish({ ...(await askAI({ deps, ctx: qctx, user, userId, text: pq.t, botMode, patch, send, t0, ev })), consent: "yes" });
+    }
+    return finish(await send(A.aiConsentThanks(ctx), { intent: "ai_consent_yes" }));
+  }
   if (intent === "deleteData") {
     await store.deleteUser({ userId });
     const res = await send(A.deleted({ ...ctx }), { intent });
@@ -177,14 +206,30 @@ export async function handleEvent(ev, deps) {
 
   if (ctx.items.length) Object.assign(patch, { lastItems: ctx.items, lastItemsAt: t0 });
 
-  if (intent === "unknown") return finish(await askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0 }));
+  if (intent === "unknown") return finish(await askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0, ev }));
   if (!A[intent]) return finish(await send(A.unknown(ctx), { intent: "unknown_intent" }));
   return finish(await send(A[intent](ctx), { intent }));
 }
 
-async function askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0 }) {
+/** Khách xin gặp nhân viên: trạng thái 未対応 (chờ nhân viên bấm 対応開始 ở /admin). */
+const HANDOFF_PATCH = (t0) => ({ mode: "human", handoffAt: t0, handoffBy: "customer", handoffNoticeAt: t0, handoffStatus: "waiting", acceptedAt: null, acceptedBy: null, resumeRequestedAt: null, ctx: [], pendingQ: null });
+
+async function askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0, ev }) {
   const { cfg, store, line, ai } = deps;
   if (botMode !== "ai" || !ai) return send(A.unknown(ctx), { intent: "unknown", ai: "off" });
+  // LINE gửi lại / sự kiện đã cũ: reply token có thể hết hạn → không tốn tiền gọi AI
+  const age = ev?.timestamp ? t0 - ev.timestamp : 0;
+  if (ev?.deliveryContext?.isRedelivery || age > STALE_EVENT_MS) return send(A.unknown(ctx), { intent: "unknown", ai: "stale" });
+  // Quyền riêng tư: chỉ gọi AI khi khách đã đồng ý với thông báo hiện hành; chưa có trang chính sách thì không gọi
+  if (cfg.aiConsent === "required") {
+    if (!cfg.privacyUrl) return send(A.unknown(ctx), { intent: "unknown", ai: "no_privacy_url" });
+    const c = user.aiConsent;
+    if (!c || c.v !== cfg.aiConsentVersion) {
+      patch.pendingQ = { t: text, at: t0, lang: ctx.lang };
+      return send(A.aiConsentAsk(ctx), { intent: "unknown", ai: "consent_ask" });
+    }
+    if (c.declined) return send(A.unknown(ctx), { intent: "unknown", ai: "declined" });
+  }
   const worstUsd = worstCaseUsd({ ...cfg, aiModel: ai.model || cfg.aiModel });
   const gate = await store.reserveAI({
     userId, now: t0, perUserDaily: cfg.aiPerUserDaily, daily: cfg.aiDaily, monthly: cfg.aiMonthly,
@@ -217,7 +262,7 @@ async function askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0 }
 
   const raw = String(res.text || "").trim();
   if (raw.includes("[[HANDOFF]]")) {
-    Object.assign(patch, { mode: "human", handoffAt: t0, handoffBy: "customer", handoffNoticeAt: t0, ctx: [] });
+    Object.assign(patch, HANDOFF_PATCH(t0));
     return send(A.handoff(ctx), { intent: "handoff", ai: "handoff" });
   }
   if (!raw || raw.includes("[[UNKNOWN]]")) return send(A.unknown(ctx), { intent: "unknown", ai: res.refusal ? "refusal" : res.truncated ? "truncated" : "unknown" });

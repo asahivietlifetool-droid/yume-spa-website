@@ -93,7 +93,7 @@ for (const [title, script] of Object.entries(SCRIPTS)) {
     let label;
     if (typeof step === "object") {
       ev = postbackEvent(user, step.tap);
-      label = `*(bấm nút ${step.tap === "a=resume" ? "自動応答に戻す" : step.tap})*`;
+      label = `*(bấm nút ${step.tap === "a=resume" ? "自動応答の再開を依頼" : step.tap})*`;
     } else {
       const text = step.replace(/^（.*?）/, "");
       ev = textEvent(user, text);

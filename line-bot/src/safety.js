@@ -18,12 +18,21 @@ const NAME_INTRO = [
   "ten toi la", "ten em la", "ten minh la", "toi ten", "em ten", "ngay sinh",
   "my name is", "i am called", "date of birth", "my birthday",
   "ako si", "pangalan ko", "ang pangalan ko", "kaarawan ko",
+  // Thẻ, ngân hàng, địa chỉ nhà (góp ý ChatGPT 1/12)
+  "カード番号", "口座番号", "銀行口座", "暗証番号", "私の住所", "自宅の住所", "自宅は",
+  "so the", "so tai khoan", "tai khoan ngan hang", "dia chi nha", "nha minh o", "nha em o", "nha toi o",
+  "card number", "account number", "bank account", "my address", "home address", "pin code",
+  "numero ng card", "account ko", "address ko", "bahay ko",
 ];
+// Số thẻ (13–19 chữ số, có thể có dấu cách/gạch) và mã bưu chính Nhật (123-4567)
+const CARD = /(?:\d[ -]?){13,19}/;
+const POSTAL = /(?:^|[^\d-])\d{3}-\d{4}(?![\d-])/;
 const HEALTH = [
   "アレルギー", "アトピー", "妊娠", "妊婦", "授乳", "病気", "皮膚炎", "薬", "持病", "通院", "治療中", "敏感肌", "肌荒れ", "ニキビ", "にきび", "傷", "怪我", "炎症", "かぶれ", "水虫", "巻き爪", "糖尿", "腫れ", "かゆみ", "痛み", "湿疹", "カビ", "グリーンネイル",
-  "di ung", "mang thai", "co bau", "benh", "thuoc", "viem da", "da nhay cam", "mun", "vet thuong", "nam mong", "sung", "ngua", "dau nhuc", "cho con bu",
-  "allergy", "allergic", "allergies", "pregnant", "pregnancy", "breastfeeding", "disease", "medication", "medicine", "eczema", "dermatitis", "sensitive skin", "acne", "rash", "wound", "infection", "fungus", "fungal", "diabetes", "itchy", "swollen",
-  "buntis", "sakit", "gamot", "pantal", "impeksyon", "allergy po", "makati", "namamaga", "sugat",
+  "出血", "血が", "膿",
+  "di ung", "mang thai", "co bau", "benh", "thuoc", "viem da", "da nhay cam", "mun", "vet thuong", "nam mong", "sung", "ngua", "dau nhuc", "cho con bu", "chay mau",
+  "allergy", "allergic", "allergies", "pregnant", "pregnancy", "breastfeeding", "disease", "medication", "medicine", "eczema", "dermatitis", "sensitive skin", "acne", "rash", "wound", "infection", "fungus", "fungal", "diabetes", "itchy", "swollen", "bleeding",
+  "buntis", "sakit", "gamot", "pantal", "impeksyon", "allergy po", "makati", "namamaga", "sugat", "dumudugo",
 ];
 
 /**
@@ -33,6 +42,8 @@ export function sensitiveKind(text) {
   const t = String(text ?? "").normalize("NFKC");
   if (EMAIL.test(t)) return "pii";
   if (hasPhone(t)) return "pii";
+  if (CARD.test(t)) return "pii";
+  if (POSTAL.test(t)) return "pii";
   const a = analyze(t);
   if (hasAny(a, NAME_INTRO)) return "pii";
   if (hasAny(a, HEALTH)) return "health";
@@ -45,6 +56,10 @@ export const FORBIDDEN = [
   "điều trị", "chữa", "trị mụn", "trắng da", "làm trắng", "massage", "mát xa", "vĩnh viễn", "cam kết hiệu quả", "chắc chắn hết", "số 1",
   "treatment for", "cure", "cures", "whitening", "anti-aging", "anti-ageing", "permanent", "guaranteed", "guarantee", "massage", "number one", "detox",
   "gamutin", "garantisado", "pampaputi", "permanente",
+  // Câu hứa hiệu quả AI có thể tự sinh (góp ý ChatGPT 1/12) – chặn ở câu trả lời AI
+  "美肌", "医学的", "効果があります", "効果が期待", "治ります", "アレルギーでも", "ニキビが", "シミが", "シワが", "肌質を",
+  "hết mụn", "trị nám", "da đẹp lên", "hiệu quả ngay",
+  "medically", "heals", "clears acne", "safe for allergies",
 ];
 // Ngoại lệ: câu bắt buộc "医療行為は行っておりません" chứa 医療 → chỉ chặn "医療効果"; "no medical treatment" được phép.
 

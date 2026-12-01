@@ -145,7 +145,7 @@ Sasagot ang aming staff ayon sa pagkakasunod-sunod sa oras ng salon (10:00–22:
 
 Từ khóa: `メニュー`, `料金`, `メニュー・料金`, `Bảng giá`, `giá`, `menu`, `price`
 
-**Bong bóng JA** (240 chữ)
+**Bong bóng JA** (262 chữ)
 
 ```
 メニューと料金の一部です（税込）。
@@ -155,12 +155,12 @@ Từ khóa: `メニュー`, `料金`, `メニュー・料金`, `Bảng giá`, `g
 ・フットネイル ¥3,300〜
 ・ネイルケア ¥550〜
 ・フェイシャル ¥5,500〜
-初めてご来店の方には、オープン記念の初回限定価格（ワンカラー・ラメグラ ¥4,500 など）がございます。
+初めてご来店のお客様には、初回限定メニューもございます（例：「ワンカラー・ラメグラ」¥4,500・税込。ご利用条件はメニューページをご確認ください）。
 全メニュー：https://yumebeautyspa.com/menu/
 知りたいメニュー名をお送りいただければ、料金と時間をお答えいたします。
 ```
 
-**Bong bóng VI** (395 chữ)
+**Bong bóng VI** (454 chữ)
 
 ```
 Một số dịch vụ và giá (đã gồm thuế):
@@ -170,12 +170,12 @@ Một số dịch vụ và giá (đã gồm thuế):
 - Nail chân: từ ¥3,300
 - Chăm sóc móng: từ ¥550
 - Chăm sóc da mặt: từ ¥5,500
-Khách lần đầu có giá ưu đãi khai trương (ví dụ gel một màu · ombre nhũ ¥4,500).
+Khách lần đầu có thêm menu dành riêng cho lần đầu (ví dụ "Gel một màu · ombre nhũ" ¥4,500, đã gồm thuế; điều kiện xem tại trang bảng giá).
 Bảng giá đầy đủ: https://yumebeautyspa.com/vi/menu/
 Bạn gửi tên dịch vụ muốn hỏi, trợ lý sẽ báo giá và thời gian nhé.
 ```
 
-**Bong bóng EN** (424 chữ)
+**Bong bóng EN** (472 chữ)
 
 ```
 Some of our services and prices (tax included):
@@ -185,12 +185,12 @@ Some of our services and prices (tax included):
 - Foot nails: from ¥3,300
 - Nail care: from ¥550
 - Facial care: from ¥5,500
-First-time guests can use our opening offers (for example one colour · glitter gradient for ¥4,500).
+First-time guests also have a first-visit menu (for example "One colour · glitter gradient" ¥4,500, tax included; see the menu page for conditions).
 Full menu: https://yumebeautyspa.com/en/menu/
 Send the name of a service and we'll tell you the price and time.
 ```
 
-**Bong bóng TL** (432 chữ)
+**Bong bóng TL** (497 chữ)
 
 ```
 Ilan sa aming serbisyo at presyo (kasama ang buwis):
@@ -200,7 +200,7 @@ Ilan sa aming serbisyo at presyo (kasama ang buwis):
 - Foot nails: mula ¥3,300
 - Nail care: mula ¥550
 - Facial care: mula ¥5,500
-May opening offer para sa unang bisita (halimbawa, one colour · glitter gradient sa ¥4,500).
+May first-visit menu din para sa unang bisita (halimbawa, "One colour · glitter gradient" ¥4,500, kasama ang buwis; tingnan ang menu page para sa kondisyon).
 Buong menu: https://yumebeautyspa.com/en/menu/
 I-send lang ang pangalan ng serbisyo at sasabihin namin ang presyo at oras.
 ```

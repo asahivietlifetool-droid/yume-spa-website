@@ -5,6 +5,9 @@ Báo cáo này không chứa khóa API, mật khẩu, dữ liệu khách hay th�
 
 **Trạng thái:** mã + dữ liệu + Rich Menu + HUMAN_HANDOFF + test đã xong và chạy đạt trên máy. **Chưa** bật gì trên LINE/Cloudflare/Anthropic (đúng quyền hạn: chưa có tài khoản thử, chưa được kích hoạt AI cho khách thật, chưa đăng ký gói trả phí). Giám đốc làm các bước ☐ ở mục 7 là chạy được.
 
+**Rà soát ChatGPT 1/12** (chi tiết + việc đã sửa: `docs/chatgpt-ket-qua-YUME-LINE-AI-01.md`): giai đoạn A **GO** · giai đoạn B chế độ FAQ **GO** sau khi chốt dữ liệu kinh doanh · bật AI **CONDITIONAL GO**. Đã sửa đủ 5 việc ChatGPT yêu cầu trong mã (replyToken, khách không tự bật lại AI khi nhân viên đang xử lý, đồng ý trước khi gửi câu hỏi tới AI, cách ghi giá lần đầu, /admin cảnh báo khách chờ + phân quyền + nhật ký); phần pháp lý/hợp đồng còn chờ giám đốc.
+**Lộ trình bật (ChatGPT đề xuất, Claude đồng ý):** 12/12 bật rich menu + FAQ + chat tay, **chưa AI** → 12–18/12 theo dõi bảng chất lượng ở /admin → 19/12 vẫn FAQ; AI chạy thử giới hạn khi đã có trang chính sách + xác minh Anthropic → đánh giá sau 2–4 tuần.
+
 ---
 
 ## 1. Kiến trúc
@@ -75,7 +78,7 @@ Số token là ước lượng; chi phí thật được cộng từ `usage` c�
 
 ## 3. Các chức năng đã kiểm thử
 
-Chạy: `npm run check` (= `node tools/build-kb.mjs --check` + `node --test "test/*.test.js"`) → **82/82 đạt** (67 kịch bản webhook có chữ ký thật + 15 kiểm dữ liệu/quy tắc/tham số AI) và `node tools/e2e-miniflare.mjs` → **16/16 đạt trong runtime thật của Cloudflare (workerd)**, Durable Object SQLite thật, LINE/Claude API giả lập, không ra mạng.
+Chạy: `npm run check` (= `node tools/build-kb.mjs --check` + `node --test "test/*.test.js"`) → **92/92 đạt** (77 kịch bản webhook có chữ ký thật + 15 kiểm dữ liệu/quy tắc/tham số AI) và `node tools/e2e-miniflare.mjs` → **17/17 đạt trong runtime thật của Cloudflare (workerd)**, Durable Object SQLite thật, LINE/Claude API giả lập, không ra mạng.
 Lần chạy workerd đã bắt được 1 lỗi mà test Node không thấy (gọi `fetch` sai ngữ cảnh → bot không gửi được trả lời trên Cloudflare); đã sửa và thêm test hồi quy U11.
 
 | Yêu cầu của giám đốc (mục 7) | Test | Kết quả |
@@ -97,7 +100,8 @@ Lần chạy workerd đã bắt được 1 lỗi mà test Node không thấy (g�
 | Thêm | 35 AI bịa giá bị chặn · 38 AI nhận ra muốn gặp người · 39 trần chi phí · 51 chống spam · 54 chỉ 現金・PayPay · 55 head spa/paragel 準備中 · 56 báo "trợ lý tự động" · 57 xóa dữ liệu · 58 dừng khẩn cấp · 59 ngoài giờ · 60 kết bạn · 61 nhóm chat · 62 ngữ cảnh AI | Đạt |
 | Quy tắc nội dung | U3: 1.596 câu trả lời (mọi loại × mọi dịch vụ × 4 ngôn ngữ) không emoji, không từ cấm (美白/永久/治療/エステ…), không "tụi mình", không quảng cáo thẻ · U4 mọi số tiền có trong menu · U1 dữ liệu khớp menu-data.js · U9 rich menu hợp lệ · U10 lời dặn AI cố định | Đạt |
 | Chi phí AI ≤ ¥1,000/tháng (giám đốc 1/12) | 63 chạm trần tháng → về FAQ + nút nhân viên + cảnh báo /admin · 64 chạm trần ngày, hôm sau chạy lại · 65 câu FAQ không gọi AI · 66 hai câu lạ cùng lúc không cùng lọt trần · 67 chi phí theo `cache_read_input_tokens` · U12 tham số mặc định Sonnet 5.5 · U13 đổi model/suy nghĩ/cache qua biến môi trường · U14 refusal / bị cắt → câu dự phòng · U15 ước tính tháng < ¥1,000 | Đạt |
-| Runtime Cloudflare (workerd) | giá JA/VI, trùng webhook, chữ ký sai, chuyển nhân viên + im lặng + bật lại, /admin, chỉ gọi api.line.me; AI: gọi Claude `claude-sonnet-5-5` + `between_tools` + effort low + 600 token + cache + fallback, không gửi tin nhạy cảm | 16/16 đạt |
+| Sửa theo rà soát ChatGPT 1/12 | 29 nút khách chỉ gửi yêu cầu bật lại · 29b chế độ direct · 31 /admin 未対応 → 対応開始 → 自動応答に戻す + nhật ký · 59 ngoài giờ không hứa giờ · 68 hỏi đồng ý trước khi dùng AI, đồng ý xong trả lời luôn câu vừa hỏi · 69 từ chối → không bao giờ gọi AI, đổi phiên bản → hỏi lại · 70 chưa có PRIVACY_URL → AI không chạy · 71 sự kiện cũ/gửi lại → không gọi AI, AI chờ tối đa 25 giây · 72 FAQ mới (sửa móng, đá, đến muộn, móng ngắn, gel giữ bao lâu, chỉ tháo gel) · 73 nhạy cảm mới (số thẻ, mã bưu chính, chảy máu) · 74 giá lần đầu không ghi kiểu giảm giá · 75 tài khoản nhân viên không đổi được chế độ/xóa dữ liệu, cookie giả bị chặn · 76 báo đỏ khách chờ quá 15 phút | Đạt |
+| Runtime Cloudflare (workerd) | giá JA/VI, trùng webhook, chữ ký sai, chuyển nhân viên + im lặng + bật lại, /admin, chỉ gọi api.line.me; AI: hỏi đồng ý trước, đồng ý xong mới gọi Claude `claude-sonnet-5-5` + `between_tools` + effort low + 600 token + cache + fallback, không gửi tin nhạy cảm | 17/17 đạt |
 
 **Chưa kiểm được (cần tài khoản thật, làm ở bước B7):** gửi/nhận trên LINE thật; Webhook Verify thật; deploy Cloudflare thật; gọi Claude API thật; hiển thị rich menu trên điện thoại thật; câu bot gửi có hiện trong màn hình chat của OA Manager hay không; 応答メッセージ chạy cùng lúc với chat tay ở giai đoạn A.
 
@@ -105,13 +109,13 @@ Lần chạy workerd đã bắt được 1 lỗi mà test Node không thấy (g�
 
 - **Nơi trả lời tay:** PC: https://chat.line.biz (đăng nhập OA Manager bằng QR quét từ LINE điện thoại – không cần cài LINE cho PC) · Điện thoại: app **LINE公式アカウント**. Hai máy cùng một hộp chat. Thêm quản lý bằng 権限管理 (quyền 運用担当者), không chia mật khẩu.
 - **Chế độ LINE:** チャット **オン** + Webhook **オン** cùng lúc (LINE cho phép từ 2022) → bot trả lời, nhân viên vẫn chat tay được bất cứ lúc nào.
-- **Chuyển sang nhân viên (HUMAN_HANDOFF):** khách gõ スタッフ / nhân viên / human / tao po hoặc bấm スタッフに相談 → bot báo chuyển + **受付番号** 4 số, lưu trạng thái `human` trong Durable Object → từ đó bot **im lặng** với khách này (không AI, không câu cố định cho tin tự do). Ngoài giờ bot báo "sáng mai 10:00 nhân viên trả lời".
-- **Bot không đoán** nhân viên đã trả lời hay chưa (LINE không báo cho bot) → trạng thái rõ ràng, chỉ đổi bằng thao tác có kiểm soát:
-  1. Khách bấm **自動応答に戻す** (nút có sẵn trong tin chuyển nhân viên), hoặc
-  2. Nhân viên mở **/admin** (PC hoặc điện thoại, mật khẩu ADMIN_TOKEN, cookie 12 giờ) → tìm 受付番号 → **自動応答に戻す**.
-  3. Nhân viên tự nhận khách chưa bấm gì: /admin → **名前を表示** (hỏi LINE tại chỗ, không lưu) → **スタッフ対応にする**.
-  4. Tùy chọn tự bật lại sau N giờ: `HANDOFF_AUTO_RESUME_HOURS` (mặc định 0 = không tự bật).
-- **Tránh trả lời trùng PC/điện thoại:** người nhận đánh dấu cuộc trò chuyện (要対応 → 対応済み / ghi chú) trước khi gõ.
+- **Chuyển sang nhân viên (HUMAN_HANDOFF):** khách gõ スタッフ / nhân viên / human / tao po hoặc bấm スタッフに相談 → bot báo chuyển + **受付番号** 4 số, lưu trạng thái `human` / **未対応** trong Durable Object → từ đó bot **im lặng** với tin tự do của khách này (không AI, không câu cố định). Câu chuyển không hứa giờ trả lời; ngoài giờ: "現在、営業時間外です。メッセージは受け付けました。翌営業日以降…". Các nút rich menu (giá, giờ, địa chỉ) vẫn trả lời.
+- **Trang /admin (PC hoặc điện thoại):** danh sách **未対応** (vàng; **đỏ** khi chờ quá 15 phút trong giờ mở cửa) → người trả lời bấm **対応開始** (→ **対応中**, ghi tên người nhận – tránh PC và điện thoại cùng trả lời) → trả lời trong chat LINE → xong bấm **自動応答に戻す**.
+- **Bot không đoán** nhân viên đã trả lời hay chưa (LINE không báo cho bot) → trạng thái chỉ đổi bằng thao tác có kiểm soát:
+  1. Mặc định (theo rà soát ChatGPT): nút của khách chỉ **gửi yêu cầu** "自動応答の再開を依頼" → hiện **再開依頼** ở /admin; nhân viên bấm **自動応答に戻す** mới bật lại → AI không chen vào lúc nhân viên đang trả lời. (`CUSTOMER_RESUME = "direct"` nếu muốn khách tự bật lại.)
+  2. Nhân viên tự nhận khách chưa bấm gì: /admin → **名前を表示** (hỏi LINE tại chỗ, không lưu) → **スタッフ対応にする**.
+  3. Tùy chọn tự bật lại sau N giờ: `HANDOFF_AUTO_RESUME_HOURS` (mặc định 0 = không tự bật).
+- **Phân quyền + nhật ký:** chủ đăng nhập bằng ADMIN_TOKEN (đổi chế độ toàn bộ, xóa dữ liệu); nhân viên dùng mật khẩu riêng trong `ADMIN_USERS` (chỉ nhận/trả khách); mọi thao tác ghi nhật ký 90 ngày; cookie 12 giờ, ký HMAC, chống sửa tên người dùng.
 - **Dừng khẩn cấp:** /admin → 停止 (bot im toàn bộ) hoặc OA Manager → 応答設定 → Webhook オフ.
 
 ## 5. Kết quả thử bốn ngôn ngữ
@@ -137,12 +141,12 @@ Tagalog: câu khung do AI dịch, tên dịch vụ để tiếng Anh (menu-data.
 ## 6. Rủi ro còn tồn tại
 
 1. **Bật Messaging API không đảo ngược được:** không đổi provider, không gỡ liên kết. Chọn tên provider kỹ (B1).
-2. **Pháp lý khi bật AI:** câu hỏi của khách gửi tới Anthropic (Mỹ) = cung cấp/ủy thác ra nước ngoài theo 個人情報保護法 → phải đăng thông báo quyền riêng tư (nháp ở `docs/QUYEN-RIENG-TU.md`) và kiểm điều khoản dữ liệu API trước khi bật. Giai đoạn A và chế độ FAQ không gửi dữ liệu ra ngoài LINE/Cloudflare.
+2. **Pháp lý khi bật AI:** câu hỏi của khách gửi tới Anthropic (Mỹ) = cung cấp/ủy thác ra nước ngoài theo 個人情報保護法 Điều 28. Đã làm trong mã: AI chỉ chạy với khách bấm đồng ý sau khi đọc thông báo (lưu thời điểm + phiên bản), chưa có `PRIVACY_URL` thì AI không chạy. Còn phải làm: trang chính sách 4 ngôn ngữ trên website (nháp `docs/QUYEN-RIENG-TU.md`), xác minh nơi xử lý + thời gian lưu dữ liệu API của Anthropic (thường tới 30 ngày; ZDR phải xin riêng), nhờ người hiểu luật xem. Giai đoạn A và chế độ FAQ không gửi dữ liệu ra ngoài LINE/Cloudflare.
 3. **AI vẫn có thể nói sai điều không phải giá** (vd. tiện ích quán): bộ kiểm chỉ chặn giá/giờ/link/từ cấm/ngôn ngữ. Giảm rủi ro: lời dặn "chỉ trả lời từ dữ liệu, không biết thì [[UNKNOWN]]", effort thấp, chỉ dùng AI cho câu bộ định tuyến không hiểu, bắt đầu bằng tài khoản thử, nhân viên đọc mẫu chat hằng tuần.
 4. **Bộ định tuyến từ khóa có chỗ hở:** câu lạ khi chưa bật AI → câu "chưa trả lời được + gặp nhân viên". Theo dõi tỷ lệ "không hiểu" ở /admin để thêm từ khóa.
 5. **Reply token có hạn:** AI chậm → hết giờ 15 giây → câu dự phòng; nếu LINE đã hết hạn token thì khách không nhận gì (log ghi `reply_error`, bảng /admin có cột "Lỗi gửi").
 6. **Gói Free Cloudflare giới hạn 10 ms CPU/lần** (thời gian chờ mạng không tính): xử lý của bot nhẹ (không có vòng lặp nặng, chữ ký HMAC dùng Web Crypto), nhưng **chưa đo CPU trên Cloudflare thật**; nếu log báo vượt CPU thì cần Workers Paid $5/tháng.
-7. **Nhân viên quên bật lại tự động** → khách đó không được bot trả lời (tin vẫn hiện trong chat cho nhân viên). Có nút cho khách, /admin, và tùy chọn tự bật lại sau N giờ.
+7. **Nhân viên quên xử lý / quên bật lại** → khách đó không được bot trả lời tin tự do (tin vẫn hiện trong chat; nút rich menu vẫn chạy). Giảm rủi ro: /admin báo đỏ khi chờ quá 15 phút, hiện "再開依頼" khi khách xin bật lại, nhật ký thao tác; tùy chọn tự bật lại sau N giờ (mặc định tắt theo khuyến nghị ChatGPT).
 8. **Chưa kiểm trên LINE thật** (mục 3 cuối): cần chạy lại bảng thử bằng tài khoản thử ở B7.
 9. **Tagalog chưa có người bản xứ duyệt**; trong tiệm không có nhân viên nói Tagalog → bot nói rõ ngôn ngữ phục vụ tại tiệm.
 10. **Dữ liệu chưa thống nhất** (xem bảng dưới) – bot đang chọn phương án thận trọng.
@@ -181,7 +185,8 @@ Tagalog: câu khung do AI dịch, tên dịch vụ để tiếng Anh (menu-data.
 - ☐ Quy tắc giờ nhận cuối (theo Square 21:40 hay "xong trước 22:00")
 - ✓ Model và trần chi phí AI: đã chốt 1/12 – `claude-sonnet-5-5`, ~¥1,000/tháng (đã cài sẵn)
 - ☐ Duyệt giai đoạn B (bật bot trên LINE thật) và thời điểm bật AI
-- ☐ Thông báo quyền riêng tư (nhờ người hiểu luật xem trước khi bật AI)
+- ☐ Trang chính sách quyền riêng tư 4 ngôn ngữ trên website + điền `PRIVACY_URL` (thiếu thì AI không chạy); nhờ người hiểu luật xem
+- ☐ (ChatGPT nêu) chốt trước 12/12: điều kiện giá lần đầu ¥4,500 (áp dụng cho ワンカラー và ラメグラ?), ngày kết thúc ưu đãi, chính sách đến muộn/hủy/đổi, thời gian nhân viên phản hồi trong/ngoài giờ, ai phụ trách tiếng Việt/Anh/Tagalog, có cho trẻ em đi cùng không
 - ☐ Người nói Tagalog đọc lại câu chữ (hoặc tạm chỉ bật 3 ngôn ngữ)
 - ☐ Tách `line-bot/` sang repo riêng tư hay giữ nhánh này (không merge vào `main` khi chưa quyết)
 
