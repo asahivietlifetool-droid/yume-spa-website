@@ -34,7 +34,7 @@ function makeMf(extra = {}) {
       if (req.url.includes("/v2/bot/profile/")) return new Response("{}", { status: 404 });
       if (req.url.startsWith("https://api.anthropic.com/")) {
         // Claude API giả: trả lời như một message thật
-        return Response.json({ id: "msg_e2e", type: "message", role: "assistant", model: "claude-opus-5-5", content: [{ type: "text", text: "竹ノ塚駅の東口から徒歩1分です。" }], stop_reason: "end_turn", usage: { input_tokens: 3200, output_tokens: 40, cache_read_input_tokens: 3000 } });
+        return Response.json({ id: "msg_e2e", type: "message", role: "assistant", model: "claude-sonnet-5-5", content: [{ type: "text", text: "竹ノ塚駅の東口から徒歩1分です。" }], stop_reason: "end_turn", usage: { input_tokens: 300, output_tokens: 40, cache_read_input_tokens: 3000 } });
       }
       return new Response("{}", { status: 200 });
     },
@@ -102,8 +102,14 @@ try {
   const ai = await say("UE9", "竹ノ塚駅はどちらの出口が近いですか？");
   check("AI trả lời câu lạ (qua kiểm duyệt)", /東口から徒歩1分/.test(ai || ""), ai?.split("\n").at(-1));
   const call = outbound.find((o) => o.url.startsWith("https://api.anthropic.com/v1/messages"));
-  check("gọi Claude API đúng model + effort + cache", call?.body?.model === "claude-opus-5-5" && call?.body?.output_config?.effort === "low" && call?.body?.system?.[0]?.cache_control?.type === "ephemeral", call ? `${call.body.model}/${call.body.output_config?.effort}` : "không gọi");
+  check(
+    "gọi Claude: sonnet-5-5, thinking between_tools, effort low, 600 token, cache",
+    call?.body?.model === "claude-sonnet-5-5" && call?.body?.thinking?.type === "between_tools" && call?.body?.output_config?.effort === "low" && call?.body?.max_tokens === 600 && call?.body?.system?.[0]?.cache_control?.type === "ephemeral",
+    call ? `${call.body.model}/${call.body.thinking?.type}/${call.body.output_config?.effort}/${call.body.max_tokens}` : "không gọi"
+  );
   check("bật fallback khi bị từ chối (server-side-fallback)", call?.body?.fallbacks === "default" && /server-side-fallback-2026-07-01/.test(call?.headers?.["anthropic-beta"] || ""));
+  const adminDash = await mf.dispatchFetch("https://bot.example/admin/api", { method: "POST", headers: { authorization: `Bearer ${ADMIN}`, "content-type": "application/json" }, body: JSON.stringify({ act: "list" }) });
+  check("admin API vẫn chạy khi bật AI", adminDash.status === 200);
   check("không gửi tin nhạy cảm cho AI", (await say("UE9", "電話番号は090-1234-5678です"), outbound.filter((o) => o.url.startsWith("https://api.anthropic.com/")).length === 1));
 } finally {
   await mf.dispose();

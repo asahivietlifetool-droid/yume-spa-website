@@ -48,7 +48,7 @@ export function unfollowEvent(userId) {
 }
 
 /** AI giả: trả lời theo hàm `fn(input)` và đếm số lần gọi. */
-export function mockAI(fn, model = "claude-opus-5-5") {
+export function mockAI(fn, model = "claude-sonnet-5-5") {
   const ai = {
     model,
     calls: [],

@@ -562,6 +562,69 @@ test("61 Nhóm chat (group) → bỏ qua (bot chỉ phục vụ chat 1–1)", as
   assert.equal(h.replyCalls().length, 0);
 });
 
+// ---------- O. Chi phí AI ≤ ¥1,000/tháng (giám đốc 1/12) ----------
+// Mỗi lần gọi giả lập: 300 token vào + 3.000 token ghi cache + 200 token ra trên Sonnet 5.5 = $0,0101 ≈ ¥1,62 (tỷ giá 160)
+const COSTLY = { input_tokens: 300, cache_creation_input_tokens: 3000, output_tokens: 200 };
+const unknownQs = ["Is there wifi in the salon?", "Is there a kids corner?", "Is there a toilet?", "Can I charge my phone there?", "Is there a waiting area?", "Is the salon on the first floor?", "Do you play music?", "Do you sell gift vouchers?"];
+
+test("63 Chạm trần tháng (thử ¥10) → không gọi AI nữa, về FAQ + nút gặp nhân viên, cảnh báo trong /admin", async () => {
+  const ai = mockAI(() => ({ text: "This information is not available here. Please ask our staff.", usage: COSTLY }));
+  const h = harness({ env: { BOT_MODE: "ai", AI_MONTHLY_BUDGET_JPY: "10", AI_DAILY_BUDGET_JPY: "1000", AI_USD_JPY: "160" }, ai });
+  const replies = [];
+  for (let i = 0; i < unknownQs.length; i++) replies.push(await h.say(`U63-${i}`, unknownQs[i]));
+  const usage = await h.store.usage({ now: h.now });
+  assert.ok(ai.calls.length >= 1 && ai.calls.length < unknownQs.length, `số lần gọi AI: ${ai.calls.length}`);
+  assert.ok(usage.month.usd * 160 <= 10, `đã tiêu ¥${usage.month.usd * 160} > trần ¥10`);
+  assert.equal(h.logs.filter((l) => l.alert === "ai_budget_month_reached").length, 1); // cảnh báo một lần
+  assert.ok(h.logs.some((l) => l.ai === "limit_budget_month"));
+  assert.match(replies.at(-1), /can't answer that one/); // câu FAQ dự phòng
+  const qr = h.replyCalls().at(-1).body.messages[0].quickReply.items.map((i) => i.action.data);
+  assert.ok(qr.includes("a=handoff")); // có nút gặp nhân viên
+  assert.match(await h.say("U63-x", "How much is one colour gel?"), /¥5,500/); // FAQ vẫn chạy bình thường
+  const ok = await h.adminWeb("/admin/login", { method: "POST", form: { token: ADMIN } });
+  const dash = await (await h.adminWeb("/admin", { cookie: ok.headers.get("set-cookie").split(";")[0] })).text();
+  assert.match(dash, /chạm trần ¥10/);
+});
+
+test("64 Chạm trần ngày (thử ¥3) → AI nghỉ tới hôm sau", async () => {
+  const ai = mockAI(() => ({ text: "This information is not available here. Please ask our staff.", usage: COSTLY }));
+  const h = harness({ env: { BOT_MODE: "ai", AI_DAILY_BUDGET_JPY: "3" }, ai });
+  await h.say("U64a", unknownQs[0]);
+  await h.say("U64b", unknownQs[1]);
+  assert.equal(ai.calls.length, 1);
+  assert.ok(h.logs.some((l) => l.alert === "ai_budget_day_reached"));
+  h.advance(24 * 3600_000);
+  await h.say("U64c", unknownQs[2]);
+  assert.equal(ai.calls.length, 2);
+});
+
+test("65 Câu FAQ trả lời được thì KHÔNG gọi AI (kể cả khi đã bật AI)", async () => {
+  const ai = mockAI(() => ({ text: "x", usage: COSTLY }));
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
+  for (const q of ["ワンカラーはいくら？", "Premiumは何分？", "住所は？", "営業時間は？", "予約したい", "nối 10 móng bao nhiêu", "Magkano po ang one color?", "スタッフ"]) await h.say("U65", q);
+  assert.equal(ai.calls.length, 0);
+});
+
+test("66 Hai câu lạ cùng lúc không cùng lọt qua trần (giữ chỗ chi phí xấu nhất)", async () => {
+  const ai = mockAI(() => ({ text: "This information is not available here. Please ask our staff.", usage: COSTLY }));
+  const h = harness({ env: { BOT_MODE: "ai", AI_MONTHLY_BUDGET_JPY: "4" }, ai });
+  await Promise.all([h.say("U66a", unknownQs[0]), h.say("U66b", unknownQs[1])]);
+  assert.equal(ai.calls.length, 1);
+  assert.ok((await h.store.usage({ now: h.now })).month.usd * 160 <= 4);
+});
+
+test("67 Đọc cache rẻ hơn ghi cache: chi phí ghi theo usage thật (cache_read_input_tokens)", async () => {
+  const hit = { input_tokens: 300, cache_read_input_tokens: 3000, output_tokens: 200 };
+  const ai = mockAI(() => ({ text: "This information is not available here. Please ask our staff.", usage: hit }));
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
+  await h.say("U67", unknownQs[0]);
+  const m = (await h.store.usage({ now: h.now })).month;
+  assert.equal(m.cacheRead, 3000);
+  assert.ok(Math.abs(m.usd - 0.0029) < 1e-6, `usd ${m.usd}`); // 300×$2 + 3.000×$0,10 + 200×$10 (/1M)
+  assert.equal(m.pend, 0); // đã trả phần giữ chỗ
+  assert.ok(h.logs.some((l) => l.ai === "ok" && l.cacheRead === 3000 && l.jpy > 0.4 && l.jpy < 0.5));
+});
+
 test("62 Giai đoạn B: AI nhận đúng ngôn ngữ + ngữ cảnh ngắn, không nhận tin nhạy cảm", async () => {
   const ai = mockAI(({ lang }) => ({ text: lang === "vi" ? "Dạ, thông tin này trợ lý chưa có. Bạn bấm \"Gặp nhân viên\" để nhân viên trả lời nhé." : "OK", usage: {} }));
   const h = harness({ env: { BOT_MODE: "ai" }, ai });

@@ -19,17 +19,17 @@ Trả lời 日本語 · Tiếng Việt · English · Tagalog; giá chỉ lấy 
 | `src/kb-data.js` | **Tự sinh** từ `assets/js/menu-data.js` (`node tools/build-kb.mjs`) – không sửa tay |
 | `src/facts.js` | Địa chỉ, giờ, thanh toán, link (có ghi nguồn) |
 | `src/safety.js` | Chặn thông tin nhạy cảm khỏi AI, từ cấm, kiểm câu AI (giá/giờ/link/ngôn ngữ) |
-| `src/ai.js` | Gọi Claude API (mặc định tắt), trần chi phí, hết giờ chờ → câu dự phòng |
-| `src/store.js` | Durable Object (SQLite, gói Free): trạng thái tối thiểu, chống trùng, hạn mức |
+| `src/ai.js` | Gọi Claude API `claude-sonnet-5-5` (mặc định tắt), không suy nghĩ mở rộng, cache, hết giờ chờ → câu dự phòng |
+| `src/store.js` | Durable Object (SQLite, gói Free): trạng thái tối thiểu, chống trùng, trần chi tiêu AI theo yên (tháng/ngày) |
 | `src/admin.js` | Trang `/admin` cho PC/điện thoại: bật/tắt AI từng cuộc trò chuyện, dừng khẩn cấp |
 | `richmenu/` | Thiết kế + ảnh PNG 4 ngôn ngữ + JSON Messaging API |
-| `test/` | 73 test (62 kịch bản + 11 kiểm dữ liệu/quy tắc), chạy bằng Node 20+, không cần cài gì |
-| `tools/e2e-miniflare.mjs` | 15 kiểm tra trong runtime thật của Cloudflare (workerd), không ra mạng |
+| `test/` | 82 test (67 kịch bản + 15 kiểm dữ liệu/quy tắc/tham số AI), chạy bằng Node 20+, không cần cài gì |
+| `tools/e2e-miniflare.mjs` | 16 kiểm tra trong runtime thật của Cloudflare (workerd), không ra mạng |
 
 ## Lệnh
 ```powershell
 node tools/build-kb.mjs          # sinh lại dữ liệu giá sau khi sửa menu-data.js
-node --test "test/*.test.js"     # 73 test, không cần cài gì
+npm run check                    # kiểm giá khớp menu-data.js + 82 test (không cần npm install)
 npm install                      # một lần: wrangler + Anthropic SDK
 node tools/e2e-miniflare.mjs     # thử trong workerd (LINE/AI giả lập)
 node tools/render-richmenu.mjs   # xuất lại ảnh rich menu (Chrome chạy ẩn)

@@ -148,19 +148,38 @@ export class StoreCore {
    * Xin phép gọi AI: chặn khi vượt hạn mức mỗi khách / mỗi ngày / mỗi tháng / ngân sách USD tháng.
    * Đếm ngay khi cho phép (kể cả khi AI lỗi) để không bao giờ vượt trần.
    */
-  async reserveAI({ userId, now, perUserDaily = 20, daily = 200, monthly = 3000, monthlyUsd = 10 }) {
+  /**
+   * Trần chi tiêu bằng yên: chỉ cho gọi khi (đã tiêu + đang giữ chỗ + chi phí xấu nhất của lần này) ≤ trần ngày/tháng.
+   * "Giữ chỗ" (pend) để hai lần gọi song song không cùng lọt qua. Lần đầu chạm trần → firstHit (ghi cảnh báo).
+   */
+  async reserveAI({ userId, now, perUserDaily = 15, daily = 100, monthly = 2000, monthlyJpy = 1000, dailyJpy = 80, rate = 160, worstUsd = 0.02 }) {
     const d = jstDate(now);
     const mo = jstMonth(now);
     const day = (await this.s.get(`g:ai:${d}`)) || { n: 0, usd: 0 };
     const mon = (await this.s.get(`g:aim:${mo}`)) || { n: 0, usd: 0 };
     const u = userId ? await this.s.get(`u:${userId}`) : null;
     const ud = u?.aiDay?.d === d ? u.aiDay : { d, n: 0 };
-    if (ud.n >= perUserDaily) return { allowed: false, reason: "user_daily" };
-    if (day.n >= daily) return { allowed: false, reason: "daily" };
-    if (mon.n >= monthly) return { allowed: false, reason: "monthly" };
-    if (mon.usd >= monthlyUsd) return { allowed: false, reason: "budget" };
-    day.n++;
-    mon.n++;
+    const jpy = (x) => ((x.usd || 0) + (x.pend || 0) + worstUsd) * rate;
+    let reason = null;
+    let scope = null;
+    if (jpy(mon) > monthlyJpy) [reason, scope] = ["budget_month", mon];
+    else if (jpy(day) > dailyJpy) [reason, scope] = ["budget_day", day];
+    else if (ud.n >= perUserDaily) reason = "user_daily";
+    else if (day.n >= daily) reason = "daily";
+    else if (mon.n >= monthly) reason = "monthly";
+    if (reason) {
+      let firstHit = false;
+      if (scope && !scope.capHitAt) {
+        scope.capHitAt = now;
+        firstHit = true;
+        await this.s.put(scope === mon ? `g:aim:${mo}` : `g:ai:${d}`, scope);
+      }
+      return { allowed: false, reason, firstHit };
+    }
+    for (const x of [day, mon]) {
+      x.n = (x.n || 0) + 1;
+      x.pend = Math.round(((x.pend || 0) + worstUsd) * 1e6) / 1e6;
+    }
     ud.n++;
     await this.s.put(`g:ai:${d}`, day);
     await this.s.put(`g:aim:${mo}`, mon);
@@ -171,15 +190,19 @@ export class StoreCore {
     return { allowed: true };
   }
 
-  async recordAIUsage({ now, usd = 0, inTok = 0, outTok = 0 }) {
+  /** Ghi chi phí thật của một lần gọi (theo usage) và trả phần đã giữ chỗ. */
+  async recordAIUsage({ now, usd = 0, reservedUsd = 0, inTok = 0, outTok = 0, cacheRead = 0, cacheWrite = 0 }) {
     const d = jstDate(now);
     const mo = jstMonth(now);
     const day = (await this.s.get(`g:ai:${d}`)) || { n: 0, usd: 0 };
     const mon = (await this.s.get(`g:aim:${mo}`)) || { n: 0, usd: 0 };
     for (const x of [day, mon]) {
       x.usd = Math.round(((x.usd || 0) + usd) * 1e6) / 1e6;
+      x.pend = Math.max(0, Math.round(((x.pend || 0) - reservedUsd) * 1e6) / 1e6);
       x.inTok = (x.inTok || 0) + inTok;
       x.outTok = (x.outTok || 0) + outTok;
+      x.cacheRead = (x.cacheRead || 0) + cacheRead;
+      x.cacheWrite = (x.cacheWrite || 0) + cacheWrite;
     }
     await this.s.put(`g:ai:${d}`, day);
     await this.s.put(`g:aim:${mo}`, mon);

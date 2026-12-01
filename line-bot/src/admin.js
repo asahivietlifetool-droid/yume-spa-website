@@ -51,6 +51,20 @@ function loginPage(msg = "") {
 <form method="post" action="/admin/login"><div class="row"><input type="password" name="token" autocomplete="current-password" placeholder="ADMIN_TOKEN" required><button>ログイン / Đăng nhập</button></div></form>`);
 }
 
+/** Chi phí AI theo yên + cảnh báo chạm trần (khi đó bot tự chạy FAQ + mời gặp nhân viên). */
+function aiBox(cfg, usage) {
+  const yenOf = (x) => Math.round((x.usd || 0) * cfg.usdJpy);
+  const cache = (x) => {
+    const r = x.cacheRead || 0;
+    const tot = r + (x.cacheWrite || 0);
+    return tot ? ` · cache trúng ${Math.round((r / tot) * 100)}%` : "";
+  };
+  const warn = [];
+  if (usage.month.capHitAt) warn.push(`Tháng này đã chạm trần ¥${cfg.aiMonthlyJpy} lúc ${jst(usage.month.capHitAt)} → bot đang trả lời FAQ + mời gặp nhân viên tới hết tháng.`);
+  if (usage.day.capHitAt) warn.push(`Hôm nay đã chạm trần ngày ¥${cfg.aiDailyJpy} lúc ${jst(usage.day.capHitAt)} → AI nghỉ tới 0:00 JST.`);
+  return `<p><small>AI (${esc(cfg.aiModel)}): hôm nay ${usage.day.n || 0} lần, ~¥${yenOf(usage.day)} / trần ¥${cfg.aiDailyJpy} · tháng này ${usage.month.n || 0} lần, ~¥${yenOf(usage.month)} / trần ¥${cfg.aiMonthlyJpy}${cache(usage.month)} · tỷ giá ¥${cfg.usdJpy}/USD</small></p>${warn.map((w) => `<p class="err">${esc(w)}</p>`).join("")}`;
+}
+
 async function dashboard({ cfg, store, now, notice = "", reveal = null }) {
   const g = await store.getGlobal({});
   const mode = g.botMode || cfg.botMode;
@@ -63,7 +77,7 @@ async function dashboard({ cfg, store, now, notice = "", reveal = null }) {
     .map((s) => {
       const answered = (s.events || 0) - Object.entries(s).filter(([k]) => k.startsWith("skip_")).reduce((a, [, v]) => a + v, 0);
       const unknown = (s.i_unknown || 0) + (s.i_unknown_intent || 0);
-      return `<tr><td>${esc(s.date.slice(5))}</td><td>${s.events || 0}</td><td>${pct(unknown, answered)}</td><td>${s.i_handoff || 0}</td><td>${s.ai_ok || 0} / ${(s.ai_rejected || 0) + (s.ai_timeout || 0) + (s.ai_error || 0)}</td><td>${(s.i_pii || 0) + (s.i_health || 0)}</td><td>${s.reply_error || 0}</td></tr>`;
+      return `<tr><td>${esc(s.date.slice(5))}</td><td>${s.events || 0}</td><td>${pct(unknown, answered)}</td><td>${s.i_handoff || 0}</td><td>${s.ai_ok || 0} / ${(s.ai_rejected || 0) + (s.ai_timeout || 0) + (s.ai_error || 0) + (s.ai_truncated || 0)} / ${(s.ai_limit_budget_month || 0) + (s.ai_limit_budget_day || 0)}</td><td>${(s.i_pii || 0) + (s.i_health || 0)}</td><td>${s.reply_error || 0}</td></tr>`;
     })
     .join("");
   const modeBtns = ["off", "faq", "ai"]
@@ -84,10 +98,10 @@ async function dashboard({ cfg, store, now, notice = "", reveal = null }) {
   return page(`<h1>Yume LINE 管理 / Quản lý LINE</h1>${notice ? `<p>${esc(notice)}</p>` : ""}
 <h2>自動応答 全体 / Chế độ toàn bộ</h2><div class="row">${modeBtns}</div>
 <p><small>停止 = bot không trả lời gì, nhân viên chat tay toàn bộ. FAQのみ = chỉ câu trả lời cố định. FAQ＋AI = thêm AI cho câu lạ (chỉ bật khi giám đốc đã duyệt và có ANTHROPIC_API_KEY).</small></p>
-<p><small>AI hôm nay: ${usage.day.n || 0} lần, ~$${(usage.day.usd || 0).toFixed(3)} · tháng này: ${usage.month.n || 0} lần, ~$${(usage.month.usd || 0).toFixed(3)} / trần $${cfg.aiMonthlyUsd}</small></p>
+${aiBox(cfg, usage)}
 <h2>品質 7日間 / Chất lượng 7 ngày</h2>
 <p><small>Chỉ đếm, không lưu nội dung tin nhắn. "Không hiểu" cao → thêm từ khóa (src/intents.js) hoặc bật AI. "AI bị chặn" = câu AI sai giá/giờ/link/từ cấm nên bot gửi câu dự phòng.</small></p>
-<table><thead><tr><th>日付</th><th>Tin</th><th>Không hiểu</th><th>Chuyển NV</th><th>AI đạt / chặn</th><th>Nhạy cảm</th><th>Lỗi gửi</th></tr></thead><tbody>${statRows}</tbody></table>
+<table><thead><tr><th>日付</th><th>Tin</th><th>Không hiểu</th><th>Chuyển NV</th><th>AI đạt / chặn / về FAQ do trần</th><th>Nhạy cảm</th><th>Lỗi gửi</th></tr></thead><tbody>${statRows}</tbody></table>
 <h2>会話（14日以内）/ Cuộc trò chuyện · スタッフ対応中 ${human}</h2>
 <p><small>受付番号 = mã hỗ trợ bot gửi cho khách khi chuyển nhân viên (nhân viên thấy trong màn hình chat LINE). Nhân viên muốn tự nhận một khách chưa có mã: bấm "名前を表示" để khớp tên LINE, rồi "スタッフ対応にする".</small></p>
 <table><thead><tr><th>受付番号</th><th>状態</th><th>言語</th><th>最終 (JST)</th><th>操作</th></tr></thead><tbody>${tr || `<tr><td colspan="5">なし</td></tr>`}</tbody></table>

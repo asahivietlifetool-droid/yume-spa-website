@@ -12,7 +12,31 @@ import { detectLang } from "../src/lang.js";
 import { findForbidden, extractAmounts, validateAiReply, sensitiveKind } from "../src/safety.js";
 import { hasPictograph } from "../src/text.js";
 import { buildMenu } from "../tools/richmenu.mjs";
-import { systemPrompt } from "../src/ai.js";
+import { systemPrompt, createAI, estimateUsd, worstCaseUsd, roughTokens } from "../src/ai.js";
+import { readConfig } from "../src/config.js";
+
+/** Lớp client Anthropic giả: ghi lại tham số gửi đi, trả về phản hồi định sẵn. */
+function fakeAnthropic(response) {
+  const sent = [];
+  class Fake {
+    constructor(opts) {
+      this.opts = opts;
+      const create = (kind) => async (params) => {
+        sent.push({ kind, params, opts });
+        return response;
+      };
+      this.messages = { create: create("messages") };
+      this.beta = { messages: { create: create("beta") } };
+    }
+  }
+  return { factory: async () => Fake, sent };
+}
+const OK_RES = { stop_reason: "end_turn", content: [{ type: "text", text: "東口から徒歩1分です。" }], usage: { input_tokens: 300, cache_read_input_tokens: 3000, output_tokens: 40 } };
+const aiFor = (env, res = OK_RES) => {
+  const f = fakeAnthropic(res);
+  const ai = createAI(readConfig({ AI_PROVIDER: "anthropic", ANTHROPIC_API_KEY: "fake-key-not-real", ...env }), { anthropicFactory: f.factory });
+  return { ai, sent: f.sent };
+};
 import { LineClient, verifySignature, hmacBase64 } from "../src/line-api.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -159,6 +183,70 @@ test("U11 Hồi quy: LineClient gọi fetch không kèm `this` (Workers báo Ill
   assert.equal(await verifySignature("secret", '{"events":[]}', sig), true);
   assert.equal(await verifySignature("secret", '{"events":[] }', sig), false);
   assert.equal(await verifySignature("", '{"events":[]}', sig), false);
+});
+
+test("U12 Tham số gửi Claude mặc định: Sonnet 5.5, không suy nghĩ mở rộng, effort low, 600 token, cache, fallback", async () => {
+  const { ai, sent } = aiFor({});
+  const r = await ai.ask({ lang: "ja", text: "竹ノ塚駅のどの出口ですか", history: [] });
+  assert.equal(r.text, "東口から徒歩1分です。");
+  const { kind, params, opts } = sent[0];
+  assert.equal(kind, "beta");
+  assert.equal(params.model, "claude-sonnet-5-5");
+  assert.deepEqual(params.thinking, { type: "between_tools" }); // "disabled" trả 400 trên Sonnet 5.5
+  assert.deepEqual(params.output_config, { effort: "low" });
+  assert.equal(params.max_tokens, 600);
+  assert.deepEqual(params.system[0].cache_control, { type: "ephemeral" });
+  assert.deepEqual(params.betas, ["server-side-fallback-2026-07-01"]);
+  assert.equal(params.fallbacks, "default");
+  for (const k of ["tool_choice", "tools", "temperature", "top_p", "top_k"]) assert.equal(k in params, false, k);
+  assert.equal(opts.maxRetries, 0);
+});
+
+test("U13 Đổi model / suy nghĩ / cache qua biến môi trường", async () => {
+  const haiku = aiFor({ AI_MODEL: "claude-haiku-5-5" });
+  await haiku.ai.ask({ lang: "en", text: "x" });
+  assert.equal(haiku.sent[0].kind, "messages"); // Haiku 5.5: không có fallback phía máy chủ
+  assert.equal(haiku.sent[0].params.model, "claude-haiku-5-5");
+  assert.deepEqual(haiku.sent[0].params.thinking, { type: "disabled" });
+  assert.equal("fallbacks" in haiku.sent[0].params, false);
+  const opus = aiFor({ AI_MODEL: "claude-opus-5-5" });
+  await opus.ai.ask({ lang: "en", text: "x" });
+  assert.equal(opus.sent[0].params.model, "claude-opus-5-5");
+  assert.equal("thinking" in opus.sent[0].params, false); // Opus 5.5 không tắt suy nghĩ được
+  const adaptive = aiFor({ AI_THINKING: "adaptive" });
+  await adaptive.ai.ask({ lang: "en", text: "x" });
+  assert.equal("thinking" in adaptive.sent[0].params, false);
+  const hour = aiFor({ AI_CACHE: "1h" });
+  await hour.ai.ask({ lang: "en", text: "x" });
+  assert.deepEqual(hour.sent[0].params.system[0].cache_control, { type: "ephemeral", ttl: "1h" });
+  const off = aiFor({ AI_CACHE: "off", AI_MAX_TOKENS: "400" });
+  await off.ai.ask({ lang: "en", text: "x" });
+  assert.equal("cache_control" in off.sent[0].params.system[0], false);
+  assert.equal(off.sent[0].params.max_tokens, 400);
+  assert.equal(readConfig({ AI_EFFORT: "xhigh" }).aiEffort, "low"); // between_tools chỉ hợp lệ ở effort ≤ high
+});
+
+test("U14 stop_reason refusal / max_tokens → không gửi câu dở, dùng câu dự phòng", async () => {
+  const refused = aiFor({}, { stop_reason: "refusal", stop_details: { category: "general_harms" }, content: [], usage: { input_tokens: 10, output_tokens: 0 } });
+  assert.deepEqual(await refused.ai.ask({ lang: "en", text: "x" }), { text: "[[UNKNOWN]]", usage: { input_tokens: 10, output_tokens: 0 }, refusal: true });
+  const cut = aiFor({}, { stop_reason: "max_tokens", content: [{ type: "text", text: "Our salon is loc" }], usage: { input_tokens: 10, output_tokens: 600 } });
+  const r = await cut.ai.ask({ lang: "en", text: "x" });
+  assert.equal(r.text, "[[UNKNOWN]]");
+  assert.equal(r.truncated, true);
+});
+
+test("U15 Chi phí Sonnet 5.5 theo usage: ≤ ~¥1,000/tháng với 540 lần AI", () => {
+  const rate = 160;
+  const miss = estimateUsd("claude-sonnet-5-5", { input_tokens: 300, cache_creation_input_tokens: 3000, output_tokens: 200 });
+  const hit = estimateUsd("claude-sonnet-5-5", { input_tokens: 300, cache_read_input_tokens: 3000, output_tokens: 200 });
+  assert.ok(Math.abs(miss - 0.0101) < 1e-9 && Math.abs(hit - 0.0029) < 1e-9);
+  assert.ok(hit < miss);
+  const worst = worstCaseUsd(readConfig({}));
+  assert.ok(worst >= miss && worst * rate < 4, `chi phí xấu nhất ¥${(worst * rate).toFixed(2)}`);
+  const monthly = 540 * ((miss + hit) / 2) * rate; // một nửa trúng cache
+  assert.ok(monthly < 1000, `ước tính ¥${monthly.toFixed(0)}/tháng`);
+  assert.ok(roughTokens(systemPrompt()) < 4500); // dữ liệu quán gửi AI đã được làm gọn
+  assert.ok(roughTokens(systemPrompt()) > 512); // vẫn đủ dài để cache (tối thiểu 512 token)
 });
 
 test("U10 Lời dặn AI cố định (cache được) và chứa đủ dữ liệu giá", () => {

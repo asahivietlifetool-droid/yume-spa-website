@@ -26,7 +26,8 @@ Cloudflare Worker "yume-line-bot" (gói Free)
       địa chỉ, giờ, đặt lịch, thanh toán, ưu đãi lần đầu, head spa/paragel, chuyển nhân viên…
       Giá chỉ lấy từ assets/js/menu-data.js (= YumeSpa Menu.docx), sinh tự động, test kiểm khớp 100%.
    6. Lọc an toàn: số điện thoại / email / tên / sức khỏe / ảnh → KHÔNG gửi AI, trả câu cố định
-   7. Câu lạ → (giai đoạn B, khi giám đốc duyệt) Claude API, có trần chi phí, hết giờ 15 giây,
+   7. Câu lạ → (giai đoạn B, khi giám đốc duyệt) Claude API claude-sonnet-5-5 (không suy nghĩ mở rộng,
+      effort low, ≤600 token, cache dữ liệu quán), trần chi tiêu ¥1,000/tháng + ¥80/ngày, hết giờ 15 giây,
       kiểm câu AI: giá/giờ/link phải có trong dữ liệu, không từ cấm, đúng ngôn ngữ → sai thì câu dự phòng
    ▼
 LINE Reply API (miễn phí, không tính vào hạn mức tin) → khách
@@ -50,21 +51,31 @@ LINE Reply API (miễn phí, không tính vào hạn mức tin) → khách
 
 Chỉ phát sinh nếu: vượt free Cloudflare hoặc gặp giới hạn 10 ms CPU/lần của gói Free → Workers Paid **$5/tháng (~¥750)**.
 
-### Phát sinh (chỉ khi bật AI ở giai đoạn B, sau khi giám đốc duyệt)
-Ước tính (tỷ giá giả định ~¥150/USD; giá theo bảng Anthropic hiện hành – kiểm lại khi bật):
+### Phát sinh (chỉ khi bật AI ở giai đoạn B)
+**Giám đốc chốt 1/12: "nhỉnh hơn Haiku chút, tháng tầm ¥1,000" → model `claude-sonnet-5-5`, trần ¥1,000/tháng.**
+Giá Sonnet 5.5 (bảng Anthropic hiện hành, kiểm lại khi bật): $2 / 1 triệu token vào, $10 / 1 triệu token ra, ghi cache 5 phút $2,50, đọc cache $0,10. Tỷ giá đặt trong cấu hình: ¥160/USD (`AI_USD_JPY`).
 
-| Model | Mỗi lần AI trả lời | 540 lần/tháng (≈30 khách/ngày × 3 tin, 20% câu lạ) |
+Cách giữ rẻ: chỉ gọi AI khi bộ trả lời cố định không hiểu câu hỏi (câu FAQ luôn ¥0); không suy nghĩ mở rộng (`thinking: between_tools`), effort `low`, câu trả lời ≤ 4 câu (`max_tokens` 600); dữ liệu quán gửi AI đã làm gọn (~3.000–3.700 token) và được cache.
+
+| Mỗi lần AI trả lời (300 token câu hỏi + 3.000 token dữ liệu + 200 token trả lời) | USD | Yên |
 |---|---|---|
-| `claude-opus-5-5` (mặc định trong mã) | ~$0,01 (cache trúng) – $0,045 (không trúng) ≈ ¥1,5–7 | ~$5–24 ≈ ¥800–3.600 |
-| `claude-haiku-5-5` (đổi 1 dòng `AI_MODEL`) | ~$0,001 ≈ ¥0,2 | ~$0,5 ≈ ¥80 |
+| Cache trúng (khách hỏi tiếp trong 5 phút) | $0,0029 | ~¥0,46 |
+| Cache trượt (ghi cache) | $0,0101 | ~¥1,62 |
+| Xấu nhất (dùng để giữ chỗ trước khi gọi) | $0,018 | ~¥2,94 |
 
-Cơ sở: lời dặn + dữ liệu menu ~5.000 token (cache 5 phút), câu trả lời + suy nghĩ ~300–800 token, effort `low`.
-**Trần cứng trong bot:** `AI_MONTHLY_BUDGET_USD = 10` (~¥1.500), `AI_DAILY_LIMIT = 200`, `AI_MONTHLY_LIMIT = 3000`, `AI_PER_USER_DAILY = 20` → chạm trần là bot tự về câu cố định + mời gặp nhân viên. Thêm lớp thứ hai: giới hạn chi tiêu tháng trong Anthropic Console (nạp trước, không trả sau).
-Chọn model là quyết định của giám đốc (Opus trả lời tự nhiên hơn, Haiku rẻ hơn ~40 lần).
+| Giả định | Tin/tháng | Lần gọi AI | Chi phí AI/tháng |
+|---|---|---|---|
+| 30 khách nhắn/ngày × 3 tin, 20% là câu lạ, nửa trúng cache | ~2.700 | ~540 | **~¥560** (trung bình ~¥0,2 mỗi tin khách) |
+| Gấp đôi lượng khách | ~5.400 | ~1.080 | ~¥1,100 → **trần dừng ở ¥1,000**, phần còn lại trả lời FAQ |
+
+Số token là ước lượng; chi phí thật được cộng từ `usage` của từng lần gọi và hiện ở `/admin` (yên hôm nay / tháng, % cache trúng).
+**Trần trong Worker:** `AI_MONTHLY_BUDGET_JPY = 1000`, `AI_DAILY_BUDGET_JPY = 80`. Trước mỗi lần gọi, bot giữ chỗ chi phí xấu nhất; chỉ gọi nếu (đã tiêu + đang giữ + lần này) ≤ trần → không bao giờ vượt trần, kể cả hai câu đến cùng lúc. Chạm trần → bot tự về câu cố định + nút "gặp nhân viên", ghi cảnh báo trong log và hiện dòng đỏ ở `/admin`. Trần phụ theo số lần: 100/ngày, 2.000/tháng, 15/khách/ngày.
+**Lớp chặn thứ hai:** Spend limit tháng trong Anthropic Console ~$6 (≈ ¥1,000), nạp trước (prepaid).
+Đổi model chỉ cần sửa `AI_MODEL`: `claude-haiku-5-5` rẻ hơn ~20 lần (~¥30/tháng cùng giả định), `claude-opus-5-5` đắt hơn ~2 lần và không tắt được suy nghĩ.
 
 ## 3. Các chức năng đã kiểm thử
 
-Chạy: `node --test "test/*.test.js"` → **73/73 đạt** (62 kịch bản webhook có chữ ký thật + 11 kiểm dữ liệu/quy tắc) và `node tools/e2e-miniflare.mjs` → **15/15 đạt trong runtime thật của Cloudflare (workerd)**, Durable Object SQLite thật, LINE/Claude API giả lập, không ra mạng.
+Chạy: `npm run check` (= `node tools/build-kb.mjs --check` + `node --test "test/*.test.js"`) → **82/82 đạt** (67 kịch bản webhook có chữ ký thật + 15 kiểm dữ liệu/quy tắc/tham số AI) và `node tools/e2e-miniflare.mjs` → **16/16 đạt trong runtime thật của Cloudflare (workerd)**, Durable Object SQLite thật, LINE/Claude API giả lập, không ra mạng.
 Lần chạy workerd đã bắt được 1 lỗi mà test Node không thấy (gọi `fetch` sai ngữ cảnh → bot không gửi được trả lời trên Cloudflare); đã sửa và thêm test hồi quy U11.
 
 | Yêu cầu của giám đốc (mục 7) | Test | Kết quả |
@@ -85,7 +96,8 @@ Lần chạy workerd đã bắt được 1 lỗi mà test Node không thấy (g�
 | Dùng đồng thời máy tính và điện thoại | 52 hai sự kiện một lô · 53 hai webhook song song + hai máy quản lý bấm cùng lúc | Đạt (một hồ sơ, một mã, trạng thái nhất quán) |
 | Thêm | 35 AI bịa giá bị chặn · 38 AI nhận ra muốn gặp người · 39 trần chi phí · 51 chống spam · 54 chỉ 現金・PayPay · 55 head spa/paragel 準備中 · 56 báo "trợ lý tự động" · 57 xóa dữ liệu · 58 dừng khẩn cấp · 59 ngoài giờ · 60 kết bạn · 61 nhóm chat · 62 ngữ cảnh AI | Đạt |
 | Quy tắc nội dung | U3: 1.596 câu trả lời (mọi loại × mọi dịch vụ × 4 ngôn ngữ) không emoji, không từ cấm (美白/永久/治療/エステ…), không "tụi mình", không quảng cáo thẻ · U4 mọi số tiền có trong menu · U1 dữ liệu khớp menu-data.js · U9 rich menu hợp lệ · U10 lời dặn AI cố định | Đạt |
-| Runtime Cloudflare (workerd) | giá JA/VI, trùng webhook, chữ ký sai, chuyển nhân viên + im lặng + bật lại, /admin, chỉ gọi api.line.me; AI: gọi Claude đúng model/effort/cache/fallback, không gửi tin nhạy cảm | 15/15 đạt |
+| Chi phí AI ≤ ¥1,000/tháng (giám đốc 1/12) | 63 chạm trần tháng → về FAQ + nút nhân viên + cảnh báo /admin · 64 chạm trần ngày, hôm sau chạy lại · 65 câu FAQ không gọi AI · 66 hai câu lạ cùng lúc không cùng lọt trần · 67 chi phí theo `cache_read_input_tokens` · U12 tham số mặc định Sonnet 5.5 · U13 đổi model/suy nghĩ/cache qua biến môi trường · U14 refusal / bị cắt → câu dự phòng · U15 ước tính tháng < ¥1,000 | Đạt |
+| Runtime Cloudflare (workerd) | giá JA/VI, trùng webhook, chữ ký sai, chuyển nhân viên + im lặng + bật lại, /admin, chỉ gọi api.line.me; AI: gọi Claude `claude-sonnet-5-5` + `between_tools` + effort low + 600 token + cache + fallback, không gửi tin nhạy cảm | 16/16 đạt |
 
 **Chưa kiểm được (cần tài khoản thật, làm ở bước B7):** gửi/nhận trên LINE thật; Webhook Verify thật; deploy Cloudflare thật; gọi Claude API thật; hiển thị rich menu trên điện thoại thật; câu bot gửi có hiện trong màn hình chat của OA Manager hay không; 応答メッセージ chạy cùng lúc với chat tay ở giai đoạn A.
 
@@ -167,7 +179,8 @@ Tagalog: câu khung do AI dịch, tên dịch vụ để tiếng Anh (menu-data.
 **Quyết định cần giám đốc chốt:**
 - ☐ Phương thức thanh toán chính thức (để sửa website hoặc bot cho khớp)
 - ☐ Quy tắc giờ nhận cuối (theo Square 21:40 hay "xong trước 22:00")
-- ☐ Duyệt giai đoạn B; nếu bật AI: chọn model (Opus 5.5 / Haiku 5.5) và trần chi phí tháng
+- ✓ Model và trần chi phí AI: đã chốt 1/12 – `claude-sonnet-5-5`, ~¥1,000/tháng (đã cài sẵn)
+- ☐ Duyệt giai đoạn B (bật bot trên LINE thật) và thời điểm bật AI
 - ☐ Thông báo quyền riêng tư (nhờ người hiểu luật xem trước khi bật AI)
 - ☐ Người nói Tagalog đọc lại câu chữ (hoặc tạm chỉ bật 3 ngôn ngữ)
 - ☐ Tách `line-bot/` sang repo riêng tư hay giữ nhánh này (không merge vào `main` khi chưa quyết)
@@ -180,6 +193,6 @@ Tagalog: câu khung do AI dịch, tên dịch vụ để tiếng Anh (menu-data.
 - ☐ B5 Dán Webhook URL `…workers.dev/webhook` → 検証 → bật Webhook, 再送, エラー統計; OA Manager: Webhook オン, チャット オン, 応答メッセージ オフ
 - ☐ B6 (nên làm) Rich Menu 4 ngôn ngữ: `node tools/richmenu.mjs --apply`, rồi kết thúc rich menu tạo ở A5
 - ☐ B7 Chạy lại bảng thử mục 3 trên LINE thật (tài khoản thử, PC + điện thoại)
-- ☐ B8 (chỉ khi duyệt AI) Anthropic Console: nạp trước + đặt giới hạn tháng + tạo key → `wrangler secret put ANTHROPIC_API_KEY` → `AI_PROVIDER=anthropic`, `BOT_MODE=ai` → deploy
+- ☐ B8 (chỉ khi duyệt AI) Anthropic Console: nạp trước + **Spend limit tháng ~$6 (≈ ¥1,000)** + tạo key → `wrangler secret put ANTHROPIC_API_KEY` → `AI_PROVIDER=anthropic`, `BOT_MODE=ai` → deploy (model `claude-sonnet-5-5` và trần ¥1,000/¥80 đã đặt sẵn trong `wrangler.toml`)
 
 Nguồn tra cứu (1/12/2026): LINE Developers – [Messaging API pricing](https://developers.line.biz/en/docs/messaging-api/pricing/), [Receive messages (webhook)](https://developers.line.biz/en/docs/messaging-api/receiving-messages/), [Stop using the Messaging API](https://developers.line.biz/en/docs/messaging-api/stop-using-messaging-api/), [Rich menus overview](https://developers.line.biz/en/docs/messaging-api/rich-menus-overview/), [Use quick replies](https://developers.line.biz/en/docs/messaging-api/using-quick-reply/); LINE for Business – [Messaging API設定](https://www.lycbiz.com/jp/manual/OfficialAccountManager/account-settings_messaging_api); Classmethod – [手動チャットと Webhook の併用](https://dev.classmethod.jp/articles/line-chat-webhook); Cloudflare – [Workers limits](https://developers.cloudflare.com/workers/platform/limits), [Durable Objects pricing](https://developers.cloudflare.com/durable-objects/platform/pricing), [Durable Objects free tier](https://developers.cloudflare.com/changelog/2025-04-07-durable-objects-free-tier).

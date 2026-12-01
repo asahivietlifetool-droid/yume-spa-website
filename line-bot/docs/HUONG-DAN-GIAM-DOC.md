@@ -74,7 +74,7 @@ Trên máy nhà, trong PowerShell:
 cd D:\DU_LIEU_GOC\03_CHUNG\GITHUB\yume-line-ai\line-bot
 powershell -ExecutionPolicy Bypass -File tools\trien-khai.ps1
 ```
-Script tự: kiểm giá khớp `menu-data.js` + chạy 73 test → cài thư viện → ☐ **mở trình duyệt để giám đốc đăng nhập Cloudflare** → deploy → ☐ **hỏi Channel secret** (dán từ B1) → ☐ **hỏi Channel access token** (dán từ B2) → tự tạo mật khẩu trang `/admin` và in ra **một lần** (giám đốc lưu vào trình quản lý mật khẩu).
+Script tự: kiểm giá khớp `menu-data.js` + chạy 82 test → cài thư viện → ☐ **mở trình duyệt để giám đốc đăng nhập Cloudflare** → deploy → ☐ **hỏi Channel secret** (dán từ B1) → ☐ **hỏi Channel access token** (dán từ B2) → tự tạo mật khẩu trang `/admin` và in ra **một lần** (giám đốc lưu vào trình quản lý mật khẩu).
 Kết quả: địa chỉ dạng `https://yume-line-bot.<tên>.workers.dev`.
 
 ### B5. Liên kết webhook (bước "chỉ cần liên kết là xong")
@@ -97,14 +97,18 @@ Script tạo 4 rich menu (ja/vi/en/tl), đặt bản tiếng Nhật làm mặc �
 ### B7. Thử thật bằng tài khoản thử (trước khi cho khách dùng)
 ☐ Chạy bảng thử trong `YUME-LINE-AI-01-REVIEW.md` mục 3 trên LINE thật, cả PC và điện thoại. Đạt hết mới báo khách.
 
-### B8. Bật AI (chỉ khi giám đốc duyệt chi phí)
-☐ Tạo tài khoản https://console.anthropic.com (email quán) → nạp tiền trước (prepaid) → **đặt giới hạn chi tiêu hằng tháng** (Limits) → tạo API key.
+### B8. Bật AI (giám đốc đã chốt 1/12: `claude-sonnet-5-5`, ~¥1,000/tháng)
+☐ Tạo tài khoản https://console.anthropic.com (email quán) → nạp tiền trước (prepaid, không trả sau) → **Spend limit tháng ~$6 (≈ ¥1,000)** trong mục Limits – đây là lớp chặn thứ hai, phòng khi bot có lỗi → tạo API key.
 Rồi:
 ```powershell
 npx wrangler secret put ANTHROPIC_API_KEY
 ```
-Sửa `wrangler.toml`: `AI_PROVIDER = "anthropic"`, `BOT_MODE = "ai"` (model mặc định `claude-opus-5-5`; muốn rẻ hơn ~40 lần đổi `AI_MODEL = "claude-haiku-5-5"` – giám đốc chọn) → `npx wrangler deploy`.
-Trần chi phí trong bot: `AI_MONTHLY_BUDGET_USD = "10"`, `AI_DAILY_LIMIT = "200"` – vượt trần bot tự quay về câu trả lời cố định + mời gặp nhân viên.
+Sửa `wrangler.toml`: `AI_PROVIDER = "anthropic"`, `BOT_MODE = "ai"` → `npx wrangler deploy`. Model và trần đã đặt sẵn:
+- `AI_MODEL = "claude-sonnet-5-5"`, không suy nghĩ mở rộng, câu trả lời ngắn (≤ 600 token), cache dữ liệu quán.
+- **Trần trong bot (lớp chặn thứ nhất):** `AI_MONTHLY_BUDGET_JPY = "1000"`, `AI_DAILY_BUDGET_JPY = "80"`, tỷ giá `AI_USD_JPY = "160"`. Bot cộng chi phí thật từng lần gọi; chạm trần là tự về câu trả lời cố định + nút gặp nhân viên, `/admin` hiện dòng cảnh báo đỏ. Hết tháng (hoặc qua ngày) tự chạy lại.
+- Câu hỏi bot trả lời cố định được (giá, giờ, địa chỉ, đặt lịch…) **không** gọi AI → ¥0.
+- Ước tính ~¥560/tháng với ~2.700 tin khách (~540 lần cần AI). Đổi model: sửa `AI_MODEL` (`claude-haiku-5-5` rẻ hơn ~20 lần).
+- Tuần đầu: xem `/admin` mục chi phí (yên hôm nay / tháng, % cache trúng) để so với ước tính.
 ⚠ Trước khi bật AI: đăng thông báo quyền riêng tư (`docs/QUYEN-RIENG-TU.md`) vì câu hỏi của khách sẽ được gửi tới máy chủ Anthropic ở nước ngoài.
 
 ---

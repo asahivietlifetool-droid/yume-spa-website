@@ -3,7 +3,7 @@ import { A, QR_LABELS, aiMessage, withDisclosure } from "./answers.js";
 import { route } from "./intents.js";
 import { detectLang, fromProfileLanguage } from "./lang.js";
 import { sensitiveKind, validateAiReply } from "./safety.js";
-import { estimateUsd, withTimeout } from "./ai.js";
+import { estimateUsd, worstCaseUsd, withTimeout } from "./ai.js";
 import { sha256Hex } from "./line-api.js";
 import { analyze } from "./text.js";
 
@@ -185,8 +185,16 @@ export async function handleEvent(ev, deps) {
 async function askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0 }) {
   const { cfg, store, line, ai } = deps;
   if (botMode !== "ai" || !ai) return send(A.unknown(ctx), { intent: "unknown", ai: "off" });
-  const gate = await store.reserveAI({ userId, now: t0, perUserDaily: cfg.aiPerUserDaily, daily: cfg.aiDaily, monthly: cfg.aiMonthly, monthlyUsd: cfg.aiMonthlyUsd });
-  if (!gate.allowed) return send(A.unknown(ctx), { intent: "unknown", ai: `limit_${gate.reason}` });
+  const worstUsd = worstCaseUsd({ ...cfg, aiModel: ai.model || cfg.aiModel });
+  const gate = await store.reserveAI({
+    userId, now: t0, perUserDaily: cfg.aiPerUserDaily, daily: cfg.aiDaily, monthly: cfg.aiMonthly,
+    monthlyJpy: cfg.aiMonthlyJpy, dailyJpy: cfg.aiDailyJpy, rate: cfg.usdJpy, worstUsd,
+  });
+  if (!gate.allowed) {
+    // Chạm trần → về chế độ FAQ: câu cố định + nút gặp nhân viên. Lần đầu chạm trần: ghi cảnh báo cho quản trị.
+    if (gate.firstHit) deps.log({ alert: `ai_${gate.reason}_reached`, capJpy: gate.reason === "budget_month" ? cfg.aiMonthlyJpy : cfg.aiDailyJpy });
+    return send(A.unknown(ctx), { intent: "unknown", ai: `limit_${gate.reason}` });
+  }
 
   const ttl = cfg.contextTtlMin * MIN;
   const history = cfg.contextTurns > 0 ? (user.ctx || []).filter((h) => t0 - h.at < ttl).slice(-cfg.contextTurns * 2) : [];
@@ -195,21 +203,28 @@ async function askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0 }
   try {
     res = await withTimeout(ai.ask({ lang: ctx.lang, text, history }), cfg.aiTimeoutMs);
   } catch (e) {
-    return send(A.unknown(ctx), { intent: "unknown", ai: String(e.message || e).includes("timeout") ? "timeout" : "error" });
+    const timeout = String(e.message || e).includes("timeout");
+    // Hết giờ: yêu cầu có thể vẫn bị tính tiền → ghi chi phí xấu nhất cho chắc. Lỗi API: không tính.
+    await store.recordAIUsage({ now: t0, usd: timeout ? worstUsd : 0, reservedUsd: worstUsd });
+    return send(A.unknown(ctx), { intent: "unknown", ai: timeout ? "timeout" : "error" });
   }
-  const usd = estimateUsd(ai.model || cfg.aiModel, res.usage);
-  await store.recordAIUsage({ now: t0, usd, inTok: res.usage?.input_tokens || 0, outTok: res.usage?.output_tokens || 0 });
+  const u = res.usage || {};
+  const usd = estimateUsd(ai.model || cfg.aiModel, u, ai.cacheTtl || cfg.aiCache);
+  await store.recordAIUsage({
+    now: t0, usd, reservedUsd: worstUsd, inTok: u.input_tokens || 0, outTok: u.output_tokens || 0,
+    cacheRead: u.cache_read_input_tokens || 0, cacheWrite: u.cache_creation_input_tokens || 0,
+  });
 
   const raw = String(res.text || "").trim();
   if (raw.includes("[[HANDOFF]]")) {
     Object.assign(patch, { mode: "human", handoffAt: t0, handoffBy: "customer", handoffNoticeAt: t0, ctx: [] });
     return send(A.handoff(ctx), { intent: "handoff", ai: "handoff" });
   }
-  if (!raw || raw.includes("[[UNKNOWN]]")) return send(A.unknown(ctx), { intent: "unknown", ai: res.refusal ? "refusal" : "unknown" });
+  if (!raw || raw.includes("[[UNKNOWN]]")) return send(A.unknown(ctx), { intent: "unknown", ai: res.refusal ? "refusal" : res.truncated ? "truncated" : "unknown" });
   const v = validateAiReply(raw, ctx.lang);
   if (!v.ok) return send(A.unknown(ctx), { intent: "unknown", ai: "rejected", why: v.reasons.slice(0, 3).join("|") });
   if (cfg.contextTurns > 0) {
     patch.ctx = [...history, { r: "u", t: text, at: t0 }, { r: "a", t: v.text, at: t0 }].slice(-cfg.contextTurns * 2);
   }
-  return send(aiMessage(ctx, v.text), { intent: "ai", ai: "ok", usd: Math.round(usd * 1e5) / 1e5 });
+  return send(aiMessage(ctx, v.text), { intent: "ai", ai: "ok", jpy: Math.round(usd * cfg.usdJpy * 100) / 100, cacheRead: u.cache_read_input_tokens || 0 });
 }

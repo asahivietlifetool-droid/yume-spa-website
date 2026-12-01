@@ -18,14 +18,26 @@ workers_dev = true
 BOT_MODE = "faq"
 # none = không gọi AI · anthropic = Claude API (cần ANTHROPIC_API_KEY)
 AI_PROVIDER = "none"
-AI_MODEL = "claude-opus-5-5"
+# Giám đốc 1/12: "nhỉnh hơn Haiku chút, tháng tầm ¥1,000" → Sonnet 5.5. Đổi model chỉ cần sửa dòng này
+# (claude-haiku-5-5 rẻ hơn ~20 lần · claude-opus-5-5 đắt hơn ~2 lần).
+AI_MODEL = "claude-sonnet-5-5"
+# off = không suy nghĩ mở rộng (Sonnet 5.5: thinking between_tools) → câu ngắn, rẻ · adaptive = để model tự suy nghĩ
+AI_THINKING = "off"
 AI_EFFORT = "low"
+# Câu trả lời tối đa ~4 câu ngắn; bị cắt giữa chừng thì bot gửi câu dự phòng, không gửi câu dở
+AI_MAX_TOKENS = "600"
+# Cache phần dữ liệu quán: 5m (mặc định) · 1h · off
+AI_CACHE = "5m"
 AI_TIMEOUT_MS = "15000"
-# Trần chi phí AI (đếm trước khi gọi, vượt trần → trả lời cố định + mời gặp nhân viên)
-AI_DAILY_LIMIT = "200"
-AI_MONTHLY_LIMIT = "3000"
-AI_MONTHLY_BUDGET_USD = "10"
-AI_PER_USER_DAILY = "20"
+# Trần chi tiêu tính bằng YÊN (cộng dồn theo usage thật từng lần gọi). Chạm trần → bot tự về FAQ + mời gặp nhân viên,
+# /admin hiện cảnh báo. Lớp chặn thứ hai: Spend limit trong Anthropic Console (xem hướng dẫn B8).
+AI_USD_JPY = "160"
+AI_MONTHLY_BUDGET_JPY = "1000"
+AI_DAILY_BUDGET_JPY = "80"
+# Trần số lần (lớp chặn phụ)
+AI_DAILY_LIMIT = "100"
+AI_MONTHLY_LIMIT = "2000"
+AI_PER_USER_DAILY = "15"
 # Chống spam (mỗi khách)
 RATE_PER_MINUTE = "8"
 RATE_PER_HOUR = "40"

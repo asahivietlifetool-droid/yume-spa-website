@@ -76,24 +76,26 @@ export function allowedTimes() {
   return s;
 }
 
-/** Bản tóm tắt dữ liệu cho AI (không đổi giữa các lần gọi → cache được). */
+/**
+ * Bản tóm tắt dữ liệu cho AI – gọn (tên Nhật + Anh, giá, phút) để rẻ token; cố định giữa các lần gọi → cache được.
+ * Giờ nhận cuối không ghi từng dòng (AI có quy tắc + ví dụ trong lời dặn).
+ */
 export function kbText() {
   const lines = [];
   for (const c of KB.cats) {
-    lines.push(`\n## ${c.no} ${c.t.ja} / ${c.t.vi} / ${c.t.en}`);
-    if (c.note) lines.push(`Note (ja): ${c.note.ja}\nNote (en): ${c.note.en}`);
+    lines.push(`\n## ${c.t.ja} / ${c.t.en}${c.note ? ` (${c.note.en})` : ""}`);
     for (const it of itemsOf(c.id)) {
-      const price = it.soon ? "準備中 (not available yet)" : it.free ? "free" : `${yen(it.price)}${it.from ? " and up (from)" : ""}`;
-      const dur = it.min ? ` | about ${it.min} min | latest start ${lastStart(it.min)}` : "";
-      const desc = it.d ? ` | ${it.d.en}` : "";
-      lines.push(`- ${it.n.ja} / ${it.n.vi} / ${it.n.en}${desc} | ${price}${dur}`);
+      const price = it.soon ? "not available yet" : it.free ? "free" : `${yen(it.price)}${it.from ? "+" : ""}`;
+      const dur = it.min ? ` ${it.min}min` : "";
+      const desc = it.d ? ` (${it.d.en})` : "";
+      lines.push(`- ${it.n.ja} / ${it.n.en}${desc}: ${price}${dur}`);
     }
   }
-  lines.push(`\n## ${KB.setsTitle.ja} / ${KB.setsTitle.en}`);
-  for (const s of KB.sets) lines.push(`- ${s.n.en} (${s.d.ja} / ${s.d.en}) | ${s.ask ? "price explained at the salon" : yen(s.price)}`);
-  lines.push(`\n## ${KB.opening.t.ja} / ${KB.opening.t.en}`);
-  for (const o of KB.opening.items) lines.push(`- ${o.n.ja} / ${o.n.en} | first visit ${yen(o.price)}`);
-  lines.push(`Conditions (ja): ${KB.opening.cond.ja}`);
-  lines.push(`Conditions (en): ${KB.opening.cond.en}`);
+  lines.push(`\n## ${KB.setsTitle.en}`);
+  for (const s of KB.sets) lines.push(`- ${s.n.en} (${s.d.en}): ${s.ask ? "price explained at the salon" : yen(s.price)}`);
+  lines.push(`\n## ${KB.opening.t.en}`);
+  for (const o of KB.opening.items) lines.push(`- ${o.n.ja} / ${o.n.en}: ${yen(o.price)}`);
+  lines.push(`Conditions: ${KB.opening.cond.en}`);
+  lines.push(`("+" = starting price; final price confirmed before the service.)`);
   return lines.join("\n");
 }
