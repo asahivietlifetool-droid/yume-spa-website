@@ -59,7 +59,9 @@ for (const p of posts) {
   if (p.channel === "ig") {
     if (tags.length > 5) E(id, `IG ${tags.length} hashtag (>5)`);
     if (tags[tags.length - 1] !== "#yumebeautyspa") E(id, "IG hashtag cuối không phải #yumebeautyspa");
-    if (!cap.includes("ご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。")) E(id, "IG thiếu câu link chuẩn");
+    // ムダ毛ケア chưa đặt lịch online được → chấp nhận câu chỉ dẫn LINE (sửa theo ChatGPT YUME-COPY-07)
+    const linkOk = cap.includes("ご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。") || (p.service === "datsumo" && cap.includes("プロフィールのリンク（LINE @534zwthb）"));
+    if (!linkOk) E(id, "IG thiếu câu link chuẩn");
     if (/https?:\/\//.test(cap)) E(id, "IG có URL trong caption");
   }
   if (p.channel === "x") {
