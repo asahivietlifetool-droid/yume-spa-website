@@ -870,6 +870,32 @@ FORMS.fAttFix = async (f, d, btn) => { d.delta = parseFloat(String(d.delta).repl
 
 /* ===== Quản lý: nhân sự ===== */
 /* Lương & hoa hồng ngay trong hồ sơ nhân viên (giám đốc 1/12): lương giờ, chia % lợi nhuận trước thuế (≤50%), hoa hồng chốt liệu trình theo % tổng giá gói hoặc mốc tiền cố định */
+/* Quyền quản lý: chữ dễ hiểu thay cho mã kỹ thuật, chia nhóm, có nút chọn nhanh */
+const PERM = {
+  ops: ["日常業務（ダッシュボード・伝票・勤怠を見る）", "Việc hằng ngày (xem Tổng quan, phiếu thu, chấm công)"],
+  approve_rev: ["伝票の承認・差戻し", "Duyệt / trả lại phiếu thu"], refund: ["返金を記録", "Ghi hoàn tiền"],
+  close_day: ["日次締め（レジ現金・AirPAY照合）", "Chốt ngày (đếm két, đối chiếu AirPAY)"], menu_edit: ["メニューの編集・同期", "Sửa & đồng bộ menu"],
+  package: ["コース契約・入金", "Liệu trình (hợp đồng, thu tiền gói)"], staff_admin: ["スタッフの追加・編集", "Thêm & sửa nhân viên"],
+  expense: ["経費の入力・承認", "Nhập & duyệt chi phí"], comp_view: ["給与・手当を見る", "Xem lương & hoa hồng"], comp_edit: ["給与・手当を入力", "Nhập lương & hoa hồng"],
+  comp_approve: ["給与条件を承認", "Duyệt điều kiện lương"], commission_approve: ["コース手当を承認", "Duyệt hoa hồng liệu trình"],
+  payroll_review: ["給与（概算）を計算・確認", "Tính & xem lương nháp"], payroll_approve: ["給与を確定・支払済にする", "Chốt lương, đánh dấu đã trả"],
+  export: ["給与CSVを出力", "Xuất file lương (CSV)"], audit: ["操作履歴を見る", "Xem nhật ký thao tác"] };
+const PERM_GROUPS = [[["日々の店舗運営", "Vận hành hằng ngày"], ["ops", "approve_rev", "refund", "close_day", "menu_edit", "package"]], [["スタッフ", "Nhân sự"], ["staff_admin"]],
+  [["お金・給与", "Tiền & lương"], ["expense", "comp_view", "comp_edit", "comp_approve", "commission_approve", "payroll_review", "payroll_approve", "export"]], [["確認", "Kiểm tra"], ["audit"]]];
+const PERM_DEF = ["ops", "approve_rev", "refund", "close_day", "menu_edit", "package"];
+function permBox(a){
+  const has = a.uid && a.vai_tro === "manager" ? a.quyen : PERM_DEF, all = (window._staff && window._staff.perms) || Object.keys(PERM);
+  return `<div id="permBox" class="${a.vai_tro === "manager" ? "" : "hide"}" style="margin-top:12px"><div class="row"><label class="f" style="margin:0">${J("マネージャーができること", "Quản lý này được làm gì")}</label><span class="sp"></span>
+   <button type="button" class="btn ghost sm" data-pp="def">${J("標準", "Mặc định")}</button><button type="button" class="btn ghost sm" data-pp="all">${J("すべて", "Tất cả")}</button><button type="button" class="btn ghost sm" data-pp="none">${J("なし", "Bỏ hết")}</button></div>
+   ${PERM_GROUPS.map(gr => `<div class="hint" style="margin:12px 0 4px;font-weight:700">${J(gr[0][0], gr[0][1])}</div>` + gr[1].filter(k => all.indexOf(k) >= 0).map(k => `<label class="li" style="min-height:48px;cursor:pointer;gap:12px"><input type="checkbox" name="q_${k}" ${has.indexOf(k) >= 0 ? "checked" : ""} style="width:22px;height:22px;flex:none"><div class="m"><div style="font-weight:600;line-height:1.3">${J(PERM[k][0], PERM[k][1])}</div></div></label>`).join("")).join("")}
+   <div class="err" id="permWarn"></div></div>`;
+}
+function permCheck(f){ const w = $("#permWarn"); if (!w || !f.vai_tro) return; w.textContent = f.vai_tro.value === "manager" && f.q_ops && !f.q_ops.checked ? JP("「日常業務」がないと、ダッシュボード・伝票などの画面が開けません", "Không có \"Việc hằng ngày\" thì quản lý không mở được Tổng quan, phiếu thu…") : ""; }
+document.addEventListener("click", e => { const b = e.target.closest("[data-pp]"); if (!b) return; const f = b.closest("form"), m = b.dataset.pp;
+  f.querySelectorAll('input[name^="q_"]').forEach(x => { const k = x.name.slice(2); x.checked = m === "all" || (m === "def" && PERM_DEF.indexOf(k) >= 0); }); permCheck(f); });
+document.addEventListener("change", e => { const f = e.target.closest && e.target.closest("#fStaff"); if (!f) return;
+  if (e.target.name === "vai_tro") { const pb = $("#permBox"); if (pb) pb.classList.toggle("hide", e.target.value !== "manager"); }
+  permCheck(f); });
 const nbLatestApproved = list => { const m = {}; (list || []).filter(x => x.duyet === "APPROVED").forEach(x => { if (!m[x.cs_id] || x.ver > m[x.cs_id].ver) m[x.cs_id] = x; }); return Object.keys(m).map(k => m[k]); };
 const agOf = uid => (window._ag || []).filter(x => x.uid === uid && x.trang_thai !== "VOID").sort((x, y) => (y.luc || "").localeCompare(x.luc || ""))[0] || null;
 function compBrief(a){ if (!a) return ""; const p = [], JP = (ja, vi) => LANG === "vi" ? vi : ja; // dòng tóm tắt: một ngôn ngữ cho gọn
@@ -911,8 +937,8 @@ document.addEventListener("click", async e => {
   sheet(`<h2>${a.uid ? esc(a.uid) : B("add")}</h2><form id="fStaff"><input type="hidden" name="uid" value="${esc(a.uid)}">${fld(J("表示名", "Tên"), "ten", a.ten, { req: 1 })}
    ${fld(B("role"), "vai_tro", a.vai_tro, { sel: (owner ? ["staff", "manager"] : ["staff"]).map(x => [x, P(ROLEK[x])]) })}${fld(J("雇用区分", "Loại lao động"), "loai_ld", a.loai_ld, { sel: [["", P("unset")]].concat(opt(["employee","part_time","contractor"])) })}
    ${fld(B("status"), "trang_thai", a.trang_thai, { sel: [["ACTIVE", JP("在籍", "Đang làm")], ["DISABLED", JP("退職（ログイン不可）", "Nghỉ (khóa đăng nhập)")]] })}
-   ${owner ? `<label class="f">${J("マネージャー権限", "Quyền quản lý")}</label><div class="row">${window._staff.perms.map(p => `<label class="chip"><input type="checkbox" name="q_${p}" ${a.quyen.indexOf(p) >= 0 ? "checked" : ""}> ${esc(p)}</label>`).join("")}</div>` : ""}
-   ${a.uid && a.vai_tro !== "owner" && can("comp_edit") ? compSection(a) : !a.uid && can("comp_edit") ? `<div class="hint" style="margin-top:10px">${J("給与・手当は保存後にもう一度開いて入力できます", "Lưu nhân viên trước, mở lại để nhập lương & hoa hồng")}</div>` : ""}
+   ${owner ? permBox(a) : ""}
+   ${a.vai_tro !== "owner" && can("comp_edit") ? compSection(a) : ""}
    <div class="err" id="fErr"></div><button class="btn block" style="margin-top:12px">${B("save")}</button>
    ${a.uid ? `<div class="row" style="margin-top:10px"><button type="button" class="btn ghost sm" data-reset="${esc(a.uid)}">${J("仮パスワード発行", "Cấp mật khẩu tạm")}</button><button type="button" class="btn ghost sm" data-revoke="${esc(a.uid)}">${J("全端末ログアウト", "Đăng xuất mọi máy")}</button></div>` : ""}</form>`);
 });
