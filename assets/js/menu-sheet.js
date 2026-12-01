@@ -169,5 +169,10 @@
   }, true);
 
   window.YUME_MENU_SHEET = { open: open, close: close };
-  if (location.hash === "#menu-list") open();
+  // mở thẳng từ liên kết ngoài (LINE, Google, QR): https://yumebeautyspa.com/#menu-list
+  // bỏ #menu-list khỏi mục lịch sử gốc trước khi mở, để đóng bảng xong khách ở lại trang chủ (tải lại không tự bật bảng nữa)
+  if (location.hash === "#menu-list") {
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    open();
+  }
 })();
