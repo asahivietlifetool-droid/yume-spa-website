@@ -224,13 +224,13 @@ const T = {
   avail:"Đăng ký ca mong muốn",compPref:"Đề xuất cách tính lương",staffOnly:"Màn hình nhân viên",estimate:"Số ước tính nội bộ, không phải số kế toán / lương chính thức"}
 };
 const ERR = {
- ja:{auth:"ログインが必要です",bad_login:"IDまたはパスワード（認証コード）が違います",locked:"失敗が続いたため15分後にお試しください",otp_required:"認証コードを入力してください",
+ ja:{auth:"ログインが必要です",bad_login:"IDまたはパスワード（認証コード）が違います",locked:"失敗が続いたため15分後にお試しください",otp_required:"認証コードを入力してください",otp_sent:"メールにコードを送信しました",
   forbidden:"この操作の権限がありません",stale:"他の人が先に修正しました。最新を読み込み直してください",day_closed:"締め済みの日です。修正依頼を送ってください",not_same_day:"当日以外の伝票は修正依頼を送ってください",
   reason_required:"理由を入力してください（3文字以上）",invalid:"入力内容を確認してください",no_change:"変更がありません",weak_password:"パスワードが弱すぎます",bad_otp:"認証コードが違います",
   busy:"混み合っています。もう一度押してください",net:"通信エラー：保存されていません。もう一度押してください（二重登録されません）",server:"サーバーエラー（記録済み）",self_review:"自分の内容は承認できません",
   explain_required:"差異・承認待ちがあるため説明が必要です",professional_review_gate:"社労士・税理士の確認が未完了です（設定）",blocked_lines:"未完了の項目があります",not_vested:"契約確認・クーリングオフ期間が未完了です",
   overlap:"期間が重なる契約があります",airpay_no_prepay:"コース前払いはAirペイで受け付けできません（現金・振込など）",not_latest:"最新のREVのみ承認できます",already:"処理済みです",refund_too_big:"受取額を超えています",overpaid:"金額が超えています",setup_required:"初期設定が必要です"},
- vi:{auth:"Cần đăng nhập",bad_login:"Sai mã, mật khẩu hoặc mã xác thực",locked:"Sai nhiều lần, thử lại sau 15 phút",otp_required:"Nhập mã xác thực 6 số",
+ vi:{auth:"Cần đăng nhập",bad_login:"Sai mã, mật khẩu hoặc mã xác thực",locked:"Sai nhiều lần, thử lại sau 15 phút",otp_required:"Nhập mã xác thực 6 số",otp_sent:"Đã gửi mã qua email",
   forbidden:"Bạn không có quyền làm việc này",stale:"Người khác vừa sửa trước. Tải lại bản mới nhất",day_closed:"Ngày đã chốt – gửi yêu cầu sửa cho quản lý",not_same_day:"Phiếu ngày khác – gửi yêu cầu sửa",
   reason_required:"Ghi lý do (ít nhất 3 ký tự)",invalid:"Kiểm tra lại thông tin",no_change:"Không có gì thay đổi",weak_password:"Mật khẩu quá yếu",bad_otp:"Mã xác thực sai",
   busy:"Đang bận, bấm lại",net:"Lỗi mạng: CHƯA lưu. Bấm lại (không bị ghi trùng)",server:"Lỗi máy chủ (đã ghi nhật ký)",self_review:"Không tự duyệt nội dung của mình",
@@ -344,7 +344,8 @@ document.addEventListener("submit", async e => {
   const d = Object.fromEntries(new FormData(f).entries()), btn = f.querySelector("button[type=submit],button:not([type])");
   if (f.id === "fLogin") {
     const r = await busy(btn, () => api("login", { uid: d.uid.trim().toUpperCase(), pw: d.pw, otp: d.otp }));
-    if (!r.ok) { if (r.err === "otp_required") { $("#otpBox").classList.remove("hide"); f.otp.focus(); } $("#lErr").textContent = errText(r); return; }
+    if (!r.ok) { if (r.err === "otp_required" || r.err === "otp_sent") { $("#otpBox").classList.remove("hide"); f.otp.focus(); }
+      $("#lErr").textContent = r.err === "otp_sent" ? "メールに6桁のコードを送信しました（" + ((r.info && r.info.mask) || "") + "）" + (sub ? "\nĐã gửi mã 6 số tới email " + ((r.info && r.info.mask) || "") + " – xem cả thư rác" : "") : errText(r); return; }
     S.token = r.token; S.me = r.me; sessionStorage.setItem("yume_t", r.token); location.hash = r.me.vai_tro === "staff" ? "#/home" : "#/m/dash"; render();
   } else if (f.id === "fPw") {
     const r = await busy(btn, () => api("change_pw", { pw_cu: d.pw_cu, pw_moi: d.pw_moi }, newRk()));
