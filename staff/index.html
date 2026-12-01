@@ -3,6 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="yume-build" content="4b3e09ff">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -167,6 +168,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
+const APP_VER = "18"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -495,11 +497,23 @@ document.addEventListener("click", async e => {
   const ig = e.target.closest("#installGo"); if (ig && ig.dataset.ios) { sheet(`<h2>${ico("install")} ${J("ホーム画面に追加", "Thêm ra màn hình chính")}</h2><ol style="line-height:1.9;padding-left:20px"><li>${J("画面下（または上）の共有ボタン □↑ をタップ", "Bấm nút Chia sẻ □↑ ở dưới (hoặc trên) màn hình")}</li><li>${J("「ホーム画面に追加」をタップ", "Chọn \"Thêm vào MH chính\"")}</li><li>${J("右上の「追加」をタップ", "Bấm \"Thêm\" ở góc trên bên phải")}</li></ol><button class="btn block" data-closesheet>OK</button>`); return; }
   if (ig) { if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (x) {} installEvt = null; } else toast(JP("ブラウザのメニューから「ホーム画面に追加」を選んでください", "Mở menu trình duyệt → \"Thêm vào MH chính\"")); }
 });
+/* Tự cập nhật: trang mang mã bản (meta yume-build, do build_staff.js ghi). App so mã bản của mình với bản trên máy chủ khi mở, khi quay lại app và mỗi 10 phút.
+   Khác → tự tải lại ngay nếu không đang nhập dở (không mở bảng, không đang gõ, không ở trang Bán hàng, không đang lưu); đang nhập dở thì chờ xong rồi tự tải lại. */
+const BUILD = (document.querySelector('meta[name="yume-build"]') || {}).content || "";
+let updPending = false;
+const updSafe = () => !$("#sheet") && !Q.touched && !/^#\/sell/.test(location.hash) && !document.querySelector("button[disabled]");
+function applyUpdate(){ updPending = true; if (updSafe()) { location.reload(); return; }
+  if (!$("#updToast")) { const d = document.createElement("div"); d.className = "toast"; d.id = "updToast"; d.style.cursor = "pointer";
+    d.innerHTML = "🔄 " + esc(JP("新しいバージョンがあります。入力が終わると自動で更新します（タップで今すぐ）", "Có bản mới – nhập xong app tự cập nhật (chạm để cập nhật ngay)")); d.onclick = () => location.reload(); document.body.appendChild(d); setTimeout(() => d.remove(), 12000); } }
+async function checkUpdate(){ if (!BUILD || GAS) return;
+  try { const t = await (await fetch(location.pathname, { cache: "no-store", credentials: "omit" })).text(), m = t.match(/name="yume-build" content="([^"]+)"/); if (m && m[1] !== BUILD) applyUpdate(); } catch (e) { /* mất mạng: lần sau */ } }
+setInterval(() => { if (updPending) applyUpdate(); }, 5000); // đang chờ: nhập xong là cập nhật
 if ("serviceWorker" in navigator && !GAS && location.protocol === "https:") {
   navigator.serviceWorker.register("sw.js").catch(() => {});
-  navigator.serviceWorker.addEventListener("message", e => { if (e.data === "yume-update") { const d = document.createElement("div"); d.className = "toast"; d.style.cursor = "pointer";
-    d.innerHTML = "🔄 " + esc(JP("新しいバージョンがあります。タップで更新", "Có bản mới – chạm để cập nhật")); d.onclick = () => location.reload(); document.body.appendChild(d); setTimeout(() => d.remove(), 15000); } });
+  navigator.serviceWorker.addEventListener("message", e => { if (e.data === "yume-update") checkUpdate(); });
 }
+setTimeout(checkUpdate, 4000); setInterval(checkUpdate, 600000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkUpdate(); });
 /* bấm lại đúng trang đang mở (VD "Phiếu tiếp" khi đang ở #/sell) vẫn phải mở lại trang */
 document.addEventListener("click", e => { const a = e.target.closest('a[href^="#/"]'); if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); window.scrollTo(0, 0); render(); } });
 window.addEventListener("online", () => { const n = $("#net"); if (n) n.classList.add("hide"); });
@@ -742,7 +756,8 @@ V.more = async () => { const p = await api("my_payslips");
   <div class="card"><h2>${B("avail")} · ${B("compPref")}</h2><form id="fPref"><select class="in" name="loai"><option value="availability">${esc(P("avail"))}</option><option value="comp_pref">${esc(P("compPref"))}</option></select>
    <label class="f">${B("date")}</label><input class="in" type="date" name="ngay" value="${esc(today())}"><label class="f">${B("content")}</label><textarea class="in" name="noi_dung" required></textarea><div class="err" id="prErr"></div><button class="btn" style="margin-top:10px">${B("send")}</button></form></div>
   <div class="card"><h2>${B("chpw")}</h2><form id="fPw2"><label class="f">${B("pwOld")}</label><input class="in" type="password" name="pw_cu" autocomplete="current-password" required><label class="f">${B("pwNew")}</label><input class="in" type="password" name="pw_moi" minlength="10" autocomplete="new-password" required><div class="hint">${J("10文字以上・英字と数字", "Từ 10 ký tự, có chữ và số")}</div><div class="err" id="p2Err"></div><button class="btn ghost" style="margin-top:10px">${B("save")}</button></form></div>
-  <button class="btn bad block" id="btnLogout">${B("logout")}</button>`; };
+  <button class="btn bad block" id="btnLogout">${B("logout")}</button>
+  <p class="hint" style="text-align:center;margin-top:14px">${esc(JP("バージョン", "Phiên bản"))} ${APP_VER}${BUILD ? " · " + esc(BUILD) : ""}</p>`; };
 FORMS.fPref = async (f, d, btn) => { const r = await busy(btn, () => api("request", d, newRk())); if (!r.ok) return $("#prErr").textContent = errText(r); toast(P("saved")); f.reset(); };
 FORMS.fPw2 = async (f, d, btn) => { const r = await busy(btn, () => api("change_pw", d, newRk())); if (!r.ok) return $("#p2Err").textContent = errText(r); S.token = r.token; sessionStorage.setItem("yume_t", r.token); toast(P("saved")); f.reset(); };
 document.addEventListener("click", async e => {
@@ -751,7 +766,7 @@ document.addEventListener("click", async e => {
 });
 
 /* ===== Quản lý: tổng quan ===== */
-M.more = async () => `<h1>${B("more")}</h1><div class="card">${navItems().mg.map(x => `<a class="li" href="${x[0]}">${ico(x[1])}<div class="m"><div class="t">${B(x[2])}</div></div><span class="hint">›</span></a>`).join("")}<a class="li" href="#/more">${ico("user")}<div class="m"><div class="t">${B("myself")}</div><div class="d">${esc(JP("カメラ・パスワード・ログアウト", "Camera, mật khẩu, đăng xuất"))}</div></div><span class="hint">›</span></a></div>`;
+M.more = async () => `<h1>${B("more")}</h1><div class="card">${navItems().mg.map(x => `<a class="li" href="${x[0]}">${ico(x[1])}<div class="m"><div class="t">${B(x[2])}</div></div><span class="hint">›</span></a>`).join("")}<a class="li" href="#/more">${ico("user")}<div class="m"><div class="t">${B("myself")}</div><div class="d">${esc(JP("カメラ・パスワード・ログアウト", "Camera, mật khẩu, đăng xuất"))}</div></div><span class="hint">›</span></a></div><p class="hint" style="text-align:center">${esc(JP("バージョン", "Phiên bản"))} ${APP_VER}${BUILD ? " · " + esc(BUILD) : ""}</p>`;
 let menuSynced = false;
 /* Menu tự đồng bộ: đọc menu-data.js của website (cùng nguồn YumeSpa Menu.docx với Square), máy chủ chỉ ghi khi có thay đổi. */
 async function syncMenu(force){
