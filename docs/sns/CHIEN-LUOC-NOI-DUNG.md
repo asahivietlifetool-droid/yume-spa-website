@@ -33,7 +33,7 @@ Khuyến mãi không quá 1/6 số bài. Mỗi bài chỉ một ý chính.
 - ChatGPT (YUME-GROWTH-02) khuyên tháng đầu 70/25/5 để khách nhớ Yume là tiệm nail trước; giám đốc muốn cân đối → chốt 60/25/15, xem số liệu sau 2 tuần rồi chỉnh.
 
 ### Mốc địa phương
-- **光の祭典2026** (足立区): 28/11–25/12, điểm chính 元渕江公園, có đèn ở 竹ノ塚駅東口 và 竹の塚けやき大通り ([adachikanko.net](https://www.adachikanko.net/5event_2026)). Làm "nail lên hình đẹp dưới đèn mùa đông", không tự nhận là nhà tài trợ, không ghi giờ thắp đèn khi chưa xác nhận.
+- **光の祭典2026** (足立区): khu chính 元渕江公園 28/11–25/12; đèn ở 竹ノ塚駅東口 và 竹の塚けやき大通り đến 11/1/2027 ([adachikanko.net](https://www.adachikanko.net/5event_2026)). Làm "nail lên hình đẹp dưới đèn mùa đông", không tự nhận là nhà tài trợ, không ghi giờ thắp đèn khi chưa xác nhận.
 - **成人の日 11/1/2027**: quảng bá 成人式ネイル từ 12/12, nhận lịch trước từ 20/12, cao điểm 4–10/1.
 
 ## 3. Vai trò từng kênh và nhịp đăng

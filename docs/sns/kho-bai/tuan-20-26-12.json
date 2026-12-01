@@ -1,0 +1,386 @@
+[
+ {
+  "id": "x-1220-0800", "date": "2026-12-20", "time": "08:00", "channel": "x", "group": "meo", "service": "nail", "format": "text",
+  "caption": "年末の大掃除、洗剤を使うときはゴム手袋を。シールはがしや段ボール開けに爪を使うのもがまんです。終わったらハンドクリームまでがセット。 #ネイルケア #竹ノ塚ネイル",
+  "images": [],
+  "notes": "Mẹo chăm sóc chung (không hứa kết quả). Cùng chủ đề với IG 12:00 cùng ngày; có thể gắn ảnh docs/sns/kho-bai/img/ig-1220-a-1.png nếu muốn."
+ },
+ {
+  "id": "ig-1220-a", "date": "2026-12-20", "time": "12:00", "channel": "ig", "group": "meo", "service": "nail", "format": "carousel",
+  "caption": "年末の大掃除、もう始めましたか？\nキッチンもお風呂も一気に片付けたい時期ですが、指先にとってはなかなかハードな季節です。\n① 洗剤を使うときはゴム手袋\n② シールはがしや段ボール開けに爪を使わない\n③ 終わったらハンドクリーム、寝る前はキューティクルオイル\nジェルネイルが浮いてきても、自分で剥がすのはがまん。付け替えやオフはお気軽にご相談ください。\n保存しておくと、大掃除の日に見返せますよ。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n※写真はイメージです\n\n#竹ノ塚ネイル #足立区ネイル #ネイルケア #大掃除 #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1220-a-1.png", "docs/sns/kho-bai/img/ig-1220-a-2.png", "docs/sns/kho-bai/img/ig-1220-a-3.png", "docs/sns/kho-bai/img/ig-1220-a-4.png"],
+  "notes": "Bảng tuần: CN 12:00 = Mẹo. Carousel 4 trang, mục tiêu lượt lưu. Ảnh trang 1: assets/img/menu/clear (Unsplash JgTUQoe9haU, assets/img/photos/CREDITS.md). 大掃除 cuối năm là phong tục phổ biến, không phải tin tức. Mẹo chung, không hứa kết quả trên móng/da."
+ },
+ {
+  "id": "th-1220-1200", "date": "2026-12-20", "time": "12:00", "channel": "threads", "group": "chuyen-phiem", "service": "nail", "format": "text",
+  "caption": "12月も残り12日。年内にやっておきたいこと、まだ残っていますか？\n大掃除、年賀状、ネイルの付け替え、美容院。\n皆さんの「年内にやりたいことリスト」、ひとつだけ教えてください。",
+  "images": [],
+  "notes": "Câu hỏi mở. 20–31/12 = 12 ngày tính cả hôm nay."
+ },
+ {
+  "id": "x-1220-1230", "date": "2026-12-20", "time": "12:30", "channel": "x", "group": "mau-hau-truong", "service": "facial", "format": "text",
+  "caption": "フェイシャルの表示価格は基本コースの税込料金。オプションを足すときは施術前に内容と料金をお伝えし、ご同意をいただいてから始めます。ベーシック保湿40分¥5,500〜。 #竹ノ塚",
+  "images": [],
+  "notes": "Theo ghi chú mục facial trong menu-data.js (giá cơ bản, phụ phí báo trước và cần đồng ý). Giá ¥5,500〜 / 40分 khớp menu-data.js."
+ },
+ {
+  "id": "ig-1220-b", "date": "2026-12-20", "time": "17:00", "channel": "ig", "group": "mau-hau-truong", "service": "facial", "format": "image",
+  "caption": "フェイシャルが気になっても、追加料金がいくらになるかわからないと、ちょっと予約しにくいですよね。\nなのでYumeでは、ここを先にはっきりお伝えしています。\n・表示価格は基本コースの税込料金。オプションなしでも、その料金でご利用いただけます\n・オプションを追加したいときは、施術前に内容と追加料金をご説明し、ご同意をいただいてから始めます\nいちばん短いベーシック保湿フェイシャルは40分・¥5,500〜（税込）。\n竹ノ塚駅東口から徒歩1分、お仕事帰りにもどうぞ。\n当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n※写真はイメージです\n\n#竹ノ塚 #足立区 #フェイシャルケア #竹ノ塚フェイシャル #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1220-b.png"],
+  "notes": "Bảng tuần: CN 16–17:30 = Hậu trường → 'cách tiệm báo giá facial' (chính sách thật trong menu-data.js, không bịa quy trình). Ảnh: assets/img/photos/facial-items (Unsplash W71jxsXrwyQ). Có câu bắt buộc リラクゼーション/医療行為."
+ },
+ {
+  "id": "fb-en-1220", "date": "2026-12-20", "time": "19:00", "channel": "fb-en", "group": "meo", "service": "nail", "format": "image",
+  "caption": "Year-end cleaning, Japan style.\nIn late December a lot of homes in Japan do 大掃除 (oosouji), a big clean before the New Year. Your hands feel it too, so here are a few easy habits:\n1. Wear rubber gloves when you use detergent\n2. Don't use your nails to peel stickers or open cans and boxes\n3. Hand cream after washing, a drop of cuticle oil before bed\n4. If your gel starts lifting, please don't peel it off. It can take the top layer of your nail with it\nYume Beauty Spa & Nail is 1 minute from Takenotsuka Station East Exit, open 10:00–22:00 (last booking 20:30).\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#TakenotsukaNails #TokyoNails #AdachiTokyo",
+  "images": ["docs/sns/kho-bai/img/en-1220.png"],
+  "notes": "Viết lại cho người nước ngoài (giải thích 大掃除), không dịch bản JA. Thẻ chữ, không ảnh chụp. Khi đăng có thể thêm ?utm_source=facebook vào link."
+ },
+ {
+  "id": "ig-1220-c", "date": "2026-12-20", "time": "20:30", "channel": "ig", "group": "uu-dai", "service": "mixed", "format": "image",
+  "caption": "日曜の夜は、ちょっとうれしいお知らせを。\nYumeのスタンプカードは、ご来店1回につきスタンプ1個。\n・10個目 500円引き\n・20個目 500円引き\n・30個目 1,000円引き\n割引は次回のお会計で（税込・他の割引との併用不可）。カードは店頭でお渡ししています。\n通ううちに自然とたまっていくのが、地味にうれしいところです。\n草加や西新井からも、竹ノ塚駅まで電車ですぐです。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n\n#竹ノ塚ネイル #足立区ネイル #草加ネイル #スタンプカード #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1220-c.png"],
+  "notes": "Bảng tuần: CN tối = Ưu đãi / nhắc thẻ tích điểm. CẦN KIỂM: điều kiện thẻ tích điểm KHÔNG có trong menu-data.js; lấy từ BAN-GIAO-CODEX.md (giám đốc chốt phương án B 2/12) và docs/sns/bai-stamp-campaign.json (đã qua YUME-COPY-06). Xác nhận thẻ đã in và đang phát tại quán trước khi đăng ('店頭でお渡ししています'). Thẻ áp dụng mọi lần đến → service = mixed. Thẻ chữ, không ảnh chụp."
+ },
+ {
+  "id": "fb-vi-1220", "date": "2026-12-20", "time": "21:00", "channel": "fb-vi", "group": "meo", "service": "nail", "format": "image",
+  "caption": "Làm baito quán ăn, xưởng thực phẩm, rồi về nhà còn rửa bát, dọn dẹp cuối năm. Tay ngâm nước cả ngày thì móng gel dễ bong là chuyện nhiều người gặp.\nLưu lại 4 mẹo nhỏ này nha các nàng:\n① Rửa bát, lau dọn có dùng nước tẩy rửa thì đeo găng tay cao su\n② Đừng lấy móng cạy nắp lon, bóc băng dính thùng hàng\n③ Rửa tay xong thoa kem dưỡng, tối trước khi ngủ chấm 1 giọt dầu dưỡng (cuticle oil) vào chân móng\n④ Gel bị hở thì đừng tự bóc. Bóc ra dễ kéo theo cả lớp mặt móng, móng sẽ mỏng đi\nGel tay làm tại Yume, quay lại làm bộ mới trong vòng 4 tuần thì tháo miễn phí. Khách mới cũng được tháo gel mềm cũ miễn phí khi làm bộ mới.\nTiệm ở cửa Đông ga Takenotsuka (竹ノ塚), đi bộ 1 phút, mở 10:00–22:00, nhận khách cuối 20:30. Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ.\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#NailTakenotsuka #NailAdachi #NailSoka",
+  "images": ["docs/sns/kho-bai/img/vi-1220.png"],
+  "notes": "Viết cho người Việt đi làm ở Nhật (baito, xưởng). Tháo miễn phí: 自店ハンドオフ（4週間以内）và ご新規様ソフトジェル付替オフ = 無料 trong menu-data.js. Thẻ chữ."
+ },
+ {
+  "id": "th-1220-2200", "date": "2026-12-20", "time": "22:00", "channel": "threads", "group": "tuong-tac", "service": "nail", "format": "text",
+  "caption": "ネイルの色って、服に合わせて選びますか？それとも、その日の気分？\n私は気分で決めて、あとから服を合わせる派です。\n皆さんはどっちですか？",
+  "images": [],
+  "notes": "Câu hỏi mở, giọng nhân viên (ý thích cá nhân của người viết, không phải lời khách)."
+ },
+
+ {
+  "id": "x-1221-0800", "date": "2026-12-21", "time": "08:00", "channel": "x", "group": "meo", "service": "nail", "format": "text",
+  "caption": "浮いてきたジェル、自分で剥がすのはがまんです。爪の表面まで一緒に剥がれて薄くなることがあります。引っかかる所はやすりで軽く整えて、早めに付け替えかオフを。 #ネイルケア",
+  "images": [],
+  "notes": "Mẹo chung. Cùng chủ đề IG carousel 12:00."
+ },
+ {
+  "id": "ig-1221-a", "date": "2026-12-21", "time": "12:00", "channel": "ig", "group": "meo", "service": "nail", "format": "carousel",
+  "caption": "浮いてきたジェル、つい指でカリカリ…していませんか。気持ち、すごくわかります。\nでも自分で剥がすと、爪の表面まで一緒に剥がれて、薄くなってしまうことがあるんです。\n引っかかるところはやすりで軽く整えて、なるべく早めに付け替えかオフへ。\nYumeでつけたハンドジェルは、4週間以内の付け替えならオフ無料。ご新規様はソフトジェルの付け替えオフも無料です。他店ソフトジェルの付け替えオフは¥1,650（税込）。\n年末年始の予定が詰まる前に、指先の予定も決めちゃいましょう。\n北千住からも約11分、竹ノ塚駅東口から徒歩1分です。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n※写真はイメージです\n\n#竹ノ塚ネイル #足立区ネイル #北千住ネイル #ジェルネイルオフ #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1221-a-1.png", "docs/sns/kho-bai/img/ig-1221-a-2.png", "docs/sns/kho-bai/img/ig-1221-a-3.png", "docs/sns/kho-bai/img/ig-1221-a-4.png", "docs/sns/kho-bai/img/ig-1221-a-5.png"],
+  "notes": "Bảng tuần: Thứ Hai 12:00 = Mẹo (carousel). Trang 4 = bảng giá オフ: 自店4週間以内 無料, 4週間超 ¥1,100, ご新規様ソフトジェル付替 無料, 他店ソフトジェル付替 ¥1,650, オフのみ 自店 ¥2,750 / 他店 ¥3,850 – đều khớp menu-data.js. Trang 5 nhắc 亀裂補修（1本）¥550 = mục オプション (add-on) – xác nhận có nhận làm riêng hay chỉ kèm dịch vụ. 北千住から約11分 lấy theo bài access đã duyệt. Ảnh trang 1: assets/img/photos/gel-one (Unsplash vtQHwU4F13s)."
+ },
+ {
+  "id": "th-1221-1200", "date": "2026-12-21", "time": "12:00", "channel": "threads", "group": "chuyen-phiem", "service": "facial", "format": "text",
+  "caption": "明日は冬至ですね。ゆず湯、家でやる派ですか？銭湯で入る派ですか？\nお風呂上がりは顔も手も乾きやすいので、タオルで押さえたらすぐ保湿。これだけは忘れずに。",
+  "images": [],
+  "notes": "冬至 2026 = 22/12 (火) 5:50 JST – Quốc lập Thiên văn đài 暦要項: https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html"
+ },
+ {
+  "id": "x-1221-1230", "date": "2026-12-21", "time": "12:30", "channel": "x", "group": "chuyen-phiem", "service": "facial", "format": "text",
+  "caption": "明日12月22日は冬至。ゆず湯の日ですね。お風呂上がりは顔も手も乾きやすいので、タオルで押さえたらすぐ保湿を。ゆず湯、入る派ですか？ #竹ノ塚",
+  "images": [],
+  "notes": "Nguồn ngày 冬至: https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html"
+ },
+ {
+  "id": "ig-1221-b", "date": "2026-12-21", "time": "17:00", "channel": "ig", "group": "chuyen-phiem", "service": "facial", "format": "image",
+  "caption": "明日12月22日は冬至。一年でいちばん昼が短い日です。\n17時を過ぎると竹ノ塚駅のまわりもすっかり暗くて、冬だなあと感じます。\n冬至といえば、ゆず湯とかぼちゃ。\nゆず湯は家で派？銭湯派？それとも特になにもしない派？ コメントで教えてください。\nお風呂上がりは顔も手も乾きやすいので、タオルで押さえたらすぐ保湿を。\nじっくりお肌のお手入れをしたい日は、Yumeのフェイシャルでひと休みもできますよ。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n\n#竹ノ塚 #足立区 #冬至 #フェイシャルケア #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1221-b.png"],
+  "notes": "Bảng tuần: Thứ Hai chiều = Chuyện phiếm. 冬至 22/12/2026 theo 国立天文台 暦要項: https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html . Mặt trời lặn ở Tokyo cuối tháng 12 khoảng 16:30 nên '17時を過ぎると暗い' đúng. Thẻ chữ, vòng tròn màu yuzu chỉ là hình trang trí CSS."
+ },
+ {
+  "id": "fb-en-1221", "date": "2026-12-21", "time": "19:00", "channel": "fb-en", "group": "mau-hau-truong", "service": "facial", "format": "image",
+  "caption": "Facials at Yume: the price you see is the price you pay.\n- Basic moisturising facial, 40 min: from ¥5,500\n- Hydrating mask course, 60 min: from ¥7,700\n- Pore cleansing course, 60 min: from ¥8,800\n- Premium facial, 90 min: from ¥11,000\nThese are basic course prices, tax included, and you can have the basic course at that price. If you'd like add-ons, we explain them and the extra cost first and only start once you agree.\nOur staff speak Japanese and Vietnamese, and we use a translation app for English, so feel free to send your questions on LINE first.\nYume Beauty Spa & Nail is a relaxation and beauty salon. We do not provide medical treatment.\nPhotos are for illustration.\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#TakenotsukaFacial #TokyoBeauty #AdachiTokyo",
+  "images": ["docs/sns/kho-bai/img/en-1221.png"],
+  "notes": "Giá + câu ghi chú lấy nguyên ý menu-data.js (facial.note.en). Ngôn ngữ phục vụ theo BAN-GIAO mục 6.5 (日本語・ベトナム語, tiếng Anh qua công cụ dịch). Ảnh: assets/img/menu/facial (Unsplash W71jxsXrwyQ)."
+ },
+ {
+  "id": "ig-1221-c", "date": "2026-12-21", "time": "20:30", "channel": "ig", "group": "mau-hau-truong", "service": "nail", "format": "image",
+  "caption": "年末年始、親戚の集まりやお仕事のご挨拶が続く方へ。\n爪の先だけに色をのせるフレンチは、きちんと感がありつつ、さりげなくかわいいデザインです。\n定番のベージュ×白も、ボルドーを細めにのせるフレンチも、季節の雰囲気が出せます。\nYumeのフレンチは75分・¥7,150（税込）。基本の甘皮ケアと爪の形整えも含まれています。\n足立区内や草加方面からのお仕事帰りにも、竹ノ塚駅東口から徒歩1分です。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n※写真はイメージです\n\n#竹ノ塚ネイル #足立区ネイル #草加ネイル #フレンチネイル #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1221-c.png"],
+  "notes": "Bảng tuần: Thứ Hai tối = Mẫu. フレンチ 75分 ¥7,150 khớp menu-data.js; 甘皮ケア・形整え đã gồm (hand.note). Ảnh: assets/img/menu/french (Unsplash 3AQ_VHXfjEg) – ảnh minh họa, không phải mẫu của tiệm."
+ },
+ {
+  "id": "fb-vi-1221", "date": "2026-12-21", "time": "21:00", "channel": "fb-vi", "group": "chuyen-phiem", "service": "facial", "format": "image",
+  "caption": "Cuối năm ở Nhật là mùa gì? Mùa 忘年会 (tiệc cuối năm công ty), mùa 大掃除 (tổng vệ sinh), mùa tăng ca cho kịp kỳ nghỉ năm mới.\nNgồi phòng máy sưởi cả ngày, ra đường lại gió lạnh, da mặt khô căng cũng dễ hiểu thôi.\nNăm mới này các nàng ở lại Nhật hay về Việt Nam? Comment cho Yume biết với nha.\nAi ở lại thì nhớ dành một buổi cho bản thân. Facial dưỡng ẩm cơ bản ở Yume 40 phút, từ ¥5,500 (giá gói cơ bản, đã gồm thuế; muốn thêm tùy chọn thì Yume báo nội dung và phụ phí trước, các nàng đồng ý rồi mới làm).\nYume là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế.\nMở cửa 10:00–22:00, nhận khách cuối 20:30, cửa Đông ga Takenotsuka đi bộ 1 phút. Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ.\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#ChamSocDaTakenotsuka #NguoiVietTaiNhat #LamDepTaiNhat",
+  "images": ["docs/sns/kho-bai/img/vi-1221.png"],
+  "notes": "Câu hỏi mở cho cộng đồng người Việt + giới thiệu facial. Câu 'không thực hiện các hoạt động y tế' theo menu-data.js (facial.note.vi). Thẻ chữ."
+ },
+ {
+  "id": "th-1221-2200", "date": "2026-12-21", "time": "22:00", "channel": "threads", "group": "meo", "service": "datsumo", "format": "text",
+  "caption": "寝る前にムダ毛の自己処理をする派の方へ。\n乾いた肌にカミソリは当てずに、シェービングフォームかジェルを使って、終わったらすぐ保湿。\n冬は乾きやすいので、保湿までを1セットにしてみてください。\nムダ毛ケアのご相談は、LINEでいつでもどうぞ。",
+  "images": [],
+  "notes": "ムダ毛ケア: chỉ mẹo tự chăm sóc chung trước/sau, không giá, không thời lượng, không tên máy, không hứa kết quả."
+ },
+
+ {
+  "id": "x-1222-0800", "date": "2026-12-22", "time": "08:00", "channel": "x", "group": "xu-huong", "service": "nail", "format": "text",
+  "caption": "minimoが現役ネイリスト100名に聞いた2026秋冬トレンド、デザイン1位はマグネットネイル（2年連続）。カラーはブラウン、レッド、ゴールドが上位でした。 #冬ネイル",
+  "images": [],
+  "notes": "Nguồn: minimo room 「2026年秋冬《トレンドネイル総特集》最新の人気デザインをネイリスト100名に聞きました！」 đăng 2026-09-08: https://minimodel.jp/room/nail/naildesigntrend-2026aw (thiết kế: 1 マグネット – 2年連続1位, 2 チェック・ツイード, 3 ニュアンス; màu: 1 ブラウン 2 レッド 3 ゴールド 4 グリーン 5 オレンジ)."
+ },
+ {
+  "id": "ig-1222-a", "date": "2026-12-22", "time": "12:00", "channel": "ig", "group": "xu-huong", "service": "nail", "format": "carousel",
+  "caption": "今季のトレンド、気になっていたので調べてみました。\n美容メディアminimoが現役ネイリスト100名に聞いた調査（2026年秋冬）によると、\nデザインの1位はマグネットネイル。なんと2年連続の1位です。\n2位はチェック・ツイード、3位はニュアンスネイル。\nカラーはブラウン、レッド、ゴールド、グリーン、オレンジの順でした。\nYumeで取り入れるなら、マグネット・フラッシュが70分・¥6,050、トレンドカラーでワンカラーなら60分・¥5,500（どちらも税込）。\n皆さんがいちばん気になるのは何位ですか？\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n※写真はイメージです\n\n#竹ノ塚ネイル #足立区ネイル #冬ネイル #マグネットネイル #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1222-a-1.png", "docs/sns/kho-bai/img/ig-1222-a-2.png", "docs/sns/kho-bai/img/ig-1222-a-3.png", "docs/sns/kho-bai/img/ig-1222-a-4.png"],
+  "notes": "Bảng tuần: Thứ Ba 12:00 = Xu hướng. Nguồn (đã đọc trang 2/12): https://minimodel.jp/room/nail/naildesigntrend-2026aw – minimo room, khảo sát độc lập 100 ネイリスト, đăng 2026-09-08. Tên nguồn ghi trên ảnh, URL chỉ ở đây. Tiệm KHÔNG hứa làm được チェック・ツイード (持ち込み đang tắt online) – bài chỉ báo tin, phần 'Yumeで取り入れるなら' chỉ nêu マグネット ¥6,050/70分, ワンカラー ¥5,500/60分, 定額Trend ¥7,700/90分 (khớp menu-data.js). Vòng màu là hình CSS, ghi ※色見本はイメージです. Ảnh trang 1: menu/magnet (Unsplash samx9TulLD0), menu/premium (Unsplash v9agFscJCIE)."
+ },
+ {
+  "id": "th-1222-1200", "date": "2026-12-22", "time": "12:00", "channel": "threads", "group": "xu-huong", "service": "nail", "format": "text",
+  "caption": "今季ネイリストに人気のデザイン、1位はマグネットネイルなんだそうです。しかも2年連続。（minimoのネイリスト100名アンケートより）\n2位はチェック・ツイード、3位はニュアンスネイル。\n皆さんの今季の推しはどれですか？",
+  "images": [],
+  "notes": "Nguồn: https://minimodel.jp/room/nail/naildesigntrend-2026aw (2026-09-08)."
+ },
+ {
+  "id": "x-1222-1230", "date": "2026-12-22", "time": "12:30", "channel": "x", "group": "tuong-tac", "service": "nail", "format": "text",
+  "caption": "お正月ネイル、選ぶならどれですか？ ①まっすぐな赤 ②華やかなゴールド ③やわらかい白パール リプで番号を教えてください。 #正月ネイル #竹ノ塚ネイル",
+  "images": [],
+  "notes": "Bình chọn. Có thể dùng tính năng Poll của X thay cho ①②③."
+ },
+ {
+  "id": "ig-1222-b", "date": "2026-12-22", "time": "17:00", "channel": "ig", "group": "mau-hau-truong", "service": "facial", "format": "image",
+  "caption": "Yumeのフェイシャルは、この4つのコースからお選びいただけます。\n・ベーシック保湿フェイシャル 40分 ¥5,500〜\n・うるおいマスクコース 60分 ¥7,700〜\n・毛穴クレンジングコース 60分 ¥8,800〜\n・プレミアムフェイシャル 90分 ¥11,000〜\n（税込・基本コースの料金です。オプションを追加する場合は、施術前に内容と料金をご案内します）\n迷ったら、まずは40分のベーシックから。最終受付の20:30にも間に合う長さです。\n西新井や谷塚からも1駅です。\n当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n※写真はイメージです\n\n#竹ノ塚フェイシャル #足立区 #西新井 #フェイシャルケア #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1222-b.png"],
+  "notes": "Bảng tuần: Thứ Ba chiều = Mẫu/hậu trường → giới thiệu 4 khóa facial. 4 giá/thời lượng khớp menu-data.js. 'Facial 40 phút nhận cuối 20:30' đã kiểm trên Square 27/11 và 2/12 (BAN-GIAO). Ảnh: assets/img/menu/facial (Unsplash W71jxsXrwyQ)."
+ },
+ {
+  "id": "fb-en-1222", "date": "2026-12-22", "time": "19:00", "channel": "fb-en", "group": "xu-huong", "service": "nail", "format": "image",
+  "caption": "What are nail artists in Japan loving this winter?\nBeauty site minimo asked 100 working nail artists about autumn/winter 2026:\n- Top design: magnet (cat-eye) nails, number one for the second year in a row\n- Next: check and tweed patterns, then soft nuance nails\n- Top colours: brown, red, gold, green, orange\nEasy way to try it: magnet · flash (70 min, ¥6,050) or a one-colour set in brown or deep red (60 min, ¥5,500). Tax included. First-visit opening prices are on our website.\n1 minute from Takenotsuka Station East Exit.\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#TakenotsukaNails #TokyoNails #NailTrends",
+  "images": ["docs/sns/kho-bai/img/en-1222.png"],
+  "notes": "Nguồn: https://minimodel.jp/room/nail/naildesigntrend-2026aw (minimo room, 2026-09-08). Không hứa làm mẫu caro/tweed."
+ },
+ {
+  "id": "ig-1222-c", "date": "2026-12-22", "time": "20:30", "channel": "ig", "group": "tuong-tac", "service": "datsumo", "format": "image",
+  "caption": "ネイルとフェイシャルのほかに、ムダ毛ケアのご相談も受け付けています。\n気になりそうなことを、先にQ&Aにまとめました。\nQ. メニューや料金は？\nA. 部位やご希望によってご案内が変わるので、LINEでお気軽にお問い合わせください。\nQ. 相談だけでも大丈夫？\nA. もちろんです。気になる部位を教えていただければ、内容と料金をご案内します。\nQ. 冬に始めるのってどう？\nA. 肌を出す機会が少ない冬は、予定を気にせずゆっくり相談しやすい季節です。\nほかに聞いてみたいことがあれば、コメントでどうぞ。\n当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\nムダ毛ケアのメニュー・料金はLINEでお問い合わせください。\n\n#竹ノ塚 #足立区 #ムダ毛ケア #冬の美容 #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1222-c.png"],
+  "notes": "Bảng tuần: Thứ Ba tối = Hỏi đáp. ムダ毛ケア: không giá, không thời lượng, không tên máy/phương pháp, không 永久/効果, không nói lông ngừng mọc. CẦN KIỂM: Square 1/12 ghi 美容脱毛（準備中）'現在はご予約を受け付けておりません' – câu 'ご相談も受け付けています' chỉ nói nhận tư vấn qua LINE, nhưng nếu 20/12 dịch vụ vẫn 準備中 thì nên thêm 'メニューは準備中です'. Không có lịch đặt online cho mục này → hướng về LINE. Thẻ chữ."
+ },
+ {
+  "id": "fb-vi-1222", "date": "2026-12-22", "time": "21:00", "channel": "fb-vi", "group": "xu-huong", "service": "nail", "format": "image",
+  "caption": "Nail thu đông 2026 ở Nhật đang chuộng gì? Trang làm đẹp minimo hỏi 100 thợ nail đang làm nghề, kết quả thế này:\n- Mẫu được chọn nhiều nhất: mắt mèo (マグネット), đứng đầu 2 năm liền. Tiếp theo là họa tiết caro, vải tweed và kiểu nuance (loang màu nhẹ)\n- Màu: nâu, đỏ, vàng gold, xanh lá, cam\nMuốn bắt trend mà không cầu kỳ thì mắt mèo, hoặc gel một màu tông nâu, đỏ là đủ xinh rồi.\nỞ Yume: mắt mèo · flash 70 phút ¥6,050, gel một màu 60 phút ¥5,500 (đã gồm thuế). Khách lần đầu có giá riêng dịp khai trương, xem trên trang web nha.\nCửa Đông ga Takenotsuka (竹ノ塚), đi bộ 1 phút. Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ.\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#NailTakenotsuka #NailAdachi #NailMatMeo",
+  "images": ["docs/sns/kho-bai/img/vi-1222.png"],
+  "notes": "Nguồn: https://minimodel.jp/room/nail/naildesigntrend-2026aw (minimo room, 2026-09-08). Viết lại cho người Việt, không dịch máy."
+ },
+ {
+  "id": "th-1222-2200", "date": "2026-12-22", "time": "22:00", "channel": "threads", "group": "tuong-tac", "service": "nail", "format": "text",
+  "caption": "竹ノ塚駅東口のイルミネーション、もう見ましたか？\n「光の祭典2026」は、けやき大通りに沿って元渕江公園まで続いていて、駅前を通るだけでも明るい気分になります。\n写真を撮るとき、手も一緒に入れて撮る派ですか？景色だけ派ですか？",
+  "images": [],
+  "notes": "Nguồn: https://www.adachikanko.net/5event_2026 (光の祭典2026: 11/28–12/25, 元渕江公園・竹ノ塚駅東口・竹の塚けやき大通り ~1,2 km). Không ghi giờ thắp đèn, không nói Yume tài trợ. Trang đó ghi đèn ở 駅東口/けやき大通り kéo đến 11/1/2027."
+ },
+
+ {
+  "id": "x-1223-0800", "date": "2026-12-23", "time": "08:00", "channel": "x", "group": "meo", "service": "datsumo", "format": "text",
+  "caption": "ムダ毛の自己処理は、乾いた肌にカミソリを当てず、シェービングフォームを使って毛の流れに沿って。終わったらすぐ保湿を。ムダ毛ケアのご相談はLINEでどうぞ。 #ムダ毛ケア",
+  "images": [],
+  "notes": "ムダ毛ケア: mẹo chuẩn bị/sau tự xử lý, không giá, không hứa kết quả."
+ },
+ {
+  "id": "ig-1223-a", "date": "2026-12-23", "time": "12:00", "channel": "ig", "group": "meo", "service": "datsumo", "format": "image",
+  "caption": "冬は肌を出す機会が少なくて、ムダ毛の自己処理もついお休みしがち。だからこそ、たまにやるときは丁寧にしたいところです。\n① 乾いた肌にカミソリを当てない（シェービングフォームやジェルを使って）\n② 毛の流れに沿って、同じところを何度もなぞらない\n③ 終わったらすぐ保湿。冬は特に乾きやすいので念入りに\n毛抜きで抜くのは、肌への負担になりやすいので控えめがおすすめです。\nムダ毛ケアが気になっている方は、まずはLINEでご相談だけでもどうぞ。メニュー・料金もLINEでご案内します。\n保存して、次の自己処理のときに見返してくださいね。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n\n#竹ノ塚 #足立区 #ムダ毛ケア #自己処理 #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1223-a.png"],
+  "notes": "Bảng tuần: Thứ Tư 12:00 = Mẹo. ムダ毛ケア (giới thiệu nhẹ: chăm sóc da trước/sau). Mẹo cạo chung, không y khoa, không giá/thời lượng/tên máy. Thẻ chữ."
+ },
+ {
+  "id": "th-1223-1200", "date": "2026-12-23", "time": "12:00", "channel": "threads", "group": "mau-hau-truong", "service": "nail", "format": "text",
+  "caption": "定額デザインって、サンプルの中から選ぶ分、料金が最初から決まっているのがいいところなんです。\nYumeだと、Simpleがアート2本くらい、Trendが4〜6本くらい、Premiumが6〜10本くらい。\nお会計の前にドキドキしたくない派の方に、こっそりおすすめしています。",
+  "images": [],
+  "notes": "Số móng vẽ theo menu-data.js (fixed.items.d)."
+ },
+ {
+  "id": "x-1223-1230", "date": "2026-12-23", "time": "12:30", "channel": "x", "group": "chuyen-phiem", "service": "nail", "format": "text",
+  "caption": "竹ノ塚駅東口からけやき大通り、元渕江公園へ続く「光の祭典2026」。写真に写りこむ指先もきらっとさせたい方は、マグネット・フラッシュ70分¥6,050（税込）を。 #竹ノ塚",
+  "images": [],
+  "notes": "Nguồn: https://www.adachikanko.net/5event_2026 . Không ghi giờ thắp đèn, không nói tài trợ. Giá khớp menu-data.js."
+ },
+ {
+  "id": "ig-1223-b", "date": "2026-12-23", "time": "17:00", "channel": "ig", "group": "mau-hau-truong", "service": "nail", "format": "reel-idea",
+  "caption": "マグネットネイルのいちばん楽しい瞬間、見たことありますか？\n磁石を近づけると、ジェルの中のきらきらがすーっと集まって、光のラインが生まれるんです。何回見ても、つい見入ってしまいます。\n光の向きで表情が変わるので、ボルドーやブラウンのような深い色とも相性よし。\nマグネット・フラッシュは70分・¥6,050（税込）。\n谷塚・西新井からも1駅、竹ノ塚駅東口から徒歩1分です。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n※写真はイメージです\n\n#竹ノ塚ネイル #足立区ネイル #マグネットネイル #冬ネイル #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1223-b.png"],
+  "notes": "Bảng tuần: Thứ Tư chiều = Reels quá trình. Chưa có video → đăng ảnh bìa trước. Kịch bản quay 10–15 giây (chỉ tay, không mặt, không nội thất, khách có phiếu đồng ý): 1) cận tay, quét gel màu; 2) đưa nam châm lại gần, hạt sáng gom thành vệt (3 giây); 3) nghiêng ngón tay cho vệt sáng chạy; 4) đèn sấy; 5) kết + chữ 'マグネット・フラッシュ 70分 ¥6,050（税込）'. Khi đổi sang Reel thật: bỏ dòng ※写真はイメージです (nếu là video thật của tiệm) hoặc ghi ※映像はイメージです (nếu dùng clip stock). Ảnh bìa: menu/magnet (Unsplash samx9TulLD0), menu/mirror (Unsplash v3-AHQ63Wws)."
+ },
+ {
+  "id": "fb-en-1223", "date": "2026-12-23", "time": "19:00", "channel": "fb-en", "group": "tuong-tac", "service": "nail", "format": "image",
+  "caption": "Noche Buena nails: which one would you pick, sis?\n1. Classic red\n2. Gold glitter\n3. Pearl white\nComment your number below.\nNeed your nails done before Christmas Eve? We're open 10:00–22:00 (last booking 20:30). A one-colour gel set is ¥5,500 (60 min, tax incl.), and first-time guests get opening prices during our opening period. Details are on our website.\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#TakenotsukaNails #TokyoNails #PinoyInJapan",
+  "images": ["docs/sns/kho-bai/img/en-1223.png"],
+  "notes": "Cho khách Philippines (Noche Buena = bữa tối đêm 24/12, phong tục quen thuộc, không phải tin tức). Vòng màu là hình CSS, ghi 'Colour swatches are for illustration'."
+ },
+ {
+  "id": "ig-1223-c", "date": "2026-12-23", "time": "20:30", "channel": "ig", "group": "tuong-tac", "service": "facial", "format": "image",
+  "caption": "今日はフェイシャルの質問です。時間を気にせず選べるとしたら、何分コースにしますか？\n① 40分 ベーシック保湿フェイシャル（¥5,500〜）\n② 60分 うるおいマスクコース（¥7,700〜）\n③ 90分 プレミアムフェイシャル（¥11,000〜）\n（税込・基本コースの料金です）\n仕事帰りにさっと派も、休日にじっくり派も、どちらの声も聞いてみたいです。\n番号をコメントで教えてください。\n当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n\n#竹ノ塚フェイシャル #足立区 #北千住 #フェイシャルケア #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1223-c.png"],
+  "notes": "Bảng tuần: Thứ Tư tối = Bình chọn. Giá/thời lượng khớp menu-data.js. Thẻ chữ."
+ },
+ {
+  "id": "fb-vi-1223", "date": "2026-12-23", "time": "21:00", "channel": "fb-vi", "group": "mau-hau-truong", "service": "facial", "format": "image",
+  "caption": "Đi facial ở Nhật, nhiều nàng sợ nhất là làm xong mới biết phát sinh thêm tiền. Ở Yume ghi rõ từ đầu:\n- Facial dưỡng ẩm cơ bản: 40 phút, từ ¥5,500\n- Facial mặt nạ dưỡng ẩm: 60 phút, từ ¥7,700\n- Facial làm sạch lỗ chân lông: 60 phút, từ ¥8,800\n- Facial cao cấp: 90 phút, từ ¥11,000\nĐây là giá gói cơ bản, đã gồm thuế, không thêm gì vẫn đúng giá này. Muốn thêm tùy chọn thì Yume báo rõ nội dung và phụ phí trước, các nàng đồng ý rồi mới làm.\nLần đầu thử thì gói 40 phút là vừa, tan ca ghé vẫn kịp (nhận khách cuối 20:30).\nYume là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế. Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ.\nẢnh minh họa.\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#ChamSocDaTakenotsuka #FacialTokyo #LamDepTaiNhat",
+  "images": ["docs/sns/kho-bai/img/vi-1223.png"],
+  "notes": "Tên khóa + giá theo menu-data.js (bản vi). Ảnh: assets/img/menu/facial (Unsplash W71jxsXrwyQ)."
+ },
+ {
+  "id": "th-1223-2200", "date": "2026-12-23", "time": "22:00", "channel": "threads", "group": "chuyen-phiem", "service": "facial", "format": "text",
+  "caption": "忘年会シーズン、今年は何回ありますか？\n帰ってきてクタクタの夜も、メイクを落として保湿まではしておきたい…けど、そのまま寝ちゃう日もありますよね。\n皆さんの「疲れた夜の最低限ケア」、教えてください。",
+  "images": [],
+  "notes": "Câu hỏi mở, chủ đề chăm sóc da."
+ },
+
+ {
+  "id": "x-1224-0800", "date": "2026-12-24", "time": "08:00", "channel": "x", "group": "meo", "service": "facial", "format": "text",
+  "caption": "暖房の部屋で過ごす日は、洗顔のあとすぐに保湿を。加湿器がなければ、濡らしたタオルを室内に干しておくのもひとつの方法です。今日もいちにち、乾燥対策を。",
+  "images": [],
+  "notes": "Mẹo dưỡng ẩm chung, không hứa kết quả."
+ },
+ {
+  "id": "ig-1224-a", "date": "2026-12-24", "time": "12:00", "channel": "ig", "group": "mau-hau-truong", "service": "nail", "format": "image",
+  "caption": "デザインは決めきれない。でも、ちょっと凝ったネイルにしたい。そんな日は定額デザインのTrendがおすすめです。\nアート4〜6本くらいで、韓国っぽいデザインや季節限定のサンプルから選べます。料金が最初から決まっているので、お会計でドキッとしないのもうれしいところ。\nTrendは90分・¥7,700（税込）。カラー変更は無料です（規定外のパーツは別料金）。\nクリスマスが終わったら、お正月っぽい色に変えるのもかわいいですよ。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n※写真はイメージです\n\n#竹ノ塚ネイル #足立区ネイル #定額ネイル #韓国ネイル #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1224-a.png"],
+  "notes": "Bảng tuần: Thứ Năm 12:00 = Mẫu. 定額 Trend 90分 ¥7,700, 'アート4〜6本程度／韓国ネイル・季節限定', đổi màu miễn phí, phụ kiện ngoài mẫu tính thêm – đều theo menu-data.js. Ảnh: menu/trend (Unsplash mciNDxIq4J0), không phải mẫu của tiệm."
+ },
+ {
+  "id": "th-1224-1200", "date": "2026-12-24", "time": "12:00", "channel": "threads", "group": "chuyen-phiem", "service": "nail", "format": "text",
+  "caption": "クリスマスイブのお昼です。\n今夜はチキン派？ケーキ派？それともいつも通りの夜ごはん派？\nネイルを変えたばかりの方は、ケーキの写真に指先もちょっと入れてみてください。",
+  "images": [],
+  "notes": "Chuyện phiếm mùa Giáng sinh."
+ },
+ {
+  "id": "x-1224-1230", "date": "2026-12-24", "time": "12:30", "channel": "x", "group": "chuyen-phiem", "service": "facial", "format": "text",
+  "caption": "クリスマスイブ。予約したケーキ、もう受け取りましたか？ 自分へのごほうびに、40分のベーシック保湿フェイシャル（¥5,500〜・税込）もどうぞ。最終受付20:30です。",
+  "images": [],
+  "notes": "Giá khớp menu-data.js; facial 40 phút nhận cuối 20:30 đã kiểm trên Square."
+ },
+ {
+  "id": "ig-1224-b", "date": "2026-12-24", "time": "17:00", "channel": "ig", "group": "chuyen-phiem", "service": "nail", "format": "image",
+  "caption": "クリスマスイブの夕方です。\n竹ノ塚駅東口からけやき大通りを通って、元渕江公園まで続く足立区の「光の祭典2026」。元渕江公園の会場は、明日25日までです。\nイルミネーションの前で写真を撮るとき、意外と写りこむのが指先。\nラメグラデーション（60分・¥5,500）や、光の角度で表情が変わるマグネット・フラッシュ（70分・¥6,050）は、写真の中でもきらっと映えます（いずれも税込）。\n今夜はイルミ派？おうち派？ コメントで教えてください。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n\n#竹ノ塚 #竹ノ塚ネイル #足立区ネイル #光の祭典 #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1224-b.png"],
+  "notes": "Bảng tuần: Thứ Năm chiều = Chuyện phiếm. Móc địa phương có nguồn: https://www.adachikanko.net/5event_2026 (光の祭典2026, 28/11–25/12, 元渕江公園・竹ノ塚駅東口・竹の塚けやき大通り). Không ghi giờ thắp đèn, không nói Yume tài trợ. Trang nguồn ghi đèn ở 駅東口/けやき大通り còn đến 11/1/2027 nên bài chỉ nói 'hội trường 元渕江公園 đến 25/12'. Giá ラメグラ ¥5,500/60分, マグネット ¥6,050/70分 khớp menu-data.js. Thẻ chữ."
+ },
+ {
+  "id": "fb-en-1224", "date": "2026-12-24", "time": "19:00", "channel": "fb-en", "group": "chuyen-phiem", "service": "facial", "format": "image",
+  "caption": "Christmas Eve in Japan is a little different. It isn't a public holiday, most people are at work, and a lot of families celebrate with fried chicken and strawberry shortcake. The big family holiday here is New Year.\nHow are you spending tonight: work, a party, or a quiet night in? Tell us in the comments.\nIf you're near Takenotsuka, the Adachi winter illuminations (光の祭典2026) run from the station's East Exit along Keyaki-odori to Motofuchie Park.\nAnd if tonight is a quiet one, a little self-care counts too. Our basic moisturising facial takes 40 minutes (from ¥5,500, tax incl.), last booking 20:30.\nYume Beauty Spa & Nail is a relaxation and beauty salon. We do not provide medical treatment.\nMerry Christmas from all of us at Yume.\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#TakenotsukaFacial #ChristmasInJapan #TokyoLife",
+  "images": ["docs/sns/kho-bai/img/en-1224.png"],
+  "notes": "Giáng sinh không phải ngày nghỉ lễ ở Nhật (danh sách ngày lễ: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html). Gà rán + bánh kem dâu là tập quán phổ biến (không nêu tên hãng). Đèn: https://www.adachikanko.net/5event_2026 – không ghi giờ, không nói tài trợ."
+ },
+ {
+  "id": "ig-1224-c", "date": "2026-12-24", "time": "20:30", "channel": "ig", "group": "meo", "service": "nail", "format": "carousel",
+  "caption": "明日ネイルの予定がある方、これからご予約する方へ。\n前日にやっておくと当日がスムーズなことを4つまとめました。\n① 爪は短く切らずにそのままで（長さと形はサロンで整えます）\n② 直前のハンドクリームは控えめに\n③ なりたいイメージの写真をスマホに保存\n④ 他店のジェルが付いている方は、LINEでひとこと\n当日はご予約時間の5分前くらいに来ていただけると安心です。\n初めてのネイルサロンでも、わからないことはその場でなんでも聞いてくださいね。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n※写真はイメージです\n\n#竹ノ塚ネイル #足立区ネイル #初めてのネイル #ネイルサロン #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1224-c-1.png", "docs/sns/kho-bai/img/ig-1224-c-2.png", "docs/sns/kho-bai/img/ig-1224-c-3.png"],
+  "notes": "Bảng tuần: Thứ Năm tối = Mẹo. CẦN KIỂM với thợ: '爪は短く切らずに' và 'ハンドクリームは控えめに' là lời khuyên phổ biến của tiệm nail, xin xác nhận đúng cách Yume làm. 'Đến trước 5 phút' theo bài 10b đã đăng. Báo trước gel tiệm khác: Square chưa tự cộng thời gian tháo (BAN-GIAO 3.1) nên hướng về LINE. Ảnh trang 1: menu/one (Unsplash hvqHtZqNMeI), menu/glitter (Unsplash vpEQkF0rKtg)."
+ },
+ {
+  "id": "fb-vi-1224", "date": "2026-12-24", "time": "21:00", "channel": "fb-vi", "group": "tuong-tac", "service": "datsumo", "format": "image",
+  "caption": "Đêm Noel rồi, hỏi đáp nhanh một chủ đề hơi ngại hỏi nha: chăm sóc lông (ムダ毛ケア) ở Yume.\nHỏi: Giá và menu thế nào?\nĐáp: Tùy vùng và mong muốn của bạn. Nhắn LINE, Yume báo nội dung và giá cụ thể.\nHỏi: Chỉ hỏi thôi, chưa đặt lịch có được không?\nĐáp: Được chứ. Cứ cho Yume biết vùng bạn quan tâm và ngày giờ tiện cho bạn.\nHỏi: Mùa đông có nên bắt đầu không?\nĐáp: Mùa đông ít mặc đồ hở, thong thả tìm hiểu và trao đổi trước là vừa đẹp.\nCòn câu hỏi nào khác thì comment bên dưới, Yume trả lời hết.\nYume là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế. Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ.\nLINE: https://line.me/R/ti/p/@534zwthb\n#LamDepTaiNhat #Takenotsuka #YumeBeautySpa",
+  "images": ["docs/sns/kho-bai/img/vi-1224.png"],
+  "notes": "ムダ毛ケア: dạng hỏi đáp/giới thiệu nhẹ, không giá, không thời lượng, không tên máy, không 'triệt vĩnh viễn', không hứa kết quả. Dùng 'chăm sóc lông' (không dùng 'triệt lông' vì nghe như vĩnh viễn). CẦN KIỂM trạng thái 準備中 như ghi chú bài IG 22/12. Thẻ chữ."
+ },
+ {
+  "id": "th-1224-2200", "date": "2026-12-24", "time": "22:00", "channel": "threads", "group": "meo", "service": "facial", "format": "text",
+  "caption": "暖房の部屋にいる時間が長い日は、顔も手も乾きやすいですよね。\n保湿クリームを机の上とかばんに1つずつ置いておくと、塗り忘れが減ります。\n皆さんの乾燥対策、ひとつ教えてください。",
+  "images": [],
+  "notes": "Mẹo chung + câu hỏi mở."
+ },
+
+ {
+  "id": "x-1225-0800", "date": "2026-12-25", "time": "08:00", "channel": "x", "group": "xu-huong", "service": "nail", "format": "text",
+  "caption": "足立区の二十歳の集い（成人式）は1月11日（月・祝）、綾瀬の東京武道館で開催。振袖に合わせたネイルは、年末年始をはさむので早めのご予約がおすすめです。 #成人式ネイル",
+  "images": [],
+  "notes": "Nguồn: https://www.city.adachi.tokyo.jp/seshonen/documents/r9hatachi.html (令和9年1月11日（月・祝）11:00–12:30, 東京武道館 綾瀬3-20-1). 成人の日 = thứ Hai tuần 2 tháng 1: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html"
+ },
+ {
+  "id": "ig-1225-a", "date": "2026-12-25", "time": "12:00", "channel": "ig", "group": "uu-dai", "service": "nail", "format": "image",
+  "caption": "週末のネイル、まだ決めていない方へ。\nオープン記念の初回限定価格です（ご新規様・お一人様1回・税込）。\n・ワンカラー／ラメグラデーション ¥4,500\n・マグネット・フラッシュ ¥4,980\n・定額デザイン Simple ¥5,500／Trend ¥6,600\n・長さ出し10本＋ワンカラー ¥9,900\n・フットワンカラー ¥5,500（フットのご予約はLINEで）\nご新規様は、付け替えのソフトジェルオフも無料です。\n先着50名様の500円引きは、定員になり次第終了します。最新の状況はWEBでご確認ください。\nクリスマスの次は、お正月の指先です。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n※写真はイメージです\n\n#竹ノ塚ネイル #足立区ネイル #草加ネイル #新規オープン #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1225-a.png"],
+  "notes": "Bảng tuần: Thứ Sáu 12:00 = Ưu đãi cuối tuần. 6 giá = menu-data.js opening.items; điều kiện = opening.cond (khách mới, 1 lần, đã gồm thuế, tháo gel mềm miễn phí). Không gạch giá. CẦN KIỂM trước khi đăng: (1) thời gian 'オープン記念期間' còn hiệu lực tới 25/12 không (menu-data.js chưa ghi ngày kết thúc); (2) suất 50 khách: bài chỉ nói 'hết khi đủ người, xem WEB', không nói còn suất. Chân thẻ/nail chân đặt qua LINE vì 5 dịch vụ フット tắt online. Ảnh: menu/one, menu/magnet, menu/simple (Unsplash hvqHtZqNMeI, samx9TulLD0, zqWkb1FPymI)."
+ },
+ {
+  "id": "th-1225-1200", "date": "2026-12-25", "time": "12:00", "channel": "threads", "group": "tuong-tac", "service": "nail", "format": "text",
+  "caption": "メリークリスマス。\n今年いちばん気に入ったネイル、どんな色でしたか？\n写真がなくても、色の名前だけでも大歓迎です。",
+  "images": [],
+  "notes": "Câu hỏi mở. Nếu người dùng đăng ảnh móng của họ ở bình luận, không chia sẻ lại khi chưa xin phép."
+ },
+ {
+  "id": "x-1225-1230", "date": "2026-12-25", "time": "12:30", "channel": "x", "group": "uu-dai", "service": "nail", "format": "text",
+  "caption": "オープン記念のご新規様価格：ワンカラー・ラメグラ¥4,500、マグネット¥4,980、定額Simple¥5,500（税込・お一人様1回）。期間と条件はWEBで。 https://yumebeautyspa.com/",
+  "images": [],
+  "notes": "Giá = menu-data.js opening.items. Kiểm thời gian khai trương còn hiệu lực như bài IG cùng ngày."
+ },
+ {
+  "id": "ig-1225-b", "date": "2026-12-25", "time": "17:00", "channel": "ig", "group": "mau-hau-truong", "service": "nail", "format": "reel-idea",
+  "caption": "ワンカラーって、色を塗るだけ？と思われがちなんですが、実はけっこう工程があるんです。\n甘皮まわりのケア、爪の形を整える、ベース、カラー、トップ。ひとつずつ固めながら重ねていくので、目安は約60分です。\nこの工程、近いうちに動画でもお見せしたいと思っています。\nワンカラーは60分・¥5,500（税込）。お仕事帰りでも、最終受付20:30までにどうぞ。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n※写真はイメージです\n\n#竹ノ塚ネイル #足立区ネイル #ワンカラーネイル #仕事帰りネイル #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1225-b.png"],
+  "notes": "Bảng tuần: Thứ Sáu chiều = Reels. Chưa có video → ảnh bìa. Kịch bản Reel 15–20 giây (chỉ tay, không mặt, không nội thất, có phiếu đồng ý): 甘皮ケア → ファイル → ベース → カラー2度塗り → トップ → 完成, mỗi cảnh 2–3 giây, chữ '約60分 ¥5,500（税込）'. Khi có video thật: bỏ câu 'この工程、近いうちに動画でも…' và đổi nhãn ảnh như ghi chú ig-1223-b. Thứ tự công đoạn là quy trình gel chung – nhờ thợ xác nhận. Ảnh bìa: docs/sns/brand/src/nail2.jpg (Pexels 7446915, docs/sns/brand/CREDITS.md) + menu/one (Unsplash hvqHtZqNMeI)."
+ },
+ {
+  "id": "fb-en-1225", "date": "2026-12-25", "time": "19:00", "channel": "fb-en", "group": "uu-dai", "service": "nail", "format": "image",
+  "caption": "Merry Christmas! Weekend plans? Here are our first-visit opening prices (tax incl., new guests only, once per person):\n- One colour / glitter gradient: ¥4,500\n- Magnet · flash: ¥4,980\n- Set design Simple: ¥5,500 / Trend: ¥6,600\n- 10 extensions + one colour: ¥9,900\n- Foot, one colour: ¥5,500 (please book foot nails via LINE)\nSoft gel removal is free for first-time guests getting a new set.\nThe extra ¥500 off for our first 50 guests ends once all 50 places are taken. Please check our website for the latest.\nPhotos are for illustration.\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#TakenotsukaNails #TokyoNails #PinoyInJapan",
+  "images": ["docs/sns/kho-bai/img/en-1225.png"],
+  "notes": "Giá + điều kiện = menu-data.js opening (bản en). Kiểm thời gian khai trương còn hiệu lực. Ảnh: menu/one, magnet, simple (Unsplash)."
+ },
+ {
+  "id": "ig-1225-c", "date": "2026-12-25", "time": "20:30", "channel": "ig", "group": "chuyen-phiem", "service": "datsumo", "format": "image",
+  "caption": "メリークリスマス。\nクリスマスが終わった瞬間、お店の飾りがツリーから門松に変わる。日本の年末のこの切り替えの早さ、毎年ちょっと笑ってしまいます。\nそろそろ「来年こそやりたいこと」を考える時期ですね。\n肌を出す機会が少ない冬は、ムダ毛ケアのことをゆっくり考えはじめるのにちょうどいい季節。気になっている方は、まずはLINEでご相談だけでもどうぞ。メニュー・料金もLINEでご案内します。\n皆さんの「来年こそ」、ひとつだけコメントで教えてください。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n\n#竹ノ塚 #足立区 #西新井 #ムダ毛ケア #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1225-c.png"],
+  "notes": "Bảng tuần: Thứ Sáu tối = Chuyện phiếm. ムダ毛ケア chủ đề 'mùa đông là lúc hợp để bắt đầu tìm hiểu', không giá/thời lượng/máy/hứa kết quả. Thẻ chữ."
+ },
+ {
+  "id": "fb-vi-1225", "date": "2026-12-25", "time": "21:00", "channel": "fb-vi", "group": "uu-dai", "service": "nail", "format": "image",
+  "caption": "Giáng sinh vui vẻ nha các nàng!\nCuối tuần này rảnh thì ghé Yume làm móng đón năm mới. Giá cho khách lần đầu dịp khai trương (đã gồm thuế, chỉ khách mới, mỗi người 1 lần):\n- Gel một màu / ombre nhũ: ¥4,500\n- Mắt mèo · flash: ¥4,980\n- Mẫu cố định Simple: ¥5,500 / Trend: ¥6,600\n- Nối 10 móng + gel một màu: ¥9,900\n- Gel chân một màu: ¥5,500 (nail chân đặt qua LINE)\nKhách mới được tháo gel mềm cũ miễn phí khi làm bộ mới.\nSuất giảm thêm ¥500 cho 50 khách đầu tiên sẽ hết khi đủ 50 người, các nàng xem tình trạng mới nhất trên trang web nha.\nCửa Đông ga Takenotsuka (竹ノ塚), đi bộ 1 phút. Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ.\nẢnh minh họa.\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#NailTakenotsuka #NailAdachi #NailSoka",
+  "images": ["docs/sns/kho-bai/img/vi-1225.png"],
+  "notes": "Giá + điều kiện = menu-data.js opening (bản vi). Kiểm thời gian khai trương còn hiệu lực. Ảnh: menu/one, magnet, simple (Unsplash)."
+ },
+ {
+  "id": "th-1225-2200", "date": "2026-12-25", "time": "22:00", "channel": "threads", "group": "mau-hau-truong", "service": "datsumo", "format": "text",
+  "caption": "ムダ毛ケアのご相談って、何から話せばいいのか迷いますよね。\nLINEで「気になる部位」と「ご都合のいい曜日・時間帯」を送っていただければ、内容と料金をご案内します。\n相談だけでも大丈夫です。",
+  "images": [],
+  "notes": "ムダ毛ケア: 'tư vấn diễn ra thế nào', không giá/thời lượng/máy/hứa kết quả. Kiểm trạng thái 準備中."
+ },
+
+ {
+  "id": "x-1226-0800", "date": "2026-12-26", "time": "08:00", "channel": "x", "group": "chuyen-phiem", "service": "datsumo", "format": "text",
+  "caption": "年末は「来年こそ」を考えたくなる時期。肌を出す機会が少ない冬は、ムダ毛ケアのことをゆっくり相談しやすい季節です。メニュー・料金はLINEでお問い合わせください。",
+  "images": [],
+  "notes": "ムダ毛ケア: 'mùa đông hợp để bắt đầu', không giá/hứa kết quả."
+ },
+ {
+  "id": "ig-1226-a", "date": "2026-12-26", "time": "12:00", "channel": "ig", "group": "xu-huong", "service": "nail", "format": "carousel",
+  "caption": "成人式まで、あと2週間ちょっと。\n足立区の「二十歳の集い」は、2027年1月11日（月・祝）、綾瀬の東京武道館で開かれます（足立区ホームページより）。\n振袖に合わせるネイル、準備はもう始めていますか？\n・振袖の色が決まったら、写真をLINEで送ってください。色合わせを一緒に考えます\n・年末年始をはさむので、ご予約は早めがおすすめです\n・前撮りがある方は、その日にちも教えてください\n華やかにしたい方は定額デザインPremium（120分・¥9,900）、ほどよく華やかにならTrend（90分・¥7,700）。どちらも税込です。\nお正月から成人式の時期は、和の雰囲気のネイルも人気が高まるシーズン。振袖の柄から色を拾うのも素敵です。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n※写真はイメージです\n\n#竹ノ塚ネイル #足立区ネイル #成人式ネイル #振袖ネイル #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1226-a-1.png", "docs/sns/kho-bai/img/ig-1226-a-2.png", "docs/sns/kho-bai/img/ig-1226-a-3.png", "docs/sns/kho-bai/img/ig-1226-a-4.png"],
+  "notes": "Bảng tuần: Thứ Bảy 12:00 = Xu hướng. Nguồn: (1) Quận Adachi https://www.city.adachi.tokyo.jp/seshonen/documents/r9hatachi.html – 令和9年1月11日（月・祝）11:00–12:30, tiếp đón từ 10:00, 東京武道館（綾瀬）, người ở ngoài quận vẫn dự được; (2) 成人の日 = thứ Hai tuần 2 tháng 1: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html; (3) 'お正月・成人式 là mùa nhu cầu 和ネイル tăng': Beauty Garage 2025-12-07 https://www.beautygarage.jp/staff-recommend/image-detail/56163396 . Câu 'đặt sớm vì kẹp kỳ nghỉ năm mới' và 'cuối tuần sát ngày dễ kín' là gợi ý của Yume, không phải số liệu. Không hứa làm 和柄 (持ち込みデザイン đang tắt online). CẦN KIỂM: lịch nghỉ 年末年始 của tiệm chưa có trong tài liệu – chưa ghi ngày mở cửa đầu năm. Định giá Premium/Trend khớp menu-data.js. Ảnh trang 1: menu/premium (Unsplash v9agFscJCIE), menu/french (Unsplash 3AQ_VHXfjEg)."
+ },
+ {
+  "id": "th-1226-1200", "date": "2026-12-26", "time": "12:00", "channel": "threads", "group": "xu-huong", "service": "nail", "format": "text",
+  "caption": "足立区の二十歳の集い（成人式）は、1月11日の月曜日、綾瀬の東京武道館なんだそうです。\n新成人の方、振袖の色はもう決まりましたか？\nネイルを振袖に合わせるか、あえて外すか、悩むところですよね。",
+  "images": [],
+  "notes": "Nguồn: https://www.city.adachi.tokyo.jp/seshonen/documents/r9hatachi.html"
+ },
+ {
+  "id": "x-1226-1230", "date": "2026-12-26", "time": "12:30", "channel": "x", "group": "xu-huong", "service": "nail", "format": "text",
+  "caption": "冬の定番ワンカラーといえばヌーディー、ネイビー、ボルドー。美容メディアでも冬の王道カラーとして紹介されています。Yumeのワンカラーは60分¥5,500（税込）。 #冬ネイル",
+  "images": [],
+  "notes": "Nguồn: ホットペッパービューティーマガジン 「冬のネイルデザイン30選。定番から2026年冬のトレンドまで」 cập nhật 2026-10-29: https://beauty.hotpepper.jp/magazine/727631/ (ヌーディー・ネイビー・ボルドー là màu một màu kinh điển mùa đông; マグネット 'nổi bật cả mùa đông 2026'). Không nêu tên trang trong caption để không quảng cáo nền tảng đặt lịch khác."
+ },
+ {
+  "id": "ig-1226-b", "date": "2026-12-26", "time": "17:00", "channel": "ig", "group": "mau-hau-truong", "service": "facial", "format": "image",
+  "caption": "忘年会、帰省、お正月の集まり。年末年始は予定が続きますよね。\nその前に、ゆっくりお肌のお手入れをする時間をつくりませんか。\n・うるおいマスクコース 60分 ¥7,700〜\n・プレミアムフェイシャル 90分 ¥11,000〜\n（税込・基本コースの料金。オプションは施術前に内容と料金をご案内します）\n暖房の効いた部屋と外の冷たい空気を行ったり来たりする季節。横になって目を閉じる時間も、いい休憩になります。\n草加や谷塚からも、竹ノ塚駅まで電車ですぐです。\n当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n\n#竹ノ塚フェイシャル #足立区 #草加 #フェイシャルケア #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1226-b.png"],
+  "notes": "Bảng tuần: Thứ Bảy chiều = Mẫu → khóa facial 60/90 phút. Giá khớp menu-data.js. Không hứa kết quả trên da. Thẻ chữ."
+ },
+ {
+  "id": "fb-en-1226", "date": "2026-12-26", "time": "19:00", "channel": "fb-en", "group": "meo", "service": "datsumo", "format": "image",
+  "caption": "Shaving less in winter? Totally fair. When you do, a few gentle habits help:\n1. Never shave dry skin. Use shaving foam or gel\n2. Go with the direction of hair growth, and don't go over the same spot again and again\n3. Moisturise right after. Winter air is dry\n4. Go easy on tweezers\nThinking about salon body hair care (ムダ毛ケア)? Winter, when you're covered up, is a relaxed time to ask questions. Message us on LINE for the menu and prices.\nYume Beauty Spa & Nail is a relaxation and beauty salon. We do not provide medical treatment.\nLINE: https://line.me/R/ti/p/@534zwthb\n#TakenotsukaBeauty #TokyoBeauty #AdachiTokyo",
+  "images": ["docs/sns/kho-bai/img/en-1226.png"],
+  "notes": "ムダ毛ケア: mẹo chuẩn bị/sau, không giá, không thời lượng, không tên máy, không 'permanent', không hứa kết quả. Thẻ chữ."
+ },
+ {
+  "id": "ig-1226-c", "date": "2026-12-26", "time": "20:30", "channel": "ig", "group": "tuong-tac", "service": "nail", "format": "image",
+  "caption": "今日は二択です。ネイルの付け替え、皆さんはどっち派？\nA：年内に替えて、きれいな指先で新年を迎える派\nB：年明けに替えて、新しい年の気分でスタートする派\nどちらも捨てがたいですよね。\nA派・B派、コメントで教えてください。\n年内のご予約は、WEB予約で空き状況をご確認いただけます。\n\nご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。\n\n#竹ノ塚ネイル #足立区ネイル #谷塚 #年末ネイル #yumebeautyspa",
+  "images": ["docs/sns/kho-bai/img/ig-1226-c.png"],
+  "notes": "Bảng tuần: Thứ Bảy tối = Bình chọn. Không nhắc ngày mở cửa đầu năm vì chưa có lịch 年末年始. Thẻ chữ."
+ },
+ {
+  "id": "fb-vi-1226", "date": "2026-12-26", "time": "21:00", "channel": "fb-vi", "group": "meo", "service": "nail", "format": "image",
+  "caption": "Lần đầu đi làm nail ở tiệm Nhật thì chuẩn bị gì? Yume gom lại 5 điều cho các nàng:\n① Đừng cắt móng quá ngắn, tiệm sẽ tạo dáng giúp\n② Ngay trước khi đến thì hạn chế thoa nhiều kem dưỡng tay, dầu còn trên móng có thể làm gel khó bám\n③ Lưu sẵn ảnh mẫu mình thích trong điện thoại, hoặc gửi trước cho Yume qua LINE\n④ Đang có gel của tiệm khác thì nhắn trước để Yume tính thời gian tháo\n⑤ Đến trước giờ hẹn khoảng 5 phút\nTiếng Nhật chưa rành cũng đừng lo. Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ.\nCửa Đông ga Takenotsuka (竹ノ塚), đi bộ 1 phút, mở 10:00–22:00, nhận khách cuối 20:30.\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#NailTakenotsuka #NailAdachi #NguoiVietTaiNhat",
+  "images": ["docs/sns/kho-bai/img/vi-1226.png"],
+  "notes": "Cùng ý với IG carousel 24/12 nhưng viết riêng cho người Việt mới ở Nhật. Kiểm với thợ như ghi chú ig-1224-c. Thẻ chữ."
+ },
+ {
+  "id": "th-1226-2200", "date": "2026-12-26", "time": "22:00", "channel": "threads", "group": "tuong-tac", "service": "facial", "format": "text",
+  "caption": "年末年始のお休み、お肌のお手入れは何をしますか？\nシートマスク、いつもより早く寝る、とくに何もしない…。\nゆっくりできる日こそ、何をするか聞いてみたいです。",
+  "images": [],
+  "notes": "Câu hỏi mở."
+ }
+]

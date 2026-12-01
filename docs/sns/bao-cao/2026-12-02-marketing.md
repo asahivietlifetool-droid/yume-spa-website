@@ -24,8 +24,8 @@ Mục tiêu tháng đầu không phải nhiều người theo dõi mà là **100
 | Nền tảng | Phí | Trạng thái 2/12 | Việc tiếp theo |
 |---|---|---|---|
 | Yahoo!プレイス | ¥0 | **Không đăng ký được**: ngừng nhận đăng ký mới từ 30/11/2026, đóng 31/3/2027 ([thông báo](https://yplace.yahoo.co.jp/)) | Bỏ. Sau khi đóng, Yahoo sẽ có kênh báo sai thông tin |
-| Apple Business (Apple Maps) | ¥0 | Đã điền thông tin pháp nhân 合同会社朝日越南ライフ, địa chỉ, web; email `booking.yumespa.takenotsuka+apple@gmail.com` (email gốc đã có Apple Account) | **Giám đốc:** nhập họ tên, mật khẩu, xác minh điện thoại ở tab "Create Managed Apple Account"; sau đó tôi thêm địa điểm, giờ, ảnh |
-| エキテン (gói miễn phí) | ¥0 (gói trả phí ¥5,000/tháng + ¥30,000 – không dùng) | Đã điền thông tin cửa hàng | **Giám đốc:** điền phần 企業・連絡先 (pháp nhân, tên người đại diện, người liên hệ), tick điều khoản, gửi; xác nhận email. Họ có thể gọi mời gói trả phí – từ chối |
+| Apple Business (Apple Maps) | ¥0 | **Đã tạo tài khoản và địa điểm** (2/12): giới thiệu, giờ 10:00–22:00 mỗi ngày, điện thoại, web, mục Nail Salon, mở từ 12/12, ghim đúng cạnh ga; **đang chờ Apple duyệt (tối đa 5 ngày)**. Email đăng nhập `booking.yumespa.takenotsuka+apple@gmail.com`. Địa chỉ hiển thị có chữ "Machiya" do Apple tự thêm, không có ô sửa | **Giám đốc:** thêm Logo + Cover Photo (tệp `docs/sns/brand/light/logo-1024.png`, `docs/sns/brand/light/gbp-ja.jpg`) ở mục "Add a Logo and Cover Photo" – trình tải ảnh của Apple không cho tôi đưa tệp vào |
+| エキテン (gói miễn phí) | ¥0 (gói trả phí ¥5,000/tháng + ¥30,000 – không dùng) | Đã điền cửa hàng + 法人 合同会社朝日越南ライフ, điện thoại/địa chỉ "giống cửa hàng" | **Giám đốc:** điền ふりがな tên công ty, họ tên người đại diện (+ ふりがな), tick 利用規約, bấm xác nhận → gửi; bấm link trong email. Họ có thể gọi mời gói trả phí – từ chối |
 | ジモティー | ¥0 | Chưa | Giám đốc tạo tài khoản (SMS); tôi soạn 1 bài khai trương mục 地元のお店, không đăng lặp |
 | TikTok, YouTube Shorts | ¥0 | Chưa | Giám đốc tạo tài khoản; đăng lại 9 Reels sẵn có (`docs/sns/reels/out/`), 3–5 video/tuần |
 | Lemon8 | ¥0 | Chưa | Sau TikTok; 2 bài cẩm nang/tuần |
@@ -43,7 +43,7 @@ Mục tiêu tháng đầu không phải nhiều người theo dõi mà là **100
 5. **Khách đi làm về tối**: thông điệp 仕事帰りにも通える, đăng khung giờ tối còn trống lúc 12:00 và 16:30–17:30.
 6. **Hợp tác cửa hàng lân cận**: tiệm tóc, mi, kimono, studio ảnh (成人式), quán Việt, cửa hàng Philippines – card QR riêng từng nơi. Mục tiêu 20 nơi tiếp cận, 5 đồng ý.
 7. **Tờ rơi**: in thử 100–300 tờ (¥1,500–3,000, **cần duyệt**), đặt ở cửa hàng đối tác; phát ở ga phải xin phép ga, trên đường cần 道路使用許可.
-8. **光の祭典2026** (đến 25/12, có đèn ở cửa Đông ga): bộ "nail lên hình đẹp dưới đèn", video phố đèn nếu quay được.
+8. **光の祭典2026** (khu chính 元渕江公園 đến 25/12; đèn ở cửa Đông ga và けやき大通り đến 11/1/2027 theo trang chính thức): bộ "nail lên hình đẹp dưới đèn", video phố đèn nếu quay được.
 9. **Cộng đồng Việt / Philippines**: nhóm Facebook đúng nội quy, trả lời câu hỏi làm đẹp có ích, hợp tác nhà hàng/cửa hàng cộng đồng.
 10. **成人式 11/1/2027**: mẫu theo màu 振袖 từ 12/12, nhận lịch trước từ 20/12, cao điểm 4–10/1.
 
@@ -70,7 +70,7 @@ Mục tiêu thử nghiệm tháng đầu: 100 lượt khách, LINE +70–100 b�
 
 ## 8. Việc giám đốc làm ngay (mỗi việc vài phút)
 - [ ] Instagram: thêm link `https://yumebeautyspa.com/` vào tiểu sử bằng app điện thoại.
-- [ ] Apple Business: tab "Create Managed Apple Account" – họ tên, mật khẩu, mã xác minh.
-- [ ] エキテン: phần 企業・連絡先 + điều khoản + gửi, rồi bấm link trong email.
+- [x] Apple Business: đã tạo tài khoản + địa điểm (chờ duyệt). Còn: thêm logo + ảnh bìa.
+- [ ] エキテン: ふりがな công ty + họ tên người đại diện + điều khoản + gửi, rồi bấm link trong email.
 - [ ] Tạo tài khoản ジモティー, TikTok (SMS) – xong báo để tôi đăng.
 - [ ] Trả lời mục 7.
