@@ -899,31 +899,42 @@ document.addEventListener("change", e => { const f = e.target.closest && e.targe
 const nbLatestApproved = list => { const m = {}; (list || []).filter(x => x.duyet === "APPROVED").forEach(x => { if (!m[x.cs_id] || x.ver > m[x.cs_id].ver) m[x.cs_id] = x; }); return Object.keys(m).map(k => m[k]); };
 const agOf = uid => (window._ag || []).filter(x => x.uid === uid && x.trang_thai !== "VOID").sort((x, y) => (y.luc || "").localeCompare(x.luc || ""))[0] || null;
 function compBrief(a){ if (!a) return ""; const p = [], JP = (ja, vi) => LANG === "vi" ? vi : ja; // dòng tóm tắt: một ngôn ngữ cho gọn
-  if (a.gio_jpy) p.push(yen(a.gio_jpy) + JP("/時", "/giờ"));
-  if (a.chia_bp) p.push(JP("利益", "LN") + " " + a.chia_bp / 100 + "%");
-  if (a.hh_kieu === "PCT") p.push(JP("コース", "Gói") + " " + a.hh_pct_bp / 100 + "%");
-  if (a.hh_kieu === "MOC") p.push(JP("コース", "Gói") + " " + (a.hh_moc || []).map(m => "≥" + (m.tu / 10000) + JP("万", "vạn") + "→" + yen(m.tien)).join(", "));
+  const k = a.mo_hinh === "HYBRID" ? "HOURLY" : a.mo_hinh;
+  if (k === "FIXED" && a.co_dinh_jpy) p.push(JP("固定給 ", "Lương cứng ") + yen(a.co_dinh_jpy) + JP("/月", "/tháng"));
+  if (k === "HOURLY" && a.gio_jpy) p.push(JP("時給 ", "Lương giờ ") + yen(a.gio_jpy));
+  if (k === "PROFIT_SHARE" && a.chia_bp) p.push(JP("利益の", "Lợi nhuận ") + a.chia_bp / 100 + "%");
+  if (a.hh_kieu === "PCT") p.push(JP("コース手当 ", "Hoa hồng gói ") + a.hh_pct_bp / 100 + "%");
+  if (a.hh_kieu === "MOC") p.push(JP("コース手当 ", "Hoa hồng gói ") + (a.hh_moc || []).map(m => (m.tu ? "≥" + yen(m.tu) + "→" : "") + yen(m.tien)).join(", "));
   return p.join(" · ") + (a.duyet === "PENDING" ? " (" + P("PENDING") + ")" : ""); }
+/* Lương chính: chọn 1 trong 3 (lương cứng / lương giờ / % lợi nhuận). Hoa hồng chốt liệu trình: phần riêng (% tổng giá gói hoặc tiền cố định mỗi gói). */
 function compSection(a){
-  const ag = agOf(a.uid) || {}, moc = (ag.hh_moc || []).concat([{}, {}, {}, {}]).slice(0, 4), kieu = ag.hh_kieu || "NONE", pol = window._pol || [];
-  return `<div class="card" style="background:var(--bg);margin-top:14px"><div class="row"><h2 style="margin:0">${J("給与・手当", "Lương & hoa hồng")}</h2><span class="sp"></span>${ag.hd_id ? chip(ag.duyet) : ""}</div>
-   <div class="grid g2">${fld(J("時給（円/時）", "Lương giờ (¥/giờ)"), "c_gio", ag.gio_jpy || "", { num: 1, ph: "1200" })}
-   ${fld(J("税引前利益の歩合（%・最大50%）", "Chia % lợi nhuận trước thuế (tối đa 50%)"), "c_chia", ag.chia_bp ? ag.chia_bp / 100 : "", { ph: "0–50" })}</div>
-   ${fld(J("利益の計算方法（原価ポリシー）", "Cách tính lợi nhuận (chính sách chi phí)"), "c_cs", ag.cs_id || (pol[0] || {}).cs_id || "", { sel: [["", "—"]].concat(pol.map(x => [x.cs_id, x.cs_id + " · " + (LANG === "vi" ? x.nhan_vi || x.nhan_ja : x.nhan_ja)])) })}
-   <div class="hint">${J("歩合がある場合のみ使用。担当施術の売上（税抜）から、ポリシーで決めた費用を引いた額に%を掛けます。", "Chỉ dùng khi có chia %: lấy doanh thu dịch vụ người đó làm (chưa thuế) trừ chi phí theo chính sách, rồi nhân %.")}</div>
-   <label class="f">${J("コース成約の手当", "Hoa hồng chốt liệu trình")}</label>
-   <div class="seg" style="display:flex">${[["NONE", J("なし", "Không")], ["PCT", J("総額の%", "% tổng giá gói")], ["MOC", J("金額の段階", "Mốc tiền cố định")]].map(x => `<button type="button" data-hk="${x[0]}" class="${kieu === x[0] ? "on" : ""}" style="flex:1">${x[1]}</button>`).join("")}</div>
-   <input type="hidden" name="c_hh" value="${kieu}">
-   <div id="hkPCT" class="${kieu === "PCT" ? "" : "hide"}">${fld(J("コース総額に対する%", "% trên tổng giá gói"), "c_hh_pct", ag.hh_pct_bp ? ag.hh_pct_bp / 100 : "", { ph: "10" })}<div class="hint">${J("入金に合わせて加算（全額入金で 総額×%）", "Cộng dần theo tiền khách trả (trả đủ = tổng giá × %)")}</div></div>
-   <div id="hkMOC" class="${kieu === "MOC" ? "" : "hide"}"><label class="f">${J("コース総額 → 手当（全額入金時）", "Tổng giá gói từ → thưởng (khi khách trả đủ)")}</label>
-    ${moc.map((m, i) => `<div class="row" style="flex-wrap:nowrap;margin-bottom:6px"><span class="hint" style="min-width:20px">≥</span><input class="in num" inputmode="numeric" name="c_mt_${i}" value="${m.tu == null ? "" : m.tu}" placeholder="¥30000"><span>→</span><input class="in num" inputmode="numeric" name="c_mm_${i}" value="${m.tien == null ? "" : m.tien}" placeholder="¥3000"></div>`).join("")}
-    <div class="hint">${J("例：3万円以上→3,000円、6万円以上→6,000円（一番高い段階を適用）", "VD: gói từ ¥30.000 → ¥3.000, từ ¥60.000 → ¥6.000 (lấy mốc cao nhất đạt được)")}</div></div>
-   <div class="grid g2">${fld(J("適用開始日", "Áp dụng từ ngày"), "c_tu", ag.tu || today(), { type: "date" })}${ag.hd_id ? fld(J("変更の理由", "Lý do thay đổi"), "c_ly", "", { ph: JP("例：時給改定", "VD: tăng lương giờ") }) : ""}</div>
-   <div class="hint">${can("comp_approve") ? J("保存すると承認済みになります。契約済みのコースは契約時の条件のままです。", "Lưu là có hiệu lực ngay. Gói đã ký giữ điều kiện lúc ký.") : J("保存後、オーナーの承認で有効になります。", "Sau khi lưu, chủ duyệt mới có hiệu lực.")}</div>
-   <input type="hidden" name="c_hd" value="${esc(ag.hd_id || "")}"><input type="hidden" name="c_sig" value="${esc(JSON.stringify([ag.gio_jpy || null, ag.chia_bp || null, ag.cs_id || "", kieu, ag.hh_pct_bp || null, ag.hh_moc || [], ag.tu || ""]))}"></div>`;
+  const ag = agOf(a.uid) || {}, pol = window._pol || [], kl = ag.mo_hinh === "HYBRID" ? "HOURLY" : (ag.mo_hinh || ""), kh = ag.hh_kieu || "NONE";
+  const moc = ag.hh_moc || [], co = moc.filter(m => !m.tu)[0] || {}, them = moc.filter(m => m.tu).concat([{}, {}, {}]).slice(0, 3);
+  const seg = (name, cur, opts) => `<div class="seg" style="display:flex;flex-wrap:wrap">${opts.map(x => `<button type="button" data-sg="${name}" data-v="${x[0]}" class="${cur === x[0] ? "on" : ""}" style="flex:1;min-height:42px">${x[1]}</button>`).join("")}</div><input type="hidden" name="${name}" value="${cur}">`;
+  return `<div class="card" style="background:var(--bg);margin-top:14px"><div class="row"><h2 style="margin:0">${J("給与", "Lương")}</h2><span class="sp"></span>${ag.hd_id ? chip(ag.duyet) : ""}</div>
+   <label class="f">${J("給与の種類（1つ選択）", "Kiểu lương (chọn 1)")}</label>
+   ${seg("c_kl", kl, [["FIXED", J("固定給", "Lương cứng")], ["HOURLY", J("時給", "Lương giờ")], ["PROFIT_SHARE", J("利益の歩合", "% lợi nhuận")]])}
+   <div data-box="c_kl" data-for="FIXED" class="${kl === "FIXED" ? "" : "hide"}">${fld(J("月額（円）", "Mỗi tháng (¥)"), "c_codinh", ag.co_dinh_jpy || "", { num: 1, ph: "250000" })}</div>
+   <div data-box="c_kl" data-for="HOURLY" class="${kl === "HOURLY" ? "" : "hide"}">${fld(J("時給（円）", "Mỗi giờ (¥)"), "c_gio", ag.gio_jpy || "", { num: 1, ph: "1200" })}</div>
+   <div data-box="c_kl" data-for="PROFIT_SHARE" class="${kl === "PROFIT_SHARE" ? "" : "hide"}">
+    ${fld(J("税引前利益の%（最大50%）", "% lợi nhuận trước thuế (tối đa 50%)"), "c_chia", ag.chia_bp ? ag.chia_bp / 100 : "", { ph: "0–50" })}
+    ${fld(J("利益の計算方法", "Cách tính lợi nhuận"), "c_cs", ag.cs_id || (pol[0] || {}).cs_id || "", { sel: [["", "—"]].concat(pol.map(x => [x.cs_id, LANG === "vi" ? x.nhan_vi || x.nhan_ja : x.nhan_ja])) })}
+    <div class="hint">${J("担当施術の売上（税抜）から決めた費用を引いた額 × %", "Doanh thu dịch vụ người đó làm (chưa thuế) trừ các chi phí đã chọn, rồi nhân %")}</div></div>
+   <h2 style="margin:16px 0 0">${J("コース成約の手当（給与とは別）", "Hoa hồng chốt liệu trình (riêng, cộng thêm)")}</h2>
+   ${seg("c_hh", kh, [["NONE", J("なし", "Không")], ["PCT", J("総額の%", "% tổng giá gói")], ["MOC", J("固定金額", "Số tiền cố định")]])}
+   <div data-box="c_hh" data-for="PCT" class="${kh === "PCT" ? "" : "hide"}">${fld(J("コース総額の%", "% trên tổng giá gói"), "c_hh_pct", ag.hh_pct_bp ? ag.hh_pct_bp / 100 : "", { ph: "10" })}<div class="hint">${J("入金に合わせて加算（全額入金で 総額×%）", "Cộng dần theo tiền khách trả (trả đủ = tổng giá × %)")}</div></div>
+   <div data-box="c_hh" data-for="MOC" class="${kh === "MOC" ? "" : "hide"}">${fld(J("1コースあたり（円）", "Mỗi gói (¥)"), "c_mm_base", co.tien == null ? "" : co.tien, { num: 1, ph: "3000" })}
+    <div class="hint">${J("全額入金で支給", "Trả khi khách trả đủ tiền gói")}</div>
+    <details style="margin-top:8px" ${them.some(m => m.tu) ? "open" : ""}><summary class="hint" style="cursor:pointer;font-weight:700">${J("高額コースは金額を変える（任意）", "Gói giá cao thì thưởng khác (không bắt buộc)")}</summary>
+    ${them.map((m, i) => `<div class="row" style="flex-wrap:nowrap;margin-top:6px"><span class="hint" style="white-space:nowrap">${J("総額", "Gói từ")}</span><input class="in num" inputmode="numeric" name="c_mt_${i}" value="${m.tu == null ? "" : m.tu}" placeholder="¥60000"><span>→</span><input class="in num" inputmode="numeric" name="c_mm_${i}" value="${m.tien == null ? "" : m.tien}" placeholder="¥6000"></div>`).join("")}</details></div>
+   <div class="grid g2">${fld(J("適用開始日", "Áp dụng từ ngày"), "c_tu", ag.tu || today(), { type: "date" })}${ag.hd_id ? fld(J("変更の理由", "Lý do thay đổi"), "c_ly", "", { ph: JP("例：時給改定", "VD: tăng lương") }) : ""}</div>
+   <div class="hint">${can("comp_approve") ? J("保存すると有効になります。契約済みのコースは契約時の条件のままです。", "Lưu là có hiệu lực ngay. Gói đã ký giữ điều kiện lúc ký.") : J("保存後、オーナーの承認で有効になります。", "Sau khi lưu, chủ duyệt mới có hiệu lực.")}</div>
+   <input type="hidden" name="c_hd" value="${esc(ag.hd_id || "")}"><input type="hidden" name="c_old" value="${esc(JSON.stringify(compNorm({ kl, codinh: ag.co_dinh_jpy, gio: ag.gio_jpy, chia_bp: ag.chia_bp, cs: ag.cs_id, kh, pct_bp: ag.hh_pct_bp, moc: ag.hh_moc, tu: ag.tu })))}"></div>`;
 }
-document.addEventListener("click", e => { const b = e.target.closest("[data-hk]"); if (!b) return; const f = b.closest("form"); f.c_hh.value = b.dataset.hk;
-  f.querySelectorAll("[data-hk]").forEach(x => x.classList.toggle("on", x === b)); ["PCT", "MOC"].forEach(k => $("#hk" + k).classList.toggle("hide", k !== b.dataset.hk)); });
+const compNorm = o => ({ kl: o.kl || "", codinh: o.kl === "FIXED" ? o.codinh || null : null, gio: o.kl === "HOURLY" ? o.gio || null : null, chia_bp: o.kl === "PROFIT_SHARE" ? o.chia_bp || null : null,
+  cs: o.kl === "PROFIT_SHARE" ? o.cs || "" : "", kh: o.kh || "NONE", pct_bp: o.kh === "PCT" ? o.pct_bp || null : null, moc: o.kh === "MOC" ? (o.moc || []) : [], tu: o.tu || "" });
+document.addEventListener("click", e => { const b = e.target.closest("[data-sg]"); if (!b) return; const f = b.closest("form"), n = b.dataset.sg; f[n].value = b.dataset.v;
+  f.querySelectorAll(`[data-sg="${n}"]`).forEach(x => x.classList.toggle("on", x === b)); f.querySelectorAll(`[data-box="${n}"]`).forEach(x => x.classList.toggle("hide", x.dataset.for !== b.dataset.v)); });
 M.staff = async () => { const cv = can("comp_view"), [r, ag, pol] = await Promise.all([api("staff_list"), cv ? api("agreements") : null, cv ? api("policies") : null]); if (!r.ok) return errCard(r); window._staff = r;
   window._ag = ag && ag.ok ? ag.list : []; window._pol = pol && pol.ok ? nbLatestApproved(pol.list) : [];
   return `<div class="row" style="margin-bottom:10px"><h1 style="margin:0">${B("staff")}</h1><span class="sp"></span><button class="btn sm" data-staff="">＋ ${B("add")}</button></div>
@@ -949,27 +960,29 @@ document.addEventListener("click", async e => {
 function showPw(uid, pw){ sheet(`<h2>${esc(uid)}</h2><div class="hint">${J("仮パスワード（本人に直接渡してください。閉じると再表示できません）", "Mật khẩu tạm (đưa trực tiếp cho người đó; đóng lại sẽ không xem lại được)")}</div><div class="card" style="font:800 22px ui-monospace,monospace;text-align:center;letter-spacing:2px;background:var(--bg)">${esc(pw)}</div><button class="btn block" data-closesheet>${B("close_")}</button>`); }
 FORMS.fStaff = async (f, d, btn) => { const q = Object.keys(d).filter(k => k.indexOf("q_") === 0).map(k => k.slice(2)); const body = { uid: d.uid || undefined, ten: d.ten, vai_tro: d.vai_tro, loai_ld: d.loai_ld, trang_thai: d.trang_thai };
   if (S.me.vai_tro === "owner") body.quyen = q;
-  const comp = d.c_hh !== undefined ? compPayload(d) : null; if (comp && comp.err) return $("#fErr").textContent = comp.err;
+  const comp = d.c_kl !== undefined ? compPayload(d) : null; if (comp && comp.err) return $("#fErr").textContent = comp.err;
   const r = await busy(btn, async () => { const s = await api("staff_save", body, newRk()); if (!s.ok || !comp || !comp.body) return s;
     const c = await api("agreement_save", Object.assign({ uid: s.uid || d.uid }, comp.body), newRk()); return c.ok ? Object.assign(s, { comp: c }) : c; });
   if (!r.ok) return $("#fErr").textContent = errText(r); closeSheet(); await render(); if (r.temp_pw) showPw(r.uid, r.temp_pw); else toast(P("saved") + (r.comp ? " · " + JP("給与・手当", "Lương & hoa hồng") + (r.comp.duyet ? " ✓" : " (" + P("PENDING") + ")") : "")); };
 /* Đọc ô lương/hoa hồng → dữ liệu hợp đồng lương (tự chọn kiểu: giờ / chia LN / cả hai). Không đổi gì → không gửi. */
 function compPayload(d){
-  const n = v => { v = String(v == null ? "" : v).replace(/[^\d.]/g, ""); return v === "" ? null : Number(v); };
-  const gio = n(d.c_gio), chia = n(d.c_chia), kieu = d.c_hh || "NONE", pct = n(d.c_hh_pct);
-  const moc = [0, 1, 2, 3].map(i => ({ tu: n(d["c_mt_" + i]), tien: n(d["c_mm_" + i]) })).filter(m => m.tu !== null && m.tien !== null).map(m => ({ tu: Math.round(m.tu), tien: Math.round(m.tien) })).sort((x, y) => x.tu - y.tu);
-  const chia_bp = chia === null ? null : Math.round(chia * 100), hh_pct_bp = kieu === "PCT" && pct !== null ? Math.round(pct * 100) : null;
-  if (chia_bp !== null && chia_bp > 5000) return { err: JP("利益の歩合は最大50%です", "Chia lợi nhuận tối đa 50%") };
-  if (chia_bp && !d.c_cs) return { err: JP("利益の計算方法（原価ポリシー）を選んでください", "Chọn cách tính lợi nhuận (chính sách chi phí)") };
-  if (kieu === "PCT" && !hh_pct_bp) return { err: JP("コース手当の%を入力してください", "Nhập % hoa hồng liệu trình") };
-  if (kieu === "MOC" && !moc.length) return { err: JP("手当の段階を1つ以上入力してください", "Nhập ít nhất một mốc tiền") };
-  const sig = JSON.stringify([gio ? Math.round(gio) : null, chia_bp || null, chia_bp ? d.c_cs : (JSON.parse(d.c_sig)[2] || ""), kieu, hh_pct_bp, kieu === "MOC" ? moc : [], d.c_tu]);
-  const old = JSON.parse(d.c_sig || "[]");
-  if (!d.c_hd && !gio && !chia_bp && kieu === "NONE") return { body: null };
-  if (d.c_hd && JSON.stringify([old[0], old[1], old[1] ? old[2] : old[2], old[3], old[4], old[3] === "MOC" ? old[5] : [], old[6]]) === sig) return { body: null }; // không đổi
-  const mo_hinh = gio && chia_bp ? "HYBRID" : gio ? "HOURLY" : chia_bp ? "PROFIT_SHARE" : "FIXED";
-  return { body: { hd_id: d.c_hd || undefined, mo_hinh, tu: d.c_tu, gio_jpy: gio ? Math.round(gio) : null, chia_bp, cs_id: chia_bp ? d.c_cs : "", co_dinh_jpy: mo_hinh === "FIXED" ? 0 : null,
-    hh_kieu: kieu, hh_pct_bp, hh_moc: kieu === "MOC" ? moc : [], ly_do: d.c_ly || JP("スタッフ情報から更新", "Cập nhật từ hồ sơ nhân viên"), duyet: can("comp_approve") } };
+  const n = v => { v = String(v == null ? "" : v).replace(/[^\d.]/g, ""); return v === "" ? null : Number(v); }, R0 = v => v === null ? null : Math.round(v);
+  const kl = d.c_kl || "", kh = d.c_hh || "NONE", chia = n(d.c_chia), chia_bp = chia === null ? null : Math.round(chia * 100);
+  const base = n(d.c_mm_base), moc = (base !== null ? [{ tu: 0, tien: R0(base) }] : []).concat([0, 1, 2].map(i => ({ tu: R0(n(d["c_mt_" + i])), tien: R0(n(d["c_mm_" + i])) })).filter(m => m.tu && m.tien !== null)).sort((x, y) => x.tu - y.tu);
+  const cur = compNorm({ kl, codinh: R0(n(d.c_codinh)), gio: R0(n(d.c_gio)), chia_bp, cs: d.c_cs, kh, pct_bp: kh === "PCT" && n(d.c_hh_pct) !== null ? Math.round(n(d.c_hh_pct) * 100) : null, moc, tu: d.c_tu });
+  if (!d.c_hd && !kl && kh === "NONE") return { body: null }; // chưa nhập gì
+  if (d.c_hd && JSON.stringify(cur) === d.c_old) return { body: null }; // không đổi
+  const E = (ja, vi) => ({ err: JP(ja, vi) });
+  if (!kl) return E("給与の種類を選んでください", "Chọn kiểu lương (lương cứng / lương giờ / % lợi nhuận)");
+  if (kl === "FIXED" && !cur.codinh) return E("月額を入力してください", "Nhập lương cứng mỗi tháng");
+  if (kl === "HOURLY" && !cur.gio) return E("時給を入力してください", "Nhập lương giờ");
+  if (kl === "PROFIT_SHARE" && !cur.chia_bp) return E("利益の%を入力してください", "Nhập % lợi nhuận");
+  if (kl === "PROFIT_SHARE" && cur.chia_bp > 5000) return E("利益の歩合は最大50%です", "Chia lợi nhuận tối đa 50%");
+  if (kl === "PROFIT_SHARE" && !cur.cs) return E("利益の計算方法を選んでください", "Chọn cách tính lợi nhuận");
+  if (kh === "PCT" && !cur.pct_bp) return E("コース手当の%を入力してください", "Nhập % hoa hồng liệu trình");
+  if (kh === "MOC" && !moc.length) return E("1コースあたりの金額を入力してください", "Nhập số tiền mỗi gói");
+  return { body: { hd_id: d.c_hd || undefined, mo_hinh: kl, tu: d.c_tu, gio_jpy: cur.gio, chia_bp: cur.chia_bp, cs_id: cur.cs, co_dinh_jpy: cur.codinh,
+    hh_kieu: kh, hh_pct_bp: cur.pct_bp, hh_moc: cur.moc, ly_do: d.c_ly || JP("スタッフ情報から更新", "Cập nhật từ hồ sơ nhân viên"), duyet: can("comp_approve") } };
 }
 
 /* ===== Quản lý: menu (tự đồng bộ với website = Square; dịch vụ thêm nhập tay) ===== */
