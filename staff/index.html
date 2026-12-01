@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="803004a0">
+<meta name="yume-build" content="f4a490bc">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -117,6 +117,8 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 .mhead{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:14px 2px 2px}.mhead:first-child{margin-top:2px}.mhead b{font-size:15px}
 .mhead .gph{display:flex;gap:8px}.mhead .gph span{display:flex;flex-direction:column;align-items:center;gap:2px;width:72px}.mhead .gph img{width:72px;height:54px;border-radius:10px;object-fit:cover;background:#f3edf1}.mhead .gph small{font-size:10px;color:var(--mute);text-align:center;line-height:1.2}
 .mhead .hint{flex-basis:100%;font-size:11px;margin:0}
+.md p{margin:6px 0;line-height:1.65}.md .md-h{margin:18px 0 6px}.md h2.md-h:first-child{margin-top:0}.md-list{padding-left:20px;line-height:1.65;margin:6px 0}.md-chk{list-style:none;margin-left:-18px}.md-chk span{color:var(--acc2)}
+.md-tbl th,.md-tbl td{min-width:96px}.md-pre{white-space:pre-wrap;background:var(--bg);padding:8px 10px;border-radius:8px;font-size:12px}.md-q{border-left:3px solid var(--line);margin:6px 0;padding:4px 10px;color:var(--mute)}.md a{color:var(--acc2)}
 .thumb{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none;background:#f3edf1}
 .mthumbs{display:flex;gap:6px;flex:none}.mthumbs span{position:relative}.mthumbs b{position:absolute;left:3px;bottom:3px;background:rgba(0,0,0,.55);color:#fff;font:700 9px/14px var(--f);padding:0 4px;border-radius:4px}
 .mthumbs .none{width:46px;height:46px;border-radius:10px;border:1px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:10px}
@@ -179,7 +181,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "21"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "22"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -880,7 +882,7 @@ const NTAY = { gmaps: ["Googleマップ（ビジネスプロフィール）", "G
   line: ["LINE公式アカウント", "LINE chính thức", "LINE Official Account Manager →「分析」/ Phân tích"], x: ["X", "X", "X →「アナリティクス」/ Phân tích"], tiktok: ["TikTok", "TikTok", "TikTok →「アナリティクス」"] };
 let rpTimer = null;
 M.report = async () => {
-  const r = await api("report"); if (!r.ok) return errCard(r); window._rp = r;
+  const r = await api("report"); if (!r.ok) return errCard(r); window._rp = r; setTimeout(() => mktLoad(true), 0); // báo cáo marketing: đọc lại danh sách mỗi lần làm mới
   clearInterval(rpTimer); rpTimer = setInterval(() => { if (location.hash.indexOf("#/m/report") !== 0) { clearInterval(rpTimer); return; }
     if (!$("#sheet") && !Q.touched && document.visibilityState === "visible") { Q.fresh = true; render().finally(() => { Q.fresh = false; }); } }, 60000);
   return reportHtml(r);
@@ -916,7 +918,10 @@ function reportHtml(r){
       <div class="kpis" style="margin:0">${f.map(k => kpi(esc(LANG === "vi" ? k[2] : k[1]), val(k[0]) == null ? "—" : Number(val(k[0])).toLocaleString("ja-JP"), dlt(k[0]))).join("")}</div>
       ${nt === "line" && S.me.vai_tro === "owner" ? (r.line && r.line.on ? `<div class="row" style="margin-top:8px"><span class="chip ok">${esc(JP("LINE連携中", "Đã nối LINE"))}${r.line.loi ? " · " + esc(JP("取得エラー", "lỗi đọc số")) + " " + r.line.loi : ""}</span><span class="sp"></span><button class="btn ghost sm" id="lineOff">${esc(JP("連携を解除", "Ngắt nối"))}</button></div>`
         : `<form id="fLine" class="row" style="margin-top:8px;flex-wrap:nowrap"><input class="in" name="token" type="password" autocomplete="off" placeholder="${esc(JP("チャネルアクセストークン（長期）", "Mã truy cập kênh (dài hạn)"))}"><button class="btn sm">${esc(JP("連携", "Nối"))}</button></form><div class="hint">${esc(JP("LINE Developers → Messaging API → チャネルアクセストークン。友だち数を毎日自動取得します（読み取りのみ）。", "LINE Developers → Messaging API → Channel access token. App tự lấy số bạn bè mỗi ngày (chỉ đọc)."))}</div>`) : ""}</div>`; };
-  return `<div class="row" style="margin-bottom:8px"><h1 style="margin:0">${B("report")}</h1><span class="sp"></span><span class="hint">● ${esc(JP("自動更新", "Tự cập nhật"))} ${esc(tokyo(r.now).slice(11, 16))}</span></div>
+  const head = `<div class="row" style="margin-bottom:8px"><h1 style="margin:0">${B("report")}</h1><span class="sp"></span><span class="hint">● ${esc(JP("自動更新", "Tự cập nhật"))} ${esc(tokyo(r.now).slice(11, 16))}</span></div>
+  <div class="seg" style="display:flex;margin-bottom:12px">${[["so", JP("チャネルの数値", "Số liệu kênh")], ["mkt", JP("マーケティング報告", "Báo cáo marketing")]].map(x => `<button data-rptab="${x[0]}" class="${(window._rpTab || "so") === x[0] ? "on" : ""}" style="flex:1;min-height:42px">${esc(x[1])}</button>`).join("")}</div>`;
+  if (window._rpTab === "mkt") return head + `<div id="mkt">${mktHtml()}</div>`;
+  return head + `<div id="mktBan">${mktBanner()}</div>
   <div class="tabs" style="margin-bottom:10px">${[[1, JP("今日", "Hôm nay")], [7, JP("7日", "7 ngày")], [30, JP("30日", "30 ngày")]].map(x => `<button data-rpky="${x[0]}" class="${ky === x[0] ? "on" : ""}">${esc(x[1])}</button>`).join("")}</div>
   <div class="kpis">${kpi(J("ウェブ訪問", "Khách vào website"), w.tot.s, esc(JP("ページ閲覧 ", "Lượt xem trang ") + w.tot.v))}${kpi(J("予約ボタン", "Bấm đặt lịch"), w.tot.b, esc(JP("訪問の ", "Tỉ lệ ") + pct(w.tot.b, w.tot.s)))}
    ${kpi(J("LINE・電話・ルート", "LINE · gọi · chỉ đường"), w.tot.l + w.tot.t + w.tot.m, esc("LINE " + w.tot.l + " · TEL " + w.tot.t + " · MAP " + w.tot.m))}
@@ -1003,6 +1008,59 @@ FORMS.fKt = async (f, d, btn) => { const so = {}; Object.keys(d).filter(k => k.i
   const r = await busy(btn, () => api("kenh_tay_save", { nen_tang: d.nen_tang, ngay: d.ngay, so }, newRk())); if (!r.ok) return $("#fErr").textContent = errText(r); closeSheet(); toast(P("saved")); render(); };
 FORMS.fLine = async (f, d, btn) => { const r = await busy(btn, () => api("line_connect", { token: (d.token || "").trim() }, newRk())); f.token.value = ""; if (!r.ok) return toast(errText(r), true); toast(JP("LINEを連携しました ", "Đã nối LINE ") + (r.ten || "")); render(); };
 
+/* ===== Báo cáo marketing (box SNS/LINE viết; giám đốc 2/12: "Gửi báo cáo đầy đủ vào phần App quản trị").
+   Nguồn: website /docs/sns/bao-cao/index.json + tệp .md cùng thư mục. Thêm báo cáo = thêm tệp .md + 1 dòng index.json, app tự hiện. ===== */
+const SITE_BASE = MENU_URL.replace(/assets\/js\/menu-data\.js.*$/, "");
+const MKT = { idx: null, docs: {}, err: "", busy: null };
+const mktPathOk = p => /^\/?docs\/sns\/bao-cao\/[\w.-]+\.md$/.test(String(p || ""));
+function mktLoad(force){
+  if (MKT.busy) return MKT.busy;
+  const get = u => fetch(new URL(u, SITE_BASE).href + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store", credentials: "omit" }).then(r => { if (!r.ok) throw new Error(String(r.status)); return r; });
+  MKT.busy = (MKT.idx && !force ? Promise.resolve() : get("docs/sns/bao-cao/index.json").then(r => r.json()).then(j => { MKT.idx = (j.reports || []).filter(x => x && mktPathOk(x.path)); MKT.err = ""; }))
+    .then(() => { const sel = (window._mktSel && MKT.idx.some(x => x.path === window._mktSel)) ? window._mktSel : (MKT.idx[0] || {}).path; if (!sel || (MKT.docs[sel] != null && !force)) return;
+      return get(sel.replace(/^\//, "")).then(r => r.text()).then(t => { MKT.docs[sel] = t; }); })
+    .catch(e => { MKT.err = e && e.message || "net"; })
+    .finally(() => { MKT.busy = null; const el = $("#mkt"); if (el) el.innerHTML = mktHtml(); const bn = $("#mktBan"); if (bn) bn.innerHTML = mktBanner(); });
+  return MKT.busy;
+}
+/* Markdown → HTML an toàn (chữ được thoát trước; chỉ link http/https); bảng cuộn ngang trên điện thoại */
+function mdHtml(md){
+  const inl = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<i>$2</i>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const L = String(md || "").replace(/\r/g, "").split("\n"), h = []; let i = 0;
+  while (i < L.length) { const l = L[i];
+    if (/^```/.test(l.trim())) { const b = []; i++; while (i < L.length && !/^```/.test(L[i].trim())) b.push(L[i++]); i++; h.push(`<pre class="md-pre">${esc(b.join("\n"))}</pre>`); continue; }
+    const hm = l.match(/^(#{1,4})\s+(.*)/); if (hm) { const n = Math.min(4, hm[1].length + 1); h.push(`<h${n} class="md-h">${inl(hm[2])}</h${n}>`); i++; continue; }
+    if (/^\s*(---|\*\*\*)\s*$/.test(l)) { h.push("<hr>"); i++; continue; }
+    if (/^\s*\|/.test(l)) { const rows = []; while (i < L.length && /^\s*\|/.test(L[i])) rows.push(L[i++]); const cells = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const sep = rows.length > 1 && /^[\s|:-]+$/.test(rows[1]), body = rows.filter((r, k) => !(sep && k === 1));
+      h.push(`<div class="scroll"><table class="tbl md-tbl">${body.map((r, k) => `<tr>${cells(r).map(c => sep && k === 0 ? `<th>${inl(c)}</th>` : `<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</table></div>`); continue; }
+    if (/^\s*([-*]|\d+\.)\s+/.test(l)) { const ol = /^\s*\d+\./.test(l), it = [];
+      while (i < L.length && (/^\s*([-*]|\d+\.)\s+/.test(L[i]) || (/^\s{2,}\S/.test(L[i]) && it.length))) { if (/^\s*([-*]|\d+\.)\s+/.test(L[i])) it.push(L[i].replace(/^\s*([-*]|\d+\.)\s+/, "")); else it[it.length - 1] += " " + L[i].trim(); i++; }
+      h.push(`<${ol ? "ol" : "ul"} class="md-list">${it.map(x => { const c = x.match(/^\[( |x|X)\]\s+(.*)/); return c ? `<li class="md-chk"><span>${c[1] === " " ? "☐" : "☑"}</span> ${inl(c[2])}</li>` : `<li>${inl(x)}</li>`; }).join("")}</${ol ? "ol" : "ul"}>`); continue; }
+    if (/^\s*>/.test(l)) { const q = []; while (i < L.length && /^\s*>/.test(L[i])) q.push(L[i++].replace(/^\s*>\s?/, "")); h.push(`<blockquote class="md-q">${inl(q.join(" "))}</blockquote>`); continue; }
+    if (!l.trim()) { i++; continue; }
+    const p = []; while (i < L.length && L[i].trim() && !/^(#|\s*\||\s*([-*]|\d+\.)\s|```|\s*>)/.test(L[i])) p.push(L[i++]); h.push(`<p>${inl(p.join(" "))}</p>`);
+  }
+  return h.join("\n");
+}
+function mktBanner(){ const r = MKT.idx && MKT.idx[0]; if (!r) return "";
+  return `<div class="card" style="background:var(--info-s);display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:200px"><b>${esc(JP("マーケティング報告", "Báo cáo marketing"))}: ${esc(r.title || "")}</b><div class="hint">${esc(r.date || "")} · ${esc(r.author || "")}${(r.can_giam_doc || []).length ? " · " + esc(JP("社長の判断待ち ", "Chờ giám đốc quyết: ")) + r.can_giam_doc.length : ""}</div></div><button class="btn sm" data-rptab="mkt">${esc(JP("開く", "Mở báo cáo"))} →</button></div>`; }
+function mktHtml(){
+  if (!MKT.idx) return MKT.err ? `<div class="card err">${esc(JP("報告を読み込めませんでした", "Chưa tải được báo cáo"))} (${esc(MKT.err)}). <button class="btn ghost sm" data-mktre="1">${B("retry")}</button></div>` : sk(120) + sk(300);
+  if (!MKT.idx.length) return `<div class="empty">${esc(JP("報告はまだありません", "Chưa có báo cáo"))}</div>`;
+  const sel = MKT.idx.filter(x => x.path === window._mktSel)[0] || MKT.idx[0], txt = MKT.docs[sel.path];
+  const box = (t, arr, color) => (arr || []).length ? `<div class="card" style="border-left:4px solid ${color}"><h2 style="margin-top:0">${t}</h2><ul class="md-list">${arr.map(x => `<li class="md-chk"><span>☐</span> ${esc(x)}</li>`).join("")}</ul></div>` : "";
+  return `<div class="card"><div class="hint">${esc(sel.date || "")} · ${esc(sel.author || "")}</div><h1 style="margin:4px 0 0;font-size:20px">${esc(sel.title || "")}</h1></div>
+   <div class="grid g2">${box(J("社長の判断が必要", "Cần giám đốc quyết"), sel.can_giam_doc, "#c2416f")}${box(J("社長が行う作業", "Việc giám đốc làm"), sel.viec_giam_doc, "#b7791f")}</div>
+   <div class="card md">${txt == null ? sk(300) : mdHtml(txt)}</div>
+   ${MKT.idx.length > 1 ? `<div class="card"><h2>${J("過去の報告", "Các báo cáo trước")}</h2>${MKT.idx.map(x => `<button class="li" style="width:100%;text-align:left;background:none;border:0;cursor:pointer;${x.path === sel.path ? "font-weight:800" : ""}" data-mkt="${esc(x.path)}"><div class="m"><div class="t">${esc(x.title || x.path)}</div><div class="d">${esc(x.date || "")} · ${esc(x.author || "")}</div></div><span class="hint">›</span></button>`).join("")}</div>` : ""}`;
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-rptab]"); if (t) { window._rpTab = t.dataset.rptab; if (window._rp) { paintMain(reportHtml(window._rp), false); window.scrollTo(0, 0); } if (window._rpTab === "mkt") mktLoad(); return; }
+  const m = e.target.closest("[data-mkt]"); if (m && mktPathOk(m.dataset.mkt)) { window._mktSel = m.dataset.mkt; const el = $("#mkt"); if (el) el.innerHTML = mktHtml(); window.scrollTo(0, 0); mktLoad(); return; }
+  if (e.target.closest("[data-mktre]")) { MKT.idx = null; MKT.err = ""; const el = $("#mkt"); if (el) el.innerHTML = mktHtml(); mktLoad(true); }
+});
 /* ===== Quản lý: phiếu ===== */
 M.receipts = async p => {
   const okD = v => /^\d{4}-\d{2}-\d{2}$/.test(v || ""), st = ["PENDING","APPROVED","REJECTED"].indexOf(p[0]) >= 0 ? p[0] : "";
