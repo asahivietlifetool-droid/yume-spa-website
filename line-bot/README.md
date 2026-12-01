@@ -1,0 +1,43 @@
+# Yume LINE bot – trợ lý LINE đa ngôn ngữ (YUME-LINE-AI-01)
+
+LINE Official Account @534zwthb → Messaging API → **Cloudflare Worker** (thư mục này) → (AI, chỉ khi giám đốc duyệt) → LINE Reply API.
+Trả lời 日本語 · Tiếng Việt · English · Tagalog; giá chỉ lấy từ `assets/js/menu-data.js` (= YumeSpa Menu.docx); có HUMAN_HANDOFF (chuyển nhân viên, bot ngừng chen vào).
+
+- Báo cáo: [`YUME-LINE-AI-01-REVIEW.md`](YUME-LINE-AI-01-REVIEW.md)
+- Việc giám đốc tự bấm: [`docs/HUONG-DAN-GIAM-DOC.md`](docs/HUONG-DAN-GIAM-DOC.md)
+- Câu trả lời giai đoạn A (dán vào OA Manager): [`docs/GIAI-DOAN-A-tra-loi-tu-dong.md`](docs/GIAI-DOAN-A-tra-loi-tu-dong.md)
+- Hội thoại mẫu 4 ngôn ngữ: [`docs/ket-qua-thu-4-ngon-ngu.md`](docs/ket-qua-thu-4-ngon-ngu.md)
+- Quyền riêng tư (nháp): [`docs/QUYEN-RIENG-TU.md`](docs/QUYEN-RIENG-TU.md)
+
+## Cấu trúc
+| Tệp | Việc |
+|---|---|
+| `src/worker.js` | Điểm vào: `/webhook` (kiểm chữ ký, trả 200 ngay, xử lý nền), `/admin`, `/health` |
+| `src/bot.js` | Chống trùng → chống spam → HUMAN_HANDOFF → định tuyến → AI → trả lời |
+| `src/intents.js`, `src/text.js`, `src/lang.js` | Hiểu câu hỏi 4 thứ tiếng (sai chính tả, không dấu, trộn tiếng), không cần AI |
+| `src/answers.js` | Câu trả lời cố định 4 thứ tiếng, giá/thời gian lấy từ dữ liệu |
+| `src/kb-data.js` | **Tự sinh** từ `assets/js/menu-data.js` (`node tools/build-kb.mjs`) – không sửa tay |
+| `src/facts.js` | Địa chỉ, giờ, thanh toán, link (có ghi nguồn) |
+| `src/safety.js` | Chặn thông tin nhạy cảm khỏi AI, từ cấm, kiểm câu AI (giá/giờ/link/ngôn ngữ) |
+| `src/ai.js` | Gọi Claude API (mặc định tắt), trần chi phí, hết giờ chờ → câu dự phòng |
+| `src/store.js` | Durable Object (SQLite, gói Free): trạng thái tối thiểu, chống trùng, hạn mức |
+| `src/admin.js` | Trang `/admin` cho PC/điện thoại: bật/tắt AI từng cuộc trò chuyện, dừng khẩn cấp |
+| `richmenu/` | Thiết kế + ảnh PNG 4 ngôn ngữ + JSON Messaging API |
+| `test/` | 73 test (62 kịch bản + 11 kiểm dữ liệu/quy tắc), chạy bằng Node 20+, không cần cài gì |
+| `tools/e2e-miniflare.mjs` | 15 kiểm tra trong runtime thật của Cloudflare (workerd), không ra mạng |
+
+## Lệnh
+```powershell
+node tools/build-kb.mjs          # sinh lại dữ liệu giá sau khi sửa menu-data.js
+node --test "test/*.test.js"     # 73 test, không cần cài gì
+npm install                      # một lần: wrangler + Anthropic SDK
+node tools/e2e-miniflare.mjs     # thử trong workerd (LINE/AI giả lập)
+node tools/render-richmenu.mjs   # xuất lại ảnh rich menu (Chrome chạy ẩn)
+node tools/richmenu.mjs          # sinh JSON rich menu; --apply để tạo trên LINE (cần token)
+node tools/transcript.mjs        # ghi docs/ket-qua-thu-4-ngon-ngu.md
+node tools/export-faq.mjs        # ghi docs/GIAI-DOAN-A-tra-loi-tu-dong.md
+powershell -ExecutionPolicy Bypass -File tools\trien-khai.ps1   # deploy (giám đốc đăng nhập + dán khóa)
+```
+
+Khóa chỉ để trong Cloudflare Secrets (`wrangler secret put`); `.dev.vars` và `node_modules/` không lên git.
+Lưu ý: GitHub Pages phát hành mọi thứ trên `main`. Nếu merge nhánh này vào `main`, thư mục `line-bot/` sẽ xem được công khai tại yumebeautyspa.com/line-bot/ (không có khóa, nhưng có báo cáo nội bộ) → cân nhắc chuyển sang repo riêng tư trước khi merge.

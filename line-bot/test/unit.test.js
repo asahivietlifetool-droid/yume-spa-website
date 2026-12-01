@@ -1,0 +1,171 @@
+// Kiểm dữ liệu và quy tắc nội dung: giá khớp menu-data.js, không từ cấm, không emoji, rich menu hợp lệ.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { KB } from "../src/kb-data.js";
+import { buildKb, loadMenu, render } from "../tools/build-kb.mjs";
+import { lastStart, allowedPrices } from "../src/kb.js";
+import { A } from "../src/answers.js";
+import { detectLang } from "../src/lang.js";
+import { findForbidden, extractAmounts, validateAiReply, sensitiveKind } from "../src/safety.js";
+import { hasPictograph } from "../src/text.js";
+import { buildMenu } from "../tools/richmenu.mjs";
+import { systemPrompt } from "../src/ai.js";
+import { LineClient, verifySignature, hmacBase64 } from "../src/line-api.js";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const LANGS = ["ja", "vi", "en", "tl"];
+
+/** Mọi câu trả lời cố định × 4 ngôn ngữ × các biến thể (dùng cho kiểm quy tắc). */
+function allAnswers() {
+  const out = [];
+  const base = { now: Date.parse("2026-12-01T03:00:00Z"), code: "1234", flags: {}, items: [], cat: null };
+  const itemSets = KB.items.map((i) => [i.id]).concat([["hand.2", "hand.4"], ["tips.1"], ["foot.1"], ["custom.1"]]);
+  for (const lang of LANGS) {
+    for (const [name, fn] of Object.entries(A)) {
+      if (name.startsWith("_") || typeof fn !== "function") continue;
+      if (name === "service" || name === "lastStart") {
+        for (const items of itemSets) for (const off of [false, true]) out.push({ lang, name, msgs: fn({ ...base, lang, items, flags: { off } }) });
+      } else if (name === "category") {
+        for (const c of [...KB.cats.map((c) => c.id), "set"]) out.push({ lang, name, msgs: fn({ ...base, lang, cat: c }) });
+      } else {
+        for (const now of [base.now, Date.parse("2026-12-20T14:00:00Z")]) out.push({ lang, name, msgs: fn({ ...base, now, lang, flags: { foot: true, custom: true } }) });
+      }
+    }
+  }
+  return out;
+}
+
+test("U1 kb-data.js khớp 100% assets/js/menu-data.js (nguồn giá duy nhất)", () => {
+  assert.deepEqual(JSON.parse(JSON.stringify(buildKb(loadMenu()))), KB);
+  const file = fs.readFileSync(path.join(HERE, "../src/kb-data.js"), "utf8");
+  assert.equal(file, render(buildKb(loadMenu())));
+});
+
+test("U2 Giờ nhận khách cuối theo thời lượng (khớp Square 27/11)", () => {
+  assert.equal(lastStart(40), "20:30"); // Facial cơ bản
+  assert.equal(lastStart(60), "20:30"); // ワンカラー
+  assert.equal(lastStart(90), "20:00");
+  assert.equal(lastStart(120), "19:30"); // 定額 Premium
+  assert.equal(lastStart(150), "19:00"); // 長さ出し Trend
+  assert.equal(lastStart(180), "18:30");
+});
+
+test("U3 Mọi câu trả lời cố định (4 ngôn ngữ): không emoji/icon, không từ cấm, không quảng cáo thẻ", () => {
+  const all = allAnswers();
+  assert.ok(all.length > 500);
+  for (const { lang, name, msgs } of all) {
+    for (const m of msgs) {
+      const where = `${name}/${lang}`;
+      assert.equal(hasPictograph(m.text), false, `emoji trong ${where}`);
+      assert.deepEqual(findForbidden(m.text), [], `từ cấm trong ${where}: ${m.text}`);
+      assert.doesNotMatch(m.text, /美白|永久|治療|エステ|クレジット|VISA|au PAY|tụi mình/, where);
+      assert.ok(m.text.length < 5000, `quá dài ${where}`);
+      for (const q of m.quickReply?.items || []) assert.ok([...q.action.label].length <= 20, `nhãn nút quá 20 ký tự ${where}`);
+      assert.ok((m.quickReply?.items || []).length <= 13);
+    }
+    assert.ok(msgs.length <= 5);
+  }
+});
+
+test("U4 Mọi số tiền trong câu trả lời cố định đều có trong dữ liệu giá", () => {
+  const prices = allowedPrices();
+  for (const { lang, name, msgs } of allAnswers()) for (const m of msgs) for (const n of extractAmounts(m.text)) assert.ok(prices.has(n), `${name}/${lang}: ¥${n} không có trong menu-data.js`);
+});
+
+test("U5 Tiếng Nhật đúng ngôn ngữ: câu trả lời ja có kana, vi có dấu tiếng Việt", () => {
+  for (const { lang, name, msgs } of allAnswers()) {
+    const t = msgs.map((m) => m.text).join("\n");
+    if (lang === "ja") assert.match(t, /[぀-ヿ]/, name);
+    if (lang === "vi") assert.match(t, /[ạảãắằặẳẵấầậẩẫẹẻẽếềệểễịỉĩọỏõốồộổỗớờợởỡụủũứừựửữ]/, name);
+  }
+});
+
+test("U6 Nhận diện ngôn ngữ (gồm sai chính tả, không dấu, trộn tiếng)", () => {
+  const cases = [
+    ["ネイルの予約をしたいです", "ja"],
+    ["わんからーいくら", "ja"],
+    ["Cho mình hỏi giá nail", "vi"],
+    ["cho minh hoi gia son gel", "vi"],
+    ["How much is a french manicure?", "en"],
+    ["Magkano po ang pedicure?", "tl"],
+    ["Saan po kayo located?", "tl"],
+    ["ワンカラー how much?", "en"],
+    ["Giá ワンカラー bao nhiêu", "vi"],
+  ];
+  for (const [t, want] of cases) assert.equal(detectLang(t, null).lang, want, t);
+  assert.equal(detectLang("ok", "vi").lang, "vi");
+  assert.equal(detectLang("?", "tl").lang, "tl");
+});
+
+test("U7 Kiểm câu AI: chặn giá bịa, giờ lạ, link lạ, từ cấm, sai ngôn ngữ; cho qua câu đúng", () => {
+  assert.equal(validateAiReply("ワンカラーは¥5,500（税込）、約60分です。", "ja").ok, true);
+  assert.equal(validateAiReply("ワンカラーは¥4,000です。", "ja").ok, false);
+  assert.equal(validateAiReply("23:00まで受け付けております。", "ja").ok, false);
+  assert.equal(validateAiReply("詳しくは https://example.com をご覧ください。", "ja").ok, false);
+  assert.equal(validateAiReply("美白効果があります。", "ja").ok, false);
+  assert.equal(validateAiReply("One colour is ¥5,500.", "ja").ok, false);
+  assert.equal(validateAiReply("Giá ¥5,500 ạ", "vi").ok, true);
+  assert.equal(validateAiReply("A manicure is relaxing.", "en").ok, true); // "cure" trong "manicure" không bị chặn nhầm
+  assert.equal(validateAiReply("We guarantee results.", "en").ok, false);
+  assert.equal(validateAiReply("ok ✨", "en").text, "ok");
+});
+
+test("U8 Phát hiện thông tin nhạy cảm, không nhầm ngày giờ là số điện thoại", () => {
+  assert.equal(sensitiveKind("090-1234-5678に電話ください"), "pii");
+  assert.equal(sensitiveKind("+84 912 345 678"), "pii");
+  assert.equal(sensitiveKind("mail: abc@example.com"), "pii");
+  assert.equal(sensitiveKind("My name is Anna"), "pii");
+  assert.equal(sensitiveKind("妊娠中でもネイルできますか"), "health");
+  assert.equal(sensitiveKind("buntis po ako, puwede ba?"), "health");
+  assert.equal(sensitiveKind("2026-12-12 15:00に予約したい"), null);
+  assert.equal(sensitiveKind("ワンカラー5500円ですか"), null);
+});
+
+test("U9 Rich Menu: 4 ngôn ngữ, 2500×1686, 6 ô không chồng nhau, ảnh PNG < 1MB", () => {
+  for (const lang of LANGS) {
+    const m = buildMenu(lang);
+    const saved = JSON.parse(fs.readFileSync(path.join(HERE, `../richmenu/richmenu-${lang}.json`), "utf8"));
+    assert.deepEqual(saved, m, `richmenu-${lang}.json cũ → chạy node tools/richmenu.mjs`);
+    assert.deepEqual(m.size, { width: 2500, height: 1686 });
+    assert.equal(m.areas.length, 6);
+    assert.ok([...m.chatBarText].length <= 14);
+    let area = 0;
+    for (const a of m.areas) {
+      const b = a.bounds;
+      assert.ok(b.x >= 0 && b.y >= 0 && b.x + b.width <= 2500 && b.y + b.height <= 1686);
+      area += b.width * b.height;
+      assert.ok([...a.action.label].length <= 20, a.action.label);
+      if (a.action.type === "uri") assert.match(a.action.uri, /^https:\/\/yumebeautyspa\.com\//);
+    }
+    assert.equal(area, 2500 * 1686);
+    const png = fs.readFileSync(path.join(HERE, `../richmenu/richmenu-${lang}.png`));
+    assert.equal(png.readUInt32BE(16), 2500);
+    assert.equal(png.readUInt32BE(20), 1686);
+    assert.ok(png.length < 1024 * 1024);
+  }
+});
+
+test("U11 Hồi quy: LineClient gọi fetch không kèm `this` (Workers báo Illegal invocation) + chữ ký HMAC", async () => {
+  function strictFetch() {
+    if (this !== undefined && this !== globalThis) throw new TypeError("Illegal invocation");
+    return Promise.resolve(new Response("{}", { status: 200 }));
+  }
+  const r = await new LineClient("t", strictFetch).reply("rt", [{ type: "text", text: "x" }]);
+  assert.equal(r.ok, true);
+  const sig = await hmacBase64("secret", '{"events":[]}');
+  assert.equal(await verifySignature("secret", '{"events":[]}', sig), true);
+  assert.equal(await verifySignature("secret", '{"events":[] }', sig), false);
+  assert.equal(await verifySignature("", '{"events":[]}', sig), false);
+});
+
+test("U10 Lời dặn AI cố định (cache được) và chứa đủ dữ liệu giá", () => {
+  const s = systemPrompt();
+  assert.equal(s, systemPrompt());
+  assert.doesNotMatch(s, /\d{4}-\d{2}-\d{2}T/);
+  for (const it of KB.items) if (it.price) assert.ok(s.includes(`¥${it.price.toLocaleString("en-US")}`), it.id);
+  assert.match(s, /\[\[UNKNOWN\]\]/);
+  assert.match(s, /\[\[HANDOFF\]\]/);
+});

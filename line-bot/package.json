@@ -1,0 +1,27 @@
+{
+  "name": "yume-line-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Yume Beauty Spa & Nail – trợ lý LINE đa ngôn ngữ (Cloudflare Worker). YUME-LINE-AI-01",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "kb": "node tools/build-kb.mjs",
+    "kb:check": "node tools/build-kb.mjs --check",
+    "faq": "node tools/export-faq.mjs",
+    "transcript": "node tools/transcript.mjs",
+    "e2e": "node tools/e2e-miniflare.mjs",
+    "richmenu:render": "node tools/render-richmenu.mjs",
+    "richmenu:plan": "node tools/richmenu.mjs",
+    "richmenu:apply": "node tools/richmenu.mjs --apply",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node tools/build-kb.mjs --check && node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.169.1"
+  }
+}

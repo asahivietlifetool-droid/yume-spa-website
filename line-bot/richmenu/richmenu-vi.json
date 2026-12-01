@@ -1,0 +1,94 @@
+{
+  "size": {
+    "width": 2500,
+    "height": 1686
+  },
+  "selected": true,
+  "name": "yume-vi-v1",
+  "chatBarText": "Menu",
+  "areas": [
+    {
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "postback",
+        "label": "Bảng giá",
+        "data": "a=menu",
+        "displayText": "Bảng giá"
+      }
+    },
+    {
+      "bounds": {
+        "x": 833,
+        "y": 0,
+        "width": 834,
+        "height": 843
+      },
+      "action": {
+        "type": "uri",
+        "label": "Đặt lịch online",
+        "uri": "https://yumebeautyspa.com/vi/#booking"
+      }
+    },
+    {
+      "bounds": {
+        "x": 1667,
+        "y": 0,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "postback",
+        "label": "Địa chỉ",
+        "data": "a=access",
+        "displayText": "Địa chỉ"
+      }
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 843,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "postback",
+        "label": "Giờ mở cửa",
+        "data": "a=hours",
+        "displayText": "Giờ mở cửa"
+      }
+    },
+    {
+      "bounds": {
+        "x": 833,
+        "y": 843,
+        "width": 834,
+        "height": 843
+      },
+      "action": {
+        "type": "postback",
+        "label": "Tư vấn nail & da mặt",
+        "data": "a=consult",
+        "displayText": "Tư vấn nail & da mặt"
+      }
+    },
+    {
+      "bounds": {
+        "x": 1667,
+        "y": 843,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "postback",
+        "label": "Gặp nhân viên",
+        "data": "a=handoff",
+        "displayText": "Gặp nhân viên"
+      }
+    }
+  ]
+}

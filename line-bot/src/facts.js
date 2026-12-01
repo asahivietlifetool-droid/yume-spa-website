@@ -1,0 +1,71 @@
+// Thông tin công khai của quán dùng cho chatbot.
+// Nguồn (đối chiếu ngày 1/12/2026):
+//  - Địa chỉ, ga, giờ, ngày nghỉ, chỗ đỗ xe, ngôn ngữ phục vụ: website yumebeautyspa.com (assets/js/i18n.js) = hồ sơ Google đã xác minh.
+//  - Ngày nhận khách 12/12, khai trương 19/12: BAN-GIAO-CODEX.md (thống nhất 30/11).
+//  - Thanh toán: chỉ thị giám đốc YUME-LINE-AI-01 ("現金・PayPay; không tự quảng cáo nhận thẻ").
+//    LƯU Ý: website hiện ghi thêm thẻ tín dụng và au PAY → lệch, đã ghi trong báo cáo, chờ giám đốc chốt.
+//  - Giờ nhận khách cuối theo dịch vụ: theo cách Square đang cắt lịch (kiểm 27/11): dịch vụ + 10 phút dọn phải xong trước 21:40,
+//    khung 30 phút, không muộn hơn 20:30. Website ghi "xong trước 22:00" → lệch, đã ghi trong báo cáo.
+// Đổi giá trị ở đây (hoặc biến môi trường BOOKING_URL) rồi chạy lại test.
+
+export const FACTS = {
+  name: "Yume Beauty Spa & Nail",
+  lineId: "@534zwthb",
+  phone: "070-2813-6693",
+  firstDay: { ja: "12月12日", vi: "12/12", en: "12 December", tl: "Disyembre 12" },
+  grandOpen: { ja: "12月19日", vi: "19/12", en: "19 December", tl: "Disyembre 19" },
+  firstDayISO: "2026-12-12",
+  open: "10:00",
+  close: "22:00",
+  lastOrder: "20:30",
+  // Mốc cắt lịch của Square (ca cuối kết thúc nhận lịch 21:40, mỗi dịch vụ +10 phút dọn, khung 30 phút)
+  scheduleEnd: "21:40",
+  cleanupMin: 10,
+  slotMin: 30,
+  address: {
+    ja: "〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ",
+    vi: "1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813 (tòa Urban Stage)",
+    en: "Urban Stage, 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813",
+    tl: "Urban Stage, 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813",
+  },
+  station: {
+    ja: "東武スカイツリーライン 竹ノ塚駅 東口から徒歩1分",
+    vi: "Ga Takenotsuka (tuyến Tobu Skytree), đi bộ 1 phút từ cửa Đông (東口)",
+    en: "1 minute on foot from the East Exit of Takenotsuka Station (Tobu Skytree Line)",
+    tl: "1 minutong lakad mula sa East Exit ng Takenotsuka Station (Tobu Skytree Line)",
+  },
+  trainNote: {
+    ja: "急行・準急は竹ノ塚駅に停車いたしません。日比谷線直通の竹ノ塚行きなら上野から乗り換えなしでお越しいただけます。",
+    vi: "Tàu nhanh (急行・準急) không dừng ở Takenotsuka. Từ Ueno có tàu tuyến Hibiya chạy thẳng tới Takenotsuka, không cần đổi tàu.",
+    en: "Express and semi-express trains do not stop at Takenotsuka. From Ueno, Hibiya Line trains bound for Takenotsuka run straight through.",
+    tl: "Hindi humihinto sa Takenotsuka ang express at semi-express na tren. Mula Ueno, may Hibiya Line na diretso sa Takenotsuka.",
+  },
+  parking: {
+    ja: "専用駐車場はございません。すぐ隣に有料のコインパーキングがございます。自転車は店舗前にお停めいただけます。",
+    vi: "Quán không có bãi đỗ riêng. Ngay cạnh quán có bãi đỗ ô tô tính phí (coin parking). Xe đạp để được trước cửa quán.",
+    en: "There is no private car park. A paid coin car park is right next door, and bicycles can be left in front of the salon.",
+    tl: "Wala po kaming sariling paradahan. May bayad na coin parking sa tabi mismo, at puwedeng iparada ang bisikleta sa harap ng salon.",
+  },
+  mapsUrl: "https://www.google.com/maps?cid=10276560440520517902",
+  site: {
+    ja: "https://yumebeautyspa.com/",
+    vi: "https://yumebeautyspa.com/vi/",
+    en: "https://yumebeautyspa.com/en/",
+    tl: "https://yumebeautyspa.com/en/",
+  },
+  menuUrl: {
+    ja: "https://yumebeautyspa.com/menu/",
+    vi: "https://yumebeautyspa.com/vi/menu/",
+    en: "https://yumebeautyspa.com/en/menu/",
+    tl: "https://yumebeautyspa.com/en/menu/",
+  },
+  // Square: chưa có URL đặt lịch công khai đã kiểm thử → dẫn về khung đặt lịch trên website (đúng như website đang làm).
+  bookingUrl: {
+    ja: "https://yumebeautyspa.com/#booking",
+    vi: "https://yumebeautyspa.com/vi/#booking",
+    en: "https://yumebeautyspa.com/en/#booking",
+    tl: "https://yumebeautyspa.com/en/#booking",
+  },
+};
+
+export const LANGS = ["ja", "vi", "en", "tl"];

@@ -1,0 +1,7 @@
+# Chép thành .dev.vars để chạy "npx wrangler dev" trên máy (tệp .dev.vars không lên git).
+# Giá trị dưới đây là GIẢ – không phải khóa thật.
+LINE_CHANNEL_SECRET=dummy-channel-secret
+LINE_CHANNEL_ACCESS_TOKEN=dummy-access-token
+ADMIN_TOKEN=dummy-admin-token-change-me
+LOG_SALT=dummy-salt
+# ANTHROPIC_API_KEY=   (để trống cho tới giai đoạn B)

@@ -1,0 +1,310 @@
+// Bộ định tuyến câu hỏi (không cần AI): nhận ra ý định + dịch vụ khách hỏi, bằng 4 thứ tiếng, chịu viết sai/không dấu/trộn tiếng.
+// Câu nào không nhận ra → intent "unknown" → (giai đoạn B) mới hỏi AI.
+import { analyze, hasAny, matchOne } from "./text.js";
+
+const W = {
+  // --- Chuyển nhân viên ---
+  handoffStrong: [
+    /スタッフ(さん)?(と|に|へ)(話|はな|相談|そうだん|代|かわ|つな|連絡|れんらく)/,
+    /スタッフ(さん)?(を|お)?(呼|よ|お願い|おねがい)/,
+    /(人|ひと|人間|にんげん)(と|に)(話|はな|相談|そうだん)/,
+    "有人", "オペレーター", "人間", "店員さんと", "担当者と",
+    "nhan vien", "nguoi that", "gap nguoi", "tu van vien", "noi chuyen voi nguoi",
+    "talk to staff", "speak to staff", "talk to a human", "talk to human", "speak to a human", "real person", "live agent", "human please", "a human",
+    "tao po", "totoong tao", "kausapin ang staff", "makausap ang staff", "pakausap", "staff po",
+  ],
+  handoffWeak: ["スタッフ", "店員", "担当者", "店長", "human", "staff", "someone", "operator", "agent", "representative", "manager", "kausap", "makausap", "kausapin", "chu tiem"],
+  handoffVerb: [
+    "話したい", "相談したい", "つないで", "繋いで", "代わって", "かわって", "呼んで", "お願い", "対応して",
+    "gap", "noi chuyen", "lien he", "ket noi", "cho gap", "muon gap", "chuyen",
+    "talk", "speak", "connect", "chat with", "contact", "transfer", "get me", "need", "want",
+    "gusto", "pwede", "puwede",
+  ],
+  resume: [
+    "自動応答に戻", "自動応答を再開", "自動に戻", "AIに戻", "AIを再開", "ＡＩに戻",
+    "bat lai tra loi tu dong", "tro lai tra loi tu dong", "bat lai ai", "tro lai ai", "quay lai ai", "tro ve ai", "bat lai bot",
+    "back to ai", "back to auto", "resume ai", "resume bot", "back to the bot", "back to auto replies", "auto reply on",
+    "bumalik sa ai", "balik sa ai", "bumalik sa auto reply", "balik sa auto reply",
+  ],
+  deleteData: [
+    "データ削除", "データを削除", "データを消", "履歴を削除", "情報を削除", "情報を消",
+    "xoa du lieu", "xoa thong tin", "xoa lich su",
+    "delete my data", "erase my data", "delete data", "remove my data",
+    "burahin ang data", "burahin ang aking data", "burahin ang impormasyon",
+  ],
+  // --- Đặt lịch ---
+  cancel: [
+    "キャンセル", "取り消", "取消", "予約の変更", "予約を変更", "日程の変更", "日時の変更", "時間の変更", "変更したい", "遅れ", "遅刻",
+    "huy lich", "huy hen", "huy dat", "doi lich", "doi gio", "doi ngay", "den tre", "toi tre", "den muon",
+    "cancel", "cancellation", "reschedule", "change my booking", "change my appointment", "change the time", "change the date", "running late", "be late",
+    "kanselahin", "i cancel", "ipa cancel", "palitan ang oras", "palitan ang schedule", "ilipat ang schedule", "male po",
+  ],
+  availStrong: [
+    "空いて", "空き", "あいてます", "あいてる", "空いてる",
+    "con cho", "con trong", "con slot", "con lich", "trong lich", "con nhan khach",
+    "available", "availability", "free slot", "any slot", "openings", "any space",
+    "bakante", "may slot", "may bakante", "puno na",
+  ],
+  day: ["今日", "明日", "今から", "当日", "本日", "あした", "きょう", "hom nay", "ngay mai", "bay gio", "today", "tomorrow", "right now", "tonight", "ngayon", "mamaya"],
+  booking: [
+    "予約", "よやく", "ご予約",
+    "dat lich", "dat hen", "dat cho", "dat truoc", "book lich",
+    "book", "booking", "reserve", "reservation", "appointment",
+    "magpa book", "magpabook", "mag book", "pa book", "pa reserve", "magpareserve", "schedule",
+  ],
+  // --- Thông tin quán ---
+  access: [
+    "住所", "場所", "どこ", "アクセス", "地図", "行き方", "最寄", "駅から", "何駅", "マップ", "道順",
+    "dia chi", "o dau", "duong di", "ban do", "cho nao", "ga nao", "ga gan", "nha ga", "di the nao", "di nhu the nao",
+    "address", "where", "location", "located", "map", "directions", "how to get", "station", "google map", "google maps",
+    "saan", "nasaan", "lokasyon", "paano pumunta", "direksyon", "mapa",
+  ],
+  parking: [
+    "駐車", "駐輪", "自転車", "車で", "パーキング",
+    "do xe", "gui xe", "bai xe", "xe dap", "o to", "xe may",
+    "parking", "park", "car park", "bicycle", "bike",
+    "paradahan", "sasakyan", "kotse", "magpark",
+  ],
+  hours: [
+    "営業時間", "何時", "なんじ", "開店", "閉店", "定休", "休み", "やすみ", "営業日", "何曜", "営業して", "いつから", "オープン日", "開業",
+    "gio mo cua", "may gio", "mo cua", "dong cua", "ngay nghi", "nghi le", "co nghi", "gio lam viec", "khai truong ngay", "ngay khai truong", "khi nao mo", "bao gio mo",
+    "hours", "open", "opening hours", "close", "closing", "what time", "closed", "day off", "holiday", "when do you open",
+    "anong oras", "bukas", "sarado", "kailan bukas", "kailan magbubukas",
+  ],
+  payment: [
+    "支払", "払い", "はらい", "カード", "クレジット", "ペイペイ", "現金", "電子マネー", "決済", "QR",
+    "paypay", "thanh toan", "tien mat", "quet the", "the tin dung", "chuyen khoan", "tra tien",
+    "payment", "pay", "card", "cash", "credit", "credit card",
+    "bayad", "magbayad", "gcash",
+  ],
+  language: [
+    "言語", "英語", "ベトナム語", "日本語", "タガログ", "外国語", "フィリピン",
+    "tieng viet", "tieng anh", "tieng nhat", "ngon ngu", "noi tieng",
+    "english", "vietnamese", "japanese", "tagalog", "filipino", "language", "languages",
+    "nagsasalita", "marunong", "wika", "ingles",
+  ],
+  menu: ["メニュー", "料金表", "価格表", "一覧", "menu", "bang gia", "price list", "prices", "dich vu", "listahan", "services", "service list"],
+  consult: ["相談", "そうだん", "tu van", "consult", "consultation", "advice", "konsulta"],
+  greeting: [
+    "こんにちは", "こんばんは", "おはよう", "はじめまして", "もしもし",
+    "xin chao", "chao", "chao shop", "chao tiem",
+    "hello", "hi", "hey", "good morning", "good afternoon", "good evening",
+    "kumusta", "magandang umaga", "magandang hapon", "magandang gabi", "hello po", "hi po",
+  ],
+  thanks: ["ありがとう", "助かりました", "cam on", "thank", "thanks", "thank you", "thx", "salamat"],
+  ack: [/^\s*(はい|了解(です|しました)?|わかりました|分かりました|承知しました)[。．.!！\s]*$/, "ok", "okay", "okie", "vang", "da", "u", "uh", "duoc", "sige", "opo", "oo", "noted", "got it", "alright"],
+  // --- Dịch vụ ---
+  headspa: ["ヘッドスパ", "head spa", "headspa", "goi dau", "goi dau duong sinh"],
+  paragel: ["パラジェル", "paragel"],
+  opening: [
+    "初回", "クーポン", "オープン記念", "キャンペーン", "割引", "新規", "先着", "お得",
+    "khai truong", "uu dai", "giam gia", "lan dau", "khach moi", "khuyen mai",
+    "first visit", "first time", "coupon", "discount", "promo", "promotion", "opening offer", "deal", "deals",
+    "diskwento", "unang beses", "unang pagbisita",
+  ],
+  off: [
+    "オフ", "付け替え", "付替", "つけかえ", "外す", "外し", "はずし", "落とす", "除去",
+    "thao gel", "thao mong", "thao", "pha gel", "go gel", "go mong", "lam sach gel cu",
+    "off", "remove", "removal", "take off", "soak off",
+    "tanggal", "tanggalin", "alisin", "pagtanggal",
+  ],
+  tips: [
+    "長さ出し", "長さだし", "チップ", "スカルプ", "延長", "長くしたい",
+    /noi\s*(\d+\s*)?(mong|ngon)/, "up mong", "dap mong", "noi them",
+    "extension", "extensions", "extend", "nail tips", "tips", "gel tip", "gel tips", "longer nails",
+    "pahaba", "pahabain", "extension po",
+  ],
+  foot: ["フット", "足", "ペディ", "foot", "feet", "toe", "toes", "pedicure", "mong chan", "nail chan", "son chan", "gel chan", "lam chan", "paa", "kuko sa paa"],
+  facial: ["フェイシャル", "顔", "エステ", "facial", "face", "da mat", "cham soc da", "mukha", "skin care", "skincare"],
+  care: ["ネイルケア", "甘皮", "ハンドケア", "nail care", "cuticle", "cham soc mong", "manicure", "da quanh mong"],
+  addon: ["オプション", "追加", "パーツ", "ストーン", "3D", "add on", "addon", "add-on", "option", "options", "parts", "stone", "stones", "rhinestone", "da dinh", "dinh da", "phu kien", "tuy chon", "extra"],
+  sets: ["セットメニュー", "ハンド&フット", "ハンド＆フット", "ハンドとフット", "combo", "set menu", "hand & foot", "hand and foot", "hand foot set", "beauty set", "luxury set", "special set", "tay va chan", "tay chan"],
+  fixed: ["定額", "set design", "fixed design", "mau co dinh", "mau san", "シンプル", "トレンド", "simple", "trend"],
+  custom: ["持ち込み", "持込", "own design", "my own design", "bring my", "bring a design", "mau rieng", "mau mang den", "mang mau", "anh mau", "sariling design", "custom"],
+  nail: ["ネイル", "ジェル", "nail", "nails", "gel", "mong tay", "lam mong", "lam nail", "kuko"],
+  // --- Kiểu làm ---
+  one: ["ワンカラー", "単色", "一色", "1色", "one colour", "one color", "single colour", "single color", "solid colour", "solid color", "plain colour", "plain color", "1 colour", "1 color", "mot mau", "1 mau", "don sac", "isang kulay", "one tone"],
+  clear: ["クリア", "clear", "son trong", "gel trong", "trong suot"],
+  glitter: ["ラメグラ", "ラメ", "glitter", "ombre nhu", "son nhu", "gel nhu", "kim tuyen"],
+  magnet: ["マグネット", "フラッシュ", "magnet", "magnetic", "cat eye", "mat meo", "flash"],
+  mirror: ["ミラー", "オーロラ", "mirror", "aurora", "chrome", "trang guong"],
+  gradient: ["カラーグラ", "グラデ", "colour gradient", "color gradient", "gradient", "ombre mau", "ombre"],
+  french: ["フレンチ", "french"],
+  mens: ["メンズ", "男性", "men", "mens", "for men", "nail nam", "cho nam", "nam gioi", "dan ong", "lalaki", "panlalaki"],
+  premium: ["プレミアム", "premium", "cao cap"],
+  fullart: ["フルアート", "full art", "ve toan bo", "full design"],
+  bigtoe: ["親指", "big toe", "mong cai"],
+  footcare: ["フットケア", "foot care", "cham soc mong chan"],
+  callus: ["角質", "callus", "da chai"],
+  basicFacial: ["ベーシック", "保湿", "basic", "moisturising", "moisturizing", "duong am", "co ban"],
+  maskFacial: ["うるおい", "マスク", "mask", "hydrating", "mat na"],
+  poreFacial: ["毛穴", "クレンジング", "pore", "pores", "cleansing", "lo chan long"],
+  cuticle: ["甘皮", "cuticle", "da quanh mong"],
+  shape: ["長さ・形", "形整え", "shape", "shaping", "tao dang", "cat mong"],
+  careset: ["ケアセット", "care set", "goi cham soc"],
+  // --- Kiểu câu hỏi ---
+  price: ["いくら", "料金", "値段", "価格", "費用", "金額", "円", "how much", "price", "cost", "costs", "fee", "gia", "bao nhieu tien", "bao nhieu", "bnhieu", "magkano", "presyo", "halaga"],
+  duration: ["何分", "何時間", "どのくらい", "どれくらい", "どれぐらい", "どのぐらい", "所要", "時間かか", "時間がかか", "かかります", "how long", "how many minutes", "minutes", "duration", "bao lau", "may tieng", "bao nhieu phut", "mat bao lau", "lau khong", "gaano katagal", "ilang oras", "ilang minuto", "tagal"],
+  last: ["何時まで", "最終", "受付", "ラスト", "遅く", "遅い時間", "last", "latest", "until what time", "how late", "muon nhat", "cuoi cung", "khach cuoi", "may gio cuoi", "toi may gio", "hanggang anong oras", "pinakahuli", "huling"],
+};
+
+const has = (a, key) => !!hasAny(a, W[key]);
+
+/** Dịch vụ cụ thể khách nhắc tới (có thể nhiều). Trả về mảng id trong kb-data.js. */
+export function findItems(a) {
+  const out = [];
+  const add = (id) => !out.includes(id) && out.push(id);
+  const isFacial = has(a, "facial");
+  const isTips = has(a, "tips");
+  const isFoot = has(a, "foot") && !has(a, "sets");
+  const isCustom = has(a, "custom") || /アート\s*\d+\s*本|art on \d+|ve \d+ mong/.test(a.raw + a.flat);
+  const glitter = has(a, "glitter") && !/ラメ追加/.test(a.kana);
+  const gradient = has(a, "gradient") && !(glitter && !hasAny(a, ["カラーグラ", "colour gradient", "color gradient", "ombre mau"]));
+
+  if (has(a, "sets")) {
+    if (hasAny(a, ["beauty set"])) add("set.2");
+    else if (hasAny(a, ["luxury set"])) add("set.3");
+    else if (hasAny(a, ["special set"])) add("set.4");
+    else if (hasAny(a, ["ハンド&フット", "ハンド＆フット", "ハンドとフット", "hand & foot", "hand and foot", "hand foot set", "tay va chan", "tay chan"])) add("set.1");
+    return out;
+  }
+  if (isFacial) {
+    if (has(a, "premium")) add("facial.4");
+    if (has(a, "poreFacial")) add("facial.3");
+    if (has(a, "maskFacial")) add("facial.2");
+    if (has(a, "basicFacial")) add("facial.1");
+    return out;
+  }
+  if (isTips) {
+    if (/(^|\D)1\s*本|一本|1 (mong|ngon|nail)\b|one nail|isang kuko/.test(a.kana + " " + a.flat)) {
+      add("addon.10");
+      return out;
+    }
+    if (has(a, "fullart")) add("tips.8");
+    if (/アート\s*6|art on 6|6 art|ve 6/.test(a.raw + a.flat)) add("tips.7");
+    if (hasAny(a, ["simple", "シンプル"])) add("tips.5");
+    if (hasAny(a, ["trend", "トレンド"])) add("tips.6");
+    if (has(a, "french")) add("tips.4");
+    if (gradient) add("tips.3");
+    if (has(a, "magnet")) add("tips.2");
+    if (has(a, "one") || glitter) add("tips.1");
+    return out;
+  }
+  if (isFoot) {
+    if (has(a, "one") && has(a, "callus")) add("foot.9");
+    else if (has(a, "callus")) add("foot.8");
+    if (has(a, "footcare") && !has(a, "one")) add("foot.7");
+    if (has(a, "fullart")) add("foot.6");
+    if (has(a, "fixed")) add("foot.5");
+    if (has(a, "bigtoe")) add("foot.4");
+    if (has(a, "magnet")) add("foot.3");
+    if (glitter) add("foot.2");
+    if (has(a, "one") && !out.includes("foot.9")) add("foot.1");
+    return out;
+  }
+  if (isCustom) {
+    const m = (a.raw + " " + a.flat).match(/(?:アート|art on|ve|art)\s*(\d+)|(\d+)\s*(?:本|nails|mong)/);
+    const n = m ? Number(m[1] || m[2]) : 0;
+    if (has(a, "premium")) add("custom.5");
+    else if (n === 2) add("custom.1");
+    else if (n === 4) add("custom.2");
+    else if (n === 6) add("custom.3");
+    else if (n === 10) add("custom.4");
+    return out;
+  }
+  // Mẫu cố định (定額) – "simple/trend/premium" là từ thường gặp nên cần thêm ngữ cảnh nail/giá/thời gian hoặc câu ngắn
+  const fixedCtx = has(a, "fixed") || has(a, "nail") || has(a, "price") || has(a, "duration") || has(a, "last") || isShort(a, 20);
+  if (fixedCtx && hasAny(a, ["simple", "シンプル"])) add("fixed.1");
+  if (fixedCtx && hasAny(a, ["trend", "トレンド"])) add("fixed.2");
+  if (fixedCtx && has(a, "premium") && !hasAny(a, ["アート", "art"])) add("fixed.3");
+  // Chăm sóc
+  if (has(a, "cuticle")) add("care.2");
+  if (has(a, "careset")) add("care.3");
+  if (hasAny(a, ["ハンドパック", "hand pack", "u am tay"])) add("care.6");
+  if (hasAny(a, ["フットパック", "foot pack", "u am chan"])) add("care.7");
+  // Nail tay
+  if (has(a, "clear")) add("hand.1");
+  if (has(a, "one")) add("hand.2");
+  if (glitter) add("hand.3");
+  if (has(a, "magnet")) add("hand.4");
+  if (has(a, "mirror")) add("hand.5");
+  if (gradient) add("hand.6");
+  if (has(a, "french")) add("hand.7");
+  if (has(a, "mens") && !has(a, "care")) add("hand.8");
+  if (has(a, "mens") && has(a, "care")) add("care.4");
+  return out.slice(0, 4);
+}
+
+/** Nhóm dịch vụ khách nhắc tới (khi không có dịch vụ cụ thể). */
+export function findCategory(a) {
+  if (has(a, "sets")) return "set";
+  if (has(a, "facial")) return "facial";
+  if (has(a, "tips")) return "tips";
+  if (has(a, "foot")) return "foot";
+  if (has(a, "custom")) return "custom";
+  if (has(a, "fixed") || has(a, "premium")) return "fixed";
+  if (has(a, "care")) return "care";
+  if (has(a, "addon")) return "addon";
+  return null;
+}
+
+function isShort(a, n = 20) {
+  return a.flat.trim().length <= n;
+}
+
+/**
+ * @param {string} text câu khách gửi
+ * @returns {{intent: string, items: string[], cat: string|null, q: {price:boolean,duration:boolean,last:boolean}, a: object, flags: object}}
+ */
+export function route(text) {
+  const a = analyze(text);
+  const q = { price: has(a, "price"), duration: has(a, "duration"), last: has(a, "last") };
+  const flags = { off: has(a, "off"), foot: has(a, "foot"), custom: has(a, "custom"), tips: has(a, "tips") };
+  const r = (intent, extra = {}) => ({ intent, items: [], cat: null, q, a, flags, ...extra });
+
+  if (!a.flat.trim()) return r("empty");
+  if (has(a, "resume")) return r("resume");
+  const strong = hasAny(a, W.handoffStrong);
+  const lang = has(a, "language");
+  // "có nhân viên nói tiếng Việt không?" là hỏi ngôn ngữ, không phải xin gặp nhân viên
+  if (strong && !(lang && ["nhan vien", "tu van vien", "staff po"].includes(strong))) return r("handoff");
+  if (a.flat.trim() === "tao" || a.flat.trim() === "tao po") return r("handoff");
+  if (has(a, "deleteData")) return r("deleteData");
+  if (lang) return r("language");
+  if (has(a, "handoffWeak") && (isShort(a, 14) || has(a, "handoffVerb"))) return r("handoff");
+  if (has(a, "cancel")) return r("cancel");
+
+  const items = findItems(a);
+  const catId = items.length ? null : findCategory(a);
+
+  if (has(a, "availStrong") || (has(a, "day") && has(a, "booking"))) return r("availability", { items });
+  if (has(a, "headspa")) return r("headspa");
+  if (has(a, "paragel")) return r("paragel");
+  if (items.length && q.last) return r("lastStart", { items });
+  if (has(a, "booking") && !q.price && !q.duration) return r("booking", { items, cat: catId });
+  if (has(a, "opening") && !items.length) return r("opening");
+  if (items.length) return r("service", { items });
+  if (has(a, "consult")) {
+    const fa = has(a, "facial");
+    const na = has(a, "nail") || flags.tips || flags.foot || flags.custom;
+    if (fa && na) return r("consult");
+    if (fa) return r("consultFacial");
+    if (na) return r("consultNail");
+    return r("consult");
+  }
+  if (flags.off && !catId) return r("off");
+  if (catId) return r("category", { cat: catId });
+  if (has(a, "access")) return r("access");
+  if (has(a, "parking")) return r("parking");
+  if (has(a, "payment")) return r("payment");
+  if (has(a, "hours") || q.last) return r("hours");
+  if (has(a, "menu") || (has(a, "nail") && (q.price || q.duration)) || q.price) return r("menu");
+  if (has(a, "thanks") && isShort(a, 30)) return r("thanks");
+  if (has(a, "ack") && isShort(a, 12)) return r("thanks");
+  if (has(a, "greeting") && isShort(a, 30)) return r("greeting");
+  return r("unknown");
+}
+
+// Dùng cho test: kiểm mọi từ khóa có dạng hợp lệ.
+export const _keywords = W;
+export { matchOne };

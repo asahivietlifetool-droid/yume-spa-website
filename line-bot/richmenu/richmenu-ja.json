@@ -1,0 +1,94 @@
+{
+  "size": {
+    "width": 2500,
+    "height": 1686
+  },
+  "selected": true,
+  "name": "yume-ja-v1",
+  "chatBarText": "メニュー",
+  "areas": [
+    {
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "postback",
+        "label": "メニュー・料金",
+        "data": "a=menu",
+        "displayText": "メニュー・料金"
+      }
+    },
+    {
+      "bounds": {
+        "x": 833,
+        "y": 0,
+        "width": 834,
+        "height": 843
+      },
+      "action": {
+        "type": "uri",
+        "label": "WEB予約",
+        "uri": "https://yumebeautyspa.com/#booking"
+      }
+    },
+    {
+      "bounds": {
+        "x": 1667,
+        "y": 0,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "postback",
+        "label": "アクセス",
+        "data": "a=access",
+        "displayText": "アクセス"
+      }
+    },
+    {
+      "bounds": {
+        "x": 0,
+        "y": 843,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "postback",
+        "label": "営業時間",
+        "data": "a=hours",
+        "displayText": "営業時間"
+      }
+    },
+    {
+      "bounds": {
+        "x": 833,
+        "y": 843,
+        "width": 834,
+        "height": 843
+      },
+      "action": {
+        "type": "postback",
+        "label": "ネイル・フェイシャル相談",
+        "data": "a=consult",
+        "displayText": "ネイル・フェイシャル相談"
+      }
+    },
+    {
+      "bounds": {
+        "x": 1667,
+        "y": 843,
+        "width": 833,
+        "height": 843
+      },
+      "action": {
+        "type": "postback",
+        "label": "スタッフに相談",
+        "data": "a=handoff",
+        "displayText": "スタッフに相談"
+      }
+    }
+  ]
+}

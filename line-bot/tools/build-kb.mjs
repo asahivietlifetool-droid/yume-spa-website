@@ -1,0 +1,86 @@
+// Sinh line-bot/src/kb-data.js từ assets/js/menu-data.js (nguồn giá duy nhất = YumeSpa Menu.docx).
+// Chạy:   node line-bot/tools/build-kb.mjs          (ghi tệp)
+//         node line-bot/tools/build-kb.mjs --check  (chỉ kiểm, lệch thì thoát mã 1)
+// Không sửa tay src/kb-data.js.
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { fileURLToPath } from "node:url";
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const BOT = path.resolve(HERE, "..");
+const ROOT = path.resolve(BOT, "..");
+const SRC = path.join(ROOT, "assets/js/menu-data.js");
+const OUT = path.join(BOT, "src/kb-data.js");
+
+export function loadMenu(file = SRC) {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(file, "utf8"), sandbox);
+  return sandbox.window.YUME_MENU;
+}
+
+const pick = (o) => (o ? { ja: o.ja, vi: o.vi, en: o.en } : undefined);
+
+export function buildKb(M) {
+  const items = [];
+  const cats = [];
+  for (const c of M.cats) {
+    cats.push({ id: c.id, no: c.no, t: pick(c.t), note: pick(c.note), hasTime: !!c.time });
+    c.items.forEach((it, i) => {
+      items.push({
+        id: `${c.id}.${i + 1}`,
+        cat: c.id,
+        n: pick(it.n),
+        d: pick(it.d),
+        min: it.min ?? null,
+        price: it.price ?? null,
+        from: !!it.from,
+        free: !!it.free,
+        soon: !!it.soon,
+        star: !!it.star,
+      });
+    });
+  }
+  const sets = M.sets.items.map((it, i) => ({
+    id: `set.${i + 1}`,
+    cat: "set",
+    n: pick(it.n),
+    d: pick(it.d),
+    price: it.price ?? null,
+    ask: !!it.ask,
+  }));
+  const opening = {
+    t: pick(M.opening.t),
+    cond: pick(M.opening.cond),
+    items: M.opening.items.map((it, i) => ({ id: `open.${i + 1}`, n: pick(it.n), price: it.price })),
+  };
+  return { source: "assets/js/menu-data.js", cats, items, sets, setsTitle: pick(M.sets.t), opening };
+}
+
+export function render(kb) {
+  return (
+    "// TỆP SINH TỰ ĐỘNG – không sửa tay. Nguồn: assets/js/menu-data.js (= YumeSpa Menu.docx).\n" +
+    "// Dựng lại: node line-bot/tools/build-kb.mjs\n" +
+    "export const KB = " +
+    JSON.stringify(kb, null, 1) +
+    ";\n"
+  );
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (isMain) {
+  const text = render(buildKb(loadMenu()));
+  if (process.argv.includes("--check")) {
+    const cur = fs.existsSync(OUT) ? fs.readFileSync(OUT, "utf8") : "";
+    if (cur !== text) {
+      console.error("kb-data.js KHÔNG khớp menu-data.js → chạy: node line-bot/tools/build-kb.mjs");
+      process.exit(1);
+    }
+    console.log("kb-data.js khớp menu-data.js.");
+  } else {
+    fs.mkdirSync(path.dirname(OUT), { recursive: true });
+    fs.writeFileSync(OUT, text);
+    console.log("Đã ghi", path.relative(ROOT, OUT));
+  }
+}

@@ -1,0 +1,215 @@
+// Điều phối một sự kiện webhook: chống trùng → chống spam → HUMAN_HANDOFF → định tuyến → (AI) → trả lời.
+import { A, QR_LABELS, aiMessage, withDisclosure } from "./answers.js";
+import { route } from "./intents.js";
+import { detectLang, fromProfileLanguage } from "./lang.js";
+import { sensitiveKind, validateAiReply } from "./safety.js";
+import { estimateUsd, withTimeout } from "./ai.js";
+import { sha256Hex } from "./line-api.js";
+import { analyze } from "./text.js";
+
+const MIN = 60_000;
+
+// Chữ cố định của nút (rich menu giai đoạn A, nút trả lời nhanh) – không dùng để đoán ngôn ngữ khách.
+const BUTTON_TEXTS = new Set(
+  [
+    ...Object.values(QR_LABELS).flatMap((q) => Object.values(q.label)),
+    "メニュー・料金", "WEB予約", "アクセス", "営業時間", "ネイル・フェイシャル相談", "スタッフに相談",
+  ].map((s) => analyze(s).flat.trim())
+);
+
+const POSTBACK_INTENT = {
+  menu: "menu", book: "booking", access: "access", hours: "hours", handoff: "handoff", resume: "resume",
+  nail: "consultNail", facial: "consultFacial", consult: "consult", opening: "opening", off: "off", cat: "category",
+};
+
+const FOLLOW_UP_WINDOW = 30 * MIN;
+
+export async function handleEvent(ev, deps) {
+  const { cfg, store, line, now = Date.now, log = () => {} } = deps;
+  const t0 = now();
+  const userId = ev.source?.type === "user" ? ev.source.userId : null;
+  const uh = userId ? (await sha256Hex(cfg.logSalt + userId)).slice(0, 10) : null;
+  const L = (o) => log({ u: uh, ev: ev.type, ...o, ms: now() - t0 });
+
+  if (!userId) return L({ skip: "not_user" });
+
+  const b = await store.begin({
+    eventId: ev.webhookEventId,
+    userId,
+    now: t0,
+    perMinute: cfg.ratePerMinute,
+    perHour: cfg.ratePerHour,
+    retentionDays: cfg.retentionDays,
+  });
+  if (b.duplicate) return L({ skip: "duplicate", redelivery: !!ev.deliveryContext?.isRedelivery });
+
+  if (ev.type === "unfollow") {
+    await store.deleteUser({ userId });
+    return L({ action: "deleted_on_unfollow" });
+  }
+
+  const botMode = b.global?.botMode || cfg.botMode;
+  if (botMode === "off") return L({ skip: "bot_off" });
+
+  let user = b.user;
+  const patch = {};
+
+  // --- Ngôn ngữ ---
+  let profileLang = null;
+  if (!user.lang && line && cfg.accessToken) {
+    try {
+      profileLang = fromProfileLanguage(await line.profileLanguage(userId));
+    } catch {
+      profileLang = null;
+    }
+  }
+  const baseLang = user.lang || profileLang || "ja";
+  let lang = baseLang;
+  const text = ev.type === "message" && ev.message?.type === "text" ? String(ev.message.text || "").slice(0, 1000) : null;
+  if (text && !BUTTON_TEXTS.has(analyze(text).flat.trim())) {
+    const d = detectLang(text, user.lang || profileLang);
+    lang = d.lang;
+    if (d.confident) patch.langSource = "msg";
+  }
+  if (lang !== user.lang) patch.lang = lang;
+  if (!user.lang && !patch.langSource) patch.langSource = profileLang ? "profile" : "default";
+
+  const ctx = { lang, now: t0, code: user.code, bookingUrl: cfg.bookingUrl, flags: {}, items: [], cat: null };
+  const send = async (messages, extra = {}) => {
+    let out = messages;
+    const showDisclosure = !user.disclosedAt || t0 - user.disclosedAt > 30 * 24 * 60 * MIN;
+    if (showDisclosure && out.length) {
+      out = withDisclosure(out, lang);
+      patch.disclosedAt = t0;
+    }
+    if (!out.length || !ev.replyToken) return L({ ...extra, sent: 0 });
+    if (cfg.richMenuPerLanguage && cfg.richMenuIds?.[lang] && user.richLang !== lang) {
+      const r = await line.linkRichMenu(userId, cfg.richMenuIds[lang]).catch(() => ({ ok: false }));
+      if (r.ok) patch.richLang = lang;
+    }
+    const r = await line.reply(ev.replyToken, out).catch((e) => ({ ok: false, status: 0, error: String(e) }));
+    return { reply: r.ok ? "ok" : `error_${r.status}`, ...(r.error ? { err: String(r.error).slice(0, 120) } : {}), ...extra };
+  };
+  const finish = async (result) => {
+    if (Object.keys(patch).length) await store.updateUser({ userId, patch });
+    // Đo chất lượng (chỉ đếm, không lưu nội dung): ý định, AI, lỗi gửi
+    const keys = ["events", `lang_${lang}`, result.intent ? `i_${result.intent}` : null, result.skip ? `skip_${result.skip}` : null, result.ai ? `ai_${result.ai}` : null, result.reply && result.reply !== "ok" ? "reply_error" : null];
+    await store.stat({ now: t0, keys }).catch(() => {});
+    return L({ lang, mode: user.mode, ...result });
+  };
+
+  // --- Theo dõi (kết bạn) ---
+  if (ev.type === "follow") {
+    if (!cfg.followGreeting) return finish({ intent: "follow" });
+    return finish(await send(A.greeting(ctx), { intent: "follow" }));
+  }
+  if (ev.type !== "message" && ev.type !== "postback") return finish({ skip: "event_type" });
+
+  // --- Chống spam ---
+  if (b.rate === "silent") return finish({ skip: "rate_silent" });
+  if (b.rate === "notify") return finish(await send(A.rateLimited(ctx), { intent: "rate_limited" }));
+
+  // --- Xác định ý định ---
+  let r = null;
+  let intent = null;
+  if (ev.type === "postback") {
+    const p = new URLSearchParams(ev.postback?.data || "");
+    intent = POSTBACK_INTENT[p.get("a")] || null;
+    if (intent === "category") ctx.cat = p.get("c");
+    if (!intent) return finish({ skip: "postback_unknown" });
+  } else if (text !== null) {
+    r = route(text);
+    intent = r.intent;
+    ctx.items = r.items;
+    ctx.cat = r.cat;
+    ctx.flags = r.flags;
+    // Câu hỏi nối tiếp: "何分？" sau khi vừa hỏi "Premiumはいくら" → dùng dịch vụ vừa nói.
+    if (!r.items.length && !r.cat && (r.q.price || r.q.duration || r.q.last) && ["menu", "hours", "unknown"].includes(intent) && user.lastItems?.length && t0 - (user.lastItemsAt || 0) < FOLLOW_UP_WINDOW) {
+      ctx.items = user.lastItems;
+      intent = r.q.last ? "lastStart" : "service";
+    }
+  } else {
+    intent = ["image", "video", "audio", "file"].includes(ev.message?.type) ? "image" : "ignore";
+  }
+
+  // --- HUMAN_HANDOFF: nhân viên đang xử lý → AI không chen vào ---
+  if (user.mode === "human" && cfg.handoffAutoResumeHours > 0 && t0 - (user.handoffAt || 0) > cfg.handoffAutoResumeHours * 60 * MIN) {
+    user.mode = "bot";
+    Object.assign(patch, { mode: "bot", handoffAt: null, handoffBy: null });
+  }
+  if (user.mode === "human") {
+    if (intent === "resume") {
+      Object.assign(patch, { mode: "bot", handoffAt: null, handoffBy: null, handoffNoticeAt: null });
+      return finish(await send(A.resume(ctx), { intent }));
+    }
+    if (intent === "handoff") {
+      if (user.handoffNoticeAt && t0 - user.handoffNoticeAt < 10 * MIN) return finish({ intent, skip: "human_mode" });
+      patch.handoffNoticeAt = t0;
+      return finish(await send(A.handoffActive(ctx), { intent }));
+    }
+    // Chỉ trả lời khi khách bấm nút thông tin cố định (không phải AI, không phải chat tự do).
+    if (ev.type === "postback" && A[intent]) return finish(await send(A[intent](ctx), { intent, human: true }));
+    return finish({ intent, skip: "human_mode" });
+  }
+
+  // --- Chế độ bot ---
+  if (intent === "ignore") return finish({ skip: "message_type" });
+  if (intent === "empty") return finish({ skip: "empty" });
+  if (intent === "handoff") {
+    Object.assign(patch, { mode: "human", handoffAt: t0, handoffBy: "customer", handoffNoticeAt: t0, ctx: [] });
+    return finish(await send(A.handoff(ctx), { intent }));
+  }
+  if (intent === "resume") return finish(await send(A.resume(ctx), { intent }));
+  if (intent === "deleteData") {
+    await store.deleteUser({ userId });
+    const res = await send(A.deleted({ ...ctx }), { intent });
+    return L({ lang, ...res });
+  }
+  if (intent === "image") return finish(await send(A.image(ctx), { intent }));
+
+  if (text !== null) {
+    const kind = sensitiveKind(text);
+    if (kind) {
+      patch.ctx = [];
+      return finish(await send(A[kind](ctx), { intent: kind, sensitive: true }));
+    }
+  }
+
+  if (ctx.items.length) Object.assign(patch, { lastItems: ctx.items, lastItemsAt: t0 });
+
+  if (intent === "unknown") return finish(await askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0 }));
+  if (!A[intent]) return finish(await send(A.unknown(ctx), { intent: "unknown_intent" }));
+  return finish(await send(A[intent](ctx), { intent }));
+}
+
+async function askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0 }) {
+  const { cfg, store, line, ai } = deps;
+  if (botMode !== "ai" || !ai) return send(A.unknown(ctx), { intent: "unknown", ai: "off" });
+  const gate = await store.reserveAI({ userId, now: t0, perUserDaily: cfg.aiPerUserDaily, daily: cfg.aiDaily, monthly: cfg.aiMonthly, monthlyUsd: cfg.aiMonthlyUsd });
+  if (!gate.allowed) return send(A.unknown(ctx), { intent: "unknown", ai: `limit_${gate.reason}` });
+
+  const ttl = cfg.contextTtlMin * MIN;
+  const history = cfg.contextTurns > 0 ? (user.ctx || []).filter((h) => t0 - h.at < ttl).slice(-cfg.contextTurns * 2) : [];
+  if (line && cfg.accessToken) line.loading(userId, 20).catch(() => {});
+  let res;
+  try {
+    res = await withTimeout(ai.ask({ lang: ctx.lang, text, history }), cfg.aiTimeoutMs);
+  } catch (e) {
+    return send(A.unknown(ctx), { intent: "unknown", ai: String(e.message || e).includes("timeout") ? "timeout" : "error" });
+  }
+  const usd = estimateUsd(ai.model || cfg.aiModel, res.usage);
+  await store.recordAIUsage({ now: t0, usd, inTok: res.usage?.input_tokens || 0, outTok: res.usage?.output_tokens || 0 });
+
+  const raw = String(res.text || "").trim();
+  if (raw.includes("[[HANDOFF]]")) {
+    Object.assign(patch, { mode: "human", handoffAt: t0, handoffBy: "customer", handoffNoticeAt: t0, ctx: [] });
+    return send(A.handoff(ctx), { intent: "handoff", ai: "handoff" });
+  }
+  if (!raw || raw.includes("[[UNKNOWN]]")) return send(A.unknown(ctx), { intent: "unknown", ai: res.refusal ? "refusal" : "unknown" });
+  const v = validateAiReply(raw, ctx.lang);
+  if (!v.ok) return send(A.unknown(ctx), { intent: "unknown", ai: "rejected", why: v.reasons.slice(0, 3).join("|") });
+  if (cfg.contextTurns > 0) {
+    patch.ctx = [...history, { r: "u", t: text, at: t0 }, { r: "a", t: v.text, at: t0 }].slice(-cfg.contextTurns * 2);
+  }
+  return send(aiMessage(ctx, v.text), { intent: "ai", ai: "ok", usd: Math.round(usd * 1e5) / 1e5 });
+}

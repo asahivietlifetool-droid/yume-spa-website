@@ -1,0 +1,574 @@
+// Kịch bản kiểm thử YUME-LINE-AI-01 (mục 7 chỉ thị giám đốc). Chạy: node --test test/
+// Mỗi test gửi webhook có chữ ký thật vào Worker, LINE API + AI là bản giả.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { harness, mockAI, textEvent, postbackEvent, imageEvent, unfollowEvent, followEvent, T_OPEN, T_BEFORE, T_NIGHT, ADMIN } from "./helpers.js";
+
+const JA = /[぀-ヿ]/;
+const VI = /[ăâđêôơưạảãắằặẳẵấầậẩẫẹẻẽếềệểễịỉĩọỏõốồộổỗớờợởỡụủũứừựửữỳýỵỷỹ]/i;
+const BOOK_JA = "https://yumebeautyspa.com/#booking";
+const MAPS = "https://www.google.com/maps?cid=10276560440520517902";
+
+// ---------- A. Giá nail một màu bằng 4 ngôn ngữ ----------
+test("01 Giá nail một màu – tiếng Nhật", async () => {
+  const h = harness();
+  const r = await h.say("U01", "ワンカラーはいくらですか");
+  assert.match(r, /¥5,500/);
+  assert.match(r, /約60分/);
+  assert.match(r, /税込/);
+  assert.match(r, /自動応答/); // lần đầu báo là trợ lý tự động
+  assert.match(r, /初回限定/); // giá lần đầu ¥4,500 (dữ liệu đã duyệt)
+  assert.match(r, /¥4,500/);
+});
+
+test("02 Giá nail một màu – tiếng Việt", async () => {
+  const h = harness();
+  const r = await h.say("U02", "Sơn gel một màu giá bao nhiêu?");
+  assert.match(r, /¥5,500/);
+  assert.match(r, /60 phút/);
+  assert.match(r, VI);
+  assert.doesNotMatch(r, JA);
+});
+
+test("03 Giá nail một màu – tiếng Anh", async () => {
+  const h = harness();
+  const r = await h.say("U03", "How much is one colour gel?");
+  assert.match(r, /¥5,500/);
+  assert.match(r, /about 60 min/);
+  assert.match(r, /tax included/);
+});
+
+test("04 Giá nail một màu – tiếng Tagalog", async () => {
+  const h = harness();
+  const r = await h.say("U04", "Magkano po ang one color gel nails?");
+  assert.match(r, /¥5,500/);
+  assert.match(r, /mga 60 minuto/);
+  assert.match(r, /\bpo\b/);
+  assert.match(r, /kasama ang buwis/);
+});
+
+test("05 Viết sai chính tả / không dấu vẫn hiểu (VI không dấu, EN gõ sai)", async () => {
+  const h = harness();
+  const vi = await h.say("U05a", "gia son gel 1 mau bao nhiu");
+  assert.match(vi, /¥5,500/);
+  const en = await h.say("U05b", "how much for one colur nails");
+  assert.match(en, /¥5,500/);
+  const ja = await h.say("U05c", "わんからーはいくら？");
+  assert.match(ja, /¥5,500/);
+});
+
+test("06 Trộn nhiều ngôn ngữ trong một câu → trả lời theo ngôn ngữ câu hỏi", async () => {
+  const h = harness();
+  const r = await h.say("U06", "ワンカラー how much?");
+  assert.match(r, /¥5,500/);
+  assert.match(r, /tax included/);
+  assert.equal((await h.user("U06")).lang, "en");
+});
+
+// ---------- B. Thời lượng Premium ----------
+test("07 Thời lượng Premium – tiếng Nhật (có giờ nhận cuối)", async () => {
+  const h = harness();
+  const r = await h.say("U07", "定額Premiumは何分かかりますか");
+  assert.match(r, /約120分/);
+  assert.match(r, /¥9,900/);
+  assert.match(r, /19:30/);
+});
+
+test("08 Thời lượng Premium – tiếng Anh", async () => {
+  const h = harness();
+  const r = await h.say("U08", "How long does the Premium design take?");
+  assert.match(r, /about 120 min/);
+  assert.match(r, /¥9,900/);
+});
+
+test("09 Câu hỏi nối tiếp: hỏi giá Premium rồi hỏi 'mất bao lâu?'", async () => {
+  const h = harness();
+  await h.say("U09", "Mẫu Premium giá bao nhiêu?");
+  const r = await h.say("U09", "mất bao lâu vậy?");
+  assert.match(r, /120 phút/);
+});
+
+// ---------- C. Giá tháo gel khi làm bộ mới ----------
+test("10 Giá tháo gel khi làm bộ mới – tiếng Nhật", async () => {
+  const h = harness();
+  const r = await h.say("U10", "他店のジェルの付け替えオフはいくらですか？");
+  assert.match(r, /他店ソフトジェル付替オフ ¥1,650/);
+  assert.match(r, /ご新規様ソフトジェル付替オフ 無料/);
+  assert.match(r, /合計金額をご確認/); // nhắc xác nhận nội dung + tổng giá trước khi làm
+});
+
+test("11 Làm một màu + tháo gel tiệm khác (VI) → báo cả hai giá + nhắc xác nhận tổng", async () => {
+  const h = harness();
+  const r = await h.say("U11", "làm gel một màu, có tháo gel của tiệm khác thì bao nhiêu?");
+  assert.match(r, /¥5,500/);
+  assert.match(r, /¥1,650/);
+  assert.match(r, /tổng tiền/);
+});
+
+// ---------- D. Giá nối 10 móng, không cộng hai lần ----------
+test("12 Nối 10 móng + một màu (VI) = ¥11,000, không cộng phí nối hai lần", async () => {
+  const h = harness();
+  const r = await h.say("U12", "nối 10 móng + sơn 1 màu bao nhiêu?");
+  assert.match(r, /¥11,000/);
+  assert.match(r, /không tính phí nối hai lần/);
+  assert.doesNotMatch(r, /¥16,500/); // 11,000 + 5,500 = sai
+  assert.match(r, /¥9,900/); // giá lần đầu đã duyệt
+});
+
+test("13 10 nail extensions with one colour (EN) = ¥11,000, never charged twice", async () => {
+  const h = harness();
+  const r = await h.say("U13", "price for 10 nail extensions with one colour?");
+  assert.match(r, /¥11,000/);
+  assert.match(r, /never charged twice/);
+  assert.doesNotMatch(r, /¥16,500/);
+});
+
+test("14 Nối thêm 1 móng (JA) = ¥770", async () => {
+  const h = harness();
+  const r = await h.say("U14", "長さ出し1本だけだといくらですか");
+  assert.match(r, /¥770/);
+});
+
+// ---------- E. Địa chỉ và Google Maps ----------
+test("15 Địa chỉ + Google Maps – tiếng Nhật", async () => {
+  const h = harness();
+  const r = await h.say("U15", "住所を教えてください");
+  assert.match(r, /東京都足立区竹の塚1丁目29-11 アーバンステージ/);
+  assert.ok(r.includes(MAPS));
+  assert.match(r, /徒歩1分/);
+});
+
+test("16 Địa chỉ – tiếng Tagalog", async () => {
+  const h = harness();
+  const r = await h.say("U16", "Saan po kayo?");
+  assert.match(r, /1-29-11 Takenotsuka/);
+  assert.ok(r.includes(MAPS));
+  assert.match(r, /minutong lakad/);
+});
+
+test("17 Chỗ đỗ xe – tiếng Anh", async () => {
+  const h = harness();
+  const r = await h.say("U17", "Is there parking?");
+  assert.match(r, /coin car park/);
+});
+
+// ---------- F. Giờ bắt đầu cuối với dịch vụ dài ----------
+test("18 Premium nhận khách cuối 19:30 (khớp kiểm thử Square 27/11)", async () => {
+  const h = harness();
+  const r = await h.say("U18", "Premiumは何時まで受付できますか？");
+  assert.match(r, /19:30/);
+  assert.match(r, /20:30/);
+});
+
+test("19 Nối móng Trend (150 phút) nhận cuối 19:00 – tiếng Anh", async () => {
+  const h = harness();
+  const r = await h.say("U19", "What is the last booking time for gel tip extensions Trend?");
+  assert.match(r, /19:00/);
+});
+
+test("20 Giờ mở cửa trước ngày 12/12 (VI) báo ngày đón khách", async () => {
+  const h = harness({ now: T_BEFORE });
+  const r = await h.say("U20", "Mấy giờ mở cửa vậy?");
+  assert.match(r, /10:00–22:00/);
+  assert.match(r, /20:30/);
+  assert.match(r, /12\/12/);
+});
+
+// ---------- G. Đặt lịch ----------
+test("21 Khách muốn đặt lịch → link WEB予約, không tự xác nhận chỗ", async () => {
+  const h = harness();
+  const r = await h.say("U21", "予約したいです");
+  assert.ok(r.includes(BOOK_JA));
+  assert.match(r, /空き状況のお調べ/);
+});
+
+test("22 Hỏi còn chỗ không → không tự xác nhận, dẫn tới WEB予約", async () => {
+  const h = harness();
+  const r = await h.say("U22", "明日の15時は空いていますか？");
+  assert.match(r, /空き状況をお調べできません/);
+  assert.ok(r.includes(BOOK_JA));
+});
+
+test("23 Đổi / hủy lịch → AI không tự làm, chỉ dẫn gọi điện hoặc nhân viên", async () => {
+  const h = harness();
+  const r = await h.say("U23", "cho mình hủy lịch hẹn ngày mai");
+  assert.match(r, /không đổi hay hủy lịch/);
+  assert.match(r, /070-2813-6693/);
+});
+
+test("24 Đặt nail chân → báo chưa nhận đặt online (đang tắt trên Square)", async () => {
+  const h = harness();
+  const r = await h.say("U24", "フットネイルを予約したい");
+  assert.match(r, /フットネイルは現在WEB予約の対象外/);
+});
+
+// ---------- H. Khách yêu cầu nhân viên (HUMAN_HANDOFF) ----------
+test("25 Khách yêu cầu nhân viên (JA) → báo chuyển, có 受付番号, lưu trạng thái tạm dừng AI", async () => {
+  const h = harness();
+  const r = await h.say("U25", "スタッフと話したいです");
+  assert.match(r, /スタッフにおつなぎします/);
+  assert.match(r, /受付番号：\d{4}/);
+  const u = await h.user("U25");
+  assert.equal(u.mode, "human");
+  assert.equal(u.handoffBy, "customer");
+  const qr = h.replyCalls().at(-1).body.messages[0].quickReply.items.map((i) => i.action.data);
+  assert.deepEqual(qr, ["a=resume"]);
+});
+
+test("26 Từ khóa chuyển nhân viên 4 ngôn ngữ: スタッフ / nhân viên / human / tao po", async () => {
+  const h = harness();
+  for (const [u, t] of [["U26a", "スタッフ"], ["U26b", "nhân viên"], ["U26c", "human"], ["U26d", "tao po"]]) {
+    await h.say(u, t);
+    assert.equal((await h.user(u)).mode, "human", t);
+  }
+});
+
+test("27 Nhân viên đang xử lý → AI không chen vào (không trả lời, không gọi AI)", async () => {
+  const ai = mockAI(() => ({ text: "テスト", usage: {} }));
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
+  await h.say("U27", "スタッフ");
+  const before = h.replyCalls().length;
+  assert.equal(await h.say("U27", "まだですか？"), null);
+  assert.equal(await h.say("U27", "ワンカラーはいくら？"), null);
+  assert.equal(h.replyCalls().length, before);
+  assert.equal(ai.calls.length, 0);
+});
+
+test("28 Nút 'スタッフに相談' trên rich menu → chuyển; bấm lại trong 10 phút chỉ nhắc 1 lần", async () => {
+  const h = harness();
+  assert.match(await h.tap("U28", "a=handoff"), /スタッフにおつなぎします|chuyển bạn sang nhân viên|pass you to a member of staff|Ipapasa po/);
+  assert.equal(await h.tap("U28", "a=handoff"), null); // vừa báo xong
+  h.advance(11 * 60_000);
+  assert.match(await h.tap("U28", "a=handoff"), /スタッフ対応中|đang hỗ trợ|looking after|Hawak/);
+});
+
+test("29 Khách tự bật lại AI bằng nút 自動応答に戻す → bot trả lời tiếp", async () => {
+  const h = harness();
+  await h.say("U29", "スタッフ");
+  assert.match(await h.tap("U29", "a=resume"), /自動応答に戻りました/);
+  assert.equal((await h.user("U29")).mode, "bot");
+  assert.match(await h.say("U29", "ワンカラーはいくら？"), /¥5,500/);
+});
+
+test("30 Nhân viên tiếp quản qua /admin rồi bật AI lại (có kiểm soát); sai mật khẩu bị chặn", async () => {
+  const h = harness();
+  await h.say("U30", "こんにちは");
+  const code = (await h.user("U30")).code;
+  assert.equal((await h.adminApi({ act: "mode", code, mode: "human" }, "sai-mat-khau")).status, 401);
+  const r1 = await h.adminApi({ act: "mode", code, mode: "human" });
+  assert.equal(r1.json.ok, true);
+  assert.equal((await h.user("U30")).handoffBy, "staff");
+  assert.equal(await h.say("U30", "ワンカラーはいくら？"), null); // nhân viên đang xử lý
+  const r2 = await h.adminApi({ act: "mode", code, mode: "bot" });
+  assert.equal(r2.json.mode, "bot");
+  assert.match(await h.say("U30", "ワンカラーはいくら？"), /¥5,500/);
+});
+
+test("31 Trang /admin trên trình duyệt: đăng nhập, xem mã, bấm bật lại tự động", async () => {
+  const h = harness();
+  await h.say("U31", "スタッフ");
+  const code = (await h.user("U31")).code;
+  const login = await h.adminWeb("/admin");
+  assert.match(await login.text(), /ADMIN_TOKEN/);
+  const bad = await h.adminWeb("/admin/login", { method: "POST", form: { token: "sai" } });
+  assert.match(await bad.text(), /không đúng/);
+  const ok = await h.adminWeb("/admin/login", { method: "POST", form: { token: ADMIN } });
+  assert.equal(ok.status, 303);
+  const cookie = ok.headers.get("set-cookie").split(";")[0];
+  assert.match(ok.headers.get("set-cookie"), /HttpOnly; Secure; SameSite=Strict/);
+  const dash = await (await h.adminWeb("/admin", { cookie })).text();
+  assert.ok(dash.includes(code));
+  assert.match(dash, /スタッフ対応中/);
+  assert.match(dash, /Chất lượng 7 ngày/); // bảng đo chất lượng
+  const today = (await h.store.stats({ now: h.now, days: 1 }))[0];
+  assert.equal(today.i_handoff, 1);
+  assert.equal(today.events, 1);
+  const act = await h.adminWeb("/admin/action", { method: "POST", form: { code, act: "bot" }, cookie });
+  assert.match(await act.text(), /自動応答/);
+  assert.equal((await h.user("U31")).mode, "bot");
+  // Không có cookie → không thao tác được
+  assert.equal((await h.adminWeb("/admin/action", { method: "POST", form: { code, act: "human" } })).status, 401);
+});
+
+// ---------- I. AI không biết câu trả lời / lỗi / chi phí ----------
+test("32 Câu lạ, AI đang tắt (giai đoạn A) → xin lỗi + mời gặp nhân viên, không gọi AI", async () => {
+  const ai = mockAI(() => ({ text: "x", usage: {} }));
+  const h = harness({ ai }); // BOT_MODE=faq
+  const r = await h.say("U32", "近くにおすすめのカフェはありますか？");
+  assert.match(r, /自動応答ではお答えできませんでした/);
+  assert.equal(ai.calls.length, 0);
+});
+
+test("33 Giai đoạn B: AI trả lời câu lạ hợp lệ → gửi khách, ghi chi phí", async () => {
+  const ai = mockAI(() => ({ text: "竹ノ塚駅の東口が近く、東口から徒歩1分です。", usage: { input_tokens: 4000, output_tokens: 120, cache_read_input_tokens: 3500 } }));
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
+  const r = await h.say("U33", "竹ノ塚駅はどちらの出口が近いですか？");
+  assert.match(r, /東口から徒歩1分/);
+  assert.equal(ai.calls.length, 1);
+  assert.equal(ai.calls[0].lang, "ja");
+  const usage = await h.store.usage({ now: h.now });
+  assert.equal(usage.day.n, 1);
+  assert.ok(usage.day.usd > 0);
+});
+
+test("34 AI không biết ([[UNKNOWN]]) → câu dự phòng + nút nhân viên", async () => {
+  const ai = mockAI(() => ({ text: "[[UNKNOWN]]", usage: {} }));
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
+  const r = await h.say("U34", "Is there a kids corner?");
+  assert.match(r, /can't answer that one/);
+});
+
+test("35 AI tự bịa giá (¥3,000) → bị chặn, gửi câu dự phòng", async () => {
+  const ai = mockAI(() => ({ text: "Wifi is available for ¥3,000.", usage: {} }));
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
+  const r = await h.say("U35", "Is there wifi in the salon?");
+  assert.doesNotMatch(r, /¥3,000/);
+  assert.match(r, /can't answer that one/);
+  assert.ok(h.logs.some((l) => l.ai === "rejected" && /price:3000/.test(l.why)));
+});
+
+test("36 AI quá thời gian → câu dự phòng (không để khách chờ mãi)", async () => {
+  const ai = mockAI(() => new Promise(() => {}));
+  const h = harness({ env: { BOT_MODE: "ai", AI_TIMEOUT_MS: "50" }, ai });
+  const r = await h.say("U36", "Is there wifi in the salon?");
+  assert.match(r, /can't answer that one/);
+  assert.ok(h.logs.some((l) => l.ai === "timeout"));
+});
+
+test("37 AI lỗi (API lỗi) → câu dự phòng", async () => {
+  const ai = mockAI(() => {
+    throw new Error("500 overloaded");
+  });
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
+  const r = await h.say("U37", "Is there wifi in the salon?");
+  assert.match(r, /can't answer that one/);
+});
+
+test("38 AI nhận ra khách muốn gặp người ([[HANDOFF]]) → chuyển nhân viên", async () => {
+  const ai = mockAI(() => ({ text: "[[HANDOFF]]", usage: {} }));
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
+  await h.say("U38", "Tôi có vài câu hỏi riêng muốn hỏi trực tiếp chủ tiệm được không?");
+  assert.equal((await h.user("U38")).mode, "human");
+});
+
+test("39 Giới hạn chi phí: vượt trần AI/ngày → không gọi AI nữa, trả câu dự phòng", async () => {
+  const ai = mockAI(() => ({ text: "Yes, we can help with that at the salon.", usage: { input_tokens: 10, output_tokens: 10 } }));
+  const h = harness({ env: { BOT_MODE: "ai", AI_DAILY_LIMIT: "1" }, ai });
+  await h.say("U39a", "Is there a kids corner?");
+  const r = await h.say("U39b", "Is there wifi in the salon?");
+  assert.equal(ai.calls.length, 1);
+  assert.match(r, /can't answer that one/);
+  assert.ok(h.logs.some((l) => l.ai === "limit_daily"));
+});
+
+// ---------- J. Tin nhắn chứa thông tin nhạy cảm ----------
+test("40 Tin có số điện thoại → không gửi AI, nhắc quyền riêng tư", async () => {
+  const ai = mockAI(() => ({ text: "x", usage: {} }));
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
+  const r = await h.say("U40", "山田です。電話番号は090-1234-5678です。折り返しお願いします");
+  assert.match(r, /個人情報/);
+  assert.equal(ai.calls.length, 0);
+  assert.deepEqual((await h.user("U40")).ctx, []);
+});
+
+test("41 Tin về sức khỏe/dị ứng → không chẩn đoán, không gửi AI, có câu 医療行為は行っておりません", async () => {
+  const ai = mockAI(() => ({ text: "x", usage: {} }));
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
+  const r = await h.say("U41", "アトピーがあるのですがフェイシャルを受けても大丈夫ですか？");
+  assert.match(r, /判断いたしかねます/);
+  assert.match(r, /医療行為は行っておりません/);
+  assert.equal(ai.calls.length, 0);
+  const vi = await h.say("U41b", "Mình bị dị ứng da, làm nail được không?");
+  assert.match(vi, /không thể đánh giá/);
+});
+
+test("42 Ảnh khách gửi → không tải ảnh, không gửi AI, mời gặp nhân viên", async () => {
+  const ai = mockAI(() => ({ text: "x", usage: {} }));
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
+  const ev = imageEvent("U42");
+  await h.post([ev]);
+  const r = h.repliesFor(ev.replyToken)[0].body.messages[0].text;
+  assert.match(r, /画像やファイルは自動応答では確認できません/);
+  assert.equal(h.calls.filter((c) => c.url.includes("/content")).length, 0);
+  assert.equal(ai.calls.length, 0);
+});
+
+// ---------- K. Khách đổi ngôn ngữ giữa cuộc trò chuyện ----------
+test("43 Đổi ngôn ngữ giữa chừng: JA → VI → 'ok' vẫn giữ VI", async () => {
+  const h = harness();
+  assert.match(await h.say("U43", "営業時間を教えてください"), /営業時間は10:00〜22:00/);
+  const vi = await h.say("U43", "Cho mình hỏi địa chỉ tiệm ở đâu?");
+  assert.match(vi, /Địa chỉ: 1-29-11 Takenotsuka/);
+  const ok = await h.say("U43", "ok");
+  assert.match(ok, /cảm ơn bạn/);
+  assert.equal((await h.user("U43")).lang, "vi");
+});
+
+test("44 Khách Việt bấm nút chữ Nhật (rich menu giai đoạn A) → vẫn trả lời tiếng Việt", async () => {
+  const h = harness();
+  await h.say("U44", "Xin chào, cho mình hỏi giá nail");
+  const r = await h.say("U44", "営業時間");
+  assert.match(r, /Tiệm mở cửa/);
+});
+
+test("45 Ngôn ngữ ban đầu lấy từ hồ sơ LINE khi khách bấm nút (chưa gõ chữ)", async () => {
+  const h = harness({ profileLang: "vi" });
+  const r = await h.tap("U45", "a=hours");
+  assert.match(r, /Tiệm mở cửa/);
+  const u = await h.user("U45");
+  assert.equal(u.lang, "vi");
+  assert.equal(Object.keys(u).includes("displayName"), false); // không lưu tên
+});
+
+// ---------- L. Webhook trùng lặp hoặc lỗi ----------
+test("46 Webhook trùng (cùng webhookEventId gửi 2 lần) → chỉ trả lời 1 lần", async () => {
+  const h = harness();
+  const ev = textEvent("U46", "ワンカラーはいくら？");
+  await h.post([ev]);
+  await h.post([ev]);
+  assert.equal(h.repliesFor(ev.replyToken).length, 1);
+});
+
+test("47 LINE gửi lại (isRedelivery=true) sự kiện đã xử lý → bỏ qua", async () => {
+  const h = harness();
+  const ev = textEvent("U47", "予約したい");
+  await h.post([ev]);
+  await h.post([{ ...ev, deliveryContext: { isRedelivery: true } }]);
+  assert.equal(h.repliesFor(ev.replyToken).length, 1);
+  assert.ok(h.logs.some((l) => l.skip === "duplicate" && l.redelivery === true));
+});
+
+test("48 Chữ ký sai → 401, không xử lý, không trả lời", async () => {
+  const h = harness();
+  const res = await h.post([textEvent("U48", "予約したい")], { signature: "AAAAinvalidAAAA=" });
+  assert.equal(res.status, 401);
+  assert.equal(h.replyCalls().length, 0);
+  assert.equal(await h.user("U48"), null);
+});
+
+test("49 Nút Verify của LINE Developers (events rỗng) → 200", async () => {
+  const h = harness();
+  const res = await h.post([]);
+  assert.equal(res.status, 200);
+});
+
+test("50 Reply API lỗi 500 → không sập, ghi log lỗi, lần sau vẫn chạy", async () => {
+  const h = harness({ replyStatus: 500 });
+  const res = await h.post([textEvent("U50", "予約したい")]);
+  assert.equal(res.status, 200);
+  assert.ok(h.logs.some((l) => l.reply === "error_500"));
+  h.setReplyStatus(200);
+  assert.match(await h.say("U50", "住所は？"), /アーバンステージ/);
+});
+
+test("51 Chống spam: >8 tin/phút → 1 lần nhắc rồi im lặng; sau 1 phút trả lời lại", async () => {
+  const h = harness();
+  const out = [];
+  for (let i = 0; i < 11; i++) out.push(await h.say("U51", `ワンカラーはいくら？${i}`));
+  assert.equal(out.slice(0, 8).every((r) => /¥5,500/.test(r)), true);
+  assert.match(out[8], /少しのあいだお休みします/);
+  assert.equal(out[9], null);
+  assert.equal(out[10], null);
+  h.advance(61_000);
+  assert.match(await h.say("U51", "ワンカラーはいくら？"), /¥5,500/);
+});
+
+// ---------- M. Dùng đồng thời máy tính và điện thoại ----------
+test("52 Khách nhắn từ PC và điện thoại cùng lúc (2 sự kiện 1 lô) → xử lý đúng thứ tự, 1 hồ sơ", async () => {
+  const h = harness();
+  const a = textEvent("U52", "スタッフ");
+  const b = textEvent("U52", "ワンカラーはいくら？");
+  await h.post([a, b]);
+  assert.equal(h.repliesFor(a.replyToken).length, 1); // chuyển nhân viên
+  assert.equal(h.repliesFor(b.replyToken).length, 0); // tin sau: nhân viên đang xử lý → bot im
+  assert.equal((await h.user("U52")).mode, "human");
+});
+
+test("53 Hai webhook song song + quản lý bấm từ PC và điện thoại cùng lúc → trạng thái nhất quán", async () => {
+  const h = harness();
+  await Promise.all([h.say("U53", "ワンカラーはいくら？"), h.say("U53", "住所は？")]);
+  const u = await h.user("U53");
+  assert.equal(h.replyCalls().length, 2);
+  const list = await h.adminApi({ act: "list" });
+  assert.equal(list.json.rows.filter((r) => r.code === u.code).length, 1); // một mã duy nhất
+  const [pc, phone] = await Promise.all([h.adminApi({ act: "mode", code: u.code, mode: "human" }), h.adminApi({ act: "mode", code: u.code, mode: "human" })]);
+  assert.equal(pc.json.ok && phone.json.ok, true);
+  assert.equal((await h.user("U53")).mode, "human");
+  await h.adminApi({ act: "mode", code: u.code, mode: "bot" });
+  assert.equal((await h.user("U53")).mode, "bot");
+});
+
+// ---------- N. Quy tắc nội dung, dữ liệu, quyền riêng tư ----------
+test("54 Thanh toán: chỉ 現金・PayPay, không quảng cáo thẻ", async () => {
+  const h = harness();
+  const r = await h.say("U54", "クレジットカードは使えますか？");
+  assert.match(r, /現金・PayPay/);
+  assert.doesNotMatch(r, /VISA|Mastercard|クレジットカード.*ご利用いただけます/);
+});
+
+test("55 Head spa / Paragel → 準備中, không nhận", async () => {
+  const h = harness();
+  assert.match(await h.say("U55", "ヘッドスパはありますか？"), /準備中/);
+  assert.match(await h.say("U55b", "Paragel có làm không?"), /chưa làm được/);
+});
+
+test("56 Báo trợ lý tự động: lần đầu có, lần sau không lặp", async () => {
+  const h = harness();
+  const first = await h.say("U56", "住所は？");
+  assert.match(first, /自動応答です/);
+  const second = await h.say("U56", "駐車場は？");
+  assert.doesNotMatch(second, /自動応答です/);
+});
+
+test("57 Xóa dữ liệu: khách gõ 'データ削除' hoặc chặn (unfollow) → xóa sạch trạng thái", async () => {
+  const h = harness();
+  await h.say("U57", "住所は？");
+  assert.match(await h.say("U57", "データ削除"), /削除しました/);
+  assert.equal(await h.user("U57"), null);
+  await h.say("U57b", "Hello");
+  await h.post([unfollowEvent("U57b")]);
+  assert.equal(await h.user("U57b"), null);
+});
+
+test("58 Chế độ dừng khẩn cấp (BOT_MODE=off qua /admin) → bot im lặng hoàn toàn", async () => {
+  const h = harness();
+  await h.adminApi({ act: "global", botMode: "off" });
+  assert.equal(await h.say("U58", "ワンカラーはいくら？"), null);
+  await h.adminApi({ act: "global", botMode: "faq" });
+  assert.match(await h.say("U58", "ワンカラーはいくら？"), /¥5,500/);
+});
+
+test("59 Ngoài giờ (23:00) chuyển nhân viên → báo sáng mai 10:00 trả lời", async () => {
+  const h = harness({ now: T_NIGHT });
+  const r = await h.say("U59", "スタッフ");
+  assert.match(r, /翌日10:00以降/);
+});
+
+test("60 Kết bạn: mặc định không gửi lời chào (tránh trùng あいさつメッセージ); bật FOLLOW_GREETING thì có", async () => {
+  const h = harness();
+  const ev = followEvent("U60");
+  await h.post([ev]);
+  assert.equal(h.repliesFor(ev.replyToken).length, 0);
+  const h2 = harness({ env: { FOLLOW_GREETING: "true" }, profileLang: "en" });
+  const ev2 = followEvent("U60b");
+  await h2.post([ev2]);
+  assert.match(h2.repliesFor(ev2.replyToken)[0].body.messages[0].text, /automated assistant/);
+});
+
+test("61 Nhóm chat (group) → bỏ qua (bot chỉ phục vụ chat 1–1)", async () => {
+  const h = harness();
+  const ev = { ...textEvent("U61", "予約したい"), source: { type: "group", groupId: "G1", userId: "U61" } };
+  await h.post([ev]);
+  assert.equal(h.replyCalls().length, 0);
+});
+
+test("62 Giai đoạn B: AI nhận đúng ngôn ngữ + ngữ cảnh ngắn, không nhận tin nhạy cảm", async () => {
+  const ai = mockAI(({ lang }) => ({ text: lang === "vi" ? "Dạ, thông tin này trợ lý chưa có. Bạn bấm \"Gặp nhân viên\" để nhân viên trả lời nhé." : "OK", usage: {} }));
+  const h = harness({ env: { BOT_MODE: "ai" }, ai });
+  await h.say("U62", "Tiệm có wifi không ạ?");
+  await h.say("U62", "Vậy có ổ cắm sạc điện thoại không?");
+  assert.equal(ai.calls[1].lang, "vi");
+  assert.equal(ai.calls[1].history.length, 2);
+  await h.say("U62", "số mình là 080-1111-2222");
+  assert.equal(ai.calls.length, 2);
+});

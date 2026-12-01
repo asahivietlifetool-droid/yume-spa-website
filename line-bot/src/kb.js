@@ -1,0 +1,99 @@
+// Truy vấn dữ liệu menu (KB sinh từ menu-data.js) + tính giờ nhận khách cuối.
+import { KB } from "./kb-data.js";
+import { FACTS } from "./facts.js";
+
+const BY_ID = new Map(KB.items.map((it) => [it.id, it]));
+for (const s of KB.sets) BY_ID.set(s.id, s);
+
+export function item(id) {
+  const it = BY_ID.get(id);
+  if (!it) throw new Error(`Không có dịch vụ ${id} trong kb-data.js`);
+  return it;
+}
+export const hasItem = (id) => BY_ID.has(id);
+export const itemsOf = (cat) => KB.items.filter((it) => it.cat === cat);
+export const cat = (id) => KB.cats.find((c) => c.id === id);
+
+const L3 = (lang) => (lang === "tl" ? "en" : lang);
+export const nameOf = (it, lang) => it.n[L3(lang)] || it.n.en;
+export const catName = (id, lang) => cat(id).t[L3(lang)];
+export const catNote = (id, lang) => (cat(id).note ? cat(id).note[L3(lang)] : "");
+
+export function yen(n) {
+  return "¥" + Number(n).toLocaleString("en-US");
+}
+
+export function priceText(it, lang) {
+  if (it.soon) return { ja: "準備中", vi: "đang chuẩn bị", en: "coming soon", tl: "inihahanda pa" }[lang];
+  if (it.free) return { ja: "無料", vi: "miễn phí", en: "free", tl: "libre" }[lang];
+  if (it.ask) return { ja: "店頭でご案内", vi: "tư vấn tại tiệm", en: "ask at the salon", tl: "itanong sa salon" }[lang];
+  const p = yen(it.price);
+  if (!it.from) return p;
+  return { ja: `${p}〜`, vi: `từ ${p}`, en: `from ${p}`, tl: `mula ${p}` }[lang];
+}
+
+export function durText(min, lang) {
+  if (!min) return "";
+  return { ja: `約${min}分`, vi: `khoảng ${min} phút`, en: `about ${min} min`, tl: `mga ${min} minuto` }[lang];
+}
+
+const toMin = (hhmm) => {
+  const [h, m] = hhmm.split(":").map(Number);
+  return h * 60 + m;
+};
+const toHHMM = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+
+/**
+ * Giờ bắt đầu muộn nhất (mốc tham khảo) cho dịch vụ dài `min` phút:
+ * dịch vụ + phút dọn phải xong trước scheduleEnd, làm tròn xuống theo khung slotMin, không muộn hơn lastOrder.
+ * Ví dụ: 60 phút → 20:30, 120 phút → 19:30, 150 phút → 19:00 (khớp kiểm thử Square 27/11).
+ */
+export function lastStart(min) {
+  const cap = toMin(FACTS.lastOrder);
+  if (!min) return FACTS.lastOrder;
+  const latest = toMin(FACTS.scheduleEnd) - FACTS.cleanupMin - min;
+  const slotted = Math.floor(latest / FACTS.slotMin) * FACTS.slotMin;
+  return toHHMM(Math.min(cap, slotted));
+}
+
+/** Mọi mức giá có trong dữ liệu (dùng để kiểm câu trả lời của AI không tự bịa giá). */
+export function allowedPrices() {
+  const base = new Set();
+  for (const it of KB.items) if (it.price) base.add(it.price);
+  for (const s of KB.sets) if (s.price) base.add(s.price);
+  for (const o of KB.opening.items) base.add(o.price);
+  base.add(500); // 先着50名様 500円引き (menu-data.js › opening.cond)
+  const list = [...base];
+  const all = new Set(list);
+  for (let i = 0; i < list.length; i++) for (let j = i; j < list.length; j++) all.add(list[i] + list[j]);
+  return all;
+}
+
+/** Mọi mốc giờ hợp lệ (mở/đóng cửa, nhận khách cuối theo từng thời lượng). */
+export function allowedTimes() {
+  const s = new Set([FACTS.open, FACTS.close, FACTS.lastOrder, FACTS.scheduleEnd]);
+  for (const it of KB.items) if (it.min) s.add(lastStart(it.min));
+  return s;
+}
+
+/** Bản tóm tắt dữ liệu cho AI (không đổi giữa các lần gọi → cache được). */
+export function kbText() {
+  const lines = [];
+  for (const c of KB.cats) {
+    lines.push(`\n## ${c.no} ${c.t.ja} / ${c.t.vi} / ${c.t.en}`);
+    if (c.note) lines.push(`Note (ja): ${c.note.ja}\nNote (en): ${c.note.en}`);
+    for (const it of itemsOf(c.id)) {
+      const price = it.soon ? "準備中 (not available yet)" : it.free ? "free" : `${yen(it.price)}${it.from ? " and up (from)" : ""}`;
+      const dur = it.min ? ` | about ${it.min} min | latest start ${lastStart(it.min)}` : "";
+      const desc = it.d ? ` | ${it.d.en}` : "";
+      lines.push(`- ${it.n.ja} / ${it.n.vi} / ${it.n.en}${desc} | ${price}${dur}`);
+    }
+  }
+  lines.push(`\n## ${KB.setsTitle.ja} / ${KB.setsTitle.en}`);
+  for (const s of KB.sets) lines.push(`- ${s.n.en} (${s.d.ja} / ${s.d.en}) | ${s.ask ? "price explained at the salon" : yen(s.price)}`);
+  lines.push(`\n## ${KB.opening.t.ja} / ${KB.opening.t.en}`);
+  for (const o of KB.opening.items) lines.push(`- ${o.n.ja} / ${o.n.en} | first visit ${yen(o.price)}`);
+  lines.push(`Conditions (ja): ${KB.opening.cond.ja}`);
+  lines.push(`Conditions (en): ${KB.opening.cond.en}`);
+  return lines.join("\n");
+}

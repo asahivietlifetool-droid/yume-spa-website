@@ -1,0 +1,57 @@
+# Cloudflare Worker – trợ lý LINE Yume Beauty Spa & Nail (YUME-LINE-AI-01)
+# Gói Workers Free là đủ (100.000 yêu cầu/ngày, Durable Objects SQLite miễn phí).
+# KHÔNG ghi khóa thật vào tệp này. Khóa đặt bằng:  npx wrangler secret put <TÊN>
+#   LINE_CHANNEL_SECRET         (LINE Developers > kênh Messaging API > Basic settings > Channel secret)
+#   LINE_CHANNEL_ACCESS_TOKEN   (LINE Developers > Messaging API > Channel access token (long-lived) > Issue)
+#   ADMIN_TOKEN                 (mật khẩu trang /admin – tự đặt, ≥ 24 ký tự ngẫu nhiên)
+#   LOG_SALT                    (chuỗi ngẫu nhiên để băm mã khách trong log)
+#   ANTHROPIC_API_KEY           (CHỈ giai đoạn B, sau khi giám đốc duyệt chi phí AI)
+
+name = "yume-line-bot"
+main = "src/worker.js"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[vars]
+# off = bot im lặng (nhân viên chat tay hết) · faq = chỉ câu trả lời cố định · ai = cố định + AI cho câu lạ
+BOT_MODE = "faq"
+# none = không gọi AI · anthropic = Claude API (cần ANTHROPIC_API_KEY)
+AI_PROVIDER = "none"
+AI_MODEL = "claude-opus-5-5"
+AI_EFFORT = "low"
+AI_TIMEOUT_MS = "15000"
+# Trần chi phí AI (đếm trước khi gọi, vượt trần → trả lời cố định + mời gặp nhân viên)
+AI_DAILY_LIMIT = "200"
+AI_MONTHLY_LIMIT = "3000"
+AI_MONTHLY_BUDGET_USD = "10"
+AI_PER_USER_DAILY = "20"
+# Chống spam (mỗi khách)
+RATE_PER_MINUTE = "8"
+RATE_PER_HOUR = "40"
+# 0 = chỉ bật lại AI khi khách bấm "自動応答に戻す" hoặc nhân viên bấm trong /admin (không tự bật lại)
+HANDOFF_AUTO_RESUME_HOURS = "0"
+# Ngữ cảnh ngắn cho AI (số lượt hỏi–đáp, tự xóa sau N phút). 0 = không lưu nội dung tin nhắn.
+CONTEXT_TURNS = "2"
+CONTEXT_TTL_MIN = "30"
+# Xóa dữ liệu khách không hoạt động sau N ngày
+DATA_RETENTION_DAYS = "30"
+# Để trống = dùng https://yumebeautyspa.com/#booking theo ngôn ngữ. Khi có URL Square đã kiểm thử thì điền vào đây.
+BOOKING_URL = ""
+# true = bot gửi lời chào khi khách kết bạn (khi đó tắt あいさつメッセージ trong LINE Official Account Manager)
+FOLLOW_GREETING = "false"
+# true = gắn rich menu theo ngôn ngữ khách (cần RICHMENU_IDS do tools/richmenu.mjs --apply in ra)
+RICHMENU_PER_LANGUAGE = "false"
+RICHMENU_IDS = ""
+LOG_LEVEL = "info"
+
+[[durable_objects.bindings]]
+name = "STORE"
+class_name = "YumeStore"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["YumeStore"]
+
+[observability]
+enabled = true

@@ -1,0 +1,25 @@
+{
+  "_note": "Nhãn 6 ô Rich Menu theo ngôn ngữ. Sửa ở đây rồi chạy: node tools/render-richmenu.mjs (ảnh) và node tools/richmenu.mjs (JSON). Không dùng icon/emoji.",
+  "chatBar": { "ja": "メニュー", "vi": "Menu", "en": "Menu", "tl": "Menu" },
+  "cells": [
+    { "key": "menu", "action": "postback", "data": "a=menu",
+      "label": { "ja": "メニュー・料金", "vi": "Bảng giá", "en": "Menu & prices", "tl": "Menu at presyo" },
+      "sub": { "ja": "Menu & Prices", "vi": "メニュー・料金", "en": "メニュー・料金", "tl": "メニュー・料金" } },
+    { "key": "book", "action": "uri",
+      "label": { "ja": "WEB予約", "vi": "Đặt lịch online", "en": "Book online", "tl": "Mag-book online" },
+      "sub": { "ja": "Book online", "vi": "WEB予約", "en": "WEB予約", "tl": "WEB予約" } },
+    { "key": "access", "action": "postback", "data": "a=access",
+      "label": { "ja": "アクセス", "vi": "Địa chỉ", "en": "Access", "tl": "Lokasyon" },
+      "sub": { "ja": "Access", "vi": "アクセス", "en": "アクセス", "tl": "アクセス" } },
+    { "key": "hours", "action": "postback", "data": "a=hours",
+      "label": { "ja": "営業時間", "vi": "Giờ mở cửa", "en": "Opening hours", "tl": "Oras ng salon" },
+      "sub": { "ja": "Hours", "vi": "営業時間", "en": "営業時間", "tl": "営業時間" } },
+    { "key": "consult", "action": "postback", "data": "a=consult",
+      "label": { "ja": "ネイル・フェイシャル相談", "vi": "Tư vấn nail & da mặt", "en": "Nail & facial advice", "tl": "Nails at facial" },
+      "img": { "ja": "ネイル・\nフェイシャル相談", "vi": "Tư vấn nail\n& da mặt", "en": "Nail & facial\nadvice", "tl": "Nails at\nfacial" },
+      "sub": { "ja": "Nail & facial advice", "vi": "ネイル・フェイシャル相談", "en": "ネイル・フェイシャル相談", "tl": "ネイル・フェイシャル相談" } },
+    { "key": "staff", "action": "postback", "data": "a=handoff",
+      "label": { "ja": "スタッフに相談", "vi": "Gặp nhân viên", "en": "Talk to staff", "tl": "Kausapin ang staff" },
+      "sub": { "ja": "Talk to staff", "vi": "スタッフに相談", "en": "スタッフに相談", "tl": "スタッフに相談" } }
+  ]
+}
