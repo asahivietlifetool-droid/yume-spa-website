@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Yume – ảnh giới thiệu thẻ tích điểm (1080×1350)</title>
+<meta name="robots" content="noindex">
+<!-- Ảnh bài đăng giới thiệu スタンプカード (2/12/2026). ?lang=ja|vi|en → chụp Chrome headless 1080×1350
+     → docs/sns/posts/stamp-<lang>.png. Ảnh thẻ: print/card-back.png, print/card-front.png (chụp từ card.html, phương án B). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 1080px; height: 1350px; overflow: hidden; font-family: "Noto Sans JP", "Segoe UI", sans-serif; color: #1F1F1F;
+         background: radial-gradient(120% 80% at 50% 0%, #FFFFFF 0%, #FBF3EF 60%, #F4E7DC 100%); position: relative; }
+  .frame { position: absolute; inset: 26px; border: 2px solid #D9BF85; border-radius: 6px; }
+  .top { position: absolute; left: 0; right: 0; top: 74px; text-align: center; }
+  .brand { display: inline-flex; align-items: center; gap: 14px; }
+  .brand img { width: 52px; }
+  .brand b { font-family: "Shippori Mincho", serif; font-weight: 500; font-size: 34px; letter-spacing: .03em; }
+  .kicker { margin-top: 34px; font-family: "Shippori Mincho", serif; font-weight: 700; color: #8A6620; letter-spacing: .3em; font-size: 26px; }
+  h1 { margin: 10px 0 0; font-family: "Shippori Mincho", serif; font-weight: 700; font-size: 66px; letter-spacing: .06em; line-height: 1.25; }
+  h1 em { font-style: normal; color: #A67A22; }
+  .cards { position: absolute; left: 0; right: 0; top: 400px; height: 520px; }
+  .cards img { position: absolute; width: 640px; border-radius: 10px; box-shadow: 0 18px 40px rgba(90, 60, 20, .22), 0 2px 6px rgba(0,0,0,.08); }
+  .cards .f { left: 120px; top: 30px; transform: rotate(-6deg); opacity: .98; }
+  .cards .b { right: 110px; top: 150px; transform: rotate(4deg); }
+  .rules { position: absolute; left: 90px; right: 90px; top: 990px; text-align: center; }
+  .rules .chips { display: flex; justify-content: center; gap: 12px; margin-bottom: 22px; white-space: nowrap; }
+  .rules .chip { border: 2px solid #C8A04A; border-radius: 999px; padding: 10px 20px; font-size: 25px; font-weight: 700; background: #fff; }
+  .rules .chip em { font-style: normal; color: #A67A22; font-family: "Shippori Mincho", serif; font-size: 32px; }
+  .rules p { margin: 0; font-size: 26px; color: #4A4542; line-height: 1.55; }
+  .foot { position: absolute; left: 0; right: 0; bottom: 60px; text-align: center; font-size: 22px; color: #6B645F; }
+  body.vi, body.en { font-family: "Segoe UI", "Noto Sans JP", sans-serif; }
+  body.vi h1, body.en h1 { font-family: "Segoe UI", sans-serif; font-weight: 700; letter-spacing: 0; font-size: 60px; }
+  body.vi .kicker, body.en .kicker { font-family: "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<div class="top">
+  <div class="brand"><img src="../assets/img/icon-gold.svg" alt=""><b>Yume Beauty Spa &amp; Nail</b></div>
+  <div class="kicker" id="k"></div>
+  <h1 id="h"></h1>
+</div>
+<div class="cards"><img class="f" src="card-front.png" alt=""><img class="b" src="card-back.png" alt=""></div>
+<div class="rules">
+  <div class="chips" id="c"></div>
+  <p id="p"></p>
+</div>
+<div class="foot" id="ft"></div>
+<script>
+  const T = {
+    ja: { k: "STAMP CARD", h: "<em>スタンプカード</em>、はじめます",
+          c: ["10個目 <em>500</em>円引き", "20個目 <em>500</em>円引き", "30個目 <em>1,000</em>円引き"],
+          p: "ご来店1回につきスタンプ1個。割引は次回のお会計で（税込）。<br>カードはご来店時にお渡しします。他の割引との併用はできません。",
+          ft: "竹ノ塚駅 東口 徒歩1分　https://yumebeautyspa.com" },
+    vi: { k: "STAMP CARD", h: "Thẻ tích điểm của Yume",
+          c: ["Dấu 10: giảm <em>¥500</em>", "Dấu 20: giảm <em>¥500</em>", "Dấu 30: giảm <em>¥1,000</em>"],
+          p: "Mỗi lần đến tiệm được 1 dấu. Giảm vào lần thanh toán tiếp theo (đã gồm thuế).<br>Nhận thẻ ngay khi đến tiệm. Không dùng chung với ưu đãi khác.",
+          ft: "Cửa Đông ga Takenotsuka, đi bộ 1 phút · https://yumebeautyspa.com/vi/" },
+    en: { k: "STAMP CARD", h: "Our stamp card is here",
+          c: ["10th: <em>¥500</em> off", "20th: <em>¥500</em> off", "30th: <em>¥1,000</em> off"],
+          p: "One stamp per visit. The discount applies to your next payment (tax incl.).<br>Get your card at the salon. Cannot be combined with other offers.",
+          ft: "1 min from Takenotsuka Station East Exit · https://yumebeautyspa.com/en/" }
+  };
+  const lang = (location.search.match(/lang=(ja|vi|en)/) || [, "ja"])[1];
+  const t = T[lang]; document.body.className = lang; document.documentElement.lang = lang;
+  document.getElementById("k").textContent = t.k;
+  document.getElementById("h").innerHTML = t.h;
+  document.getElementById("c").innerHTML = t.c.map((x) => `<span class="chip">${x}</span>`).join("");
+  document.getElementById("p").innerHTML = t.p;
+  document.getElementById("ft").textContent = t.ft;
+</script>
+</body>
+</html>
