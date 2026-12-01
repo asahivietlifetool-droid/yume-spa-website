@@ -10,6 +10,12 @@ Giám đốc giao 1/12 tối: đăng ngay từ hôm nay trên mọi nền tảng
 - Ngưỡng đổi cách (kiểm 21:00): follow mới < 15/ngày; tương tác/tiếp cận < 2%; chi phí/follow > ¥150; CTR link < 0,8%; 0 tin nhắn sau 48 giờ; 0 đặt lịch sau 72 giờ. Đánh giá quảng cáo sau 48 giờ, không sửa liên tục.
 - ChatGPT khuyên giảm FB xuống 1–2 bài chất lượng/ngày → **chưa đổi** (giám đốc đã yêu cầu ≥3 bài/ngày tới 12/12); ghi lại để giám đốc quyết.
 
+## Giọng văn và quy trình viết (giám đốc dặn 1/12 chiều – bắt buộc)
+- Giọng: một cô gái trẻ mê làm đẹp, tươi, nhiệt huyết, hơi dí dỏm tinh nghịch ("các nàng", "Yume"); là nhân viên tiệm, không giả làm khách. Không văn cứng kiểu AI; mở bằng từ khóa (nail Takenotsuka, nail Adachi, nail Soka, làm móng gần ga), giá/ưu đãi đưa lên đầu.
+- Không viết "tụi mình nói tiếng Việt". Viết: **"Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ."**
+- Quy trình: soạn nháp → gửi ChatGPT (trò chuyện tạm thời, mã YUME-COPY-xx) viết lại/lọc chéo → Claude tự kiểm lần nữa (giá khớp `menu-data.js`, ghi "lần đầu/khách mới", "đã gồm thuế", điều kiện 50 khách; ≤3 emoji; không từ cấm) → mới đăng.
+- Đã áp dụng (YUME-COPY-01): tiểu sử Trang VI, bài "đường đến tiệm" Trang VI, bài nhóm Adachi, 3 bài hẹn giờ VI (01a 2/12 12:00, 02b 3/12 19:30, 09c 10/12 21:30). Các bài hẹn giờ khác (JA/EN/VI còn lại, X) vẫn là bản cũ.
+
 ## Đã làm 1/12
 - Tiểu sử nhắm khu vực (北千住・西新井・草加・谷塚, 日比谷線直通 từ 上野): X, Trang JA, Trang VI, Trang EN; mô tả Google thêm đoạn đường đi (đang chờ Google duyệt ~10 phút).
 - Ảnh "đường đến tiệm" 3 thứ tiếng: `print/sns-access.html?lang=ja|vi|en` → `docs/sns/posts/access-<lang>.png` (thời gian đi tàu ghi 約/khoảng/~, có chú thích là ước tính).
