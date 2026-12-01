@@ -29,9 +29,10 @@ a{color:var(--acc2);text-decoration:none}
 .bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 8px}
 .bar .inner{display:flex;align-items:center;gap:10px;max-width:1200px;margin:0 auto;min-height:44px}
 .logo{width:34px;height:34px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;flex:none}
-.who{min-width:0;flex:1;line-height:1.2}.who b{display:block;font-size:15px}.who span{font-size:12px;color:var(--mute)}
+.who{min-width:0;flex:1;line-height:1.2}.who b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.who span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+@media(max-width:420px){.bar .inner{gap:6px}.seg button{padding:5px 7px}.bar .iconbtn{width:38px}.logo{width:30px;height:30px}}.who span{font-size:12px;color:var(--mute)}
 .iconbtn{width:42px;height:42px;border-radius:12px;border:0;background:transparent;display:grid;place-items:center;position:relative;cursor:pointer;color:var(--ink2)}
-.iconbtn:active{background:var(--line)}
+.iconbtn:active{background:var(--line)}.iconbtn.spin .ic{animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .dot{position:absolute;top:6px;right:6px;min-width:17px;height:17px;border-radius:9px;background:var(--acc);color:#fff;font:700 10px/17px var(--f);padding:0 4px}
 .seg{display:inline-flex;background:var(--bg);border-radius:10px;padding:3px}
 .seg button{border:0;background:none;padding:5px 9px;border-radius:8px;font-size:12px;color:var(--mute);cursor:pointer;white-space:nowrap}
@@ -258,15 +259,18 @@ const $ = s => document.querySelector(s);
 const tokyo = ms => new Date(ms + 9 * 3600e3).toISOString().replace("T", " ").slice(0, 19);
 
 /* ===== Gọi máy chủ + bộ nhớ đệm phiên (trang chính có menu, thợ; xóa khi đóng tab) ===== */
+/* Lưu đăng nhập trên máy (30 ngày): mã gia hạn ở localStorage; dữ liệu đã xem cũng giữ trên máy → mở app từ màn hình chính là có số ngay. Không chọn lưu → chỉ giữ trong phiên. */
+const hasRt = () => { try { return !!localStorage.getItem("yume_rt"); } catch (e) { return false; } };
+const KS = () => hasRt() ? localStorage : sessionStorage;
 const S = { token: sessionStorage.getItem("yume_t") || "", me: null, home: null, unread: 0, offset: 0 };
-try { S.home = JSON.parse(sessionStorage.getItem("yume_home") || "null"); if (S.home) { S.me = S.home.me; S.unread = S.home.unread; S.offset = S.home.now - S.home._at; } } catch (e) {}
+try { S.home = JSON.parse(KS().getItem("yume_home") || "null"); if (S.home) { S.me = S.home.me; S.unread = S.home.unread; S.offset = S.home.now - S.home._at; } } catch (e) {}
 /* Đọc nhanh (stale-while-revalidate): dữ liệu đã xem giữ trong máy suốt phiên; mở lại trang → hiện ngay, máy chủ cập nhật ngầm, chỉ vẽ lại khi có đổi.
    Lệnh ghi (lưu, duyệt…) đánh dấu dữ liệu cũ → lần vẽ sau hiện ngay bản cũ kèm thanh tải, nút tạm khóa tới khi có bản mới. */
 const RD = new Set(["home","dash","receipts","receipt_get","day","att_board","staff_list","menu_list","agreements","policies","expenses","packages","commissions","payroll","settings","audit","my_att","notif","my_payslips","sq_bookings","sq_status"]);
-const RC = (() => { try { return JSON.parse(sessionStorage.getItem("yume_rc") || "{}"); } catch (e) { return {}; } })();
+const RC = (() => { try { return JSON.parse(KS().getItem("yume_rc") || "{}"); } catch (e) { return {}; } })();
 const Q = { served: new Set(), touched: false }, inflight = {};
 let rcSaveT = null;
-function rcSave(){ clearTimeout(rcSaveT); rcSaveT = setTimeout(() => { try { let ks = Object.keys(RC); if (JSON.stringify(RC).length > 1500000) ks.sort((a, b) => RC[a].at - RC[b].at).slice(0, ks.length >> 1).forEach(k => delete RC[k]); sessionStorage.setItem("yume_rc", JSON.stringify(RC)); } catch (e) {} }, 400); }
+function rcSave(){ clearTimeout(rcSaveT); rcSaveT = setTimeout(() => { try { let ks = Object.keys(RC); if (JSON.stringify(RC).length > 1500000) ks.sort((a, b) => RC[a].at - RC[b].at).slice(0, ks.length >> 1).forEach(k => delete RC[k]); KS().setItem("yume_rc", JSON.stringify(RC)); } catch (e) {} }, 400); }
 const rcKey = (op, d) => (S.me ? S.me.uid : "") + "|" + op + "|" + JSON.stringify(d || {});
 const clone = o => JSON.parse(JSON.stringify(o));
 function fetchRead(op, d, k){
@@ -276,20 +280,35 @@ function fetchRead(op, d, k){
 function api(op, d, rk, o){
   if (!RD.has(op)) return net(op, d, rk).then(r => { if (r.ok && op !== "login" && op !== "logout") Object.keys(RC).forEach(k => RC[k].stale = true); return r; });
   const k = rcKey(op, d);
-  if (!(o && o.fresh) && RC[k]) { Q.served.add(k); return Promise.resolve(clone(RC[k].r)); }
+  if (!(o && o.fresh) && !Q.fresh && RC[k]) { Q.served.add(k); return Promise.resolve(clone(RC[k].r)); }
   return fetchRead(op, d, k);
 }
-function net(op, d, rk){
+let resuming = null;
+function resume(){ // → "ok" | "auth" | "net"
+  if (!resuming) resuming = rawNet("resume", { rt: localStorage.getItem("yume_rt") }).then(r => { resuming = null;
+    if (r.ok) { S.token = r.token; sessionStorage.setItem("yume_t", r.token); S.me = r.me; if (r.home) setHome(r.home); return "ok"; }
+    if (r.err === "auth") { try { localStorage.removeItem("yume_rt"); } catch (e) {} return "auth"; } return "net"; });
+  return resuming;
+}
+async function net(op, d, rk){
+  let r = await rawNet(op, d, rk);
+  if (!r.ok && r.err === "auth" && op !== "login" && op !== "resume") {
+    if (hasRt()) { const s = await resume(); if (s === "ok") return rawNet(op, d, rk); if (s === "net") return { ok: false, err: "net" }; }
+    logoutLocal();
+  }
+  return r;
+}
+function rawNet(op, d, rk){
   if (navigator.onLine === false) return Promise.resolve({ ok:false, err:"net" });
   const req = { op, d: d || {}, token: S.token, rk };
   return new Promise(res => {
     if (GAS) { google.script.run.withSuccessHandler(res).withFailureHandler(() => res({ok:false,err:"net"})).nbApi(req); return; }
     fetch(EXEC, { method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body: JSON.stringify({ fn:"nbApi", args:[req] }), cache:"no-store", credentials:"omit" })
       .then(r => r.json()).then(res).catch(() => res({ ok:false, err:"net" }));
-  }).then(r => { r = r || { ok:false, err:"net" }; if (!r.ok && r.err === "auth" && op !== "login") logoutLocal(); return r; });
+  }).then(r => { r = r || { ok:false, err:"net" }; return r; });
 }
 const newRk = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-function setHome(h){ h._at = h._at || Date.now(); S.home = h; S.me = h.me; S.unread = h.unread; S.offset = h.now - h._at; try { sessionStorage.setItem("yume_home", JSON.stringify(h)); } catch (e) {}
+function setHome(h){ h._at = h._at || Date.now(); S.home = h; S.me = h.me; S.unread = h.unread; S.offset = h.now - h._at; try { KS().setItem("yume_home", JSON.stringify(h)); } catch (e) {}
   RC[rcKey("home", {})] = { r: h, at: Date.now(), op: "home", d: {} }; rcSave(); paintDot(); }
 function errText(r){
   if (!r) return P("net");
@@ -299,8 +318,8 @@ function errText(r){
   else if (r.info != null && typeof r.info !== "object") s += " (" + r.info + ")";
   return s;
 }
-function toast(msg, bad){ document.querySelectorAll(".toast").forEach(x => x.remove()); const d = document.createElement("div"); d.className = "toast" + (bad ? " bad" : ""); d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), bad ? 4500 : 2200); }
-function logoutLocal(){ S.token = ""; S.me = null; S.home = null; R = null; BK = null; Object.keys(RC).forEach(k => delete RC[k]); prefetched = false; try { sessionStorage.clear(); } catch (e) {} shellOk = false; render(); }
+function toast(msg, bad){ document.querySelectorAll(".toast").forEach(x => x.remove()); const d = document.createElement("div"); d.className = "toast" + (bad ? " bad" : ""); d.textContent = msg; document.body.appendChild(d); try { if (navigator.vibrate) navigator.vibrate(bad ? [30, 60, 30] : 15); } catch (x) {} setTimeout(() => d.remove(), bad ? 4500 : 2200); }
+function logoutLocal(){ S.token = ""; S.me = null; S.home = null; R = null; BK = null; Object.keys(RC).forEach(k => delete RC[k]); prefetched = false; try { sessionStorage.clear(); ["yume_rt", "yume_rc", "yume_home"].forEach(k => localStorage.removeItem(k)); } catch (e) {} shellOk = false; render(); }
 async function busy(btn, fn){ if (btn) { btn.disabled = true; btn._h = btn.innerHTML; btn.innerHTML = B("saving"); } try { return await fn(); } finally { if (btn) { btn.disabled = false; btn.innerHTML = btn._h; } } }
 const sk = (h, n) => Array.from({ length: n || 1 }, () => `<div class="sk" style="height:${h}px;margin-bottom:10px"></div>`).join("");
 const errCard = r => `<div class="card err">${esc(errText(r))}</div>`;
@@ -313,7 +332,7 @@ const IC = {home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1
  yen:'<path d="M6 3l6 8 6-8M12 11v10M7 13h10M7 17h10"/>',gift:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 9 8 12 8zM12 8s2-5 4.5-4S15 8 12 8z"/>',
  wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M16 13h2M3 10h18"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
  cam:'<path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
- x:'<path d="M6 6l12 12M18 6L6 18"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'};
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/>',install:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'};
 const ico = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 
 /* ===== Bảng trượt ===== */
@@ -389,7 +408,7 @@ function shell(){
   $("#app").innerHTML = `${window.YUME_DEV ? `<div class="devbar">DEV · ${J("テストデータ", "Dữ liệu giả")}</div>` : ""}<div id="net" class="netbar ${navigator.onLine === false ? "" : "hide"}">${B("offline")}</div>
   <header class="bar"><div class="inner"><div class="logo">Y</div><div class="who"><b>${esc(S.me.ten)}</b><span>${esc(S.me.uid)} · ${esc(pair(ROLEK[S.me.vai_tro])[LANG === "vi" ? 1 : 0])}</span></div>
    <div class="seg" id="langSeg">${[["ja","JA"],["vi","VI"],["jv","JA+VI"]].map(x => `<button data-l="${x[0]}" class="${LANG === x[0] ? "on" : ""}">${x[1]}</button>`).join("")}</div>
-   <a class="iconbtn" href="#/notif" aria-label="${esc(P("notif"))}">${ico("bell")}<span class="dot hide" data-dot></span></a></div></header>
+   <button type="button" class="iconbtn" id="btnRefresh" aria-label="${esc(JP("更新", "Làm mới"))}">${ico("refresh")}</button><a class="iconbtn" href="#/notif" aria-label="${esc(P("notif"))}">${ico("bell")}<span class="dot hide" data-dot></span></a></div></header>
   <div class="wrap">${isMgr() ? `<nav class="side"><h6>${B("mgr")}</h6>${n.mg.map(lk).join("")}<h6>${B("myself")}</h6>${n.st.map(lk).join("")}</nav>` : `<nav class="side">${n.st.map(lk).join("")}</nav>`}<main id="main"></main></div>
   <nav class="tabbar">${tb.map(x => `<a href="${x[0]}" data-nav="${x[0]}" class="${x[1] === "plus" ? "plus" : ""}">${ico(x[1])}<span>${B(x[2])}</span></a>`).join("")}</nav>`;
   paintDot(); markNav();
@@ -399,7 +418,7 @@ let shellOk = false, renderSeq = 0;
 async function render(){
   document.documentElement.lang = LANG === "vi" ? "vi" : "ja";
   if (!LANG) { shellOk = false; $("#app").innerHTML = langPick(); return; }
-  if (!S.token) { shellOk = false; $("#app").innerHTML = loginView(); return; }
+  if (!S.token && !hasRt()) { shellOk = false; $("#app").innerHTML = loginView(); return; } // có mã gia hạn → vào thẳng, lệnh đầu tiên tự lấy phiên mới
   if (!S.me) { const r = await api("me"); if (!r.ok) { if (S.token) $("#app").innerHTML = `<div class="auth"><div class="box">${errCard(r)}<button class="btn block" onclick="location.reload()">${B("retry")}</button></div></div>`; return; } S.me = r.me; }
   if (S.me.stage === "change_pw") { shellOk = false; $("#app").innerHTML = pwView(); return; }
   if (S.me.stage === "mfa") { shellOk = false; $("#app").innerHTML = await mfaView(); return; }
@@ -435,12 +454,38 @@ let prefetched = false;
 function prefetchSoon(){
   if (prefetched || !S.me || S.me.stage !== undefined && S.me.stage !== "full") return; prefetched = true;
   const allowed = navItems().mg.map(x => x[0]);
-  const list = isMgr() ? ["receipts", "close", "menu", "settings"].filter(k => allowed.indexOf("#/m/" + k) >= 0).map(k => M[k]).concat([V.notif, () => api("sq_status")])
+  const list = isMgr() ? ["receipts", "close", "att", "menu", "staff", "settings"].filter(k => allowed.indexOf("#/m/" + k) >= 0).map(k => M[k]).concat([V.notif, () => api("sq_status")])
     : [V.att, V.notif, V.more];
   let i = 0; const next = () => { if (i >= list.length || !S.token) return; const f = list[i++]; Promise.resolve().then(() => f([])).catch(() => {}).then(() => setTimeout(next, 250)); };
   setTimeout(next, 1200);
 }
 window.addEventListener("hashchange", () => { window.scrollTo(0, 0); render(); });
+/* Nút làm mới: lấy số mới nhất từ máy chủ cho trang đang xem */
+document.addEventListener("click", async e => { const b = e.target.closest("#btnRefresh"); if (!b || b.classList.contains("spin")) return;
+  b.classList.add("spin"); Q.fresh = true; BK = null; try { await render(); } finally { Q.fresh = false; b.classList.remove("spin"); } });
+/* Cài app ra màn hình chính (Android: nút cài; iPhone: hướng dẫn Chia sẻ → Thêm vào MH chính). App tự tải sẵn qua service worker, có bản mới tự báo. */
+const standalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+let installEvt = null; window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
+function installCard(compact){
+  if (standalone() || GAS) return "";
+  try { if (compact && localStorage.getItem("yume_noinstall")) return ""; } catch (e) {}
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const how = ios ? J("Safariの共有ボタン（□↑）→「ホーム画面に追加」", "Trên Safari bấm nút Chia sẻ (□↑) → \"Thêm vào MH chính\"") : J("ブラウザのメニュー（⋮）→「アプリをインストール」または「ホーム画面に追加」", "Bấm menu trình duyệt (⋮) → \"Cài đặt ứng dụng\" hoặc \"Thêm vào MH chính\"");
+  if (compact) return `<div class="card" id="installCard" style="background:var(--acc-s);padding:10px 12px"><div class="row" style="flex-wrap:nowrap">${ico("install")}<div style="flex:1;min-width:0;font-weight:700;font-size:14px;line-height:1.25">${J("ホーム画面に追加", "Thêm ra màn hình chính")}</div>
+    <button type="button" class="btn sm" id="installGo" data-ios="${ios ? 1 : ""}">${J("追加", "Thêm")}</button><button type="button" class="iconbtn" style="width:32px;height:32px" id="installNo" aria-label="×">${ico("x")}</button></div></div>`;
+  return `<div class="card" id="installCard" style="background:var(--acc-s)"><b>${ico("install")} ${J("ホーム画面に追加すると、アプリのようにすぐ開けます", "Thêm ra màn hình chính để mở nhanh như app")}</b>
+   <div class="hint" style="margin-top:6px">${how}</div>${!ios ? `<button type="button" class="btn sm" style="margin-top:8px" id="installGo">${ico("install")} ${J("インストール", "Cài app")}</button>` : ""}</div>`;
+}
+document.addEventListener("click", async e => {
+  if (e.target.closest("#installNo")) { try { localStorage.setItem("yume_noinstall", "1"); } catch (x) {} const c = $("#installCard"); if (c) c.remove(); }
+  const ig = e.target.closest("#installGo"); if (ig && ig.dataset.ios) { sheet(`<h2>${ico("install")} ${J("ホーム画面に追加", "Thêm ra màn hình chính")}</h2><ol style="line-height:1.9;padding-left:20px"><li>${J("画面下（または上）の共有ボタン □↑ をタップ", "Bấm nút Chia sẻ □↑ ở dưới (hoặc trên) màn hình")}</li><li>${J("「ホーム画面に追加」をタップ", "Chọn \"Thêm vào MH chính\"")}</li><li>${J("右上の「追加」をタップ", "Bấm \"Thêm\" ở góc trên bên phải")}</li></ol><button class="btn block" data-closesheet>OK</button>`); return; }
+  if (ig) { if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (x) {} installEvt = null; } else toast(JP("ブラウザのメニューから「ホーム画面に追加」を選んでください", "Mở menu trình duyệt → \"Thêm vào MH chính\"")); }
+});
+if ("serviceWorker" in navigator && !GAS && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.addEventListener("message", e => { if (e.data === "yume-update") { const d = document.createElement("div"); d.className = "toast"; d.style.cursor = "pointer";
+    d.innerHTML = "🔄 " + esc(JP("新しいバージョンがあります。タップで更新", "Có bản mới – chạm để cập nhật")); d.onclick = () => location.reload(); document.body.appendChild(d); setTimeout(() => d.remove(), 15000); } });
+}
 /* bấm lại đúng trang đang mở (VD "Phiếu tiếp" khi đang ở #/sell) vẫn phải mở lại trang */
 document.addEventListener("click", e => { const a = e.target.closest('a[href^="#/"]'); if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); window.scrollTo(0, 0); render(); } });
 window.addEventListener("online", () => { const n = $("#net"); if (n) n.classList.add("hide"); });
@@ -462,10 +507,12 @@ function loginView(){ return `<div class="auth"><div class="box"><div class="hea
   <form id="fLogin" class="card" autocomplete="on"><label class="f">${B("uid")}</label><input class="in" name="uid" autocomplete="username" autocapitalize="characters" placeholder="NV-01" required>
   <label class="f">${B("pw")}</label><input class="in" name="pw" type="password" autocomplete="current-password" required>
   <div id="otpBox" class="hide"><label class="f">${B("otp")}</label><input class="in" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+  <label class="row" style="margin-top:12px;gap:10px;font-size:14px;cursor:pointer"><input type="checkbox" name="nho" checked style="width:20px;height:20px"><span>${J("この端末にログイン情報を保存（30日）", "Lưu đăng nhập trên máy này (30 ngày)")}<span class="hint" style="display:block">${J("共用の端末ではチェックを外してください", "Máy dùng chung thì bỏ chọn")}</span></span></label>
   <div class="err" id="lErr"></div><button class="btn block" style="margin-top:12px">${B("login")}</button></form></div></div>`; }
 FORMS.fLogin = async (f, d, btn) => {
-  const r = await busy(btn, () => api("login", { uid: d.uid.trim().toUpperCase(), pw: d.pw, otp: d.otp }));
+  const r = await busy(btn, () => api("login", { uid: d.uid.trim().toUpperCase(), pw: d.pw, otp: d.otp, nho: !!d.nho }));
   if (!r.ok) { if (r.err === "otp_required" || r.err === "otp_sent") $("#otpBox").classList.remove("hide"); $("#lErr").textContent = errText(r); return; }
+  try { if (r.rt) localStorage.setItem("yume_rt", r.rt); else localStorage.removeItem("yume_rt"); } catch (e) {}
   S.token = r.token; S.me = r.me; sessionStorage.setItem("yume_t", r.token); if (r.home) setHome(r.home);
   const go = r.me.vai_tro === "staff" ? "#/home" : "#/m/dash"; if (location.hash === go) render(); else location.hash = go;
 };
@@ -491,7 +538,7 @@ function homeHtml(h){
     : `<button class="pbtn" data-punch="back">${B("back")}</button><button class="pbtn out" data-punch="out">${B("out")}</button>`;
   const sh = (h.shifts || []).filter(s => s.ngay === h.today)[0];
   const canPunch = /^NV-\d{2,3}$/.test(h.me.uid);
-  return `<div class="clockcard"><div class="row"><div><div class="hint">${esc(t.slice(0, 10))} · Tokyo</div><div class="bigtime" id="clk">${t.slice(11, 16)}</div></div><span class="sp"></span>
+  return `${installCard(true)}<div class="clockcard"><div class="row"><div><div class="hint">${esc(t.slice(0, 10))} · Tokyo</div><div class="bigtime" id="clk">${t.slice(11, 16)}</div></div><span class="sp"></span>
     ${sh ? `<span class="chip info">${B("shift")} ${esc(sh.bat_dau)}–${esc(sh.ket_thuc)}</span>` : `<span class="chip">${B("noShift")}</span>`}</div>
     <div class="state s-${st}"><i></i>${st === "off" ? B("off") : (st === "in" ? B("on") : B("onb")) + " · " + esc(a.since)}</div>
     ${canPunch ? `<div class="punchrow" id="punchRow">${btns}</div><div class="err" id="punchErr"></div>` : `<div class="hint" style="margin-top:10px">${B("no_kiosk_code")}</div>`}</div>
@@ -675,7 +722,7 @@ V.notif = async () => { const r = await api("notif"); if (!r.ok) return errCard(
   <div class="card">${r.list.length ? r.list.map(n => `<div class="li" style="${n.doc ? "opacity:.55" : ""}"><div class="m"><div class="t" style="font-weight:${n.doc ? 500 : 700}">${esc(n.noi_dung)}</div><div class="d">${esc(n.luc)}</div></div>${n.doc ? "" : `<span class="chip acc">NEW</span>`}</div>`).join("") : `<div class="empty">${B("noN")}</div>`}</div>`; };
 document.addEventListener("click", async e => { const b = e.target.closest("#readAll"); if (!b) return; await busy(b, () => api("notif_read", { all: true }, newRk())); S.unread = 0; if (S.home) { S.home.unread = 0; setHome(S.home); } paintDot(); render(); });
 V.more = async () => { const p = await api("my_payslips");
-  return `<h1>${B("more")}</h1>
+  return `<h1>${B("more")}</h1>${installCard(false)}
   <div class="card"><h2>${B("camPerm")}</h2><div class="hint" id="camSt">${J("出勤時の写真・伝票の撮影に使います。初回はブラウザが許可を求めます。", "Dùng để chụp ảnh khi chấm công và chụp hóa đơn. Lần đầu trình duyệt sẽ hỏi quyền.")}</div><button class="btn soft" style="margin-top:10px" id="camTest">${ico("cam")} ${B("camTest")}</button></div>
   <div class="card"><h2>${B("payslip")}</h2>${p.ok && p.list.length ? p.list.map(x => `<div class="li"><div class="m"><div class="t">${esc(x.ky)} ${chip(x.trang_thai)}</div><div class="d" style="white-space:normal">${x.gio}h · ${esc(JP("時給分", "Lương giờ"))} ${yen(x.luong_gio)} · ${esc(JP("歩合", "Chia LN"))} ${yen(x.chia_loi_nhuan)} · ${esc(JP("手当", "Hoa hồng"))} ${yen(x.hoa_hong)}</div></div><span class="money">${yen(x.tong)}</span></div>`).join("") + `<p class="hint">${B("estimate")}</p>` : `<div class="empty">${B("noPay")}</div>`}</div>
   <div class="card"><h2>${B("avail")} · ${B("compPref")}</h2><form id="fPref"><select class="in" name="loai"><option value="availability">${esc(P("avail"))}</option><option value="comp_pref">${esc(P("compPref"))}</option></select>
@@ -685,7 +732,7 @@ V.more = async () => { const p = await api("my_payslips");
 FORMS.fPref = async (f, d, btn) => { const r = await busy(btn, () => api("request", d, newRk())); if (!r.ok) return $("#prErr").textContent = errText(r); toast(P("saved")); f.reset(); };
 FORMS.fPw2 = async (f, d, btn) => { const r = await busy(btn, () => api("change_pw", d, newRk())); if (!r.ok) return $("#p2Err").textContent = errText(r); S.token = r.token; sessionStorage.setItem("yume_t", r.token); toast(P("saved")); f.reset(); };
 document.addEventListener("click", async e => {
-  if (e.target.closest("#btnLogout")) { api("logout"); history.replaceState(null, "", location.pathname + location.search); logoutLocal(); return; }
+  if (e.target.closest("#btnLogout")) { let rt = ""; try { rt = localStorage.getItem("yume_rt") || ""; } catch (x) {} api("logout", { rt }); history.replaceState(null, "", location.pathname + location.search); logoutLocal(); return; }
   if (e.target.closest("#camTest")) { const p = await Cam.open({ facing: "user", title: B("camTest") }); const el = $("#camSt"); if (el) el.innerHTML = p && p !== "skip" ? `<span style="color:var(--ok);font-weight:700">✓ ${J("カメラOK", "Camera dùng được")}</span>` : J("許可されていない場合：", "Nếu chưa được phép:") + "<br>" + camHelp(); }
 });
 
@@ -712,7 +759,17 @@ M.dash = async () => {
   setTimeout(() => syncMenu(), 1500);
   const r = await api("dash"); if (!r.ok) return errCard(r); S.unread = r.unread; paintDot();
   const d = r.day, q = r.quan_tri, avg = d.so_phieu ? Math.round(d.tam.tong / d.so_phieu) : 0;
+  /* Việc cần làm: một chạm tới đúng chỗ cần xử lý */
+  const gio = tokyo(Date.now() + S.offset).slice(11, 16), todo = [
+    [r.cho_duyet, "#/m/receipts/PENDING", "rc", J("承認待ちの伝票", "Phiếu chờ duyệt")],
+    [r.yeu_cau, "#/m/att", "clock", J("スタッフからの依頼", "Yêu cầu của nhân viên")],
+    [(r.dang_lam || []).filter(x => x.qua_lau).length, "#/m/att", "clock", J("退勤漏れの可能性", "Có thể quên bấm ra ca")],
+    [!d.da_chot && gio >= "19:00" && can("close_day") ? 1 : 0, "#/m/close", "lock", J("本日の締めがまだです", "Chưa chốt ngày hôm nay")],
+    [r.unread, "#/notif", "bell", J("未読のお知らせ", "Thông báo chưa đọc")]].filter(x => x[0] > 0);
+  const todoHtml = `<div class="card"><h2>${J("やること", "Việc cần làm")}</h2>${todo.length ? todo.map(x => `<a class="li" href="${x[1]}" style="min-height:52px">${ico(x[2])}<div class="m"><div class="t">${x[3]}</div></div><span class="chip warn" style="font-size:14px">${x[0]}</span><span class="hint">›</span></a>`).join("")
+    : `<div class="hint" style="color:var(--ok);font-weight:700">✓ ${J("今は対応が必要なものはありません", "Hiện không có việc tồn")}</div>`}</div>`;
   return `<div class="row" style="margin-bottom:10px"><h1 style="margin:0">${B("dash")}</h1><span class="sp"></span><span class="hint">${esc(r.today)}</span><a class="btn sm" href="#/sell">＋ ${B("newR")}</a></div>
+  ${installCard(true)}${todoHtml}
   <div class="kpis"><div class="kpi"><div class="l">${B("today")}</div><div class="v num">${yen(d.tam.tong)}</div><div class="s">${d.so_phieu} ${B("cases")} · ${B("avg")} ${yen(avg)}</div></div>
    <div class="kpi"><div class="l">${B("appr")}</div><div class="v num">${yen(d.duyet.tong)}</div><div class="s">${B("bal")} ${yen(d.tam.con_no)}</div></div>
    <a class="kpi" href="#/m/receipts/PENDING" style="color:inherit"><div class="l">${B("pend")}</div><div class="v" style="color:${r.cho_duyet ? "var(--warn)" : "inherit"}">${r.cho_duyet}</div><div class="s">REV ›</div></a>
@@ -956,7 +1013,7 @@ document.addEventListener("change", e => { if (e.target.id === "pKy") location.h
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-pr]"); if (!b) return; const ky = $("#pKy").value, a = b.dataset.pr; let r;
   if (a === "calc") r = await busy(b, () => api("payroll_calc", { ky }, newRk()));
-  else if (a === "csv") { r = await api("payroll_export", { ky }); if (r.ok) { const u = URL.createObjectURL(new Blob([r.csv], { type: "text/csv" })), l = document.createElement("a"); l.href = u; l.download = r.ten_tep; l.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); return; } }
+  else if (a === "csv") { r = await api("payroll_export", { ky }); if (r.ok) { const file = new File([r.csv], r.ten_tep, { type: "text/csv" }); if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: r.ten_tep }); } catch (x) {} return; } const u = URL.createObjectURL(file), l = document.createElement("a"); l.href = u; l.download = r.ten_tep; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); return; } }
   else if (a === "DRAFT" || a === "PAID") { sheet(`<h2>→ ${B(a)}</h2><form id="fPrMove"><input type="hidden" name="ky" value="${esc(ky)}"><input type="hidden" name="to" value="${a}">${fld(B("reason"), "ly_do", "", { req: 1 })}<div class="err" id="fErr"></div><button class="btn block" style="margin-top:10px">${B("save")}</button></form>`); return; }
   else r = await busy(b, () => api("payroll_move", { ky, to: a }, newRk()));
   if (!r.ok) return $("#prErr").textContent = errText(r); render();
