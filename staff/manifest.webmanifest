@@ -1,0 +1,14 @@
+{
+  "name": "Yume スタッフ",
+  "short_name": "Yume Staff",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6f3",
+  "theme_color": "#c66b86",
+  "lang": "ja",
+  "icons": [
+    { "src": "../assets/img/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "../assets/img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
