@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Yume – ảnh bìa và ảnh đại diện (bản 2, 1/12/2026)</title>
+<!-- Mở: brand-cover.html?v=fb|x|avatar&lang=ja|vi|en
+     fb 1640×624 (Facebook: điện thoại chỉ hiện giữa, x 265–1374 → chữ nằm trong vùng này)
+     x 1500×500 (ảnh đại diện X đè góc dưới bên trái → ảnh bên trái, chữ bên phải)
+     avatar 720×720 (cắt tròn).
+     Ảnh: docs/sns/brand/src (Pexels, giấy phép Pexels, xem CREDITS.md), ghi イメージ. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1B1816; --ink2: #24201D; --gold: #C8A971; --gold2: #E3CFA4; --ivory: #F4EEE6; --muted: #B7ADA2; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { background: var(--ink); color: var(--ivory); font-family: "Noto Sans JP", "Noto Sans", sans-serif; overflow: hidden; position: relative; }
+  .fb { width: 1640px; height: 624px; } .x { width: 1500px; height: 500px; } .avatar { width: 720px; height: 720px; }
+  .bg { position: absolute; inset: 0; background: radial-gradient(900px 500px at 20% 30%, #2C2622 0%, var(--ink) 70%); }
+  .strips { position: absolute; top: 0; bottom: 0; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 5px; }
+  .strip { position: relative; overflow: hidden; }
+  .strip img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.82) sepia(.12) brightness(.96) contrast(1.02); }
+  .strip::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(27,24,22,0) 50%, rgba(27,24,22,.8) 100%); }
+  .strip span { position: absolute; left: 20px; bottom: 14px; z-index: 1; display: flex; align-items: baseline; gap: 12px; font-family: "Cormorant Garamond", serif; font-size: 22px; letter-spacing: .24em; color: var(--ivory); }
+  .strip small { font-family: "Noto Sans JP", "Noto Sans", sans-serif; font-size: 14px; letter-spacing: .14em; color: var(--gold2); }
+  .note { position: absolute; z-index: 2; right: 12px; top: 10px; font-size: 12px; color: rgba(244,238,230,.9); letter-spacing: .05em; background: rgba(27,24,22,.55); padding: 3px 8px; }
+  .text { position: absolute; z-index: 2; }
+  .mark { width: 62px; height: auto; display: block; margin-bottom: 20px; }
+  .brand { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 60px; line-height: 1.02; letter-spacing: .02em; color: var(--ivory); margin: 0; }
+  .brand em { font-style: normal; color: var(--gold); }
+  .rule { width: 72px; height: 1px; background: var(--gold); margin: 24px 0 20px; }
+  .svc { font-size: 21px; letter-spacing: .18em; line-height: 1.7; color: var(--gold2); margin: 0; font-weight: 400; }
+  .meta { white-space: nowrap; }
+  .lang-ja .svc { font-family: "Shippori Mincho", serif; font-size: 23px; letter-spacing: .3em; line-height: 1.65; }
+  .meta { margin: 14px 0 0; font-size: 16px; letter-spacing: .08em; color: var(--muted); font-weight: 300; }
+  .open { display: inline-flex; gap: 14px; align-items: center; margin-top: 22px; padding: 9px 18px; border: 1px solid rgba(200,169,113,.7); font-family: "Cormorant Garamond", serif; font-size: 20px; letter-spacing: .16em; color: var(--ivory); }
+  .open i { width: 1px; height: 16px; background: rgba(200,169,113,.7); }
+  /* Facebook */
+  .fb .text { left: 300px; top: 92px; width: 430px; }
+  .fb .strips { left: 760px; right: 0; }
+  /* X */
+  .x .strips { left: 0; width: 840px; }
+  .x .text { left: 905px; top: 58px; width: 560px; }
+  .x .brand { font-size: 56px; }
+  .x .note { right: auto; left: 12px; }
+  /* Google Maps (ảnh bìa hồ sơ, 16:9) */
+  .gbp { width: 1920px; height: 1080px; }
+  .gbp .strips { left: 860px; right: 0; }
+  .gbp .text { left: 120px; top: 300px; width: 700px; }
+  .gbp .brand { font-size: 80px; }
+  .gbp .mark { width: 84px; }
+  .gbp .svc { font-size: 28px; } .gbp.lang-ja .svc { font-size: 30px; }
+  .gbp .meta { font-size: 21px; }
+  .gbp .open { font-size: 26px; }
+  .gbp .strip span { font-size: 28px; left: 28px; bottom: 22px; } .gbp .strip small { font-size: 18px; }
+  /* Ảnh đại diện */
+  .avatar .bg { background: radial-gradient(420px 420px at 50% 42%, #2E2824 0%, var(--ink) 75%); }
+  .av { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; text-align: center; }
+  .av img { width: 210px; height: auto; margin-bottom: 26px; }
+  .av b { font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 128px; line-height: .9; color: var(--ivory); letter-spacing: .03em; }
+  .av small { margin-top: 18px; font-family: "Cormorant Garamond", serif; font-size: 30px; letter-spacing: .34em; color: var(--gold); padding-left: .34em; }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search);
+const V = q.get("v") || "fb", L = q.get("lang") || "ja";
+document.body.className = V + " lang-" + L;
+const T = {
+  ja: { svc: "ネイル・フェイシャル<br>脱毛・ハンドケア", meta: "竹ノ塚駅東口 徒歩1分　10:00–22:00", note: "※写真はイメージです",
+        lab: [["NAIL", "ネイル"], ["FACIAL", "フェイシャル"], ["HAIR REMOVAL", "脱毛"], ["HAND CARE", "ハンドケア"]] },
+  vi: { svc: "Nail · Da mặt<br>Triệt lông · Massage tay", meta: "Ga Takenotsuka cửa Đông, 1 phút · 10:00–22:00", note: "Ảnh minh họa",
+        lab: [["NAIL", "Làm móng"], ["FACIAL", "Da mặt"], ["HAIR REMOVAL", "Triệt lông"], ["HAND CARE", "Massage tay"]] },
+  en: { svc: "Nails · Facial<br>Hair removal · Hand care", meta: "Takenotsuka Sta. East Exit, 1 min · 10:00–22:00", note: "Images for illustration",
+        lab: [["NAIL", "Nails"], ["FACIAL", "Facial"], ["HAIR REMOVAL", "Hair removal"], ["HAND CARE", "Hand care"]] }
+}[L];
+const P = [["nail2", "40% 55%"], ["facial2", "55% 45%"], ["wax", "50% 55%"], ["hand", "45% 50%"]];
+const src = "../docs/sns/brand/src/";
+let html = '<div class="bg"></div>';
+if (V === "avatar") {
+  html += `<div class="av"><img src="../assets/img/icon-gold.svg" alt=""><b>Yume</b><small>BEAUTY SPA &amp; NAIL</small></div>`;
+} else {
+  html += `<div class="strips">${P.map((p, i) => `<div class="strip"><img src="${src}${p[0]}.jpg" style="object-position:${p[1]}" alt=""><span>${T.lab[i][0]}<small>${T.lab[i][1]}</small></span></div>`).join("")}</div>
+  <p class="note">${T.note}</p>
+  <div class="text">
+    <img class="mark" src="../assets/img/icon-gold.svg" alt="">
+    <p class="brand">Yume <em>Beauty Spa</em><br>&amp; Nail</p>
+    <div class="rule"></div>
+    <p class="svc">${T.svc}</p>
+    <p class="meta">${T.meta}</p>
+    <div class="open">12.12 OPEN<i></i>12.19 GRAND OPEN</div>
+  </div>`;
+}
+document.body.insertAdjacentHTML("beforeend", html);
+</script>
+</body>
+</html>

@@ -8,7 +8,8 @@ Từ 28/11/2026 sáu ảnh trang chủ trong thư mục này là **ảnh chụp 
 | `set-design-*.webp` | Móng French cầm bông hoa nhỏ | https://unsplash.com/photos/3AQ_VHXfjEg |
 | `foot-*.webp` | Ngâm chân với hoa | https://unsplash.com/photos/qeuJczNo54w |
 | `facial-items-*.webp` | Chai, lọ dưỡng da trắng (không nhãn) | https://unsplash.com/photos/W71jxsXrwyQ |
-| `salon-*.webp` | Không gian salon trắng (không phải tiệm Yume) | https://unsplash.com/photos/gzfIO69Q6eM |
+| `salon-*.webp` | Không gian salon trắng (không phải tiệm Yume) – **gỡ khỏi trang 1/12/2026** (giám đốc: không dùng ảnh thấy không gian quán vì không khớp quán thật) | https://unsplash.com/photos/gzfIO69Q6eM |
+| `handcare-*.webp` | Thợ massage nhẹ bàn tay khách (thay ảnh salon từ 1/12/2026) | Pexels https://www.pexels.com/photo/34930121/ (giấy phép Pexels) |
 | `tools-*.webp` | Dụng cụ làm móng trên khăn | https://unsplash.com/photos/vZrRwTOrIL0 |
 
 ## Quy tắc
