@@ -1,0 +1,26 @@
+const plan = JSON.parse(sessionStorage.getItem('thPlan')); const p = plan.find(x=>x.id===id);
+const sleep = ms=>new Promise(r=>setTimeout(r,ms));
+const waitFor = async (fn,t=15000)=>{const s=Date.now(); while(Date.now()-s<t){const v=fn(); if(v) return v; await sleep(200);} return null;};
+const dlg = [...document.querySelectorAll('[role=dialog]')].find(d=>/New thread/.test(d.innerText) && d.querySelector('[contenteditable=true]'));
+if(!dlg) return 'NO DIALOG';
+const ed = dlg.querySelector('[contenteditable=true]');
+if(ed.innerText.trim()!==p.text.trim()) return 'TEXT MISMATCH';
+const h = +p.hh, ap = h>=12?'PM':'AM', h12 = ((h+11)%12)+1, tstr = h12+':'+p.mm+' '+ap;
+const banner = ([...dlg.querySelectorAll('span,div')].find(e=>/^Posting /.test((e.innerText||'').trim()) && e.children.length<3)||{}).innerText||'';
+if(!banner.includes(tstr)) return 'TIME MISMATCH '+banner+' want '+tstr;
+const wd=new Date(2026,11,p.d).toLocaleDateString('en-US',{weekday:'long'});
+const today=+new Date().toLocaleDateString('en-US',{timeZone:'Asia/Tokyo',day:'numeric'});
+const dayOk = ((p.d-today)<7 && banner.includes(' '+wd+' ')) || (p.d===today && banner.includes('today')) || (p.d===today+1 && banner.includes('tomorrow')) || banner.includes('Dec '+p.d+' ') || banner.includes('December '+p.d+' ') || banner.includes(' '+p.d+' Dec');
+if(!dayOk) return 'DAY MISMATCH '+banner+' want '+p.d;
+if(p.m){ const hasMedia = await waitFor(()=>dlg.querySelector('img[src^="blob:"], video, img[src*="scontent"]')); if(!hasMedia) return 'NO MEDIA'; }
+if([...document.querySelectorAll('li[role=option]')].some(e=>e.getClientRects().length)) return 'TOPIC DROPDOWN STILL OPEN';
+const tb = dlg.querySelector('input[placeholder="Community or topic"]');
+const btn = [...dlg.querySelectorAll('[role=button],button')].find(b=>(b.innerText||'').trim()==='Schedule');
+if(!btn) return 'NO SCHEDULE BTN';
+if(btn.getAttribute('aria-disabled')==='true') { const ok = await waitFor(()=>btn.getAttribute('aria-disabled')!=='true',20000); if(!ok) return 'BTN DISABLED'; }
+btn.click();
+const gone = await waitFor(()=>!document.body.contains(dlg) || !dlg.getClientRects().length || /schedule up to 25/.test(document.body.innerText), 30000);
+if(/schedule up to 25/.test(document.body.innerText)) return 'LIMIT 25: bấm OK rồi Cancel → Don\'t save, dừng nạp';
+await sleep(800);
+const toast = [...document.querySelectorAll('div,span')].map(e=>(e.innerText||'').trim()).find(t=>/^Posting .*GMT/.test(t) && t.length<60) || '';
+return JSON.stringify({id, ok: !!gone, banner: banner.split('\n')[0], toast, topic: tb? tb.value : '(chip)'});

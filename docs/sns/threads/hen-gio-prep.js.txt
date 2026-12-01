@@ -1,0 +1,40 @@
+const plan = JSON.parse(sessionStorage.getItem('thPlan')); const p = plan.find(x=>x.id===id); if(!p) return 'NO PLAN '+id;
+const sleep = ms=>new Promise(r=>setTimeout(r,ms));
+const waitFor = async (fn,t=8000)=>{const s=Date.now(); while(Date.now()-s<t){const v=fn(); if(v) return v; await sleep(150);} return null;};
+const vis = e=>e && e.getClientRects().length>0;
+const dlgF = ()=>[...document.querySelectorAll('[role=dialog]')].find(d=>/New thread/.test(d.innerText) && d.querySelector('[contenteditable=true]'));
+let dlg = dlgF();
+if(!dlg){ const btn=[...document.querySelectorAll('[role=button],button,a,div')].find(b=>b.children.length<6 && (b.innerText||'').trim()==='New thread' && vis(b) && (b.getAttribute('role')==='button'||b.tagName==='BUTTON')); if(!btn) return 'NO NEW BTN'; btn.click(); dlg = await waitFor(dlgF); }
+if(!dlg) return 'NO DIALOG';
+const ed = dlg.querySelector('[contenteditable=true]');
+if (ed.innerText.trim() && ed.innerText.trim()!==p.text.trim()) return 'EDITOR NOT EMPTY: '+ed.innerText.slice(0,40);
+if(!ed.innerText.trim()){ ed.focus(); const dt=new DataTransfer(); dt.setData('text/plain', p.text); ed.dispatchEvent(new ClipboardEvent('paste',{clipboardData:dt,bubbles:true,cancelable:true})); }
+await sleep(500);
+const more = dlg.querySelector('[role=button][aria-label=More]');
+if(!more) return 'NO MORE';
+more.click();
+const sch = await waitFor(()=>[...document.querySelectorAll('[role=menuitem]')].find(e=>/^Schedule/.test((e.innerText||'').trim()) && vis(e)));
+if(!sch) return 'NO SCHEDULE ITEM';
+sch.click();
+const hh = await waitFor(()=>document.querySelector('input[placeholder=hh]'));
+if(!hh) return 'NO PICKER';
+const head = hh.closest('div').parentElement;
+let tries=0; while(!document.body.innerText.includes('December 2026') && tries<3){ tries++; await sleep(200); }
+const cell = [...document.querySelectorAll('[role=gridcell]')].find(c=>c.textContent.includes('December '+p.d+', 2026'));
+if(!cell) return 'NO CELL '+p.d;
+cell.click(); await sleep(200);
+const setv=(el,v)=>{const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; el.focus(); s.call(el,v); el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); el.blur();};
+const mm = document.querySelector('input[placeholder=mm]');
+setv(hh,p.hh); setv(mm,p.mm); await sleep(200);
+const done = [...document.querySelectorAll('[role=button],button,div')].filter(e=>(e.innerText||'').trim()==='Done' && vis(e) && e.children.length<3).pop();
+if(!done) return 'NO DONE';
+done.click();
+const banner = await waitFor(()=>{const e=[...dlg.querySelectorAll('span,div')].find(e=>/^Posting /.test((e.innerText||'').trim()) && e.children.length<3); return e && e.innerText.trim();});
+let topicRes='skip';
+const ti = dlg.querySelector('input[placeholder="Community or topic"]');
+if(ti && p.topic){ ti.focus(); const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; s.call(ti,p.topic); ti.dispatchEvent(new Event('input',{bubbles:true}));
+  const opt = await waitFor(()=>[...document.querySelectorAll('li[role=option]')].find(e=>(e.innerText||'').trim().split('\n')[0]===p.topic && vis(e)),5000);
+  if(opt){ const r=opt.getBoundingClientRect(); const o={bubbles:true,cancelable:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2,view:window,button:0}; for(const t of ['pointerover','pointerenter','mouseover','pointerdown','mousedown','pointerup','mouseup','click']) opt.dispatchEvent(t.startsWith('pointer')? new PointerEvent(t,{...o,pointerId:1,isPrimary:true}) : new MouseEvent(t,o)); await sleep(400); const still=[...document.querySelectorAll('li[role=option]')].some(vis); topicRes= still? 'open@'+Math.round(r.x+r.width/2)+','+Math.round(r.y+r.height/2) : 'picked'; } else { const any=[...document.querySelectorAll('li[role=option]')].filter(vis).map(e=>e.innerText.trim()).join('/'); topicRes='nomatch:'+any; }
+  await sleep(300); }
+const txtOk = ed.innerText.trim()===p.text.trim();
+return JSON.stringify({id, want: p.d+' '+p.hh+':'+p.mm, banner:(banner||'').split('\n')[0], topicRes, txtOk, media:p.m});

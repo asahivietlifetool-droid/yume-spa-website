@@ -3,7 +3,7 @@
   "reports": [
     {
       "date": "2026-12-02",
-      "title": "Lịch đăng đã hẹn giờ đêm 2/12: Instagram, Facebook 3 Trang, X, 72 story; kho bài 20–26/12 qua ChatGPT",
+      "title": "Lịch đăng đã hẹn giờ 2/12: Instagram, Facebook 3 Trang, X, Threads (25 bài đầu), 72 story; kho bài 20–26/12 qua ChatGPT",
       "path": "/docs/sns/bao-cao/2026-12-02-lich-dang.md",
       "author": "Claude (box SNS/LINE)",
       "can_giam_doc": [
@@ -14,9 +14,9 @@
         "Square nhận đặt lịch đến 9–10/1 cho 成人式 không"
       ],
       "viec_giam_doc": [
-        "Threads: đăng nhập bằng Instagram mới, đồng ý điều khoản",
+        "Cho phép tạo task tự động nạp lịch Threads mỗi tối 22:40 (Threads chỉ cho hẹn 25 bài cùng lúc)",
         "Instagram app: ghim bài 01a, thêm link web vào tiểu sử",
-        "エキテン và logo + ảnh bìa Apple Maps"
+        "Logo + ảnh bìa Apple Maps (エキテン tạm bỏ qua theo lời giám đốc)"
       ]
     },
     {
@@ -35,7 +35,7 @@
       "viec_giam_doc": [
         "Thêm link web vào tiểu sử Instagram (app điện thoại)",
         "Apple Business (Apple Maps): thêm logo + ảnh bìa (tài khoản, địa điểm đã xong, chờ Apple duyệt)",
-        "エキテン: điền ふりがな công ty + họ tên người đại diện, tick điều khoản, gửi, bấm link email",
+        "エキテン: tạm bỏ qua (giám đốc 2/12)",
         "Tạo tài khoản ジモティー, TikTok"
       ]
     }

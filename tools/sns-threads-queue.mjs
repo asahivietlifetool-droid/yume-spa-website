@@ -1,5 +1,5 @@
 // Hàng đợi Threads (tiếng Nhật) từ docs/sns/lich-12-2026.json + docs/sns/reels/reels.json.
-// Threads: tối đa 500 ký tự, link bấm được, 1 thẻ chủ đề (topic). Tài khoản Threads tạo từ Instagram yumebeautyspanail.
+// Threads: tối đa 500 ký tự, link bấm được, 1 thẻ chủ đề (topic). Tài khoản Threads: @yumebeautyspa_takenotsuka (đăng nhập bằng Instagram mới, 2/12/2026).
 // Chạy: node tools/sns-threads-queue.mjs → docs/sns/threads/threads-queue.md
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -19,7 +19,8 @@ let md = `# Hàng đợi Threads (tiếng Nhật)
 
 Tạo bằng \`node tools/sns-threads-queue.mjs\`. Không sửa tay. ${posts.length} bài (ảnh + Reels), cùng lịch với X.
 
-- Threads cần đăng nhập bằng Instagram của tiệm (yumebeautyspanail) → hồ sơ Threads dùng chung tên, ảnh với Instagram. Người giữ mật khẩu tự đăng nhập; agent không nhập mật khẩu.
+- Tài khoản Threads @yumebeautyspa_takenotsuka (đăng nhập bằng Instagram mới, 2/12/2026). Agent không nhập mật khẩu.
+- Threads chỉ cho hẹn tối đa 25 bài cùng lúc: trạng thái hẹn giờ ở \`lich-threads.json\`, cách nạp ở \`HEN-GIO-THREADS.md\`.
 - Hồ sơ đề xuất: giống tiểu sử Instagram trong \`docs/sns/instagram/ig-queue.md\`; link https://yumebeautyspa.com/.
 - Mỗi bài: chữ dưới đây + tệp ảnh/video + 1 thẻ chủ đề (gợi ý ở cuối mỗi bài). Threads web có hẹn giờ (nút "…" → Lên lịch).
 - Bài đầu tiên nên đăng ngay: bài giới thiệu giống bài ghim trên X (ảnh \`docs/sns/canva/ja-10a.png\`).
