@@ -14,7 +14,8 @@ Giám đốc giao 1/12 tối: đăng ngay từ hôm nay trên mọi nền tảng
 - Giọng: một cô gái trẻ mê làm đẹp, tươi, nhiệt huyết, hơi dí dỏm tinh nghịch ("các nàng", "Yume"); là nhân viên tiệm, không giả làm khách. Không văn cứng kiểu AI; mở bằng từ khóa (nail Takenotsuka, nail Adachi, nail Soka, làm móng gần ga), giá/ưu đãi đưa lên đầu.
 - Không viết "tụi mình nói tiếng Việt". Viết: **"Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ."**
 - Quy trình: soạn nháp → gửi ChatGPT (trò chuyện tạm thời, mã YUME-COPY-xx) viết lại/lọc chéo → Claude tự kiểm lần nữa (giá khớp `menu-data.js`, ghi "lần đầu/khách mới", "đã gồm thuế", điều kiện 50 khách; ≤3 emoji; không từ cấm) → mới đăng.
-- Đã áp dụng (YUME-COPY-01): tiểu sử Trang VI, bài "đường đến tiệm" Trang VI, bài nhóm Adachi, 3 bài hẹn giờ VI (01a 2/12 12:00, 02b 3/12 19:30, 09c 10/12 21:30). Các bài hẹn giờ khác (JA/EN/VI còn lại, X) vẫn là bản cũ.
+- **Không dùng icon/emoji** (✨💅🎉♡♪…): giám đốc 1/12 tối "bỏ mấy cái icon kiểu AI đi, nhìn phát chả ai đọc". Giữ ①②③ và ※. Lọc bằng `tools/sns-strip-emoji.mjs`. Không mở bài nào cũng bằng cùng một cụm từ khóa ("竹ノ塚ネイル、", "Nail Takenotsuka –"): từ khóa để trong hashtag và lồng tự nhiên vào câu.
+- Đã áp dụng toàn bộ lịch 2–19/12 (1/12 tối): FB 3 Trang × 40 bài (lô 1–2 bỏ icon; lô 3–4 chữ mới YUME-COPY-04/05), X 49 bài gồm 9 Reels. Nguồn: `docs/sns/rewrite/lo1–lo4.json`, `reels-x.json`. Đã kiểm lại trên Trang VI tuần 6–19/12: chữ mới, không còn icon.
 
 ## Đã làm 1/12
 - Tiểu sử nhắm khu vực (北千住・西新井・草加・谷塚, 日比谷線直通 từ 上野): X, Trang JA, Trang VI, Trang EN; mô tả Google thêm đoạn đường đi (đang chờ Google duyệt ~10 phút).
