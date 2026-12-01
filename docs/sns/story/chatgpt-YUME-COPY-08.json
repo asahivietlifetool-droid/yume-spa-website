@@ -1,0 +1,1095 @@
+{
+ "ngay": "2026-12-02",
+ "tra_loi": [
+  {
+   "id": "st-1203-ja",
+   "van_de": "Dài đối với story 3 giây, chưa làm nổi bật hai mốc thời gian.",
+   "headline_moi": "12月12日（土）受付スタート",
+   "body_moi": "12月19日（土）グランドオープン / 竹ノ塚駅東口 徒歩1分"
+  },
+  {
+   "id": "st-1203-en",
+   "van_de": "Headline dài, có thể rút gọn.",
+   "headline_moi": "Welcoming guests from 12 Dec",
+   "body_moi": "Grand opening: 19 Dec / Takenotsuka East Exit · 1 min walk"
+  },
+  {
+   "id": "st-1203-vi",
+   "van_de": "Nhiều chữ, khó đọc nhanh.",
+   "headline_moi": "Yume đón khách từ 12/12",
+   "body_moi": "Khai trương 19/12 / Cách cửa Đông ga 竹ノ塚 1 phút đi bộ"
+  },
+  {
+   "id": "st-1204-ja",
+   "van_de": "Cách diễn đạt hơi cứng, phần hướng dẫn dài.",
+   "headline_moi": "ムダ毛の自己処理、肌にやさしく",
+   "body_moi": "ジェルを使い、毛の流れに沿って / 処理後は保湿を"
+  },
+  {
+   "id": "st-1204-en",
+   "van_de": "Never mang tính tuyệt đối, nội dung dài.",
+   "headline_moi": "Shaving at home?",
+   "body_moi": "Use shaving gel, follow hair growth / Moisturise afterwards"
+  },
+  {
+   "id": "st-1204-vi",
+   "van_de": "Dài, cách xưng hô các nàng không cần thiết.",
+   "headline_moi": "Tự cạo lông tại nhà?",
+   "body_moi": "Dùng gel, cạo xuôi chiều lông / Dưỡng ẩm sau khi cạo"
+  },
+  {
+   "id": "st-1205-ja",
+   "van_de": "Phần mô tả và câu hỏi khiến story dài.",
+   "headline_moi": "冬ネイルはボルドー",
+   "body_moi": "深みのある赤をワンカラーで"
+  },
+  {
+   "id": "st-1205-en",
+   "van_de": "Câu quảng cáo hơi sáo, nhiều chữ.",
+   "headline_moi": "Winter burgundy",
+   "body_moi": "A rich shade for your next manicure"
+  },
+  {
+   "id": "st-1205-vi",
+   "van_de": "Bordeaux và đỏ rượu vang trùng nghĩa, câu dẫn dài.",
+   "headline_moi": "Nail đỏ rượu vang",
+   "body_moi": "Một màu đậm cho mùa đông"
+  },
+  {
+   "id": "st-1206-ja",
+   "van_de": "Chưa có căn cứ xác nhận điều kiện thực tế của chương trình 50 khách đầu tiên trong dữ kiện chính. Nên tránh công bố giới hạn khi chưa xác nhận.",
+   "headline_moi": "オープン記念 初回限定価格",
+   "body_moi": "12月12日から / 特典の詳細はLINEへ"
+  },
+  {
+   "id": "st-1206-en",
+   "van_de": "Điều kiện giới hạn 50 khách cần được xác nhận, nội dung dài.",
+   "headline_moi": "Opening offer for first-time guests",
+   "body_moi": "From 12 Dec / Ask us on LINE for details"
+  },
+  {
+   "id": "st-1206-vi",
+   "van_de": "Chưa xác nhận điều kiện giới hạn ưu đãi, tránh tạo cảm giác khan hiếm.",
+   "headline_moi": "Ưu đãi khách lần đầu",
+   "body_moi": "Từ 12/12 / Chi tiết ưu đãi qua LINE"
+  },
+  {
+   "id": "st-1207-ja",
+   "van_de": "Giải thích các loại tàu dài hơn cần thiết.",
+   "headline_moi": "竹ノ塚駅東口から徒歩1分",
+   "body_moi": "各駅停車でお越しください"
+  },
+  {
+   "id": "st-1207-en",
+   "van_de": "Nhiều thông tin về loại tàu, khó đọc nhanh.",
+   "headline_moi": "Takenotsuka East Exit · 1 min walk",
+   "body_moi": "Take a local train"
+  },
+  {
+   "id": "st-1207-vi",
+   "van_de": "Lặp tên ga, quá nhiều thuật ngữ tiếng Nhật.",
+   "headline_moi": "Cách cửa Đông ga 竹ノ塚 1 phút đi bộ",
+   "body_moi": "Đi tàu thường (普通)"
+  },
+  {
+   "id": "st-1208-ja",
+   "van_de": "Đăng trước ngày nhận khách, cần tránh hiểu nhầm có thể đến ngay. Câu cuối dài.",
+   "headline_moi": "お仕事帰りに40分フェイシャル",
+   "body_moi": "12月12日から / 最終受付20:30"
+  },
+  {
+   "id": "st-1208-en",
+   "van_de": "Chưa đến ngày nhận khách. Easy after work mang tính suy diễn.",
+   "headline_moi": "A 40-minute facial after work",
+   "body_moi": "From 12 Dec / Last appointment: 20:30"
+  },
+  {
+   "id": "st-1208-vi",
+   "van_de": "Có thể khiến khách hiểu nhầm tiệm đã mở. Không nên khẳng định tan ca vẫn kịp.",
+   "headline_moi": "Facial 40 phút sau giờ làm",
+   "body_moi": "Từ 12/12 / Nhận khách cuối 20:30"
+  },
+  {
+   "id": "st-1209-ja",
+   "van_de": "Phần mô tả quá dài.",
+   "headline_moi": "冬のネイビーネイル",
+   "body_moi": "ゴールドラメを少し添えて"
+  },
+  {
+   "id": "st-1209-en",
+   "van_de": "Grown-up navy và quiet enough thiếu tự nhiên.",
+   "headline_moi": "Navy with a touch of gold",
+   "body_moi": "A winter nail colour we love"
+  },
+  {
+   "id": "st-1209-vi",
+   "van_de": "Nhiều tính từ quảng cáo, dài.",
+   "headline_moi": "Nail xanh navy",
+   "body_moi": "Điểm thêm chút nhũ vàng"
+  },
+  {
+   "id": "st-1210-ja",
+   "van_de": "Thiếu LINE ID, nội dung dài.",
+   "headline_moi": "LINEでご予約・ご相談",
+   "body_moi": "@534zwthb / ネイルの参考写真もどうぞ"
+  },
+  {
+   "id": "st-1210-en",
+   "van_de": "Thiếu LINE ID, giải thích ứng dụng dịch không cần thiết trên story.",
+   "headline_moi": "Book or chat with us on LINE",
+   "body_moi": "@534zwthb / English via translation app"
+  },
+  {
+   "id": "st-1210-vi",
+   "van_de": "Thiếu LINE ID, lời kêu gọi hành động dài.",
+   "headline_moi": "Đặt lịch với Yume qua LINE",
+   "body_moi": "@534zwthb / Gửi ảnh mẫu nail để được tư vấn"
+  },
+  {
+   "id": "st-1211-ja",
+   "van_de": "Câu thông báo và lời chào dài.",
+   "headline_moi": "いよいよ明日、受付スタート",
+   "body_moi": "12月12日（土）10:00〜 / 最終受付20:30"
+  },
+  {
+   "id": "st-1211-en",
+   "van_de": "Headline quá dài, lời chào không cần thiết.",
+   "headline_moi": "See you tomorrow!",
+   "body_moi": "12 Dec · Doors open at 10:00 / Last appointment: 20:30"
+  },
+  {
+   "id": "st-1211-vi",
+   "van_de": "Headline dài, nhiều từ thừa.",
+   "headline_moi": "Ngày mai Yume đón khách!",
+   "body_moi": "12/12, từ 10:00 / Nhận khách cuối 20:30"
+  },
+  {
+   "id": "st-1212-ja",
+   "van_de": "Nhiều thông tin trong một story, cần rút gọn.",
+   "headline_moi": "本日、ご来店受付スタート",
+   "body_moi": "営業時間 10:00〜22:00 / 最終受付20:30"
+  },
+  {
+   "id": "st-1212-en",
+   "van_de": "Cách diễn đạt hơi trang trọng, nhiều chữ.",
+   "headline_moi": "We're open!",
+   "body_moi": "10:00–22:00 / Last appointment: 20:30"
+  },
+  {
+   "id": "st-1212-vi",
+   "van_de": "Từ chính thức dễ nhầm với ngày khai trương 19/12.",
+   "headline_moi": "Yume bắt đầu đón khách hôm nay",
+   "body_moi": "10:00–22:00 / Nhận khách cuối 20:30"
+  },
+  {
+   "id": "st-1213-ja",
+   "van_de": "Chưa xác nhận ưu đãi còn lượt sau ngày bắt đầu nhận khách. Phạm vi toàn bộ menu có thể bao gồm dịch vụ chưa có giá.",
+   "headline_moi": "初めてのご来店をお考えの方へ",
+   "body_moi": "初回価格・特典はLINEでご確認ください"
+  },
+  {
+   "id": "st-1213-en",
+   "van_de": "Any service có thể bao gồm chăm sóc lông chưa có giá. Chưa xác nhận tình trạng ưu đãi.",
+   "headline_moi": "Planning your first visit?",
+   "body_moi": "Ask about first-visit offers on LINE"
+  },
+  {
+   "id": "st-1213-vi",
+   "van_de": "Không nên khẳng định ưu đãi còn suất hoặc áp dụng cho mọi dịch vụ khi chưa xác nhận.",
+   "headline_moi": "Lần đầu đến Yume?",
+   "body_moi": "Nhắn LINE hỏi giá và ưu đãi dành cho khách mới"
+  },
+  {
+   "id": "st-1214-ja",
+   "van_de": "Tuyên bố 100 thợ nail bình chọn và xếp hạng số 1 không có nguồn chứng minh, rủi ro 景品表示法.",
+   "headline_moi": "冬のマグネットネイル",
+   "body_moi": "角度によって変わる輝き"
+  },
+  {
+   "id": "st-1214-en",
+   "van_de": "Số liệu bình chọn và xếp hạng chưa được chứng minh. Magnet nails thiếu tự nhiên hơn cat-eye nails.",
+   "headline_moi": "Winter cat-eye nails",
+   "body_moi": "A shimmer that shifts with the light"
+  },
+  {
+   "id": "st-1214-vi",
+   "van_de": "Tuyên bố 100 thợ nail bình chọn đứng đầu mùa chưa có căn cứ.",
+   "headline_moi": "Nail mắt mèo mùa đông",
+   "body_moi": "Vệt sáng thay đổi theo góc nhìn"
+  },
+  {
+   "id": "st-1215-ja",
+   "van_de": "Khẳng định kiểm tra mọi lúc không cần thiết, nội dung quá dài.",
+   "headline_moi": "夜22時まで営業しています",
+   "body_moi": "10:00〜22:00 / 最終受付20:30"
+  },
+  {
+   "id": "st-1215-en",
+   "van_de": "Free slots có thể hiểu nhầm là suất miễn phí. Nội dung dài.",
+   "headline_moi": "Open until 10 pm",
+   "body_moi": "Hours: 10:00–22:00 / Last appointment: 20:30"
+  },
+  {
+   "id": "st-1215-vi",
+   "van_de": "Không phải mọi khách tan ca đều đến kịp. Nên tập trung vào giờ hoạt động.",
+   "headline_moi": "Yume mở cửa đến 22:00",
+   "body_moi": "Mở từ 10:00 / Nhận khách cuối 20:30"
+  },
+  {
+   "id": "st-1216-ja",
+   "van_de": "ムダ毛ケア chưa có giá và chưa đặt online. Không nên hứa cung cấp giá hoặc yêu cầu chọn lịch như dịch vụ đã sẵn sàng đặt.",
+   "headline_moi": "ムダ毛ケアのご相談",
+   "body_moi": "料金は未定です / LINE @534zwthb"
+  },
+  {
+   "id": "st-1216-en",
+   "van_de": "Hứa gửi giá trong khi dịch vụ chưa có giá chính thức.",
+   "headline_moi": "Questions about body hair care?",
+   "body_moi": "Prices pending / LINE @534zwthb"
+  },
+  {
+   "id": "st-1216-vi",
+   "van_de": "Chưa có giá nhưng lại hứa báo giá cụ thể.",
+   "headline_moi": "Tư vấn chăm sóc lông",
+   "body_moi": "Giá chưa công bố / LINE @534zwthb"
+  },
+  {
+   "id": "st-1217-ja",
+   "van_de": "Nội dung minh bạch tốt nhưng diễn đạt quá dài.",
+   "headline_moi": "フェイシャルは施術前に料金確認",
+   "body_moi": "基本料金は税込 / オプションは同意後に"
+  },
+  {
+   "id": "st-1217-en",
+   "van_de": "Câu giải thích dài, chưa phù hợp story 3 giây.",
+   "headline_moi": "Facial prices confirmed upfront",
+   "body_moi": "Tax included / Add-ons with your approval"
+  },
+  {
+   "id": "st-1217-vi",
+   "van_de": "Nhiều chữ, có thể giữ nguyên thông điệp bằng câu ngắn.",
+   "headline_moi": "Facial: báo giá trước khi làm",
+   "body_moi": "Giá cơ bản gồm thuế / Chỉ thêm dịch vụ khi bạn đồng ý"
+  },
+  {
+   "id": "st-1218-ja",
+   "van_de": "Thông tin chuẩn bị dài, không cần lặp đầy đủ giờ hoạt động.",
+   "headline_moi": "明日19日、グランドオープン",
+   "body_moi": "10:00からお待ちしております"
+  },
+  {
+   "id": "st-1218-en",
+   "van_de": "Headline và body quá dài.",
+   "headline_moi": "Grand opening tomorrow!",
+   "body_moi": "Saturday 19 Dec · From 10:00"
+  },
+  {
+   "id": "st-1218-vi",
+   "van_de": "Nhiều thông tin phụ làm loãng thông báo khai trương.",
+   "headline_moi": "Ngày mai Yume khai trương!",
+   "body_moi": "Thứ Bảy 19/12 · Từ 10:00"
+  },
+  {
+   "id": "st-1219-ja",
+   "van_de": "Chưa xác nhận số lượt ưu đãi còn lại kể từ 12/12. Nên tập trung vào khai trương.",
+   "headline_moi": "本日グランドオープン",
+   "body_moi": "12月19日 / 竹ノ塚でお待ちしております"
+  },
+  {
+   "id": "st-1219-en",
+   "van_de": "Có thể tạo hiểu nhầm 50 lượt ưu đãi vẫn còn hoặc bắt đầu tính lại hôm nay.",
+   "headline_moi": "It's our grand opening!",
+   "body_moi": "19 Dec / Welcome to Yume Beauty Spa & Nail"
+  },
+  {
+   "id": "st-1219-vi",
+   "van_de": "Chưa xác nhận ưu đãi còn lượt, không nên tiếp tục quảng cáo giới hạn.",
+   "headline_moi": "Yume chính thức khai trương!",
+   "body_moi": "19/12 / Hẹn gặp bạn tại Takenotsuka"
+  },
+  {
+   "id": "st-1220-ja",
+   "van_de": "Nhiều chữ. Có thể tập trung vào đặt lịch và phối màu với振袖, tránh phụ thuộc ngày tổ chức lễ của quận chưa được xác minh độc lập.",
+   "headline_moi": "成人式ネイル ご予約受付中",
+   "body_moi": "振袖の写真をLINEでお送りください"
+  },
+  {
+   "id": "st-1220-en",
+   "van_de": "Headline dài, thông tin ngày lễ không cần thiết trong story này.",
+   "headline_moi": "Coming of Age nails",
+   "body_moi": "Send your furisode photo on LINE"
+  },
+  {
+   "id": "st-1220-vi",
+   "van_de": "Headline quá dài, nên tập trung vào nhu cầu làm nail và phối màu.",
+   "headline_moi": "Nail cho lễ Thành nhân",
+   "body_moi": "Gửi ảnh kimono qua LINE để chọn màu"
+  },
+  {
+   "id": "st-1221-ja",
+   "van_de": "Phần mô tả dài và hơi giống văn quảng cáo.",
+   "headline_moi": "年末年始はヌーディーネイル",
+   "body_moi": "短めの爪にも似合う肌なじみカラー"
+  },
+  {
+   "id": "st-1221-en",
+   "van_de": "Polished for family visits hơi gượng, nhiều chữ.",
+   "headline_moi": "Soft nude nails",
+   "body_moi": "Lovely on short nails, too"
+  },
+  {
+   "id": "st-1221-vi",
+   "van_de": "Yêu cầu gửi số lựa chọn nhưng không có danh sách lựa chọn trong nội dung cung cấp. Chăm sóc lông chưa có giá. Chủ đề khác bản Nhật và Anh, giữ nguyên nếu đây là chủ ý riêng cho thị trường Việt.",
+   "headline_moi": "Bạn muốn hỏi gì về chăm sóc lông?",
+   "body_moi": "Nhắn Yume qua LINE @534zwthb"
+  },
+  {
+   "id": "st-1222-ja",
+   "van_de": "Câu mô tả dài, mang tính cường điệu không cần thiết.",
+   "headline_moi": "今日は冬至、ゆず湯の日",
+   "body_moi": "お風呂上がりは保湿を忘れずに"
+  },
+  {
+   "id": "st-1222-en",
+   "van_de": "Dries faster than you think mang tính sáo và không cần thiết.",
+   "headline_moi": "Winter solstice in Japan",
+   "body_moi": "Enjoy a yuzu bath / Moisturise afterwards"
+  },
+  {
+   "id": "st-1222-vi",
+   "van_de": "Headline dài, câu cuối mang tính cường điệu.",
+   "headline_moi": "Đông chí, mùa tắm yuzu",
+   "body_moi": "Đừng quên dưỡng ẩm sau khi tắm"
+  },
+  {
+   "id": "st-1223-ja",
+   "van_de": "Yêu cầu gửi số nhưng chưa có danh sách màu đánh số trong nội dung cung cấp.",
+   "headline_moi": "お正月ネイル、何色にする？",
+   "body_moi": "好きなカラーをDMで教えてください"
+  },
+  {
+   "id": "st-1223-en",
+   "van_de": "Headline và hướng dẫn quá dài. Chủ đề khác bản Nhật và Việt, giữ nguyên nếu đây là chủ ý riêng cho thị trường tiếng Anh.",
+   "headline_moi": "Holiday nail essentials",
+   "body_moi": "Cuticle oil and a nail file / Avoid peeling gel"
+  },
+  {
+   "id": "st-1223-vi",
+   "van_de": "Yêu cầu inbox số nhưng chưa có danh sách lựa chọn tương ứng.",
+   "headline_moi": "Nail năm mới, bạn chọn màu nào?",
+   "body_moi": "Inbox màu bạn thích cho Yume nhé"
+  },
+  {
+   "id": "st-1224-ja",
+   "van_de": "指先も今夜の主役に mang tính khẩu hiệu sáo. Nội dung dài.",
+   "headline_moi": "クリスマスイブは赤ネイル",
+   "body_moi": "本日22:00まで営業 / 最終受付20:30"
+  },
+  {
+   "id": "st-1224-en",
+   "van_de": "Noche Buena không phù hợp với toàn bộ khách nói tiếng Anh. Đăng lúc 19:30 nên ưu tiên giờ nhận khách cuối.",
+   "headline_moi": "Christmas Eve nails",
+   "body_moi": "Red or gold / Last appointment: 20:30"
+  },
+  {
+   "id": "st-1224-vi",
+   "van_de": "Móng cũng phải lung linh mang tính áp đặt. 60 phút là xong có thể bị hiểu thành cam kết thời lượng.",
+   "headline_moi": "Nail đỏ cho đêm Noel",
+   "body_moi": "Tối nay mở đến 22:00 / Nhận khách cuối 20:30"
+  },
+  {
+   "id": "st-1225-ja",
+   "van_de": "Lặp màu đỏ và vàng với ngày 24/12, nhiều chữ.",
+   "headline_moi": "メリークリスマス",
+   "body_moi": "お正月ネイルのご予約はWEBから"
+  },
+  {
+   "id": "st-1225-en",
+   "van_de": "Lặp ý màu sắc với ngày trước. Free slots dễ hiểu nhầm.",
+   "headline_moi": "Merry Christmas from Yume",
+   "body_moi": "Book your New Year nails online"
+  },
+  {
+   "id": "st-1225-vi",
+   "van_de": "Vàng gold trùng nghĩa, lặp gợi ý màu với ngày trước.",
+   "headline_moi": "Giáng sinh vui vẻ!",
+   "body_moi": "Đặt lịch nail đón năm mới trên web"
+  },
+  {
+   "id": "st-1226-ja",
+   "van_de": "Câu dẫn và mô tả dài, chưa nêu ngay dịch vụ chính.",
+   "headline_moi": "年末に40分のフェイシャル",
+   "body_moi": "お買い物の合間にひと休み / ご予約はWEBから"
+  },
+  {
+   "id": "st-1226-en",
+   "van_de": "Headline giống khẩu hiệu AI. Chưa nêu rõ dịch vụ facial, free slots dễ hiểu nhầm.",
+   "headline_moi": "Your year-end facial",
+   "body_moi": "40 minutes for yourself / Book online"
+  },
+  {
+   "id": "st-1226-vi",
+   "van_de": "Headline dài, thiếu tên dịch vụ, lời dẫn sáo.",
+   "headline_moi": "Facial 40 phút dịp cuối năm",
+   "body_moi": "Dành chút thời gian cho mình / Đặt lịch online"
+  },
+  {
+   "id": "TONG",
+   "van_de": "Đánh giá bản gốc: 7/10. Đã rà đủ 72/72 story thuộc 24 ngày, mỗi ngày 3 ngôn ngữ. Cả 72 story đều cần rút gọn theo tiêu chuẩn đọc nhanh trong 3 giây. Các mốc nhận khách 12/12/2026, khai trương 19/12/2026, thông báo ngày mai và hôm nay đều đúng. Không phát hiện emoji hoặc các từ cấm được liệt kê. Không có lỗi nghiêm trọng về việc lặp nguyên văn giữa các ngày liền nhau, nhưng có một số ý tưởng và lời kêu gọi hành động lặp lại. Những vấn đề quan trọng nhất: tuyên bố 100 thợ nail bình chọn số 1 ngày 14/12 không có căn cứ; chương trình 50 khách đầu tiên cần xác nhận điều kiện thực tế và tình trạng còn lượt trước khi quảng cáo; chăm sóc lông chưa có giá nhưng một số story lại hứa báo giá; thiếu LINE ID ở các story tư vấn; yêu cầu gửi số lựa chọn nhưng chưa có danh sách tương ứng trong phần văn bản. Không tự tạo giá mới và không rà lại bảng giá theo yêu cầu. Tạm bỏ giới hạn 50 khách và mức giảm 500 yên khỏi bản sửa cho đến khi xác nhận điều kiện chương trình, không kết luận chương trình là giả. Cần kiểm tra thêm chủ ý khác biệt nội dung giữa các ngôn ngữ ngày 21/12 và 23/12, ngày tổ chức lễ Thành nhân của quận Adachi, điều kiện áp dụng ưu đãi, trạng thái đặt lịch online và lịch hoạt động cuối năm. Bản rà soát dựa trên nội dung văn bản, chưa có ảnh thiết kế thực tế để kiểm tra tốc độ đọc, cỡ chữ, bố cục hoặc xác nhận tuân thủ pháp luật toàn diện. Đánh giá bản sau chỉnh sửa về nội dung copy: 9/10."
+  }
+ ],
+ "quyet_dinh": [
+  {
+   "id": "st-1203-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Dài đối với story 3 giây, chưa làm nổi bật hai mốc thời gian.",
+   "cu": {
+    "headline": "12月12日（土）受付スタート",
+    "body": "12月19日（土）グランドオープン\n竹ノ塚駅東口 徒歩1分"
+   }
+  },
+  {
+   "id": "st-1203-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Headline dài, có thể rút gọn.",
+   "cu": {
+    "headline": "Welcoming guests from 12 Dec",
+    "body": "Grand opening: 19 Dec\nTakenotsuka East Exit · 1 min walk"
+   }
+  },
+  {
+   "id": "st-1203-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Nhiều chữ, khó đọc nhanh.",
+   "cu": {
+    "headline": "Yume đón khách từ 12\n12",
+    "body": "Khai trương 19\n12\nCách cửa Đông ga 竹ノ塚 1 phút đi bộ"
+   }
+  },
+  {
+   "id": "st-1204-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Cách diễn đạt hơi cứng, phần hướng dẫn dài.",
+   "cu": {
+    "headline": "ムダ毛の自己処理、肌にやさしく",
+    "body": "ジェルを使い、毛の流れに沿って\n処理後は保湿を"
+   }
+  },
+  {
+   "id": "st-1204-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Never mang tính tuyệt đối, nội dung dài.",
+   "cu": {
+    "headline": "Shaving at home?",
+    "body": "Use shaving gel, follow hair growth\nMoisturise afterwards"
+   }
+  },
+  {
+   "id": "st-1204-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Dài, cách xưng hô các nàng không cần thiết.",
+   "cu": {
+    "headline": "Tự cạo lông tại nhà?",
+    "body": "Dùng gel, cạo xuôi chiều lông\nDưỡng ẩm sau khi cạo"
+   }
+  },
+  {
+   "id": "st-1205-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Phần mô tả và câu hỏi khiến story dài.",
+   "cu": {
+    "headline": "冬ネイルはボルドー",
+    "body": "深みのある赤をワンカラーで"
+   }
+  },
+  {
+   "id": "st-1205-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Câu quảng cáo hơi sáo, nhiều chữ.",
+   "cu": {
+    "headline": "Winter burgundy",
+    "body": "A rich shade for your next manicure"
+   }
+  },
+  {
+   "id": "st-1205-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Bordeaux và đỏ rượu vang trùng nghĩa, câu dẫn dài.",
+   "cu": {
+    "headline": "Nail đỏ rượu vang",
+    "body": "Một màu đậm cho mùa đông"
+   }
+  },
+  {
+   "id": "st-1206-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Chưa có căn cứ xác nhận điều kiện thực tế của chương trình 50 khách đầu tiên trong dữ kiện chính. Nên tránh công bố giới hạn khi chưa xác nhận.",
+   "cu": {
+    "headline": "オープン記念 初回限定価格",
+    "body": "12月12日から\n特典の詳細はLINEへ"
+   }
+  },
+  {
+   "id": "st-1206-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Điều kiện giới hạn 50 khách cần được xác nhận, nội dung dài.",
+   "cu": {
+    "headline": "Opening offer for first-time guests",
+    "body": "From 12 Dec\nAsk us on LINE for details"
+   }
+  },
+  {
+   "id": "st-1206-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Chưa xác nhận điều kiện giới hạn ưu đãi, tránh tạo cảm giác khan hiếm.",
+   "cu": {
+    "headline": "Ưu đãi khách lần đầu",
+    "body": "Từ 12\n12\nChi tiết ưu đãi qua LINE"
+   }
+  },
+  {
+   "id": "st-1207-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Giải thích các loại tàu dài hơn cần thiết.",
+   "cu": {
+    "headline": "竹ノ塚駅東口から徒歩1分",
+    "body": "各駅停車でお越しください"
+   }
+  },
+  {
+   "id": "st-1207-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Nhiều thông tin về loại tàu, khó đọc nhanh.",
+   "cu": {
+    "headline": "Takenotsuka East Exit · 1 min walk",
+    "body": "Take a local train"
+   }
+  },
+  {
+   "id": "st-1207-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Lặp tên ga, quá nhiều thuật ngữ tiếng Nhật.",
+   "cu": {
+    "headline": "Cách cửa Đông ga 竹ノ塚 1 phút đi bộ",
+    "body": "Đi tàu thường (普通)"
+   }
+  },
+  {
+   "id": "st-1208-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Đăng trước ngày nhận khách, cần tránh hiểu nhầm có thể đến ngay. Câu cuối dài.",
+   "cu": {
+    "headline": "お仕事帰りに40分フェイシャル",
+    "body": "12月12日から\n最終受付20:30"
+   }
+  },
+  {
+   "id": "st-1208-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Chưa đến ngày nhận khách. Easy after work mang tính suy diễn.",
+   "cu": {
+    "headline": "A 40-minute facial after work",
+    "body": "From 12 Dec\nLast appointment: 20:30"
+   }
+  },
+  {
+   "id": "st-1208-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Có thể khiến khách hiểu nhầm tiệm đã mở. Không nên khẳng định tan ca vẫn kịp.",
+   "cu": {
+    "headline": "Facial 40 phút sau giờ làm",
+    "body": "Từ 12\n12\nNhận khách cuối 20:30"
+   }
+  },
+  {
+   "id": "st-1209-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Phần mô tả quá dài.",
+   "cu": {
+    "headline": "冬のネイビーネイル",
+    "body": "ゴールドラメを少し添えて"
+   }
+  },
+  {
+   "id": "st-1209-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Grown-up navy và quiet enough thiếu tự nhiên.",
+   "cu": {
+    "headline": "Navy with a touch of gold",
+    "body": "A winter nail colour we love"
+   }
+  },
+  {
+   "id": "st-1209-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Nhiều tính từ quảng cáo, dài.",
+   "cu": {
+    "headline": "Nail xanh navy",
+    "body": "Điểm thêm chút nhũ vàng"
+   }
+  },
+  {
+   "id": "st-1210-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Thiếu LINE ID, nội dung dài.",
+   "cu": {
+    "headline": "LINEでご予約・ご相談",
+    "body": "@534zwthb\nネイルの参考写真もどうぞ"
+   }
+  },
+  {
+   "id": "st-1210-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Thiếu LINE ID, giải thích ứng dụng dịch không cần thiết trên story.",
+   "cu": {
+    "headline": "Book or chat with us on LINE",
+    "body": "@534zwthb\nEnglish via translation app"
+   }
+  },
+  {
+   "id": "st-1210-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Thiếu LINE ID, lời kêu gọi hành động dài.",
+   "cu": {
+    "headline": "Đặt lịch với Yume qua LINE",
+    "body": "@534zwthb\nGửi ảnh mẫu nail để được tư vấn"
+   }
+  },
+  {
+   "id": "st-1211-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Câu thông báo và lời chào dài.",
+   "cu": {
+    "headline": "いよいよ明日、受付スタート",
+    "body": "12月12日（土）10:00〜\n最終受付20:30"
+   }
+  },
+  {
+   "id": "st-1211-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Headline quá dài, lời chào không cần thiết.",
+   "cu": {
+    "headline": "See you tomorrow!",
+    "body": "12 Dec · Doors open at 10:00\nLast appointment: 20:30"
+   }
+  },
+  {
+   "id": "st-1211-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Headline dài, nhiều từ thừa.",
+   "cu": {
+    "headline": "Ngày mai Yume đón khách!",
+    "body": "12\n12, từ 10:00\nNhận khách cuối 20:30"
+   }
+  },
+  {
+   "id": "st-1212-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Nhiều thông tin trong một story, cần rút gọn.",
+   "cu": {
+    "headline": "本日、ご来店受付スタート",
+    "body": "営業時間 10:00〜22:00\n最終受付20:30"
+   }
+  },
+  {
+   "id": "st-1212-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Cách diễn đạt hơi trang trọng, nhiều chữ.",
+   "cu": {
+    "headline": "We're open!",
+    "body": "10:00–22:00\nLast appointment: 20:30"
+   }
+  },
+  {
+   "id": "st-1212-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Từ chính thức dễ nhầm với ngày khai trương 19/12.",
+   "cu": {
+    "headline": "Yume bắt đầu đón khách hôm nay",
+    "body": "10:00–22:00\nNhận khách cuối 20:30"
+   }
+  },
+  {
+   "id": "st-1213-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Chưa xác nhận ưu đãi còn lượt sau ngày bắt đầu nhận khách. Phạm vi toàn bộ menu có thể bao gồm dịch vụ chưa có giá.",
+   "cu": {
+    "headline": "初めてのご来店をお考えの方へ",
+    "body": "初回価格・特典はLINEでご確認ください"
+   }
+  },
+  {
+   "id": "st-1213-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Any service có thể bao gồm chăm sóc lông chưa có giá. Chưa xác nhận tình trạng ưu đãi.",
+   "cu": {
+    "headline": "Planning your first visit?",
+    "body": "Ask about first-visit offers on LINE"
+   }
+  },
+  {
+   "id": "st-1213-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Không nên khẳng định ưu đãi còn suất hoặc áp dụng cho mọi dịch vụ khi chưa xác nhận.",
+   "cu": {
+    "headline": "Lần đầu đến Yume?",
+    "body": "Nhắn LINE hỏi giá và ưu đãi dành cho khách mới"
+   }
+  },
+  {
+   "id": "st-1214-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Tuyên bố 100 thợ nail bình chọn và xếp hạng số 1 không có nguồn chứng minh, rủi ro 景品表示法.",
+   "cu": {
+    "headline": "冬のマグネットネイル",
+    "body": "角度によって変わる輝き"
+   }
+  },
+  {
+   "id": "st-1214-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Số liệu bình chọn và xếp hạng chưa được chứng minh. Magnet nails thiếu tự nhiên hơn cat-eye nails.",
+   "cu": {
+    "headline": "Winter cat-eye nails",
+    "body": "A shimmer that shifts with the light"
+   }
+  },
+  {
+   "id": "st-1214-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Tuyên bố 100 thợ nail bình chọn đứng đầu mùa chưa có căn cứ.",
+   "cu": {
+    "headline": "Nail mắt mèo mùa đông",
+    "body": "Vệt sáng thay đổi theo góc nhìn"
+   }
+  },
+  {
+   "id": "st-1215-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Khẳng định kiểm tra mọi lúc không cần thiết, nội dung quá dài.",
+   "cu": {
+    "headline": "夜22時まで営業しています",
+    "body": "10:00〜22:00\n最終受付20:30"
+   }
+  },
+  {
+   "id": "st-1215-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Free slots có thể hiểu nhầm là suất miễn phí. Nội dung dài.",
+   "cu": {
+    "headline": "Open until 10 pm",
+    "body": "Hours: 10:00–22:00\nLast appointment: 20:30"
+   }
+  },
+  {
+   "id": "st-1215-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Không phải mọi khách tan ca đều đến kịp. Nên tập trung vào giờ hoạt động.",
+   "cu": {
+    "headline": "Yume mở cửa đến 22:00",
+    "body": "Mở từ 10:00\nNhận khách cuối 20:30"
+   }
+  },
+  {
+   "id": "st-1216-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "ムダ毛ケア chưa có giá và chưa đặt online. Không nên hứa cung cấp giá hoặc yêu cầu chọn lịch như dịch vụ đã sẵn sàng đặt.",
+   "cu": {
+    "headline": "ムダ毛ケアのご相談",
+    "body": "料金は未定です\nLINE @534zwthb"
+   }
+  },
+  {
+   "id": "st-1216-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Hứa gửi giá trong khi dịch vụ chưa có giá chính thức.",
+   "cu": {
+    "headline": "Questions about body hair care?",
+    "body": "Prices pending\nLINE @534zwthb"
+   }
+  },
+  {
+   "id": "st-1216-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Chưa có giá nhưng lại hứa báo giá cụ thể.",
+   "cu": {
+    "headline": "Tư vấn chăm sóc lông",
+    "body": "Giá chưa công bố\nLINE @534zwthb"
+   }
+  },
+  {
+   "id": "st-1217-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Nội dung minh bạch tốt nhưng diễn đạt quá dài.",
+   "cu": {
+    "headline": "フェイシャルは施術前に料金確認",
+    "body": "基本料金は税込\nオプションは同意後に"
+   }
+  },
+  {
+   "id": "st-1217-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Câu giải thích dài, chưa phù hợp story 3 giây.",
+   "cu": {
+    "headline": "Facial prices confirmed upfront",
+    "body": "Tax included\nAdd-ons with your approval"
+   }
+  },
+  {
+   "id": "st-1217-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Nhiều chữ, có thể giữ nguyên thông điệp bằng câu ngắn.",
+   "cu": {
+    "headline": "Facial: báo giá trước khi làm",
+    "body": "Giá cơ bản gồm thuế\nChỉ thêm dịch vụ khi bạn đồng ý"
+   }
+  },
+  {
+   "id": "st-1218-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Thông tin chuẩn bị dài, không cần lặp đầy đủ giờ hoạt động.",
+   "cu": {
+    "headline": "明日19日、グランドオープン",
+    "body": "10:00からお待ちしております"
+   }
+  },
+  {
+   "id": "st-1218-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Headline và body quá dài.",
+   "cu": {
+    "headline": "Grand opening tomorrow!",
+    "body": "Saturday 19 Dec · From 10:00"
+   }
+  },
+  {
+   "id": "st-1218-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Nhiều thông tin phụ làm loãng thông báo khai trương.",
+   "cu": {
+    "headline": "Ngày mai Yume khai trương!",
+    "body": "Thứ Bảy 19\n12 · Từ 10:00"
+   }
+  },
+  {
+   "id": "st-1219-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Chưa xác nhận số lượt ưu đãi còn lại kể từ 12/12. Nên tập trung vào khai trương.",
+   "cu": {
+    "headline": "本日グランドオープン",
+    "body": "12月19日\n竹ノ塚でお待ちしております"
+   }
+  },
+  {
+   "id": "st-1219-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Có thể tạo hiểu nhầm 50 lượt ưu đãi vẫn còn hoặc bắt đầu tính lại hôm nay.",
+   "cu": {
+    "headline": "It's our grand opening!",
+    "body": "19 Dec\nWelcome to Yume Beauty Spa & Nail"
+   }
+  },
+  {
+   "id": "st-1219-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Chưa xác nhận ưu đãi còn lượt, không nên tiếp tục quảng cáo giới hạn.",
+   "cu": {
+    "headline": "Yume chính thức khai trương!",
+    "body": "19\n12\nHẹn gặp bạn tại Takenotsuka"
+   }
+  },
+  {
+   "id": "st-1220-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Nhiều chữ. Có thể tập trung vào đặt lịch và phối màu với振袖, tránh phụ thuộc ngày tổ chức lễ của quận chưa được xác minh độc lập.",
+   "cu": {
+    "headline": "成人式ネイル ご予約受付中",
+    "body": "振袖の写真をLINEでお送りください"
+   }
+  },
+  {
+   "id": "st-1220-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Headline dài, thông tin ngày lễ không cần thiết trong story này.",
+   "cu": {
+    "headline": "Coming of Age nails",
+    "body": "Send your furisode photo on LINE"
+   }
+  },
+  {
+   "id": "st-1220-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Headline quá dài, nên tập trung vào nhu cầu làm nail và phối màu.",
+   "cu": {
+    "headline": "Nail cho lễ Thành nhân",
+    "body": "Gửi ảnh kimono qua LINE để chọn màu"
+   }
+  },
+  {
+   "id": "st-1221-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Phần mô tả dài và hơi giống văn quảng cáo.",
+   "cu": {
+    "headline": "年末年始はヌーディーネイル",
+    "body": "短めの爪にも似合う肌なじみカラー"
+   }
+  },
+  {
+   "id": "st-1221-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Polished for family visits hơi gượng, nhiều chữ.",
+   "cu": {
+    "headline": "Soft nude nails",
+    "body": "Lovely on short nails, too"
+   }
+  },
+  {
+   "id": "st-1221-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Yêu cầu gửi số lựa chọn nhưng không có danh sách lựa chọn trong nội dung cung cấp. Chăm sóc lông chưa có giá. Chủ đề khác bản Nhật và Anh, giữ nguyên nếu đây là chủ ý riêng cho thị trường Việt.",
+   "cu": {
+    "headline": "Bạn muốn hỏi gì về chăm sóc lông?",
+    "body": "Nhắn Yume qua LINE @534zwthb"
+   }
+  },
+  {
+   "id": "st-1222-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Câu mô tả dài, mang tính cường điệu không cần thiết.",
+   "cu": {
+    "headline": "今日は冬至、ゆず湯の日",
+    "body": "お風呂上がりは保湿を忘れずに"
+   }
+  },
+  {
+   "id": "st-1222-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Dries faster than you think mang tính sáo và không cần thiết.",
+   "cu": {
+    "headline": "Winter solstice in Japan",
+    "body": "Enjoy a yuzu bath\nMoisturise afterwards"
+   }
+  },
+  {
+   "id": "st-1222-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Headline dài, câu cuối mang tính cường điệu.",
+   "cu": {
+    "headline": "Đông chí, mùa tắm yuzu",
+    "body": "Đừng quên dưỡng ẩm sau khi tắm"
+   }
+  },
+  {
+   "id": "st-1223-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Yêu cầu gửi số nhưng chưa có danh sách màu đánh số trong nội dung cung cấp.",
+   "cu": {
+    "headline": "お正月ネイル、何色にする？",
+    "body": "好きなカラーをDMで教えてください"
+   }
+  },
+  {
+   "id": "st-1223-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Headline và hướng dẫn quá dài. Chủ đề khác bản Nhật và Việt, giữ nguyên nếu đây là chủ ý riêng cho thị trường tiếng Anh.",
+   "cu": {
+    "headline": "Holiday nail essentials",
+    "body": "Cuticle oil and a nail file\nAvoid peeling gel"
+   }
+  },
+  {
+   "id": "st-1223-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Yêu cầu inbox số nhưng chưa có danh sách lựa chọn tương ứng.",
+   "cu": {
+    "headline": "Nail năm mới, bạn chọn màu nào?",
+    "body": "Inbox màu bạn thích cho Yume nhé"
+   }
+  },
+  {
+   "id": "st-1224-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "指先も今夜の主役に mang tính khẩu hiệu sáo. Nội dung dài.",
+   "cu": {
+    "headline": "クリスマスイブは赤ネイル",
+    "body": "本日22:00まで営業\n最終受付20:30"
+   }
+  },
+  {
+   "id": "st-1224-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Noche Buena không phù hợp với toàn bộ khách nói tiếng Anh. Đăng lúc 19:30 nên ưu tiên giờ nhận khách cuối.",
+   "cu": {
+    "headline": "Christmas Eve nails",
+    "body": "Red or gold\nLast appointment: 20:30"
+   }
+  },
+  {
+   "id": "st-1224-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Móng cũng phải lung linh mang tính áp đặt. 60 phút là xong có thể bị hiểu thành cam kết thời lượng.",
+   "cu": {
+    "headline": "Nail đỏ cho đêm Noel",
+    "body": "Tối nay mở đến 22:00\nNhận khách cuối 20:30"
+   }
+  },
+  {
+   "id": "st-1225-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Lặp màu đỏ và vàng với ngày 24/12, nhiều chữ.",
+   "cu": {
+    "headline": "メリークリスマス",
+    "body": "お正月ネイルのご予約はWEBから"
+   }
+  },
+  {
+   "id": "st-1225-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Lặp ý màu sắc với ngày trước. Free slots dễ hiểu nhầm.",
+   "cu": {
+    "headline": "Merry Christmas from Yume",
+    "body": "Book your New Year nails online"
+   }
+  },
+  {
+   "id": "st-1225-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Vàng gold trùng nghĩa, lặp gợi ý màu với ngày trước.",
+   "cu": {
+    "headline": "Giáng sinh vui vẻ!",
+    "body": "Đặt lịch nail đón năm mới trên web"
+   }
+  },
+  {
+   "id": "st-1226-ja",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Câu dẫn và mô tả dài, chưa nêu ngay dịch vụ chính.",
+   "cu": {
+    "headline": "年末に40分のフェイシャル",
+    "body": "お買い物の合間にひと休み\nご予約はWEBから"
+   }
+  },
+  {
+   "id": "st-1226-en",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Headline giống khẩu hiệu AI. Chưa nêu rõ dịch vụ facial, free slots dễ hiểu nhầm.",
+   "cu": {
+    "headline": "Your year-end facial",
+    "body": "40 minutes for yourself\nBook online"
+   }
+  },
+  {
+   "id": "st-1226-vi",
+   "decision": "nhan-ban-chatgpt",
+   "van_de": "Headline dài, thiếu tên dịch vụ, lời dẫn sáo.",
+   "cu": {
+    "headline": "Facial 40 phút dịp cuối năm",
+    "body": "Dành chút thời gian cho mình\nĐặt lịch online"
+   }
+  },
+  {
+   "id": "TONG",
+   "note": "Đánh giá bản gốc: 7/10. Đã rà đủ 72/72 story thuộc 24 ngày, mỗi ngày 3 ngôn ngữ. Cả 72 story đều cần rút gọn theo tiêu chuẩn đọc nhanh trong 3 giây. Các mốc nhận khách 12/12/2026, khai trương 19/12/2026, thông báo ngày mai và hôm nay đều đúng. Không phát hiện emoji hoặc các từ cấm được liệt kê. Không có lỗi nghiêm trọng về việc lặp nguyên văn giữa các ngày liền nhau, nhưng có một số ý tưởng và lời kêu gọi hành động lặp lại. Những vấn đề quan trọng nhất: tuyên bố 100 thợ nail bình chọn số 1 ngày 14/12 không có căn cứ; chương trình 50 khách đầu tiên cần xác nhận điều kiện thực tế và tình trạng còn lượt trước khi quảng cáo; chăm sóc lông chưa có giá nhưng một số story lại hứa báo giá; thiếu LINE ID ở các story tư vấn; yêu cầu gửi số lựa chọn nhưng chưa có danh sách tương ứng trong phần văn bản. Không tự tạo giá mới và không rà lại bảng giá theo yêu cầu. Tạm bỏ giới hạn 50 khách và mức giảm 500 yên khỏi bản sửa cho đến khi xác nhận điều kiện chương trình, không kết luận chương trình là giả. Cần kiểm tra thêm chủ ý khác biệt nội dung giữa các ngôn ngữ ngày 21/12 và 23/12, ngày tổ chức lễ Thành nhân của quận Adachi, điều kiện áp dụng ưu đãi, trạng thái đặt lịch online và lịch hoạt động cuối năm. Bản rà soát dựa trên nội dung văn bản, chưa có ảnh thiết kế thực tế để kiểm tra tốc độ đọc, cỡ chữ, bố cục hoặc xác nhận tuân thủ pháp luật toàn diện. Đánh giá bản sau chỉnh sửa về nội dung copy: 9/10."
+  }
+ ]
+}
