@@ -56,17 +56,20 @@
   .back .head .t small { font-family: "BIZ UDPGothic", sans-serif; font-weight: 400; font-size: 2.1mm; letter-spacing: .04em; color: #5F5A57; margin-left: 1.2mm; }
   .back .head .r { font-size: 2.3mm; font-weight: 700; }
   .back .head .r em { font-style: normal; color: #8A6620; font-family: "Shippori Mincho", serif; font-size: 2.9mm; }
-  .back .stamps { display: grid; grid-template-columns: repeat(10, 1fr); row-gap: 1.3mm; margin: 1.9mm 0 1.9mm; }
-  .back .stamps span { justify-self: center; width: 7mm; height: 7mm; border-radius: 50%; border: .2mm solid #C8A04A; display: flex; align-items: center; justify-content: center; font-size: 2.3mm; color: #B8AFA6; line-height: 1; }
+  .back .stamps { display: grid; grid-template-columns: repeat(10, 1fr); row-gap: .9mm; margin: 1.5mm 0 1.5mm; }
+  .back .stamps span { justify-self: center; width: 6.8mm; height: 6.8mm; border-radius: 50%; border: .2mm solid #C8A04A; display: flex; align-items: center; justify-content: center; font-size: 2.3mm; color: #B8AFA6; line-height: 1; }
   .back .stamps span.g.w { font-size: 1.95mm; }
   .back .stamps span.g { background: #F6EBD3; border-color: #B4862C; color: #8A6620; font-weight: 700; flex-direction: column; gap: .25mm; font-size: 2.1mm; letter-spacing: -.03em; }
   .back .stamps span.g i { font-style: normal; font-size: 1.45mm; font-weight: 400; letter-spacing: 0; color: #8A6620; }
-  .back .memo { border: .2mm solid #C8A04A; border-radius: .8mm; padding: 1.3mm 2.4mm 1.2mm; font-size: 2.4mm; display: flex; align-items: flex-end; white-space: nowrap; }
-  .back .memo .ttl { font-family: "Shippori Mincho", serif; font-weight: 700; color: #8A6620; font-size: 2.5mm; margin-right: 2.6mm; }
+  .back .memo { border: .2mm solid #C8A04A; border-radius: .8mm; padding: .9mm 2.4mm .9mm; font-size: 2.4mm; display: flex; align-items: flex-end; white-space: nowrap; }
+  .back .memo .ttl { font-family: "Shippori Mincho", serif; font-weight: 700; color: #8A6620; font-size: 2.5mm; margin-right: 2.6mm; line-height: 1.15; }
+  .back .memo .ttl small { display: block; font-size: 2.1mm; font-weight: 400; color: #8A6620; }
+  .vi { font-family: "Segoe UI", "Arial", sans-serif !important; } /* BIZ UD không có dấu tiếng Việt → rơi về Noto (Type3 trong PDF) */
+  .back .cond.vi { margin-top: .5mm; }
   .back .memo i { display: inline-block; width: 6.6mm; height: 3.6mm; border-bottom: .2mm solid #8C8580; margin: 0 .7mm; }
   .back .memo i.s { width: 4.2mm; }
   .back .memo i.t { width: 5.6mm; margin-left: 2.2mm; }
-  .back .cond { margin-top: 1.2mm; font-size: 2.1mm; color: #5F5A57; line-height: 1.4; }
+  .back .cond { margin-top: 1mm; font-size: 2.1mm; color: #5F5A57; line-height: 1.35; }
 
   /* A4 10 thẻ: 2 cột × 5 hàng, có viền cắt mảnh */
   .a4 { width: 210mm; height: 297mm; padding: 11mm 14mm; display: grid; grid-template-columns: 91mm 91mm; grid-auto-rows: 55mm; justify-content: center; align-content: center; }
@@ -98,23 +101,25 @@
 </template>
 <template id="back">
   <div class="card back">
-    <div class="head"><div class="t">STAMP CARD<small>スタンプカード</small></div><div class="r"></div></div>
+    <div class="head"><div class="t">STAMP CARD<small class="vi" lang="vi">Thẻ tích điểm</small></div><div class="r"></div></div>
     <div class="stamps"></div>
-    <div class="memo"><span class="ttl">次回ご予約</span><i></i>月<i></i>日（<i class="s"></i>）<i class="t"></i>：<i class="s"></i>〜</div>
+    <div class="memo"><span class="ttl">次回ご予約<small class="vi" lang="vi">Lịch hẹn lần sau</small></span><i></i>月<i></i>日（<i class="s"></i>）<i class="t"></i>：<i class="s"></i>〜</div>
     <div class="cond"></div>
+    <div class="cond vi" lang="vi"></div>
   </div>
 </template>
 <script>
   const q = location.search;
   const a4 = /[?&]a4\b/.test(q);
   const bleed = /[?&]bleed\b/.test(q);
-  const plan = (q.match(/[?&]plan=([ab])/) || [, "a"])[1];
+  const plan = (q.match(/[?&]plan=([ab])/) || [, "b"])[1]; // giám đốc chốt B (2/12)
   // Mức thưởng (giá trị giảm trên hóa đơn, không phải 景品). Đổi ở đây nếu giám đốc chốt khác.
   const PLANS = {
     a: { gifts: { 30: "500" }, head: "30個で<em>500円引き</em>",
          cond: "ご来店1回につきスタンプ1個。30個たまると、次回のお会計から500円引き（税込）。他の割引との併用はできません。" },
     b: { gifts: { 10: "500", 20: "500", 30: "1000" }, head: "10個ごとに<em>お会計割引</em>",
-         cond: "ご来店1回につきスタンプ1個。10個・20個目は次回のお会計から500円引き、30個目は1,000円引き（税込）。他の割引との併用はできません。" }
+         cond: "ご来店1回につき1個。10・20個目は次回お会計から500円引き、30個目は1,000円引き（税込）。他の割引との併用不可。",
+         vi: "Mỗi lần đến 1 dấu · Dấu 10, 20: giảm ¥500 · Dấu 30: giảm ¥1,000 (lần sau)" }
   };
   const P = PLANS[plan];
   if (bleed) document.body.classList.add("bleed");
@@ -122,6 +127,7 @@
   // điền mặt sau
   b.querySelector(".head .r").innerHTML = P.head;
   b.querySelector(".cond").textContent = P.cond;
+  const cv = b.querySelector(".cond.vi"); if (P.vi) cv.textContent = P.vi; else cv.remove();
   const st = b.querySelector(".stamps");
   for (let i = 1; i <= 30; i++) {
     const s = document.createElement("span");
