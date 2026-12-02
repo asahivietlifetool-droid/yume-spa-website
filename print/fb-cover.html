@@ -54,14 +54,14 @@ const PH = '<svg viewBox="0 0 54 36"><rect width="54" height="18" fill="#0038A8"
 const VN = '<svg viewBox="0 0 54 36"><rect width="54" height="36" fill="#DA251D"/><path d="M27 8l2.6 8h8.4l-6.8 4.9 2.6 8L27 24l-6.8 4.9 2.6-8L16 16h8.4z" fill="#FFFF00"/></svg>';
 const JP = '<svg viewBox="0 0 54 36"><rect width="54" height="36" fill="#fff"/><circle cx="27" cy="18" r="10.8" fill="#BC002D"/></svg>';
 const T = {
-  en: { hi: '<em>Mabuhay!</em> Welcome to Yume', sub: 'Nail &amp; facial salon in Tokyo · 1 min from Takenotsuka Station',
-        chips: [["Bookings from 12 Dec", ""], ["Grand opening 19 Dec", "gold"], ["English menu", ""]], url: "Book online: yumebeautyspa.com/en", qn: "Scan to chat with us",
-        flags: PH + VN + JP + '<span>International guests welcome</span>' },
+  en: { hi: 'Welcome to <em>Yume</em>', sub: 'Nail &amp; facial salon in Tokyo · 1 min from Takenotsuka Station',
+        chips: [["Guests from 12 Dec", ""], ["Grand opening 19 Dec", "gold"], ["English menu", ""]], url: "Book online: yumebeautyspa.com/en", qn: "Scan to chat with us",
+        flags: '<span>Japanese &amp; Vietnamese spoken · English via translation app</span>' },
   vi: { hi: 'Tiệm <em>nail &amp; chăm sóc da</em> ở 竹ノ塚<span class="ro">Takenotsuka</span>', sub: 'Adachi, Tokyo · ga 竹ノ塚 (Takenotsuka) cửa Đông, đi bộ 1 phút · 10:00–22:00',
-        chips: [["Nhận lịch từ 12/12", ""], ["Khai trương 19/12", "gold"]], url: "Đặt lịch: yumebeautyspa.com/vi", qn: "Quét để nhắn LINE",
+        chips: [["Đón khách từ 12/12", ""], ["Khai trương 19/12", "gold"]], url: "Đặt lịch: yumebeautyspa.com/vi", qn: "Quét để nhắn LINE",
         flags: VN + JP + '<span>Tư vấn bằng tiếng Việt và tiếng Nhật</span>' },
   ja: { hi: '<em>夢</em>のような、ひとときを。', sub: '竹ノ塚駅 東口 徒歩1分 · ネイル＆フェイシャル · 10:00〜22:00',
-        chips: [["12/12〜 ご予約受付", ""], ["12/19 GRAND OPEN", "gold"]], url: "WEB予約：yumebeautyspa.com", qn: "LINEでご相談", flags: "" }
+        chips: [["12/12〜 ご来店受付", ""], ["12/19 GRAND OPEN", "gold"]], url: "WEB予約：yumebeautyspa.com", qn: "LINEでご相談", flags: "" }
 };
 const lang = new URLSearchParams(location.search).get("lang") || "en", t = T[lang];
 document.getElementById("hi").innerHTML = t.hi;

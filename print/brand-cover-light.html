@@ -84,13 +84,13 @@ const q = new URLSearchParams(location.search);
 const V = q.get("v") || "fb", L = q.get("lang") || "ja";
 document.body.className = V + " lang-" + L;
 const T = {
-  ja: { slogan: "夢のような、ひとときを。", svc: ["ネイル", "フェイシャル", "脱毛", "ハンドケア"],
+  ja: { slogan: "夢のような、ひとときを。", svc: ["ネイル", "フェイシャル", "ムダ毛ケア", "ハンドケア"],
         addr: ["竹ノ塚駅 東口", "徒歩1分"], hours: ["10:00〜22:00", "最終受付 20:30"], qr: "LINEで予約・相談",
         web: ["WEB予約", "yumebeautyspa.com"] },
-  vi: { slogan: "Khoảnh khắc như một giấc mơ", svc: ["Làm móng", "Da mặt", "Triệt lông", "Massage tay"],
+  vi: { slogan: "Khoảnh khắc như một giấc mơ", svc: ["Làm móng", "Da mặt", "Chăm sóc lông", "Dưỡng tay"],
         addr: ["Ga Takenotsuka", "cửa Đông · 1 phút"], hours: ["10:00–22:00", "Khách cuối 20:30"], qr: "Nhắn LINE đặt lịch",
         web: ["Đặt lịch", "yumebeautyspa.com/vi"] },
-  en: { slogan: "A moment like a dream", svc: ["Nails", "Facial", "Hair removal", "Hand care"],
+  en: { slogan: "A moment like a dream", svc: ["Nails", "Facial", "Body hair care", "Hand care"],
         addr: ["Takenotsuka Sta.", "East Exit · 1 min"], hours: ["10:00–22:00", "Last entry 20:30"], qr: "Book or ask on LINE",
         web: ["Book online", "yumebeautyspa.com/en"] }
 }[L];

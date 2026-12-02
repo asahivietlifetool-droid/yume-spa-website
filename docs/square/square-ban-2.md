@@ -2,7 +2,7 @@
 
 Sinh từ `assets/js/menu-data.js` bằng script (chi tiết, mô tả: `square-ban-2.json`). Mỗi dịch vụ +10 phút dọn.
 
-> **Trạng thái 2/12 đêm: đã làm trên Square** – đổi tên dịch vụ và category theo mã, tạo dịch vụ mới, thêm category B2 và C2, C2-1/2/3 (¥2,900 / ¥4,000 / ¥1,800) và B2-1 (miễn phí) đặt online; WAX tạm dừng: category "WAXムダ毛ケア（休止中）", 8 dịch vụ tắt đặt online. Chưa tạo B2-2…B2-8 (giá tại quán). Danh sách dưới đây viết trước khi tạm dừng WAX và đổi キッズ sang dưới 15 tuổi: phần WAX / キッズ cũ không còn đúng, theo menu-data.js.
+> **Trạng thái 2/12 đêm: đã làm trên Square** – đổi tên dịch vụ và category theo mã, tạo dịch vụ mới, thêm category B2 và C2, C2-1/2/3 (¥2,900 / ¥4,000 / ¥1,800) và B2-1 (miễn phí) đặt online; WAX tạm dừng: category "WAXムダ毛ケア（休止中）", 8 dịch vụ tắt đặt online. B2-2…B2-8 đã tạo 3/12 (giá Variable, không đặt online, chỉ người phụ trách da mặt). Danh sách dưới đây viết trước khi tạm dừng WAX và đổi キッズ sang dưới 15 tuổi: phần WAX / キッズ cũ không còn đúng, theo menu-data.js.
 
 ## Category
 

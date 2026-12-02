@@ -118,7 +118,7 @@ const P = new URLSearchParams(location.search), id = P.get("id"), L = P.get("lan
 const post = window.LICH.posts.find(p => p.id === id);
 const T = {
   ja: { sub: "竹ノ塚駅 東口 徒歩1分", ribbon: "初回 <em>¥4,500</em>〜 ・ 先着50名様 さらに<em>−¥500</em>", st: "竹ノ塚駅 東口 徒歩1分", hours: "10:00〜22:00（最終受付 20:30）",
-        url: "yumebeautyspa.com", lq: "ご相談・ご予約", note: "※写真はイメージです", promo: "12/12〜ご予約受付 ・ 12/19 GRAND OPEN", cta: "コメントで番号を教えてください", unit: "日", ctaAB: "コメントで A か B を" },
+        url: "yumebeautyspa.com", lq: "ご相談・ご予約", note: "※写真はイメージです", promo: "12/12〜ご来店受付 ・ 12/19 GRAND OPEN", cta: "コメントで番号を教えてください", unit: "日", ctaAB: "コメントで A か B を" },
   vi: { sub: "Ga 竹ノ塚 (Takenotsuka) · cửa Đông", ribbon: "Lần đầu <em>¥4,500</em> · 50 khách đầu <em>−¥500</em>", st: "Ga 竹ノ塚 (Takenotsuka) cửa Đông · 1 phút", hours: "10:00–22:00 (nhận khách cuối 20:30)",
         url: "yumebeautyspa.com/vi", lq: "Nhắn tiếng Việt", note: "Ảnh minh họa", promo: "Nhận khách từ 12/12 · Khai trương 19/12", cta: "Comment số bạn chọn nha", unit: "NGÀY", ctaAB: "Comment A hoặc B nha" },
   en: { sub: "Takenotsuka Sta. East Exit · 1 min", ribbon: "First visit <em>¥4,500</em> · First 50 <em>−¥500</em>", st: "Takenotsuka Sta. East Exit · 1 min walk", hours: "Open 10:00–22:00 (last booking 20:30)",
@@ -150,13 +150,22 @@ const CH = {
   en: { hd: "First-visit prices (tax incl.) · <em>first 50 guests: another ¥500 off</em>", c: [["one", "One colour"], ["magnet", "Magnet · flash"], ["tips", "10 extensions + one colour"]] }
 }[L];
 const PR = ["¥4,500", "¥4,980", "¥9,900"];
-const chips = () => `<div class="chiphd">${CH.hd}</div><div class="chips">` +
+// Bài giới thiệu ムダ毛ケア (05b, 3/12): dải giá ムダ毛ケア thay giá nail lần đầu. Giá = menu-data.js C1-6 / C1-10 / C1-19.
+const HAIR = {
+  ja: { hd: "光のムダ毛ケア（税込）・<em>6回コースは5回分の料金</em>", c: [["hair-underarm", "両ワキ"], ["hair-legs", "VIO"], ["hair-body", "全身<br>（顔・VIOなし）"]] },
+  vi: { hd: "Chăm sóc lông bằng ánh sáng (đã gồm thuế) · <em>gói 6 lần trả giá 5 lần</em>", c: [["hair-underarm", "Nách"], ["hair-legs", "VIO"], ["hair-body", "Toàn thân (trừ mặt, VIO)"]] },
+  en: { hd: "Light-based hair care (tax incl.) · <em>6 visits for the price of 5</em>", c: [["hair-underarm", "Underarms"], ["hair-legs", "VIO"], ["hair-body", "Full body (no face, VIO)"]] }
+}[L];
+const HPR = ["¥1,650", "¥5,500", "¥14,300"];
+const chips = () => id === "05b"
+  ? `<div class="chiphd">${HAIR.hd}</div><div class="chips">` + HAIR.c.map((c, i) => `<div class="chip"><img src="${img(c[0])}" alt=""><div><b>${c[1]}</b><em>${HPR[i]}</em></div></div>`).join("") + `</div>`
+  : `<div class="chiphd">${CH.hd}</div><div class="chips">` +
   CH.c.map((c, i) => `<div class="chip"><img src="${img(c[0])}" alt=""><div><b>${c[1]}</b><em>${PR[i]}</em></div></div>`).join("") + `</div>`;
 if (post.img === "life") {
   s.className = "stage life";
   // Ghép 3 ảnh mẫu (ảnh chính + 2 ảnh phụ).
   const POOL = ["glitter", "french", "magnet", "trend", "premium", "gradient", "one", "mirror", "simple", "foot-art", "custom", "tips"];
-  const SIDE = { "03b": ["care", "clear"], "05b": ["care", "facial"], "13a": ["care", "clear"], "16a": ["foot-art", "one"] };
+  const SIDE = { "03b": ["care", "clear"], "05b": ["hair-underarm", "hair-legs"], "13a": ["care", "clear"], "16a": ["foot-art", "one"] };
   const k = [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
   const rest = POOL.filter(p => p !== post.photo);
   const side = SIDE[id] || [rest[k % rest.length], rest[(k + 5) % rest.length]];

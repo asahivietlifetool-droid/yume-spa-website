@@ -263,16 +263,16 @@
    "date": "06/12/2026",
    "time": "19:30",
    "img": "life",
-   "photo": "clear",
+   "photo": "hair-set",
    "head": {
-    "ja": "ムダ毛ケアのメニューも準備中",
-    "vi": "Sắp có dịch vụ triệt lông",
-    "en": "Hair removal is coming to Yume"
+    "ja": "ムダ毛ケアのメニューができました",
+    "vi": "Đã có menu chăm sóc lông",
+    "en": "Body hair care menu is here"
    },
-   "ja": "実は今、脱毛メニューの準備も進めています！\n皆さんにご案内できる日が楽しみで、私たちもワクワクしています。\nメニューの詳細や料金は後日お知らせしますね。\n気になる方はLINEでお気軽にお問い合わせください。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb\n#竹ノ塚サロン #足立区美容 #YumeBeautySpa",
-   "vi": "Bật mí một bí mật nhỏ với các nàng!\nYume đang chuẩn bị thêm menu triệt lông rồi đấy.\nChi tiết dịch vụ và bảng giá sẽ được Yume công bố sau.\nNàng nào đang quan tâm thì cứ nhắn LINE cho Yume nhé. Yume cũng đang háo hức lắm đây!\nĐặt lịch: https://yumebeautyspa.com/vi/\nLINE: https://line.me/R/ti/p/@534zwthb\n#LamDepTaiNhat #Takenotsuka #YumeBeautySpa",
-   "en": "Psst, sis! We're preparing our hair removal menu too.\nExcited na kami to share more with you!\nService details and prices will be announced later. Curious about what's coming? Feel free to message us on LINE.\nBook: https://yumebeautyspa.com/en/\nLINE: https://line.me/R/ti/p/@534zwthb\n#TokyoBeauty #Takenotsuka #YumeBeautySpa",
-   "x": "脱毛メニューも準備中です！詳しい内容や料金は後日お知らせします。気になる方はお気軽にLINEでお問い合わせくださいね。\nhttps://line.me/R/ti/p/@534zwthb"
+   "ja": "光のムダ毛ケアのメニューができました。\n部位ごとに選べて、両ワキ1,650円、VIO 5,500円、全身14,300円〜（税込）です。\n6回コースは5回分、12回コースは9回分の料金でご用意しています。\n15歳未満の女の子向けのキッズメニュー（腕・脚・胸）もあります。保護者の方の同伴と同意書が必要です。\nムダ毛ケアは現在、女性のお客様のみ承っております。12月12日からご来店いただけます。\nメニュー：https://yumebeautyspa.com/#menu-list\nLINE：https://line.me/R/ti/p/@534zwthb\n#竹ノ塚サロン #足立区美容 #YumeBeautySpa",
+   "vi": "Yume đã có menu chăm sóc lông bằng ánh sáng.\nChọn theo từng vùng: nách ¥1,650, VIO ¥5,500, toàn thân từ ¥14,300 (đã gồm thuế).\nGói 6 lần chỉ trả giá 5 lần, gói 12 lần trả giá 9 lần.\nCó cả menu cho bé gái dưới 15 tuổi (tay, chân, ngực); phụ huynh đi cùng và ký giấy đồng ý.\nHiện dịch vụ này chỉ nhận khách nữ. Tiệm đón khách từ 12/12.\nBảng giá: https://yumebeautyspa.com/vi/#menu-list\nLINE: https://line.me/R/ti/p/@534zwthb\n#LamDepTaiNhat #Takenotsuka #YumeBeautySpa",
+   "en": "Our light-based body hair care menu is ready.\nPick the areas you want: underarms ¥1,650, VIO ¥5,500, full body from ¥14,300 (tax included).\n6 visits cost the same as 5, and 12 visits the same as 9.\nThere is also a kids' menu for girls under 15 (arms, legs, chest); a parent comes along and signs a consent form.\nFor now this service is for women only. We welcome guests from 12 Dec.\nMenu: https://yumebeautyspa.com/en/#menu-list\nLINE: https://line.me/R/ti/p/@534zwthb\n#TokyoBeauty #Takenotsuka #YumeBeautySpa",
+   "x": "光のムダ毛ケアのメニューができました。両ワキ1,650円、VIO 5,500円、全身14,300円〜（税込）。6回コースは5回分の料金です。※現在は女性のお客様のみ\nhttps://yumebeautyspa.com/#menu-list"
   },
   {
    "id": "05c",
@@ -344,7 +344,7 @@
    "img": "count",
    "num": "5",
    "head": {
-    "ja": "ご予約受付まであと5日",
+    "ja": "ご来店受付まであと5日",
     "vi": "Còn 5 ngày là Yume nhận khách",
     "en": "5 days until we take guests"
    },
@@ -445,7 +445,7 @@
    "img": "count",
    "num": "3",
    "head": {
-    "ja": "ご予約受付まであと3日",
+    "ja": "ご来店受付まであと3日",
     "vi": "Còn 3 ngày",
     "en": "3 days to go"
    },
