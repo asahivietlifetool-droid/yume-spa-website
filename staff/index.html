@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="28b6a5e5">
+<meta name="yume-build" content="ec424045">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -70,6 +70,12 @@ h2{font-size:15px;margin:0 0 10px;font-weight:700}
 .btn.soft{background:var(--acc-s);color:var(--acc2)}.btn.bad{background:#fff;color:var(--bad);box-shadow:inset 0 0 0 1.5px #f3c7c3}
 .btn.sm{min-height:36px;padding:0 12px;font-size:13.5px;border-radius:10px}.btn.block{width:100%}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.seg a{border:0;background:none;padding:5px 11px;border-radius:8px;font-size:12px;color:var(--mute);text-decoration:none;white-space:nowrap}.seg a.on{background:#fff;color:var(--ink);box-shadow:var(--sh);font-weight:600}
+.sday{display:flex;gap:10px;align-items:flex-start;padding:10px 6px;border-bottom:1px solid var(--line,#eee)}.sday.today{background:var(--acc-s);border-radius:10px}.sday.past{opacity:.55}
+.sday .sd{width:44px;flex:none;text-align:center;line-height:1.2}.sday .sd b{display:block;font-size:15px}.sday .sd span{font-size:11px;color:var(--ink2)}.sday .sd.sun b,.sday .sd.sun span{color:var(--bad)}.sday .sd.sat b,.sday .sd.sat span{color:var(--info)}
+.sday .sl{flex:1;display:flex;flex-wrap:wrap;gap:6px;min-width:0;align-items:center}.sday .sa{display:flex;flex-direction:column;gap:4px;flex:none}
+.sc{display:inline-block;font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:8px;background:var(--bg);color:var(--ink2)}.sc.me{background:var(--acc-s);color:var(--acc2);font-weight:800}
+.sc.draft{border:1.5px dashed var(--warn);background:transparent}.sc[data-ca],.sp2[data-prefpick]{cursor:pointer}.sp2{font-size:11.5px;color:var(--ink2);width:100%}
 .chip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--bg);color:var(--ink2);white-space:nowrap}
 .chip.ok{background:var(--ok-s);color:var(--ok)}.chip.warn{background:var(--warn-s);color:var(--warn)}.chip.bad{background:var(--bad-s);color:var(--bad)}.chip.info{background:var(--info-s);color:var(--info)}.chip.acc{background:var(--acc-s);color:var(--acc2)}
 label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12px 0 5px}label.f .vi{display:inline;margin-left:6px;font-weight:500}
@@ -181,7 +187,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "28"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "29"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -192,7 +198,7 @@ const I = {
  comp:["報酬・経費","Lương & chi phí"],pkg:["コース契約","Liệu trình"],payroll:["給与（概算）","Lương (nháp)"],settings:["設定","Cài đặt"],report:["集客レポート","Báo cáo kênh"],hoavon:["損益分岐点","Điểm hòa vốn"],mgr:["管理","Quản lý"],myself:["自分","Của tôi"],
  in:["出勤","Vào ca"],brk:["休憩開始","Bắt đầu nghỉ"],back:["休憩終了","Hết nghỉ"],out:["退勤","Ra ca"],
  off:["未出勤","Chưa vào ca"],on:["勤務中","Đang làm"],onb:["休憩中","Đang nghỉ"],
- newR:["新しい伝票","Phiếu mới"],myR:["最近の伝票","Phiếu gần đây"],noR:["まだ伝票はありません","Chưa có phiếu"],shift:["シフト","Ca làm"],noShift:["シフトなし","Không có ca"],
+ newR:["新しい伝票","Phiếu mới"],myR:["最近の伝票","Phiếu gần đây"],noR:["まだ伝票はありません","Chưa có phiếu"],shift:["シフト","Ca làm"],sched:["シフト表","Lịch ca"],nextShifts:["今後のシフト","Ca sắp tới"],noShift:["シフトなし","Không có ca"],
  search:["メニューを検索","Tìm dịch vụ"],all:["すべて","Tất cả"],custom:["メニュー外","Ngoài menu"],cart:["カート","Giỏ"],toPay:["会計へ","Thanh toán"],items:["点","món"],
  cust:["お客様（呼び名）","Khách (tên gọi)"],src:["来店のきっかけ","Khách biết quán qua"],perf:["担当","Người làm"],time:["開始時刻","Giờ bắt đầu"],
  price:["金額","Giá"],reason:["理由","Lý do"],reasonNeed:["理由を入力","Ghi lý do"],disc:["値引き","Giảm giá"],discR:["値引きの理由","Lý do giảm"],
@@ -225,6 +231,8 @@ const I = {
  bkNoRc:["予約あり・伝票なし","Có lịch hẹn nhưng chưa có phiếu"],sqConnect:["接続","Kết nối"],sqCheck:["Squareと照合","Đối chiếu Square"],fromBk:["予約から","Từ lịch hẹn"]
 };
 const ERR = {
+  shift_overlap: ["同じ人の同じ時間帯に別のシフトがあります", "Người này đã có ca trùng giờ trong ngày đó"], shift_limit: ["労働時間の上限を超えるシフトがあるため公開できません", "Có ca vượt giới hạn giờ – sửa rồi mới công bố được"],
+  past_date: ["過去の日付には希望を出せません", "Không gửi mong muốn cho ngày đã qua"],
   below_min_wage: ["最低賃金を下回っています", "Thấp hơn lương tối thiểu (luật) – sửa lương giờ / lương bảo đảm"],
   line_rejected: ["LINEがこのトークンを受け付けませんでした", "LINE không nhận mã này (kiểm lại mã truy cập kênh)"],
  auth:["ログインが必要です","Cần đăng nhập"],bad_login:["IDまたはパスワードが違います","Sai mã hoặc mật khẩu"],locked:["失敗が続いたため15分後に再試行してください","Sai nhiều lần, thử lại sau 15 phút"],
@@ -284,7 +292,7 @@ const S = { token: sessionStorage.getItem("yume_t") || "", me: null, home: null,
 try { S.home = JSON.parse(KS().getItem("yume_home") || "null"); if (S.home) { S.me = S.home.me; S.unread = S.home.unread; S.offset = S.home.now - S.home._at; } } catch (e) {}
 /* Đọc nhanh (stale-while-revalidate): dữ liệu đã xem giữ trong máy suốt phiên; mở lại trang → hiện ngay, máy chủ cập nhật ngầm, chỉ vẽ lại khi có đổi.
    Lệnh ghi (lưu, duyệt…) đánh dấu dữ liệu cũ → lần vẽ sau hiện ngay bản cũ kèm thanh tải, nút tạm khóa tới khi có bản mới. */
-const RD = new Set(["backup_info","hoa_von","report","menu_anh","home","dash","receipts","receipt_get","day","att_board","staff_list","menu_list","agreements","policies","expenses","packages","commissions","payroll","settings","audit","my_att","notif","my_payslips","sq_bookings","sq_status"]);
+const RD = new Set(["sched","backup_info","hoa_von","report","menu_anh","home","dash","receipts","receipt_get","day","att_board","staff_list","menu_list","agreements","policies","expenses","packages","commissions","payroll","settings","audit","my_att","notif","my_payslips","sq_bookings","sq_status"]);
 const RC = (() => { try { return JSON.parse(KS().getItem("yume_rc") || "{}"); } catch (e) { return {}; } })();
 const Q = { served: new Set(), used: new Set(), page: [], touched: false }, inflight = {};
 const THEN_NO = new Set(["sq_bookings", "sq_status", "me", "menu_anh", "report"]); // lệnh đọc không gửi kèm sau khi ghi
@@ -395,7 +403,7 @@ const IC = {home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1
  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',rc:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.5.6 4 2.8 4 6"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',
- yen:'<path d="M6 3l6 8 6-8M12 11v10M7 13h10M7 17h10"/>',gift:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 9 8 12 8zM12 8s2-5 4.5-4S15 8 12 8z"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',yen:'<path d="M6 3l6 8 6-8M12 11v10M7 13h10M7 17h10"/>',gift:'<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10 3 7.5 4 9 8 12 8zM12 8s2-5 4.5-4S15 8 12 8z"/>',
  wallet:'<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M16 13h2M3 10h18"/>',gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
  cam:'<path d="M3 8a2 2 0 0 1 2-2h2l2-2h6l2 2h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="4"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
  x:'<path d="M6 6l12 12M18 6L6 18"/>',refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/>',install:'<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'};
@@ -461,8 +469,8 @@ const ONOFF = [["false", JP("オフ", "Tắt")], ["true", JP("オン", "Bật")]
 const isMgr = () => S.me && S.me.vai_tro !== "staff";
 const can = p => S.me && (S.me.vai_tro === "owner" || (S.me.quyen || []).indexOf(p) >= 0);
 function navItems(){
-  const st = [["#/home","home","home"],["#/sell","plus","sell"],["#/att","clock","att"],["#/notif","bell","notif"],["#/more","more","more"]];
-  const mg = [["#/m/dash","chart","dash","ops"],["#/m/receipts","rc","receipts","ops"],["#/m/close","lock","close","close_day"],["#/m/att","clock","att","ops"],["#/m/staff","users","staff","staff_admin"],
+  const st = [["#/home","home","home"],["#/sell","plus","sell"],["#/att","clock","att"]].concat(can("ops") ? [] : [["#/lich","cal","sched"]]).concat([["#/notif","bell","notif"],["#/more","more","more"]]);
+  const mg = [["#/m/dash","chart","dash","ops"],["#/m/receipts","rc","receipts","ops"],["#/m/close","lock","close","close_day"],["#/m/att","clock","att","ops"],["#/lich","cal","sched","ops"],["#/m/staff","users","staff","staff_admin"],
     ["#/m/menu","list","menu","ops"],["#/m/comp","yen","comp","comp_view"],["#/m/hoavon","chart","hoavon","comp_view"],["#/m/pkg","gift","pkg","package"],["#/m/payroll","wallet","payroll","payroll_review"],["#/m/report","chart","report","report"],["#/m/settings","gear","settings","ops"]].filter(x => can(x[3]));
   return { st, mg };
 }
@@ -470,7 +478,7 @@ function paintDot(){ document.querySelectorAll("[data-dot]").forEach(x => { x.te
 function shell(){
   const n = navItems();
   const lk = x => `<a href="${x[0]}" data-nav="${x[0]}">${ico(x[1])}<span>${B(x[2])}</span></a>`;
-  const tb = isMgr() ? [["#/m/dash","chart","dash"],["#/m/receipts","rc","receipts"],["#/sell","plus","sell"],["#/home","user","myself"],["#/m/more","more","more"]] : n.st;
+  const tb = isMgr() ? [["#/m/dash","chart","dash"],["#/m/receipts","rc","receipts"],["#/sell","plus","sell"],["#/home","user","myself"],["#/m/more","more","more"]] : n.st.filter(x => x[0] !== "#/notif");
   $("#app").innerHTML = `${window.YUME_DEV ? `<div class="devbar">DEV · ${J("テストデータ", "Dữ liệu giả")}</div>` : ""}<div id="net" class="netbar ${navigator.onLine === false ? "" : "hide"}">${B("offline")}</div>
   <header class="bar"><div class="inner"><div class="logo">Y</div><div class="who"><b>${esc(S.me.ten)}</b><span>${esc(S.me.uid)} · ${esc(pair(ROLEK[S.me.vai_tro])[LANG === "vi" ? 1 : 0])}</span></div>
    <div class="seg" id="langSeg">${[["ja","JA"],["vi","VI"],["jv","JA+VI"]].map(x => `<button data-l="${x[0]}" class="${LANG === x[0] ? "on" : ""}">${x[1]}</button>`).join("")}</div>
@@ -521,8 +529,8 @@ let prefetched = false;
 function prefetchSoon(){
   if (prefetched || !S.me || S.me.stage !== undefined && S.me.stage !== "full") return; prefetched = true;
   const allowed = navItems().mg.map(x => x[0]);
-  const list = isMgr() ? ["receipts", "close", "att", "menu", "staff", "settings"].filter(k => allowed.indexOf("#/m/" + k) >= 0).map(k => M[k]).concat([V.notif, () => api("sq_status")])
-    : [V.att, V.notif, V.more];
+  const list = isMgr() ? ["receipts", "close", "att", "menu", "staff", "settings"].filter(k => allowed.indexOf("#/m/" + k) >= 0).map(k => M[k]).concat([V.notif, V.lich, () => api("sq_status")])
+    : [V.att, V.notif, V.more, V.lich];
   setTimeout(() => { if (S.token || hasRt()) list.forEach(f => Promise.resolve().then(() => f([])).catch(() => {})); }, 800); // cùng lúc → gộp chung một lượt "multi"
 }
 window.addEventListener("hashchange", () => { window.scrollTo(0, 0); lastNav = Date.now(); render(); });
@@ -591,7 +599,8 @@ const langPick = () => `<div class="auth"><div class="box"><div class="head"><di
   <button class="btn ghost block" style="min-height:64px;font-size:16px" data-pick="jv">日本語 ＋ Tiếng Việt</button></div>
   <p class="hint" style="text-align:center;margin-top:14px">あとで右上から変更できます · Đổi lại được ở góc trên bên phải</p></div></div>`;
 const FORMS = {};
-document.addEventListener("submit", e => { const f = e.target; e.preventDefault(); const d = Object.fromEntries(new FormData(f).entries()); const btn = f.querySelector("button:not([type=button])"); if (FORMS[f.id]) FORMS[f.id](f, d, btn); });
+/* getAttribute("id"): form có ô tên "id" thì f.id là ô đó, không phải tên form → trước bản 29 nút duyệt yêu cầu sửa giờ / duyệt hoa hồng không lưu được */
+document.addEventListener("submit", e => { const f = e.target, fid = f.getAttribute("id"); e.preventDefault(); const d = Object.fromEntries(new FormData(f).entries()); const btn = f.querySelector("button:not([type=button])"); if (FORMS[fid]) FORMS[fid](f, d, btn); });
 
 /* ===== Đăng nhập ===== */
 const langSeg = () => `<div class="row" style="justify-content:center;margin-bottom:14px"><div class="seg" id="langSeg">${[["ja","日本語"],["vi","Tiếng Việt"],["jv","日本語＋Việt"]].map(x => `<button data-l="${x[0]}" class="${LANG === x[0] ? "on" : ""}">${x[1]}</button>`).join("")}</div></div>`;
@@ -634,7 +643,8 @@ function homeHtml(h){
     ${sh ? `<span class="chip info">${B("shift")} ${esc(sh.bat_dau)}–${esc(sh.ket_thuc)}</span>` : `<span class="chip">${B("noShift")}</span>`}</div>
     <div class="state s-${st}"><i></i>${st === "off" ? B("off") : (st === "in" ? B("on") : B("onb")) + " · " + esc(a.since)}</div>
     ${canPunch ? `<div class="punchrow" id="punchRow">${btns}</div><div class="err" id="punchErr"></div>` : `<div class="hint" style="margin-top:10px">${B("no_kiosk_code")}</div>`}</div>
-  <div class="tiles"><a class="tile" href="#/sell">${ico("plus")}${B("newR")}</a><a class="tile" href="#/att">${ico("clock")}${B("att")}</a><a class="tile" href="#/notif">${ico("bell")}${B("notif")}</a><a class="tile" href="#/more">${ico("more")}${B("more")}</a></div>
+  <div class="tiles"><a class="tile" href="#/sell">${ico("plus")}${B("newR")}</a><a class="tile" href="#/att">${ico("clock")}${B("att")}</a><a class="tile" href="#/lich">${ico("cal")}${B("sched")}</a><a class="tile" href="#/notif">${ico("bell")}${B("notif")}</a></div>
+  ${(h.shifts || []).length ? `<div class="card"><div class="row"><h2 style="margin:0">${B("nextShifts")}</h2><span class="sp"></span><a class="btn ghost sm" href="#/lich">${B("sched")}</a></div>${h.shifts.slice(0, 5).map(s => `<div class="li"><div class="m"><div class="t">${esc(mdL(s.ngay))} ${esc(s.bat_dau)}–${esc(s.ket_thuc)}</div></div>${s.ngay === h.today ? `<span class="chip info">${esc(JP("今日", "Hôm nay"))}</span>` : ""}</div>`).join("")}</div>` : ""}
   ${bkCard()}
   <div class="card"><h2>${B("myR")}</h2>${h.receipts.length ? h.receipts.map(rcRow).join("") : `<div class="empty">${B("noR")}</div>`}</div>`;
 }
@@ -1275,13 +1285,88 @@ FORMS.fClose = async (f, d, btn) => { d.tien_mat_dem = intOr(d.tien_mat_dem) || 
   toast(P("saved") + ((r.chenh_tien_mat || r.chenh_airpay) ? ` · ${P("diff")} ${yen(r.chenh_tien_mat)} / ${yen(r.chenh_airpay)}` : "")); render(); };
 FORMS.fReopen = async (f, d, btn) => { const r = await busy(btn, () => api("day_reopen", d, newRk())); if (!r.ok) return $("#fErr").textContent = errText(r); toast(P("saved")); render(); };
 
+/* ===== Lịch ca (シフト表) – Phiên bản 29 =====
+   Mọi người: xem lịch đã công bố của cả tiệm theo tuần / tháng, gửi "mong muốn" (làm được / muốn nghỉ), bấm "Đã xem" khi lịch đổi.
+   Quản lý: xếp ca nháp (nét đứt), chép tuần trước, công bố (máy chặn nếu vượt giới hạn giờ theo hồ sơ), xem ai chưa bấm "Đã xem". */
+const DOW = [["日","CN"],["月","T2"],["火","T3"],["水","T4"],["木","T5"],["金","T6"],["土","T7"]];
+const addD = (ymd, n) => new Date(Date.parse(ymd + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
+const dowOf = ymd => new Date(ymd + "T00:00:00Z").getUTCDay();
+const mdL = ymd => (+ymd.slice(5, 7)) + "/" + (+ymd.slice(8, 10)) + " (" + JP(DOW[dowOf(ymd)][0], DOW[dowOf(ymd)][1]) + ")";
+const CBK = { thieu_nghi: ["休憩不足（6時間超→45分、8時間超→60分）", "Thiếu giờ nghỉ (>6 giờ → 45 phút, >8 giờ → 60 phút)"], qua_8h: ["1日8時間超（36協定が必要）", "Quá 8 giờ/ngày (cần thỏa thuận 36協定)"],
+  qua_40h: ["週40時間超（日〜土）", "Quá 40 giờ/tuần (CN–T7)"], khong_ngay_nghi: ["週に休日がありません", "Cả tuần không có ngày nghỉ"],
+  ho_so_chan: ["プロフィール上シフト不可：オーナーが確認", "Hồ sơ không cho phép xếp ca – chủ kiểm tab HoSoNhanVien"], gioi_han: ["労働時間の上限超過（連続7日・他社分含む）", "Vượt giới hạn giờ theo hồ sơ (7 ngày liên tiếp, cộng nơi khác)"],
+  gioi_han_chua_ro: ["上限超過の可能性（プロフィール未確認）", "Có thể vượt giới hạn giờ – hồ sơ chưa đủ, chủ kiểm"], gioi_han_ngay: ["1日の上限超過", "Vượt giới hạn giờ/ngày"], khong_ai: ["出勤者なし（定休日なら無視）", "Không ai làm (bỏ qua nếu tiệm nghỉ)"] };
+const cbText = x => (x.ngay ? mdL(x.ngay) + " " : "") + (x.ten ? x.ten + ": " : "") + (CBK[x.ma] ? JP(CBK[x.ma][0], CBK[x.ma][1]) : x.ma) + (x.info ? " (" + x.info + ")" : "");
+const cbList = list => list.map(x => `<div class="d" style="white-space:normal;color:${x.muc === "chan" ? "var(--bad)" : x.muc === "canh" ? "var(--warn)" : "var(--ink2)"}">${x.muc === "chan" ? "⛔" : x.muc === "canh" ? "⚠" : "・"} ${esc(cbText(x))}</div>`).join("");
+V.lich = async p => {
+  p = p || []; const thang = p[1] === "m", base = /^\d{4}-\d{2}-\d{2}$/.test(p[0] || "") ? p[0] : today();
+  const tu = thang ? base.slice(0, 8) + "01" : addD(base, -((dowOf(base) + 6) % 7)), so = thang ? new Date(Date.UTC(+tu.slice(0, 4), +tu.slice(5, 7), 0)).getUTCDate() : 7;
+  const r = await api("sched", { tu, so_ngay: so }); if (!r.ok) return errCard(r); window._sch = r;
+  const me = S.me.uid, laNv = r.nv.some(x => x.uid === me), mgr = r.quan_ly, ngays = Array.from({ length: so }, (_, i) => addD(tu, i));
+  const prev = thang ? addD(tu, -1).slice(0, 8) + "01" : addD(tu, -7), next = thang ? addD(tu, so) : addD(tu, 7), mode = thang ? "/m" : "";
+  const mine = r.ca.filter(s => s.uid === me), gio = Math.round(mine.reduce((a, s) => a + s.gio, 0) * 100) / 100;
+  const chan = r.canh_bao.filter(x => x.muc === "chan"), canh = r.canh_bao.filter(x => x.muc !== "chan");
+  return `<div class="row" style="margin-bottom:10px;flex-wrap:wrap;gap:6px"><h1 style="margin:0">${B("sched")}</h1><span class="sp"></span>
+   <div class="seg"><a class="${thang ? "" : "on"}" href="#/lich/${esc(base)}">${esc(JP("週", "Tuần"))}</a><a class="${thang ? "on" : ""}" href="#/lich/${esc(base)}/m">${esc(JP("月", "Tháng"))}</a></div></div>
+  <div class="row" style="margin-bottom:10px"><a class="btn ghost sm" href="#/lich/${prev}${mode}">‹</a><b style="flex:1;text-align:center">${esc(thang ? tu.slice(0, 4) + "/" + (+tu.slice(5, 7)) : mdL(tu) + " – " + mdL(r.den))}</b><a class="btn ghost sm" href="#/lich/${next}${mode}">›</a></div>
+  ${r.xem_moi ? `<div class="card" style="background:var(--warn-s)"><b>${esc(JP("シフトが公開・変更されました（" + r.xem_moi + "件）", "Lịch ca của bạn mới công bố / có thay đổi (" + r.xem_moi + " ca)"))}</b><div class="hint">${esc(JP("内容を確認して「確認しました」を押してください", "Xem lại rồi bấm \"Đã xem\" để quản lý biết"))}</div><button class="btn block" style="margin-top:8px" data-schack>${esc(JP("確認しました", "Đã xem"))}</button></div>` : ""}
+  ${laNv ? `<div class="card"><div class="row"><div class="m"><b>${esc(JP("自分のシフト", "Ca của bạn"))}: ${mine.length} ${esc(JP("回", "ca"))} · ${gio} ${esc(JP("時間", "giờ"))}</b><div class="hint">${esc(JP("日付の「希望」から出勤できる日・休み希望を出せます", "Bấm \"Mong muốn\" ở từng ngày để báo ngày làm được / muốn nghỉ"))}</div></div></div></div>` : ""}
+  ${mgr ? `<div class="card"><div class="row" style="flex-wrap:wrap;gap:6px">${thang ? "" : `<button class="btn ghost sm" data-schcopy="${esc(tu)}">${esc(JP("前週をコピー（下書き）", "Chép tuần trước (nháp)"))}</button>`}<span class="sp"></span>
+     <button class="btn sm" data-schpub ${r.nhap ? "" : "disabled"}>${esc(JP("公開", "Công bố"))} (${r.nhap} ${esc(JP("件の下書き", "ca nháp"))})</button></div>
+     <div class="hint" style="margin-top:6px">${esc(JP("点線＝下書き（スタッフには見えません）。公開するとスタッフに通知されます。", "Nét đứt = nháp (nhân viên chưa thấy). Bấm Công bố thì nhân viên nhận thông báo."))}</div>
+     ${r.chua_xem && r.chua_xem.length ? `<div class="d" style="margin-top:6px">${esc(JP("未確認", "Chưa bấm \"Đã xem\""))}: ${esc(r.chua_xem.map(x => x.ten).join(", "))}</div>` : ""}</div>` : ""}
+  ${chan.length || canh.length ? `<div class="card"><h2>${esc(JP("チェック", "Máy kiểm"))}</h2>${cbList(chan)}${cbList(canh.filter(x => x.ma !== "khong_ai"))}${canh.some(x => x.ma === "khong_ai") ? `<div class="d" style="white-space:normal;color:var(--ink2)">・ ${esc(JP("出勤者なしの日", "Ngày chưa có ai làm"))}: ${esc(canh.filter(x => x.ma === "khong_ai").map(x => mdL(x.ngay)).join(", "))} ${esc(JP("（定休日なら無視）", "(bỏ qua nếu tiệm nghỉ)"))}</div>` : ""}</div>` : ""}
+  <div class="card" style="padding:6px 10px">${ngays.map(n => { const ca = r.ca.filter(s => s.ngay === n), mu = r.muon.filter(x => x.ngay === n), d = dowOf(n), qua = n < r.hom_nay;
+    return `<div class="sday ${n === r.hom_nay ? "today" : ""} ${qua ? "past" : ""}"><div class="sd ${d === 0 ? "sun" : d === 6 ? "sat" : ""}"><b>${+n.slice(5, 7)}/${+n.slice(8, 10)}</b><span>${esc(JP(DOW[d][0], DOW[d][1]))}</span></div>
+     <div class="sl">${ca.map(s => `<span class="sc ${s.uid === me ? "me" : ""} ${s.nhap ? "draft" : ""}" ${mgr ? `data-ca="${esc(s.id)}"` : ""}>${esc(s.ten)} ${esc(s.bat_dau)}–${esc(s.ket_thuc)}${s.nhap ? " · " + esc(JP("下書き", "nháp")) : ""}</span>`).join("")}
+      ${!ca.length ? `<span class="hint">${esc(JP("出勤者なし", "Không ai làm"))}</span>` : ""}
+      ${mu.map(x => `<span class="sp2">${x.loai === "nghi" ? "✋ " + esc(JP("休み希望", "Muốn nghỉ")) : "○ " + esc(JP("出勤可", "Làm được")) + (x.tu ? " " + esc(x.tu + "–" + (x.den || "")) : "")}${mgr ? " · " + esc(x.ten) : ""}${x.ghi_chu ? " · " + esc(x.ghi_chu) : ""}</span>`).join("")}</div>
+     <div class="sa">${mgr && !qua ? `<button class="btn ghost sm" data-caadd="${n}">＋</button>` : ""}${laNv && !qua ? `<button class="btn ghost sm" data-muon="${n}">${esc(JP("希望", "Mong muốn"))}</button>` : ""}</div></div>`; }).join("")}</div>`;
+};
+function caForm(s, ngay){ const r = window._sch; let last = {}; try { last = JSON.parse(localStorage.getItem("yume_ca_last") || "{}"); } catch (e) {}
+  const mu = r.muon.filter(x => x.ngay === (s ? s.ngay : ngay));
+  sheet(`<h2>${s ? esc(JP("シフト修正", "Sửa ca")) : esc(JP("シフト追加", "Thêm ca")) } · ${esc(mdL(s ? s.ngay : ngay))}</h2>
+   ${mu.length ? `<div class="card" style="background:var(--bg)"><div class="hint">${esc(JP("希望（タップで入力）", "Mong muốn của nhân viên (bấm để điền)"))}</div>${mu.map(x => `<div class="sp2" ${x.loai === "co" ? `data-prefpick="${esc(x.uid)}|${esc(x.tu)}|${esc(x.den)}"` : ""}>${x.loai === "nghi" ? "✋" : "○"} ${esc(x.ten)} ${x.loai === "nghi" ? esc(JP("休み希望", "muốn nghỉ")) : esc(JP("出勤可", "làm được")) + " " + esc((x.tu || "") + (x.den ? "–" + x.den : ""))}</div>`).join("")}</div>` : ""}
+   <form id="fCa"><input type="hidden" name="ca_id" value="${esc(s ? s.id : "")}">${fld(B("staff"), "uid", s ? s.uid : "", { sel: r.nv.map(x => [x.uid, x.ten + " (" + x.uid + ")"]) })}${fld(B("date"), "ngay", s ? s.ngay : ngay, { type: "date" })}
+   <div class="grid g2">${fld(J("開始", "Bắt đầu"), "bat_dau", s ? s.bat_dau : last.bd || "10:00", { type: "time" })}${fld(J("終了", "Kết thúc"), "ket_thuc", s ? s.ket_thuc : last.kt || "19:00", { type: "time" })}</div>
+   ${fld(J("休憩（分）", "Nghỉ giải lao (phút)"), "nghi", s ? s.nghi : "", { num: 1, ph: JP("空欄＝自動（6h超45分・8h超60分）", "Để trống = tự tính (>6 giờ 45 phút, >8 giờ 60 phút)") })}${fld(B("note"), "ghi_chu", s ? s.ghi_chu : "")}
+   ${!s || s.nhap ? `<label class="row" style="gap:8px;margin-top:10px"><input type="checkbox" name="cong_bo"> ${J("すぐ公開してスタッフに通知", "Công bố ngay (gửi thông báo cho nhân viên)")}</label>` : `<div class="hint" style="margin-top:8px">${esc(JP("公開済み：保存するとスタッフに変更が通知されます", "Ca đã công bố: lưu là nhân viên nhận thông báo đổi ca"))}</div>`}
+   <div class="err" id="fErr"></div><button class="btn block" style="margin-top:12px">${B("save")}</button>
+   ${s ? `<button type="button" class="btn ghost block" style="margin-top:8px;color:var(--bad)" data-cahuy="${esc(s.id)}">${esc(JP("このシフトを取り消す", "Hủy ca này"))}</button>` : ""}</form>`); }
+function muonForm(ngay){ const r = window._sch, x = r.muon.filter(m => m.ngay === ngay && m.uid === S.me.uid)[0] || {};
+  sheet(`<h2>${esc(JP("シフト希望", "Mong muốn ca"))} · ${esc(mdL(ngay))}</h2><form id="fMuon"><input type="hidden" name="ngay" value="${esc(ngay)}">
+   ${fld(J("希望", "Mong muốn"), "loai", x.loai || "co", { sel: [["co", JP("出勤できる", "Làm được")], ["nghi", JP("休みたい", "Muốn nghỉ")], ["xoa", JP("希望を取り消す", "Bỏ mong muốn")]] })}
+   <div class="grid g2">${fld(J("何時から（任意）", "Từ mấy giờ (không bắt buộc)"), "tu", x.tu || "", { type: "time" })}${fld(J("何時まで（任意）", "Đến mấy giờ (không bắt buộc)"), "den", x.den || "", { type: "time" })}</div>
+   ${fld(B("note"), "ghi_chu", x.ghi_chu || "")}<div class="err" id="fErr"></div><button class="btn block" style="margin-top:12px">${B("save")}</button></form>`); }
+document.addEventListener("click", async e => {
+  const c = e.target.closest("[data-ca]"); if (c && window._sch) return caForm(window._sch.ca.filter(s => s.id === c.dataset.ca)[0]);
+  const a = e.target.closest("[data-caadd]"); if (a && window._sch) return caForm(null, a.dataset.caadd);
+  const m = e.target.closest("[data-muon]"); if (m && window._sch) return muonForm(m.dataset.muon);
+  const pk = e.target.closest("[data-prefpick]"); if (pk) { const [u, tu, den] = pk.dataset.prefpick.split("|"), f = $("#fCa"); if (f) { f.uid.value = u; if (tu) f.bat_dau.value = tu; if (den) f.ket_thuc.value = den; } return; }
+  const h = e.target.closest("[data-cahuy]"); if (h) { const s = window._sch.ca.filter(x => x.id === h.dataset.cahuy)[0]; if (!s || !confirm(JP("このシフトを取り消しますか？", "Hủy ca này?") + " " + s.ten + " " + s.ngay + " " + s.bat_dau + "–" + s.ket_thuc)) return;
+    const r = await busy(h, () => api("shift_save", { id: s.id, uid: s.uid, ngay: s.ngay, bat_dau: s.bat_dau, ket_thuc: s.ket_thuc, nghi: s.nghi, huy: 1 }, newRk())); if (!r.ok) return toast(errText(r), true); closeSheet(); toast(P("saved")); render(); return; }
+  const ack = e.target.closest("[data-schack]"); if (ack) { const r = await busy(ack, () => api("sched_ack", {}, newRk())); if (!r.ok) return toast(errText(r), true); toast(JP("確認しました", "Đã ghi nhận")); render(); return; }
+  const cp = e.target.closest("[data-schcopy]"); if (cp) { if (!confirm(JP("前週のシフトを下書きとしてコピーしますか？", "Chép ca tuần trước sang tuần này (dạng nháp)?"))) return;
+    const r = await busy(cp, () => api("shift_copy", { tu_nguon: addD(cp.dataset.schcopy, -7), tu_dich: cp.dataset.schcopy }, newRk())); if (!r.ok) return toast(errText(r), true);
+    toast(JP(r.so_ca + "件コピー", "Đã chép " + r.so_ca + " ca") + (r.bo_qua ? JP("（重複" + r.bo_qua + "件は省略）", " (bỏ " + r.bo_qua + " ca trùng)") : "")); render(); return; }
+  const pb = e.target.closest("[data-schpub]"); if (pb && window._sch) { const r0 = window._sch; if (!confirm(JP("下書き" + r0.nhap + "件を公開してスタッフに通知しますか？", "Công bố " + r0.nhap + " ca nháp và báo cho nhân viên?"))) return;
+    const r = await busy(pb, () => api("shift_publish", { tu: r0.tu, den: r0.den }, newRk()));
+    if (!r.ok && r.err === "shift_limit" && Array.isArray(r.info)) return sheet(`<h2>${B("shift_limit")}</h2><div class="card">${cbList(r.info)}</div><button class="btn block" data-closesheet>${B("close_")}</button>`);
+    if (!r.ok) return toast(errText(r), true); toast(JP(r.so_ca + "件公開・" + r.nguoi + "人に通知", "Đã công bố " + r.so_ca + " ca, báo cho " + r.nguoi + " người")); render(); return; }
+});
+FORMS.fCa = async (f, d, btn) => { const body = { id: d.ca_id || undefined, uid: d.uid, ngay: d.ngay, bat_dau: d.bat_dau, ket_thuc: d.ket_thuc, nghi: d.nghi === "" ? "" : intOr(d.nghi), ghi_chu: d.ghi_chu, cong_bo: !!d.cong_bo, nhap: !d.ca_id };
+  const r = await busy(btn, () => api("shift_save", body, newRk())); if (!r.ok) return $("#fErr").textContent = errText(r);
+  try { localStorage.setItem("yume_ca_last", JSON.stringify({ bd: d.bat_dau, kt: d.ket_thuc })); } catch (e) {}
+  closeSheet(); render(); const cb = (r.canh_bao || []).filter(x => x.ma !== "khong_ai"); toast(cb.length ? "⚠ " + cbText(cb[0]) : P("saved"), cb.length > 0); };
+FORMS.fMuon = async (f, d, btn) => { const r = await busy(btn, () => api("sched_pref", d, newRk())); if (!r.ok) return $("#fErr").textContent = errText(r); closeSheet(); toast(P("saved")); render(); };
+
 /* ===== Quản lý: chấm công, ca ===== */
 M.att = async p => {
   const ngay = /^\d{4}-\d{2}-\d{2}$/.test(p[0] || "") ? p[0] : today(), [r] = await Promise.all([api("att_board", { ngay }), ensureHome()]); if (!r.ok) return errCard(r);
   const so = S.home.staff.map(s => [s.uid, s.ten + " (" + s.uid + ")"]);
   return `<div class="row" style="margin-bottom:10px"><h1 style="margin:0">${B("att")}</h1><span class="sp"></span><input class="in" style="max-width:170px" type="date" value="${esc(ngay)}" id="aDay"></div>
   <div class="grid g2"><div class="card"><h2>${B("onShift")}</h2>${r.open.map(x => `<div class="li"><div class="m"><div class="t">${esc(x.ten)}</div><div class="d">${esc(x.since)}</div></div>${x.qua_lau ? `<span class="chip bad">⚠ ${J("退勤漏れ?", "quên ra ca?")}</span>` : x.nghi ? `<span class="chip warn">${B("onb")}</span>` : `<span class="chip ok">${B("on")}</span>`}</div>`).join("") || `<div class="empty">—</div>`}</div>
-   <div class="card"><div class="row"><h2 style="margin:0">${B("shift")}</h2><span class="sp"></span><button class="btn soft sm" id="addShift">＋ ${B("add")}</button></div>${r.shifts.map(s => `<div class="li"><div class="m"><div class="t">${esc(s.ten)} · ${esc(s.bat_dau)}–${esc(s.ket_thuc)}</div><div class="d">${B("in")} ${esc(s.vao || "—")}</div></div>${s.tre ? `<span class="chip warn">${J("遅刻/未打刻", "Trễ / chưa bấm")}</span>` : `<span class="chip ok">OK</span>`}</div>`).join("") || `<div class="empty">${B("noShift")}</div>`}</div></div>
+   <div class="card"><div class="row"><h2 style="margin:0">${B("shift")}</h2><span class="sp"></span><a class="btn ghost sm" href="#/lich">${B("sched")}</a> <button class="btn soft sm" id="addShift">＋ ${B("add")}</button></div>${r.shifts.map(s => `<div class="li"><div class="m"><div class="t">${esc(s.ten)} · ${esc(s.bat_dau)}–${esc(s.ket_thuc)}</div><div class="d">${B("in")} ${esc(s.vao || "—")}</div></div>${s.tre ? `<span class="chip warn">${J("遅刻/未打刻", "Trễ / chưa bấm")}</span>` : `<span class="chip ok">OK</span>`}</div>`).join("") || `<div class="empty">${B("noShift")}</div>`}</div></div>
   <div class="card"><h2>${B("reqs")}</h2>${r.requests.map(q => `<div class="li"><div class="m"><div class="t">${esc(q.uid)} · ${esc(q.ngay)}</div><div class="d" style="white-space:normal">${esc(q.noi_dung)}</div></div>${q.trang_thai === "PENDING" ? `<button class="btn sm" data-rq="${esc(q.id)}" data-loai="${esc(q.loai)}">${B("approve")}</button>` : chip(q.trang_thai)}</div>`).join("") || `<div class="empty">—</div>`}</div>
   <div class="card"><h2>${B("month")}</h2><div class="scroll"><table class="tbl"><thead><tr><th></th><th class="r">${B("hours")}</th><th class="r">${J("回数", "Ca")}</th><th class="r">${J("8h超", ">8h")}</th><th class="r">${J("深夜", "Đêm")}</th><th class="r">${J("修正", "Sửa")}</th><th class="r">${B("total")}</th></tr></thead><tbody>
    ${r.month.map(x => `<tr><td>${esc(x.ten)}</td><td class="r">${x.gio}</td><td class="r">${x.ca}</td><td class="r">${x.ot}</td><td class="r">${x.dem}</td><td class="r">${x.sua}</td><td class="r"><b>${x.tong}</b></td></tr>`).join("") || `<tr><td colspan="7" class="empty">—</td></tr>`}</tbody></table></div>
