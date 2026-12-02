@@ -344,7 +344,7 @@
    "img": "count",
    "num": "5",
    "head": {
-    "ja": "ご予約受付まであと5日",
+    "ja": "ご来店受付まであと5日",
     "vi": "Còn 5 ngày là Yume nhận khách",
     "en": "5 days until we take guests"
    },
@@ -445,7 +445,7 @@
    "img": "count",
    "num": "3",
    "head": {
-    "ja": "ご予約受付まであと3日",
+    "ja": "ご来店受付まであと3日",
     "vi": "Còn 3 ngày",
     "en": "3 days to go"
    },

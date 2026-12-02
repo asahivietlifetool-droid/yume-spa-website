@@ -235,7 +235,7 @@
     "ja": {
      "hook": "デザイン写真は、LINEで",
      "sub": "ご来店前に料金と時間の目安をお伝えします",
-     "pill": "日本語・ベトナム語・英語でご案内"
+     "pill": "日本語・ベトナム語でご案内"
     },
     "vi": {
      "hook": "Gửi ảnh mẫu qua LINE",
@@ -245,12 +245,12 @@
     "en": {
      "hook": "Send us the design on LINE",
      "sub": "Rough price and time before you visit",
-     "pill": "Japanese · Vietnamese · English OK"
+     "pill": "Japanese · Vietnamese · English via app"
     }
    },
-   "ja": "SNSで見つけたデザインは、写真をLINE @534zwthb に送ってください。\nご来店前に、料金と所要時間の目安をお伝えします。\n日本語・ベトナム語・英語でご案内します。\n※映像はイメージです",
+   "ja": "SNSで見つけたデザインは、写真をLINE @534zwthb に送ってください。\nご来店前に、料金と所要時間の目安をお伝えします。\n日本語・ベトナム語でご案内します（英語は翻訳ツールで対応します）。\n※映像はイメージです",
    "vi": "Thấy mẫu nào ưng trên mạng thì chụp gửi LINE @534zwthb.\nTụi mình báo giá và thời gian làm trước, tới tiệm khỏi bất ngờ.\nNói tiếng Việt thoải mái nha.\n(Video minh họa)",
-   "en": "Found a design you love online? Send the photo to LINE @534zwthb.\nWe'll give you a rough price and time before you visit.\nWe speak Japanese and Vietnamese, and can help in English too.\n(Stock footage)",
+   "en": "Found a design you love online? Send the photo to LINE @534zwthb.\nWe'll give you a rough price and time before you visit.\nWe speak Japanese and Vietnamese, and help in English with a translation tool.\n(Stock footage)",
    "x": "気になるデザインを見つけたら写真をLINEへ！ご来店前に料金と所要時間の目安をお伝えします。※映像はイメージ\nhttps://line.me/R/ti/p/@534zwthb"
   },
   {
