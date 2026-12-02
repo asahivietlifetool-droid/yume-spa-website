@@ -74,7 +74,7 @@ Trên máy nhà, trong PowerShell:
 cd D:\DU_LIEU_GOC\03_CHUNG\GITHUB\yume-line-ai\line-bot
 powershell -ExecutionPolicy Bypass -File tools\trien-khai.ps1
 ```
-Script tự: kiểm giá khớp `menu-data.js` + chạy 120 test → cài thư viện → ☐ **mở trình duyệt để giám đốc đăng nhập Cloudflare** → deploy → ☐ **hỏi Channel secret** (dán từ B1) → ☐ **hỏi Channel access token** (dán từ B2) → tự tạo mật khẩu trang `/admin` của chủ và in ra **một lần** (giám đốc lưu vào trình quản lý mật khẩu).
+Script tự: kiểm giá khớp `menu-data.js` + chạy 121 test → cài thư viện → ☐ **mở trình duyệt để giám đốc đăng nhập Cloudflare** → deploy → ☐ **hỏi Channel secret** (dán từ B1) → ☐ **hỏi Channel access token** (dán từ B2) → tự tạo mật khẩu trang `/admin` của chủ và in ra **một lần** (giám đốc lưu vào trình quản lý mật khẩu).
 Kết quả: địa chỉ dạng `https://yume-line-bot.<tên>.workers.dev`.
 ### B4b. Khai nhân viên và kỹ năng (chia khách móng / da mặt theo ngôn ngữ)
 Mỗi nhân viên có mật khẩu riêng vào `/admin` và khai mình phụ trách **chủ đề** nào và **ngôn ngữ** nào. Danh sách nằm trong secret `ADMIN_USERS` trên Cloudflare (không nằm trong GitHub).

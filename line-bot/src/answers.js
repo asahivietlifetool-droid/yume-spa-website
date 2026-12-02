@@ -288,7 +288,8 @@ export const A = {
     const lang = ctx.lang;
     const intro = { ja: "メニューと料金の一部です（税込）。", vi: "Một số dịch vụ và giá (đã gồm thuế):", en: "Some of our services and prices (tax included):", tl: "Ilan sa aming serbisyo at presyo (kasama ang buwis):" };
     const from = (p) => ({ ja: `${yen(p)}〜`, vi: `từ ${yen(p)}`, en: `from ${yen(p)}`, tl: `mula ${yen(p)}` })[lang];
-    const lines = ["hand", "fixed", "tips", "foot", "care", "facial"].map((c) =>
+    // Menu bản 2 (giám đốc 2/12): nail, da mặt và chăm sóc lông (cả trẻ em dưới 15) ngang nhau
+    const lines = ["hand", "fixed", "tips", "foot", "care", "facial", "light", "kids"].map((c) =>
       lang === "ja" ? `・${catName(c, lang)} ${from(minPrice(c))}` : `- ${catName(c, lang)}: ${from(minPrice(c))}`
     );
     const o = KB.opening.items[0];
@@ -347,10 +348,11 @@ export const A = {
         continue;
       }
       const s = {
-        ja: d ? `${cn}の「${name}」${desc}は${p}（税込）、所要時間は${d}です。` : `${cn}の「${name}」${desc}は${p}${it.free ? "" : "（税込）"}です。`,
-        vi: d ? `Dạ, ${cn} – ${name}${desc}: giá ${p} (đã gồm thuế), làm ${d} ạ.` : `Dạ, ${cn} – ${name}${desc}: ${p}${it.free ? "" : " (đã gồm thuế)"} ạ.`,
-        en: d ? `${cn} – ${name}${desc}: ${p} (tax included), ${d}.` : `${cn} – ${name}${desc}: ${p}${it.free ? "" : " (tax included)"}.`,
-        tl: d ? `${cn} – ${name}${desc}: ${p} (kasama ang buwis), ${d} po.` : `${cn} – ${name}${desc}: ${p}${it.free ? "" : " (kasama ang buwis)"} po.`,
+        // Dịch vụ miễn phí (B2-1 soi da, tháo gel miễn phí): không ghi "đã gồm thuế"
+        ja: d ? `${cn}の「${name}」${desc}は${p}${it.free ? "" : "（税込）"}、所要時間は${d}です。` : `${cn}の「${name}」${desc}は${p}${it.free ? "" : "（税込）"}です。`,
+        vi: d ? `Dạ, ${cn} – ${name}${desc}: ${it.free ? p : `giá ${p} (đã gồm thuế)`}, làm ${d} ạ.` : `Dạ, ${cn} – ${name}${desc}: ${p}${it.free ? "" : " (đã gồm thuế)"} ạ.`,
+        en: d ? `${cn} – ${name}${desc}: ${p}${it.free ? "" : " (tax included)"}, ${d}.` : `${cn} – ${name}${desc}: ${p}${it.free ? "" : " (tax included)"}.`,
+        tl: d ? `${cn} – ${name}${desc}: ${p}${it.free ? "" : " (kasama ang buwis)"}, ${d} po.` : `${cn} – ${name}${desc}: ${p}${it.free ? "" : " (kasama ang buwis)"} po.`,
       };
       parts.push(L(s, lang));
       if (it.min && it.min >= 90) parts.push(fill(L(T.lastHint, lang), { time: lastStart(it.min) }));

@@ -1684,7 +1684,7 @@ export const KB = {
    "cat": "special",
    "n": {
     "ja": "デコルテ＆バックケア",
-    "vi": "Décolleté & Back Care",
+    "vi": "Décolleté & Back Care (cổ, ngực trên và lưng)",
     "en": "Décolleté & Back Care"
    },
    "d": {

@@ -162,6 +162,17 @@ const W = {
   cuticle: ["甘皮", "cuticle", "da quanh mong"],
   shape: ["長さ・形", "形整え", "shape", "shaping", "tao dang", "cat mong"],
   careset: ["ケアセット", "care set", "goi cham soc"],
+  // --- Nhóm B2 / C của menu bản 2 (giám đốc 2/12): soi da miễn phí, liệu trình chuyên sâu, chăm sóc lông bằng ánh sáng, trẻ em, gói 1 năm ---
+  scope: ["スコープ", "肌チェック", "肌診断", "肌分析", "soi da", "kiem tra da", "skin check", "skin scope", "skin analysis", "skin test"],
+  special: ["スペシャルケア", "シグネチャー", "special care", "signature facial", "lieu trinh cham soc", "cham soc chuyen sau", "cham soc da chuyen sau"],
+  light: [
+    "ムダ毛", "むだ毛", "脱毛", "ワキ", "わき", "脇", "VIO", "Vライン", "Iライン", "Oライン", "ひざ下", "ひじ下", "うなじ", "背中の毛",
+    "triet long", "tay long", "cham soc long", "lam long", "long nach", "long chan", "long tay",
+    "hair removal", "remove hair", "removing hair", "body hair", "laser", "ipl", "underarm", "underarms", "armpit", "armpits", "bikini line", "brazilian",
+    "kili kili", "kilikili", "pagtanggal ng buhok", "buhok sa katawan", "buhok sa kili kili",
+  ],
+  kids: ["子ども", "子供", "こども", "お子さ", "小学生", "中学生", "娘", "tre em", "tre con", "cho be", "be gai", "con gai", "con toi", "kid", "kids", "child", "children", "daughter", "bata", "anak"],
+  course: ["1年プラン", "年間プラン", "ハイジニーナ", "全身ラグジュアリー", "1 year plan", "one year plan", "year plan", "goi 1 nam", "goi mot nam", "hygienina"],
   // --- Kiểu câu hỏi ---
   price: ["いくら", "料金", "値段", "価格", "費用", "金額", "円", "how much", "price", "cost", "costs", "fee", "gia", "bao nhieu tien", "bao nhieu", "bnhieu", "magkano", "presyo", "halaga"],
   duration: ["何分", "何時間", "どのくらい", "どれくらい", "どれぐらい", "どのぐらい", "所要", "時間かか", "時間がかか", "かかります", "how long", "how many minutes", "minutes", "duration", "bao lau", "may tieng", "bao nhieu phut", "mat bao lau", "lau khong", "gaano katagal", "ilang oras", "ilang minuto", "tagal"],
@@ -185,6 +196,11 @@ export function findItems(a) {
   const glitter = has(a, "glitter") && !/ラメ追加/.test(a.kana);
   const gradient = has(a, "gradient") && !(glitter && !hasAny(a, ["カラーグラ", "colour gradient", "color gradient", "ombre mau"]));
 
+  // Soi da (B2-1, miễn phí): "肌診断は無料ですか" / "soi da" / "skin check"
+  if (has(a, "scope")) {
+    add("special.1");
+    return out;
+  }
   if (has(a, "sets")) {
     if (hasAny(a, ["beauty set"])) add("set.2");
     else if (hasAny(a, ["luxury set"])) add("set.3");
@@ -266,6 +282,15 @@ export function findItems(a) {
 /** Nhóm dịch vụ khách nhắc tới (khi không có dịch vụ cụ thể). */
 export function findCategory(a) {
   if (has(a, "sets")) return "set";
+  // Lông (C1–C3) trước facial: "顔脱毛" có chữ 顔. Trẻ em: chữ キッズ, hoặc từ chỉ trẻ em / tuổi dưới 15 đi cùng từ về lông
+  // (không đoán "tôi dẫn con theo được không" là hỏi menu trẻ em).
+  const light = has(a, "light");
+  const age = `${a.kana} ${a.flat}`.match(/(\d{1,2})\s*(?:歳|才|サイ|tuoi|years? old|yrs? old|yo|taong gulang|taon)(?![a-z])/);
+  const young = age ? Number(age[1]) < 15 : null; // 15–17 tuổi dùng menu người lớn (C1, cần giấy đồng ý của phụ huynh)
+  if (hasAny(a, ["キッズ"]) || (light && (young || (young === null && has(a, "kids"))))) return "kids";
+  if (has(a, "course")) return "course";
+  if (light) return "light";
+  if (has(a, "special")) return "special";
   if (has(a, "facial")) return "facial";
   if (has(a, "tips")) return "tips";
   if (has(a, "foot")) return "foot";

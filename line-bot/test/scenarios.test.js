@@ -809,3 +809,29 @@ test("62 Giai đoạn B: AI nhận đúng ngôn ngữ + ngữ cảnh ngắn, kh�
   await h.say("U62", "số mình là 080-1111-2222");
   assert.equal(ai.calls.length, 2);
 });
+
+test("77 Menu bản 2 (giám đốc 2/12): không nhắc WAX; trẻ em dưới 15 (C2-1/2/3 ¥2,900 / ¥4,000 / ¥1,800); ムダ毛, soi da B2-1 miễn phí", async () => {
+  const h = harness();
+  // Trẻ em: chữ キッズ, hoặc từ chỉ trẻ em / tuổi dưới 15 + từ về lông, ở cả 4 thứ tiếng
+  for (const [u, t, re] of [
+    ["U77a", "キッズ脱毛はいくらですか", /15歳未満[\s\S]*¥2,900[\s\S]*¥4,000[\s\S]*¥1,800/],
+    ["U77b", "Bé 10 tuổi triệt lông tay giá bao nhiêu?", /dưới 15 tuổi[\s\S]*¥2,900[\s\S]*¥4,000[\s\S]*¥1,800/],
+    ["U77c", "My daughter is 12, how much for leg hair removal?", /under 15[\s\S]*¥2,900[\s\S]*¥4,000[\s\S]*¥1,800/i],
+    ["U77d", "Magkano po ang hair removal para sa anak ko na 9 taong gulang?", /¥2,900[\s\S]*¥4,000[\s\S]*¥1,800/],
+  ]) assert.match(await h.say(u, t), re, t);
+  // 15–17 tuổi → menu người lớn (C1); câu dẫn con theo không phải hỏi menu trẻ em
+  assert.doesNotMatch(await h.say("U77e", "Con gái tôi 16 tuổi triệt lông được không"), /¥2,900/);
+  assert.doesNotMatch((await h.say("U77f", "子どもを連れて行ってもいいですか")) || "", /キッズ/);
+  // Lông người lớn, soi da miễn phí (không ghi "đã gồm thuế" cho dịch vụ miễn phí)
+  assert.match(await h.say("U77g", "ワキ脱毛はいくら？"), /光ムダ毛ケア/);
+  const free = await h.say("U77h", "肌診断は無料ですか");
+  assert.match(free, /スコープ肌チェック＆カウンセリング[\s\S]*は無料、所要時間は約20分/);
+  assert.doesNotMatch(free, /無料（税込）/);
+  assert.match(await h.say("U77i", "Soi da có mất phí không?"), /miễn phí, làm khoảng 20 phút/);
+  assert.match(await h.say("U77j", "B2-1"), /Scope skin check|スコープ/);
+  // Bảng giá chung có nhóm lông + trẻ em; không câu nào nhắc wax
+  const menu = await h.say("U77k", "メニュー");
+  assert.match(menu, /光ムダ毛ケア ¥[\d,]+〜/);
+  assert.match(menu, /キッズ光ムダ毛ケア（15歳未満） ¥1,800〜/);
+  for (const t of ["Is waxing available?", "ワックス脱毛はありますか", "Có wax lông không?"]) assert.doesNotMatch((await h.say("U77w", t)) || "", /wax|ワックス/i, t);
+});
