@@ -478,10 +478,11 @@ export const A = {
 
   language(ctx) {
     return msg(ctx, L({
-      ja: "店内では日本語・ベトナム語でご案内いたします（英語は翻訳ツールを使ってご案内いたします）。このLINEの自動応答は、日本語・ベトナム語・英語・タガログ語でお答えできます。",
-      vi: "Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ. Tại tiệm phục vụ bằng tiếng Nhật và tiếng Việt (tiếng Anh hỗ trợ bằng công cụ dịch); tùy ca làm việc, có lúc bạn cần chờ nhân viên phù hợp. Trợ lý tự động trên LINE trả lời được tiếng Nhật, tiếng Việt, tiếng Anh và tiếng Tagalog.",
-      en: "At the salon we serve guests in Japanese and Vietnamese, and help in English with a translation tool. This automated LINE assistant can reply in Japanese, Vietnamese, English and Tagalog.",
-      tl: "Sa salon, Japanese at Vietnamese po ang gamit namin, at tumutulong kami sa English gamit ang translation tool. Ang automated assistant sa LINE ay sumasagot sa Japanese, Vietnamese, English at Tagalog.",
+      // Quy tắc chung các kênh (3/12): nhân viên nói tiếng Nhật, tiếng Việt; tiếng Anh và tiếng khác trả lời qua công cụ dịch
+      ja: "スタッフは日本語・ベトナム語で対応いたします（そのほかの言語は翻訳ツールを使ってお答えいたします）。このLINEの自動応答は、日本語・ベトナム語・英語・タガログ語でお答えできます。",
+      vi: "Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ. Nhân viên tiệm nói tiếng Nhật và tiếng Việt (tiếng Anh và các tiếng khác trả lời bằng công cụ dịch); tùy ca làm việc, có lúc bạn cần chờ nhân viên phù hợp. Trợ lý tự động trên LINE trả lời được tiếng Nhật, tiếng Việt, tiếng Anh và tiếng Tagalog.",
+      en: "Our staff speak Japanese and Vietnamese, and we reply in English with a translation tool. This automated LINE assistant can reply in Japanese, Vietnamese, English and Tagalog.",
+      tl: "Hapon at Vietnamese po ang wika ng aming staff, kaya gumagamit po kami ng translation tool para sumagot sa Tagalog. Ang automated assistant sa LINE ay sumasagot sa Japanese, Vietnamese, English at Tagalog.",
     }, ctx.lang));
   },
 
@@ -565,10 +566,10 @@ export const A = {
   /** Khách hỏi "nói được tiếng … không?" (giám đốc 2/12): xác nhận bằng chính tiếng được hỏi; bot nhớ tiếng này cho các tin sau. */
   langSwitch(ctx) {
     return msg(ctx, L({
-      ja: "はい、日本語でご案内いたします。このLINEの自動応答は、日本語・ベトナム語・英語・タガログ語でお答えできます。店内では日本語・ベトナム語でご案内いたします（英語は翻訳ツールを使ってご案内いたします）。ご質問をお送りください。",
+      ja: "はい、日本語でご案内いたします。スタッフは日本語・ベトナム語で対応いたします。ご質問をお送りください。",
       vi: "Dạ được ạ. Từ giờ trợ lý tự động sẽ trả lời bạn bằng tiếng Việt. Tại tiệm có nhân viên người Việt hỗ trợ (tùy ca làm việc, có lúc bạn cần chờ nhân viên phù hợp). Bạn cứ gửi câu hỏi nhé.",
-      en: "Yes, we'll reply in English from now on. At the salon we serve guests in Japanese and Vietnamese, and help in English with a translation tool. Please send us your question.",
-      tl: "Opo, sa Tagalog na po sasagot ang automated assistant mula ngayon. Sa salon, Japanese at Vietnamese po ang gamit ng staff, at tumutulong kami sa English gamit ang translation tool. I-send lang po ang inyong tanong.",
+      en: "Yes, we'll reply in English from now on. Our staff speak Japanese and Vietnamese, and we reply in English with a translation tool. Please send us your question.",
+      tl: "Opo, sa Tagalog na po sasagot ang automated assistant mula ngayon. Hapon at Vietnamese po ang wika ng aming staff, kaya gumagamit po kami ng translation tool para sumagot sa Tagalog. I-send lang po ang inyong tanong.",
     }, ctx.lang));
   },
 
@@ -576,10 +577,11 @@ export const A = {
   langUnsupported(ctx) {
     const name = OTHER_LANG_NAME[ctx.askOther] ? L(OTHER_LANG_NAME[ctx.askOther], ctx.lang) : null;
     return msg(ctx, L({
-      ja: `申し訳ございません。${name ? `${name}での` : "そちらの言語での"}ご案内はいたしかねます。このLINEの自動応答は、日本語・ベトナム語・英語・タガログ語でお答えできます。店内では日本語・ベトナム語でご案内いたします（英語は翻訳ツールを使ってご案内いたします）。`,
-      vi: `Xin lỗi bạn, Yume chưa hỗ trợ ${name || "ngôn ngữ này"}. Trợ lý tự động trên LINE trả lời được tiếng Nhật, tiếng Việt, tiếng Anh và tiếng Tagalog; tại tiệm phục vụ bằng tiếng Nhật và tiếng Việt (tiếng Anh hỗ trợ bằng công cụ dịch).`,
-      en: `Sorry, we can't help in ${name || "that language"}. This automated LINE assistant replies in Japanese, Vietnamese, English and Tagalog. At the salon we serve guests in Japanese and Vietnamese, and help in English with a translation tool.`,
-      tl: `Pasensya na po, hindi kami makakatulong sa ${name || "wikang iyan"}. Ang automated assistant sa LINE ay sumasagot sa Japanese, Vietnamese, English at Tagalog. Sa salon, Japanese at Vietnamese po ang gamit namin, at tumutulong kami sa English gamit ang translation tool.`,
+      // Trợ lý tự động chỉ 4 tiếng; nhân viên nói tiếng Nhật, tiếng Việt, tiếng khác trả lời qua công cụ dịch (quy tắc chung 3/12)
+      ja: `申し訳ございません。このLINEの自動応答は${name || "そちらの言語"}には対応しておらず、日本語・ベトナム語・英語・タガログ語でお答えしています。スタッフは日本語・ベトナム語で対応し、そのほかの言語は翻訳ツールを使ってお答えいたします。`,
+      vi: `Xin lỗi bạn, trợ lý tự động trên LINE chưa trả lời được ${name || "ngôn ngữ này"}; trợ lý trả lời bằng tiếng Nhật, tiếng Việt, tiếng Anh và tiếng Tagalog. Nhân viên tiệm nói tiếng Nhật và tiếng Việt, các tiếng khác nhân viên trả lời bằng công cụ dịch.`,
+      en: `Sorry, this automated LINE assistant can't reply in ${name || "that language"}. It replies in Japanese, Vietnamese, English and Tagalog. Our staff speak Japanese and Vietnamese, and reply in other languages with a translation tool.`,
+      tl: `Pasensya na po, hindi po makakasagot ang automated assistant sa LINE sa ${name || "wikang iyan"}. Sumasagot po ito sa Japanese, Vietnamese, English at Tagalog. Hapon at Vietnamese po ang wika ng aming staff, at gumagamit po sila ng translation tool para sa ibang wika.`,
     }, ctx.lang));
   },
 

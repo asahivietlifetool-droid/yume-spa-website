@@ -103,20 +103,20 @@ test("L4 Hỏi bằng tiếng này xin tiếng kia: trả lời đúng tiếng �
 test("L5 Hỏi tiếng ngoài 4 tiếng → báo lịch sự (tiếng khách đang viết; chữ Hàn / Trung → tiếng Anh), không lưu tiếng đó", async () => {
   const h = harness();
   const r1 = await h.say("L5a", "Do you speak Korean?");
-  assert.match(r1, /Sorry, we can't help in Korean/);
+  assert.match(r1, /Sorry, this automated LINE assistant can't reply in Korean/);
   assert.match(r1, /Japanese, Vietnamese, English and Tagalog/);
   const r2 = await h.say("L5b", "韓国語は大丈夫ですか");
-  assert.match(r2, /韓国語でのご案内はいたしかねます/);
+  assert.match(r2, /自動応答は韓国語には対応しておらず/);
   const r3 = await h.say("L5c", "한국어 가능해요?");
-  assert.match(r3, /Sorry, we can't help in Korean/);
+  assert.match(r3, /Sorry, this automated LINE assistant can't reply in Korean/);
   assert.deepEqual(langIssues(r3, "en"), []);
   const r4 = await h.say("L5d", "Nói tiếng Trung được không");
-  assert.match(r4, /chưa hỗ trợ tiếng Trung/);
+  assert.match(r4, /chưa trả lời được tiếng Trung/);
   assert.deepEqual(langIssues(r4, "vi"), []);
   for (const uid of ["L5a", "L5b", "L5c", "L5d"]) assert.ok(LANGS.includes((await h.user(uid)).lang), uid);
   // Khách đã chọn tiếng Việt rồi hỏi tiếng Hàn bằng chữ Hàn → trả lời tiếng Anh (khách có thể không đọc tiếng Việt), vẫn giữ tiếng Việt
   await h.say("L5e", "Nói tiếng Việt được không?");
-  assert.match(await h.say("L5e", "한국어 돼요?"), /Sorry, we can't help in Korean/);
+  assert.match(await h.say("L5e", "한국어 돼요?"), /Sorry, this automated LINE assistant can't reply in Korean/);
   assert.equal((await h.user("L5e")).lang, "vi");
 });
 
@@ -347,4 +347,39 @@ test("L14 lastIntent chỉ ghi câu có trong danh sách câu mẫu (để /admi
   await h.say("L14", "英語話せますか");
   assert.equal((await h.user("L14")).lastIntent, "parking", "câu xác nhận đổi tiếng không phải câu mẫu");
   assert.ok(STAFF_TEMPLATES.every(([k, label]) => typeof A[k] === "function" && /\/ /.test(label)));
+});
+
+test("L15 Quy tắc chung các kênh (3/12): nhân viên nói tiếng Nhật, tiếng Việt; tiếng Anh / tiếng khác qua công cụ dịch – không câu nào nói nhân viên nói tiếng Anh", () => {
+  const ctx = (lang, extra = {}) => ({ lang, now: Date.parse("2026-12-13T05:00:00Z"), code: "1234", flags: {}, items: [], cat: null, customerResume: "request", ...extra });
+  const texts = [];
+  for (const lang of LANGS) {
+    for (const k of ["language", "langSwitch"]) texts.push(...A[k](ctx(lang)).map((m) => m.text));
+    texts.push(...A.langUnsupported(ctx(lang, { askOther: "ko" })).map((m) => m.text));
+  }
+  for (const t of texts) {
+    assert.doesNotMatch(t, /we speak English|speak English|English OK|英語OK|英語対応|日本語・ベトナム語・英語で(?:ご案内|対応)|nói tiếng Anh|marunong.*English/i, t);
+  }
+  const all = texts.join("\n");
+  assert.match(all, /Our staff speak Japanese and Vietnamese, and we reply in English with a translation tool\./);
+  assert.match(all, /Hapon at Vietnamese po ang wika ng aming staff, kaya gumagamit po kami ng translation tool para sumagot sa Tagalog\./);
+  assert.match(all, /スタッフは日本語・ベトナム語で対応/);
+  assert.match(systemPrompt(), /our staff speak Japanese and Vietnamese; English and other languages are answered with a translation tool/);
+});
+
+test("L16 Giám đốc 3/12: 脱毛 / triệt lông / hair removal dùng lại được; vẫn chặn 永久脱毛, hứa không mọc lại", () => {
+  assert.equal(validateAiReply("ワキの脱毛は光ムダ毛ケアで、¥1,650（税込）です。", "ja").ok, true);
+  assert.equal(validateAiReply("Dạ, triệt lông nách ở Yume là ¥1,650 (đã gồm thuế) ạ.", "vi").ok, true);
+  assert.equal(validateAiReply("Underarm hair removal is ¥1,650, tax included.", "en").ok, true);
+  for (const [t, l] of [
+    ["永久脱毛ができます。", "ja"],
+    ["施術後は毛が生えなくなります。", "ja"],
+    ["Dạ, làm xong lông không mọc lại nữa ạ.", "vi"],
+    ["After the course, hair will never grow back.", "en"],
+    ["Permanent hair removal is available.", "en"],
+  ]) assert.equal(validateAiReply(t, l).ok, false, t);
+  // Câu miễn trừ của menu (không hứa) vẫn qua
+  assert.equal(validateAiReply("仕上がりには個人差があり、毛が生えなくなることをお約束するものではありません。", "ja").ok, true);
+  assert.equal(validateAiReply("Kết quả mỗi người một khác, không cam kết lông sẽ không mọc lại.", "vi").ok, true);
+  assert.match(systemPrompt(), /Words like 脱毛, triệt lông and hair removal are fine/);
+  assert.match(systemPrompt(), /Never write 永久脱毛/);
 });

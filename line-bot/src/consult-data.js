@@ -58,7 +58,7 @@ export const CONSULT = {
         "Good evening"
       ],
       "bubbles": [
-        "We are happy to assist you in English.\n- Prices, online booking, directions and opening hours: please tap the buttons below\n- For any other questions, please send us a message here. Our staff will reply in the order received."
+        "Our staff speak Japanese and Vietnamese, and we reply in English with a translation tool.\n- Prices, online booking, directions and opening hours: please tap the buttons below\n- For any other questions, please send us a message here. Our staff will reply in the order received."
       ],
       "richSkipped": [
         "Yume menu (English)"
@@ -79,7 +79,7 @@ export const CONSULT = {
         "Magandang gabi po"
       ],
       "bubbles": [
-        "Ikinalulugod po naming tulungan kayo sa Tagalog.\n- Presyo, online booking, lokasyon at oras: pindutin po ang mga button sa ibaba\n- Para sa iba pang katanungan, maaari po kayong magpadala ng mensahe rito. Sasagot ang aming staff ayon sa pagkakasunod-sunod."
+        "Hapon at Vietnamese po ang wika ng aming staff, kaya gumagamit po kami ng translation tool para sumagot sa Tagalog.\n- Presyo, online booking, lokasyon at oras: pindutin po ang mga button sa ibaba\n- Para sa iba pang katanungan, maaari po kayong magpadala ng mensahe rito. Sasagot ang aming staff ayon sa pagkakasunod-sunod."
       ],
       "richSkipped": [
         "Yume menu (Tagalog)"

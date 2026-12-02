@@ -53,7 +53,12 @@ export function sensitiveKind(text) {
 
 // Từ cấm (薬機法・景品表示法・あん摩マッサージ指圧師法 + chỉ thị giám đốc). Câu trả lời ra khách không được chứa.
 export const FORBIDDEN = [
-  "治療", "治す", "治る", "改善", "医療効果", "マッサージ", "美白", "小顔", "アンチエイジング", "若返", "肩こり解消", "発毛", "デトックス", "必ず", "No.1", "ナンバーワン", "永久", "エステ", "完治", "効果抜群", "最安", "脱毛",
+  "治療", "治す", "治る", "改善", "医療効果", "マッサージ", "美白", "小顔", "アンチエイジング", "若返", "肩こり解消", "発毛", "デトックス", "必ず", "No.1", "ナンバーワン", "永久", "エステ", "完治", "効果抜群", "最安",
+  // Giám đốc 3/12: 脱毛 / triệt lông / hair removal dùng lại được (tên menu vẫn ムダ毛ケア); vẫn cấm 永久脱毛 (= "永久") và câu hứa
+  // không mọc lại – chỉ dạng khẳng định, để câu miễn trừ của menu ("毛が生えなくなることをお約束するものではありません",
+  // "không cam kết lông sẽ không mọc lại") vẫn qua
+  "生えなくなります", "生えてこなくなります", "二度と生えない", "二度と生えません", "không bao giờ mọc lại", "không mọc lại nữa", "hết mọc lông",
+  "never grow back", "won't grow back", "no regrowth", "hindi na kailanman tutubo",
   "điều trị", "chữa", "trị mụn", "trắng da", "làm trắng", "massage", "mát xa", "vĩnh viễn", "cam kết hiệu quả", "chắc chắn hết", "số 1",
   "treatment for", "cure", "cures", "whitening", "anti-aging", "anti-ageing", "permanent", "guaranteed", "guarantee", "massage", "number one", "detox",
   "gamutin", "garantisado", "pampaputi", "permanente",

@@ -189,7 +189,8 @@ test("R7 Ngôn ngữ: khách bấm chọn > đoán từ câu > hồ sơ LINE; ch
   // Giám đốc 2/12: khách nhắn tiếng nào trả lời tiếng đó → câu viết rõ ràng bằng tiếng Nhật thì trả tiếng Nhật.
   const h = harness({ profileLang: "ja" });
   const m = await send(h, "R7c", "English");
-  assert.match(m.map((x) => x.text).join("\n"), /We are happy to assist you in English\./);
+  // Câu JSON EN mới (website d7881a2, 3/12): nhân viên nói tiếng Nhật, tiếng Việt; tiếng Anh qua công cụ dịch
+  assert.match(m.map((x) => x.text).join("\n"), /Our staff speak Japanese and Vietnamese, and we reply in English with a translation tool\./);
   u = await h.user("R7c");
   assert.equal(u.lang, "en");
   assert.equal(u.langSource, "pick");
