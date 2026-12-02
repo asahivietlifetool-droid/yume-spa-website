@@ -199,15 +199,15 @@ window.YUME_MENU = {
       ]
     },
     // ---- Chăm sóc lông, list bản 2 (giám đốc 2/12/2026 lần 2–3, docs/gia/2026-12-02-de-xuat-menu-muda-ke-v2.md).
-    // Máy ánh sáng là chính + WAX, nhận khách từ 12/12. Xếp theo vùng cơ thể (bỏ S/M/L), set phổ biến đặt đầu, cột 6回コース (six = 5 × giá 1 lần).
+    // Máy ánh sáng là chính (WAX tạm dừng 2/12 khuya, xem paused), nhận khách từ 12/12. Xếp theo vùng cơ thể (bỏ S/M/L), set phổ biến đặt đầu, cột 6回コース (six = 5 × giá 1 lần).
     // Mã nhóm mới light / kids / course (thay hair / hairpass) để mã dịch vụ cũ trong app nhân viên tự ẩn, không đổi nghĩa.
     // sub: tiêu đề nhóm nhỏ, hiện trước món đó. top: món hiện ở thẻ trang chủ.
     // Chữ cho khách: chỉ "ムダ毛ケア", không 脱毛/永久/効果/tên máy; luôn kèm câu không phải y tế + 個人差.
     {
       id: "light", no: "C1", en: "LIGHT HAIR CARE", time: true, course: true,
       t: { ja: "光ムダ毛ケア", vi: "Chăm sóc lông bằng ánh sáng", en: "Light-based hair care" },
-      homeNote: { ja: "医療行為ではなく、ムダ毛を目立ちにくくする（除毛・減毛）ための美容ケアです。仕上がりには個人差があり、毛が生えなくなることをお約束するものではありません。キッズ（7〜12歳の女の子）、WAX、6回コース・1年プランもご用意しています。", vi: "Chăm sóc làm đẹp giúp lông thưa và mờ đi, không phải hoạt động y tế. Kết quả mỗi người một khác, không cam kết lông không mọc lại. Tiệm có cả dịch vụ cho bé gái 7–12 tuổi, wax, gói 6 lần và gói 1 năm.", en: "A beauty treatment that makes unwanted hair less noticeable; not medical treatment. Results vary, and we cannot promise hair will stop growing. We also offer kids' care (girls aged 7–12), waxing, 6-visit courses and a 1-year plan." },
-      note: { ja: "医療行為ではなく、ムダ毛を目立ちにくくする（除毛・減毛）ための美容ケアです。仕上がりには個人差があり、毛が生えなくなることをお約束するものではありません。部位はすべて左右セット、時間は施術の目安です（初回はカウンセリングと肌チェックで約15分多くいただきます）。6回コースは6回を5回分の料金で、購入日から12か月有効です（くわしくは「C4 ムダ毛ケア コース・1年プラン」をご覧ください）。前日までにご自宅でシェービングをお願いします（手の届きにくい背中・うなじは無料でお手伝いします）。眉・目のまわりは施術できません。妊娠中・授乳中の方はお受けできません。日焼け直後の方、肌に炎症のある方、光に反応しやすいお薬を服用中の方は事前にご相談ください。生理中のVIOはお休みです。V・I・Oライン、VIOは16歳以上です。18歳未満の方は保護者の同意書が必要です。ムダ毛ケアは現在、女性のお客様のみ承っております。施術後に赤みやかゆみが続く場合はご連絡ください。", vi: "Đây là chăm sóc làm đẹp giúp lông thưa và mờ đi, không phải hoạt động y tế. Kết quả mỗi người một khác, không cam kết lông sẽ không mọc lại. Mọi vùng đều tính cả hai bên; thời gian là ước tính (lần đầu thêm khoảng 15 phút tư vấn và kiểm tra da). Gói 6 lần: 6 lần trả giá 5 lần, dùng trong 12 tháng kể từ ngày mua (xem mục C4 \"Gói chăm sóc lông\"). Vui lòng cạo lông ở nhà trước ngày hẹn (lưng, gáy khó tự cạo thì nhân viên hỗ trợ miễn phí). Không làm lông mày và vùng quanh mắt. Không nhận khách đang mang thai hoặc cho con bú. Nếu da vừa cháy nắng, đang viêm, hoặc đang uống thuốc nhạy cảm với ánh sáng, hãy hỏi trước. Không làm vùng kín trong kỳ kinh. Vùng kín (V, I, O, VIO) từ 16 tuổi. Dưới 18 tuổi cần giấy đồng ý của phụ huynh. Hiện tiệm chỉ nhận khách nữ cho dịch vụ chăm sóc lông. Nếu sau khi làm da đỏ hoặc ngứa kéo dài, hãy liên hệ tiệm.", en: "A beauty treatment that makes unwanted hair less noticeable (hair reduction). It is not medical treatment. Results vary from person to person, and we cannot promise that hair will stop growing. Every area covers both sides; times are approximate (allow about 15 extra minutes on your first visit for counselling and a skin check). A 6-visit course gives you 6 visits for the price of 5, valid for 12 months from purchase (see C4 \"Hair care courses & 1-year plan\"). Please shave at home the day before (we help with your back and the nape of your neck, free of charge). We do not treat eyebrows or the area around the eyes. We cannot treat you while pregnant or breastfeeding. Please ask first if you have fresh sunburn, inflamed skin, or take medicine that makes skin sensitive to light. No bikini-area care during your period. Bikini areas (V, I, O and VIO) are for guests aged 16 and over. Guests under 18 need a parent's or guardian's written consent. We currently offer hair care for women only. Contact us if redness or itching continues after your visit." },
+      homeNote: { ja: "医療行為ではなく、ムダ毛を目立ちにくくする（除毛・減毛）ための美容ケアです。仕上がりには個人差があり、毛が生えなくなることをお約束するものではありません。キッズ（7〜12歳の女の子）、6回コース・1年プランもご用意しています。", vi: "Chăm sóc làm đẹp giúp lông thưa và mờ đi, không phải hoạt động y tế. Kết quả mỗi người một khác, không cam kết lông không mọc lại. Tiệm có cả dịch vụ cho bé gái 7–12 tuổi, gói 6 lần và gói 1 năm.", en: "A beauty treatment that makes unwanted hair less noticeable; not medical treatment. Results vary, and we cannot promise hair will stop growing. We also offer kids' care (girls aged 7–12), 6-visit courses and a 1-year plan." },
+      note: { ja: "医療行為ではなく、ムダ毛を目立ちにくくする（除毛・減毛）ための美容ケアです。仕上がりには個人差があり、毛が生えなくなることをお約束するものではありません。部位はすべて左右セット、時間は施術の目安です（初回はカウンセリングと肌チェックで約15分多くいただきます）。6回コースは6回を5回分の料金で、購入日から12か月有効です（くわしくは「C3 ムダ毛ケア コース・1年プラン」をご覧ください）。前日までにご自宅でシェービングをお願いします（手の届きにくい背中・うなじは無料でお手伝いします）。眉・目のまわりは施術できません。妊娠中・授乳中の方はお受けできません。日焼け直後の方、肌に炎症のある方、光に反応しやすいお薬を服用中の方は事前にご相談ください。生理中のVIOはお休みです。V・I・Oライン、VIOは16歳以上です。18歳未満の方は保護者の同意書が必要です。ムダ毛ケアは現在、女性のお客様のみ承っております。施術後に赤みやかゆみが続く場合はご連絡ください。", vi: "Đây là chăm sóc làm đẹp giúp lông thưa và mờ đi, không phải hoạt động y tế. Kết quả mỗi người một khác, không cam kết lông sẽ không mọc lại. Mọi vùng đều tính cả hai bên; thời gian là ước tính (lần đầu thêm khoảng 15 phút tư vấn và kiểm tra da). Gói 6 lần: 6 lần trả giá 5 lần, dùng trong 12 tháng kể từ ngày mua (xem mục C3 \"Gói chăm sóc lông\"). Vui lòng cạo lông ở nhà trước ngày hẹn (lưng, gáy khó tự cạo thì nhân viên hỗ trợ miễn phí). Không làm lông mày và vùng quanh mắt. Không nhận khách đang mang thai hoặc cho con bú. Nếu da vừa cháy nắng, đang viêm, hoặc đang uống thuốc nhạy cảm với ánh sáng, hãy hỏi trước. Không làm vùng kín trong kỳ kinh. Vùng kín (V, I, O, VIO) từ 16 tuổi. Dưới 18 tuổi cần giấy đồng ý của phụ huynh. Hiện tiệm chỉ nhận khách nữ cho dịch vụ chăm sóc lông. Nếu sau khi làm da đỏ hoặc ngứa kéo dài, hãy liên hệ tiệm.", en: "A beauty treatment that makes unwanted hair less noticeable (hair reduction). It is not medical treatment. Results vary from person to person, and we cannot promise that hair will stop growing. Every area covers both sides; times are approximate (allow about 15 extra minutes on your first visit for counselling and a skin check). A 6-visit course gives you 6 visits for the price of 5, valid for 12 months from purchase (see C3 \"Hair care courses & 1-year plan\"). Please shave at home the day before (we help with your back and the nape of your neck, free of charge). We do not treat eyebrows or the area around the eyes. We cannot treat you while pregnant or breastfeeding. Please ask first if you have fresh sunburn, inflamed skin, or take medicine that makes skin sensitive to light. No bikini-area care during your period. Bikini areas (V, I, O and VIO) are for guests aged 16 and over. Guests under 18 need a parent's or guardian's written consent. We currently offer hair care for women only. Contact us if redness or itching continues after your visit." },
       items: [
         { sub: { ja: "人気セット", vi: "Set phổ biến", en: "Popular sets" }, n: { ja: "両ワキ＋Vライン", vi: "Nách + viền bikini", en: "Underarms + bikini line" }, d: { ja: "単品合計 ¥3,850", vi: "Mua lẻ ¥3,850", en: "¥3,850 if booked separately" }, min: 25, price: 3300, six: 16500, top: true },
         { n: { ja: "両ワキ＋VIO", vi: "Nách + vùng kín (VIO)", en: "Underarms + VIO" }, d: { ja: "単品合計 ¥7,150", vi: "Mua lẻ ¥7,150", en: "¥7,150 if booked separately" }, min: 50, price: 6600, six: 33000 },
@@ -246,31 +246,15 @@ window.YUME_MENU = {
       ]
     },
     {
-      id: "wax", no: "C3", en: "WAXING", time: true,
-      t: { ja: "WAXムダ毛ケア", vi: "Wax lông", en: "Waxing" },
-      note: { ja: "毛の長さ5mm以上が目安です。ご来店前の2〜3週間はシェービングをお控えください。施術後は一時的に赤みが出ることがあります。妊娠中の方、肌に炎症のある方は事前にご相談ください。生理中のVIOはお休みです。VIOは16歳以上です。18歳未満の方は保護者の同意書が必要です。現在は女性のお客様のみ承っております。医療行為は行っておりません。", vi: "Lông cần dài khoảng 5mm trở lên. Vui lòng không cạo trong 2–3 tuần trước khi đến. Sau khi wax da có thể đỏ nhẹ một lúc. Đang mang thai hoặc da đang viêm thì hãy hỏi trước. Không làm VIO trong kỳ kinh. VIO từ 16 tuổi. Dưới 18 tuổi cần giấy đồng ý của phụ huynh. Hiện tiệm chỉ nhận khách nữ. Tiệm không thực hiện hoạt động y tế.", en: "Hair should be about 5 mm or longer, so please don't shave for 2–3 weeks before your visit. Skin may look a little red for a while afterwards. Please ask first if you are pregnant or have inflamed skin. No VIO during your period. VIO is for guests aged 16 and over. Guests under 18 need a parent's or guardian's written consent. We currently serve women only. We do not provide medical treatment." },
-      items: [
-        { n: { ja: "顔1パーツ", vi: "Mặt, 1 vùng", en: "Face, one area" }, d: { ja: "鼻下・あご・ほほなどから1か所", vi: "Trên môi, cằm hoặc má… (1 vùng)", en: "Upper lip, chin or cheeks (one area)" }, min: 15, price: 2200 },
-        { n: { ja: "両ワキ", vi: "Hai nách", en: "Both underarms" }, min: 15, price: 2200 },
-        { n: { ja: "うなじ", vi: "Gáy", en: "Nape" }, min: 20, price: 2750 },
-        { n: { ja: "ひじ下", vi: "Cẳng tay", en: "Forearms" }, min: 30, price: 3850 },
-        { n: { ja: "ひざ下", vi: "Cẳng chân", en: "Lower legs" }, min: 40, price: 4950 },
-        { n: { ja: "背中", vi: "Lưng", en: "Back" }, min: 40, price: 4950 },
-        { n: { ja: "VIO", vi: "VIO (vùng kín)", en: "VIO (bikini area)" }, min: 45, price: 5500 },
-        { n: { ja: "顔全体", vi: "Toàn mặt", en: "Full face" }, d: { ja: "眉・目のまわりを除く", vi: "Trừ lông mày và quanh mắt", en: "Excluding eyebrows and around the eyes" }, min: 40, price: 7700 }
-      ]
-    },
-    {
       // Gói (thay mục 回数券 cũ). Giám đốc 2/12 lần 2: 6回コース = 6 lần trả giá 5 lần (giá ở cột 6回コース từng vùng);
       // 1年プラン: web chỉ ghi 店頭でご案内 – nội bộ tối đa 8 lần/12 tháng (cách ≥6 tuần), giá 6 lần, sau gói giá duy trì 80%.
       // Gói > ¥50,000 (toàn thân 6 lần, 1 năm toàn thân…) là 特定継続的役務: CHỈ bán khi đã có 概要書面・契約書面 (cooling-off 8 ngày,
       // trần phí hủy, ghi 前受金保全: なし). Theo dõi riêng tiền trả trước chưa dùng (資金決済法: báo khi > ¥10 triệu vào 31/3 hoặc 30/9).
-      id: "course", no: "C4", en: "COURSES & 1-YEAR PLAN", time: false,
+      id: "course", no: "C3", en: "COURSES & 1-YEAR PLAN", time: false,
       t: { ja: "ムダ毛ケア コース・1年プラン", vi: "Gói chăm sóc lông", en: "Hair care courses & 1-year plan" },
       note: { ja: "光ムダ毛ケア・キッズの6回コースは、各部位の表の「6回コース」の料金で、6回を5回分の料金でご利用いただけます。コース・プランは購入日から有効期限内、ご本人様のみご利用いただけます。妊娠や体調などでご来店が難しくなった場合は、期限の延長をご相談ください。未使用分は「1回あたりの料金×残り回数」でご返金します。総額5万円を超えるコース・プランは、特定商取引法にもとづく書面をお渡しし、8日間のクーリング・オフと中途解約に対応します。ご購入はカウンセリングのあと、内容・総額・有効期限・返金条件を書面でご確認いただいてからとなります（ご購入は任意で、1回ずつのお支払いも可能です）。", vi: "Gói 6 lần (ánh sáng, cả của bé): giá ở cột \"Gói 6 lần\" trong từng bảng, tức 6 lần trả giá 5 lần. Gói chỉ người mua dùng, trong thời hạn tính từ ngày mua. Nếu mang thai hay sức khỏe không cho phép đến tiệm, hãy hỏi để gia hạn. Phần chưa dùng được hoàn tiền theo \"giá mỗi lần × số lần còn lại\". Gói trên ¥50,000 có giấy tờ theo luật 特定商取引法, được hủy không lý do trong 8 ngày và được dừng giữa chừng. Chỉ mua sau buổi tư vấn và khi bạn đã xem giấy ghi rõ nội dung, tổng tiền, thời hạn và điều kiện hoàn tiền (mua hay không tùy bạn, trả từng lần cũng được).", en: "6-visit courses (light-based care, including kids) use the price in the \"6 visits\" column of each table: 6 visits for the price of 5. Courses and plans can only be used by the buyer, within the validity period from the date of purchase. If pregnancy or your health makes visits difficult, ask us about extending the period. Unused visits are refunded at the per-visit price times the visits left. For courses and plans over ¥50,000 we give you the documents required by the Specified Commercial Transactions Act, with an 8-day cooling-off period and mid-term cancellation. You buy only after counselling and after reading the content, total price, validity and refund terms in writing (buying is optional, and you can always pay per visit)." },
       items: [
         { n: { ja: "1年プラン", vi: "Gói đặc biệt 1 năm", en: "1-year plan" }, d: { ja: "1年間、同じ部位を続けて通っていただく特別プラン。回数・料金・お支払い方法は店頭で書面にてご案内します", vi: "Làm cùng một vùng đều đặn trong 1 năm. Số buổi, giá và cách trả: tư vấn tại quán, có giấy ghi rõ", en: "A special plan for regular visits to the same area over a year. Visits, price and payment are explained in writing at the salon" }, ask: true },
-        { n: { ja: "WAX VIO 5回", vi: "Wax · VIO · 5 lần", en: "Wax · VIO · 5 visits" }, d: { ja: "1回あたり¥4,950・12か月有効", vi: "¥4,950 mỗi lần, dùng trong 12 tháng", en: "¥4,950 per visit, valid for 12 months" }, price: 24750 },
         // Gói lông cao cấp (giám đốc 2/12): giá báo tại quán, dùng giấy tờ 特商法 khi > ¥50,000.
         { n: { ja: "ハイジニーナ・プレミアム（VIO・1年）", vi: "Hygienic Premium (VIO, 1 năm)", en: "Hygienic Premium (VIO, 1 year)" }, d: { ja: "VIOを1年間続けて通っていただく特別プラン（16歳以上）", vi: "Gói đặc biệt làm vùng kín đều đặn trong 1 năm (từ 16 tuổi)", en: "A special plan for regular VIO care over a year (aged 16 and over)" }, ask: true },
         { n: { ja: "全身ラグジュアリープラン（顔・VIO込み・1年）", vi: "Luxury toàn thân (gồm mặt và VIO, 1 năm)", en: "Full-body Luxury Plan (with face and VIO, 1 year)" }, d: { ja: "全身・顔・VIOを1年間続けて通っていただく最上位プラン", vi: "Gói cao nhất: toàn thân, mặt và vùng kín đều đặn trong 1 năm", en: "Our top plan: full body, face and VIO over a year" }, ask: true },
@@ -285,8 +269,36 @@ window.YUME_MENU = {
   groups: [
     { id: "g-nail", key: "A", en: "NAIL", t: { ja: "ネイル", vi: "Nail", en: "Nails" }, d: { ja: "ハンド・定額デザイン・長さ出し・フット・ケア・オフ", vi: "Nail tay, mẫu cố định, nối móng, nail chân, chăm sóc, tháo gel", en: "Hand, set designs, extensions, foot, care, removal" }, cats: ["hand", "fixed", "custom", "tips", "foot", "care", "addon", "off", "offonly"] },
     { id: "g-facial", key: "B", en: "FACIAL", t: { ja: "フェイシャル", vi: "Chăm sóc da mặt", en: "Facial care" }, d: { ja: "無料スコープ肌チェック・保湿・毛穴・スペシャルコース", vi: "Soi da miễn phí, dưỡng ẩm, lỗ chân lông, liệu trình chuyên sâu", en: "Free scope skin check, moisturising, pores, special courses" }, cats: ["facial", "special"] },
-    { id: "g-hair", key: "C", en: "HAIR CARE", t: { ja: "ムダ毛ケア", vi: "Chăm sóc lông", en: "Body hair care" }, d: { ja: "光（部位別・全身）・キッズ・WAX・コース", vi: "Ánh sáng (theo vùng, toàn thân), trẻ em, wax, gói", en: "Light-based (by area, full body), kids, waxing, courses" }, cats: ["light", "kids", "wax", "course"] }
+    { id: "g-hair", key: "C", en: "HAIR CARE", t: { ja: "ムダ毛ケア", vi: "Chăm sóc lông", en: "Body hair care" }, d: { ja: "光（部位別・全身）・キッズ・コース", vi: "Ánh sáng (theo vùng, toàn thân), trẻ em, gói", en: "Light-based (by area, full body), kids, courses" }, cats: ["light", "kids", "course"] }
   ],
+
+  // TẠM DỪNG (giám đốc 2/12 khuya: "phần Wax ẩn hoặc ngưng lại, bên tôi chưa chắc làm"). Không hiện ở web, bảng trượt, PDF, app nhân viên, bot.
+  // Bật lại: chuyển cat wax về cats (sau light/kids), thêm "wax" vào groups g-hair, gói WAX VIO 5回 về course, giá lần đầu về opening; dựng lại.
+  paused: {
+    cats: [
+      {
+        id: "wax", no: "C3", en: "WAXING", time: true,
+        t: { ja: "WAXムダ毛ケア", vi: "Wax lông", en: "Waxing" },
+        note: { ja: "毛の長さ5mm以上が目安です。ご来店前の2〜3週間はシェービングをお控えください。施術後は一時的に赤みが出ることがあります。妊娠中の方、肌に炎症のある方は事前にご相談ください。生理中のVIOはお休みです。VIOは16歳以上です。18歳未満の方は保護者の同意書が必要です。現在は女性のお客様のみ承っております。医療行為は行っておりません。", vi: "Lông cần dài khoảng 5mm trở lên. Vui lòng không cạo trong 2–3 tuần trước khi đến. Sau khi wax da có thể đỏ nhẹ một lúc. Đang mang thai hoặc da đang viêm thì hãy hỏi trước. Không làm VIO trong kỳ kinh. VIO từ 16 tuổi. Dưới 18 tuổi cần giấy đồng ý của phụ huynh. Hiện tiệm chỉ nhận khách nữ. Tiệm không thực hiện hoạt động y tế.", en: "Hair should be about 5 mm or longer, so please don't shave for 2–3 weeks before your visit. Skin may look a little red for a while afterwards. Please ask first if you are pregnant or have inflamed skin. No VIO during your period. VIO is for guests aged 16 and over. Guests under 18 need a parent's or guardian's written consent. We currently serve women only. We do not provide medical treatment." },
+        items: [
+          { n: { ja: "顔1パーツ", vi: "Mặt, 1 vùng", en: "Face, one area" }, d: { ja: "鼻下・あご・ほほなどから1か所", vi: "Trên môi, cằm hoặc má… (1 vùng)", en: "Upper lip, chin or cheeks (one area)" }, min: 15, price: 2200 },
+          { n: { ja: "両ワキ", vi: "Hai nách", en: "Both underarms" }, min: 15, price: 2200 },
+          { n: { ja: "うなじ", vi: "Gáy", en: "Nape" }, min: 20, price: 2750 },
+          { n: { ja: "ひじ下", vi: "Cẳng tay", en: "Forearms" }, min: 30, price: 3850 },
+          { n: { ja: "ひざ下", vi: "Cẳng chân", en: "Lower legs" }, min: 40, price: 4950 },
+          { n: { ja: "背中", vi: "Lưng", en: "Back" }, min: 40, price: 4950 },
+          { n: { ja: "VIO", vi: "VIO (vùng kín)", en: "VIO (bikini area)" }, min: 45, price: 5500 },
+          { n: { ja: "顔全体", vi: "Toàn mặt", en: "Full face" }, d: { ja: "眉・目のまわりを除く", vi: "Trừ lông mày và quanh mắt", en: "Excluding eyebrows and around the eyes" }, min: 40, price: 7700 }
+        ]
+      }
+    ],
+    course: [
+      { n: { ja: "WAX VIO 5回", vi: "Wax · VIO · 5 lần", en: "Wax · VIO · 5 visits" }, d: { ja: "1回あたり¥4,950・12か月有効", vi: "¥4,950 mỗi lần, dùng trong 12 tháng", en: "¥4,950 per visit, valid for 12 months" }, price: 24750 }
+    ],
+    opening: [
+      { n: { ja: "WAX VIO", vi: "Wax · VIO", en: "Waxing · VIO" }, price: 4400 }
+    ]
+  },
 
   sets: {
     no: "D", en: "SET MENU",
@@ -317,8 +329,7 @@ window.YUME_MENU = {
       { n: { ja: "長さ出し10本＋ワンカラー", vi: "Nối 10 móng + gel một màu", en: "10 extensions + one colour" }, price: 9900 },
       { n: { ja: "フットワンカラー", vi: "Gel chân một màu", en: "Foot, one colour" }, price: 5500 },
       // 2026-12-02: thêm cuối danh sách để giữ chỉ số {op0}…{op4} trong src/news.json.
-      { n: { ja: "光ムダ毛ケア VIO", vi: "Chăm sóc lông bằng ánh sáng · VIO", en: "Light-based hair care · VIO" }, price: 4950 },
-      { n: { ja: "WAX VIO", vi: "Wax · VIO", en: "Waxing · VIO" }, price: 4400 }
+      { n: { ja: "光ムダ毛ケア VIO", vi: "Chăm sóc lông bằng ánh sáng · VIO", en: "Light-based hair care · VIO" }, price: 4950 }
     ]
   },
 

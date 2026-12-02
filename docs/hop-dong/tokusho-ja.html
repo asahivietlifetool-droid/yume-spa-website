@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>概要書面・契約書面（エステティックコース）</title>
+<style>
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{margin:0;background:#fff;color:#111;font-family:"Yu Gothic","YuGothic","Meiryo",sans-serif;font-weight:500;font-size:9.5pt;line-height:1.38}
+  @page{size:A4 portrait;margin:12mm 12mm 13mm 12mm;
+    @bottom-left{content:"合同会社朝日越南ライフ（Yume Beauty Spa & Nail）";font-family:"Yu Gothic","Meiryo",sans-serif;font-size:8pt;color:#333}
+    @bottom-right{content:counter(page) " / " counter(pages);font-family:"Yu Gothic","Meiryo",sans-serif;font-size:8pt;color:#333}}
+  @page gaiyo{@bottom-center{content:"概要書面";font-family:"Yu Gothic","Meiryo",sans-serif;font-size:8pt;color:#333}}
+  @page keiyaku{@bottom-center{content:"契約書面";font-family:"Yu Gothic","Meiryo",sans-serif;font-size:8pt;color:#333}}
+  .doc.gaiyo{page:gaiyo}
+  .doc.keiyaku{page:keiyaku;break-before:page}
+  @media screen{
+    body{background:#d9d9d9}
+    .doc{background:#fff;width:210mm;max-width:100%;margin:8mm auto;padding:12mm;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+  }
+  .topline{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2mm 6mm;font-size:9pt;margin:0 0 2mm}
+  h1{font-size:14pt;text-align:center;margin:1mm 0 .5mm;letter-spacing:.04em}
+  .sub{text-align:center;font-size:9pt;margin:0 0 2.5mm}
+  h2{font-size:10.5pt;margin:2mm 0 .9mm;padding:.6mm 2mm;background:#ececec;border-left:3pt solid #333;break-after:avoid}
+  h3{font-size:9.5pt;margin:1.8mm 0 .8mm;break-after:avoid}
+  p{margin:0 0 1.3mm}
+  ul,ol{margin:0 0 1.3mm;padding-left:5.5mm}
+  li{margin:0 0 .3mm}
+  table{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 1.8mm}
+  th,td{border:.75pt solid #333;padding:.7mm 1.6mm;vertical-align:top;text-align:left;font-size:9pt;overflow-wrap:anywhere}
+  th{background:#f1f1f1;font-weight:700}
+  td.h{height:7mm;vertical-align:middle}
+  .num{text-align:right;white-space:nowrap}
+  .red{border:1.5px solid #c00;color:#c00;padding:2mm 2.6mm;margin:1.6mm 0 2mm;break-inside:avoid}
+  .red h2{background:none;border:0;color:#c00;padding:0;margin:0 0 1.2mm;font-size:10.5pt}
+  .red strong{color:#c00}
+  .red table th,.red table td{border-color:#c00;color:#c00}
+  .red table th{background:#fff}
+  .f{display:inline-block;min-width:28mm;max-width:100%;border-bottom:.75pt solid #000;height:1.3em;vertical-align:-.3em}
+  .f.s{min-width:11mm}.f.m{min-width:42mm}.f.l{min-width:70mm}.f.xl{min-width:120mm}
+  .cb{display:inline-block;width:3.2mm;height:3.2mm;border:.75pt solid #000;vertical-align:-.4mm;margin:0 .8mm 0 1.6mm}
+  .cb:first-child{margin-left:0}
+  .seal{display:inline-block;width:13mm;height:13mm;border:.75pt dashed #666;border-radius:50%;text-align:center;line-height:13mm;font-size:8pt;color:#666;vertical-align:middle;margin-left:2mm}
+  .note{font-size:8.5pt;color:#222}
+  .box{border:.75pt solid #333;padding:2mm 3mm;margin:1.5mm 0 2mm;break-inside:avoid}
+  .keep{break-inside:avoid}
+  .copy{display:inline-block;border:.75pt solid #333;padding:.5mm 2mm;font-weight:700}
+  .lines{border-bottom:.75pt solid #000;height:6.5mm}
+  .o{white-space:nowrap;margin-right:1.5mm}
+  .sign td.sg{height:15mm;vertical-align:middle}
+  .sign td.sg .seal{float:right;margin:0}
+  @media screen and (max-width:600px){body{overflow-wrap:anywhere}.doc{padding:16px;margin:0 0 12px}.o{white-space:normal}.f.m{min-width:30mm}.f.l,.f.xl{min-width:40mm}.num{white-space:normal}}
+</style>
+</head>
+<body>
+
+<!-- ===================== 概要書面 ===================== -->
+<section class="doc gaiyo">
+  <div class="topline">
+    <span>交付日：<span class="f s"></span>年<span class="f s"></span>月<span class="f s"></span>日</span>
+    <span>お客様名：<span class="f m"></span>様</span>
+    <span>説明担当者：<span class="f m"></span></span>
+  </div>
+  <h1>エステティックコース契約の概要書面</h1>
+  <p class="sub">特定商取引に関する法律第42条第1項に基づき、ご契約の前にお渡しする書面です</p>
+
+  <div class="red"><strong>【重要】本書面は、ご契約の前にお渡しする大切な書面です。ご契約の前に、本書面の内容を十分にお読みください。</strong></div>
+
+  <p>当店のコース・プランのうち、契約期間が1か月を超え、かつお支払いの総額が5万円を超えるものは、特定商取引法の「特定継続的役務提供（エステティック）」に当たります。当店では、金額にかかわらずすべてのコース・プランに本書面と契約書面を使い、本書面の条件（クーリング・オフ・中途解約を含みます）を適用します。</p>
+
+  <h2>1．役務提供事業者</h2>
+  <table>
+    <colgroup><col style="width:24%"><col></colgroup>
+    <tr><th>名称</th><td>合同会社朝日越南ライフ（Asahi VietLife LLC）　店舗名：Yume Beauty Spa &amp; Nail</td></tr>
+    <tr><th>住所（店舗）</th><td>〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ（竹ノ塚駅 徒歩1分）</td></tr>
+    <tr><th>本店所在地</th><td>登記上の本店が上記と異なる場合に記入：<span class="f l"></span></td></tr>
+    <tr><th>電話番号</th><td>070-2813-6693</td></tr>
+    <tr><th>代表者の氏名</th><td>代表社員 <span class="f m"></span></td></tr>
+  </table>
+
+  <h2>2．提供する役務の内容</h2>
+  <h3>（1）役務の種類</h3>
+  <ul>
+    <li><strong>光ムダ毛ケア（キッズを含みます）</strong>：光を用いた美容機器で、ムダ毛を目立ちにくくするサロンケア（除毛・減毛）です。</li>
+    <li><strong>WAXムダ毛ケア</strong>：ワックスを用いて毛を取り除くケア（除毛）です。</li>
+    <li><strong>フェイシャル</strong>：クレンジング・保湿・パック・ハンドによるお手入れなどで肌を清潔にし、整えるケアです。</li>
+    <li><strong>プレミアムフェイシャル等のコース</strong>（例：Yume シグネチャーフェイシャル）：肌チェックの結果に合わせて、内容・回数・料金を契約ごとに定め、契約書面に記載します。</li>
+  </ul>
+  <p>いずれも医療行為ではありません。仕上がりや感じ方には個人差があり、特定の結果をお約束するものではありません。</p>
+
+  <h3>（2）コース・プランの種類</h3>
+  <table>
+    <colgroup><col style="width:23%"><col style="width:27%"><col style="width:15%"><col></colgroup>
+    <tr><th>コース・プラン</th><th>回数</th><th>有効期間</th><th>料金の決め方（税込）</th></tr>
+    <tr><td>6回コース<br>（光ムダ毛ケア・キッズ）</td><td>6回</td><td>ご契約日から12か月</td><td>部位ごとの1回料金 × 5（6回を5回分の料金で）</td></tr>
+    <tr><td>1年プラン<br>（光ムダ毛ケア）</td><td>同じ部位を最大8回（前回のご来店から6週間以上あけてご利用）</td><td>ご契約日から12か月</td><td>1回料金 × 6。プラン終了後は、同じ部位を通常料金の80%でご利用いただけます</td></tr>
+    <tr><td>プレミアムフェイシャル等のコース</td><td>契約ごとに定めます</td><td>契約ごとに定めます</td><td>契約ごとにお見積りし、契約書面に記載します</td></tr>
+    <tr><td>WAX VIO 5回</td><td>5回</td><td>ご契約日から12か月</td><td>¥24,750（1回あたり¥4,950）</td></tr>
+  </table>
+
+  <h3>（3）施術の方法・ご注意</h3>
+  <ul>
+    <li>当店の店舗で、ご予約のうえ当店スタッフが施術します（1回の時間は部位・内容により異なり、初回はカウンセリング・肌チェックのため約15分長くなります）。</li>
+    <li>光ムダ毛ケアの前に、問診票による健康状態の確認と、パッチテスト（小さな範囲で肌の反応を確認）を行います。結果や当日の体調・肌の状態により、施術を見合わせる場合があります。</li>
+    <li>ムダ毛ケアは現在、女性のお客様のみ承っております。キッズは7〜12歳の女の子が対象です。</li>
+  </ul>
+
+  <h2>3．購入が必要な商品（関連商品）</h2>
+  <p><strong>ありません。</strong>コースのご契約にあたり、化粧品・健康食品・美容機器などの商品をご購入いただく必要はなく、当店はコースに関連する商品を販売していません。</p>
+
+  <h2>4．お支払いいただく金銭の概算額</h2>
+  <table>
+    <colgroup><col style="width:24%"><col></colgroup>
+    <tr><th>お支払いいただく金銭</th><td>コース代金（役務の対価・税込）のみ。入会金・年会費・関連商品の代金・その他の費用：なし（¥0）</td></tr>
+    <tr><th>計算例</th><td>光ムダ毛ケア 全身（顔・VIOなし）1回 ¥14,300 の場合：6回コース ¥71,500（¥14,300 × 5）</td></tr>
+    <tr><th>ご検討中のコース</th><td class="h">コース名 <span class="f m"></span>　部位・内容 <span class="f m"></span><br>回数 <span class="f s"></span>回　概算額（税込）¥<span class="f m"></span></td></tr>
+  </table>
+
+  <h2>5．お支払いの時期・方法</h2>
+  <p>時期：ご契約時に全額を一括でお支払いいただきます（契約書面に別の定めを記載した場合を除きます）。<br>
+  方法：現金、クレジットカード（VISA・Mastercard・JCB・American Express）、PayPay、au PAY</p>
+
+  <h2>6．役務の提供期間</h2>
+  <p>6回コース・1年プラン・WAX VIO 5回はご契約日から12か月、その他のコースは契約ごとに定めて契約書面に記載します。妊娠・病気・けがの場合は延長できます（特約2）。</p>
+
+  <div class="red">
+    <h2>7．クーリング・オフ（特定商取引法第48条）</h2>
+    <ul>
+      <li>契約書面を受け取った日を1日目として8日を経過するまで（8日以内）は、書面または電磁的記録（電子メール等）により、理由を問わず契約を解除（クーリング・オフ）できます。</li>
+      <li>当店がクーリング・オフについて事実と違うことを告げたことによりお客様が誤認し、または当店が威迫したことによりお客様が困惑して、クーリング・オフを行わなかった場合は、当店が改めてお渡しするクーリング・オフができる旨の書面を受け取った日から8日を経過するまで、クーリング・オフできます。</li>
+      <li>クーリング・オフは、書面または電磁的記録による通知を発した時（はがき等を郵便で出した時、電子メール等を送信した時）に効力を生じます。</li>
+      <li>当店は、損害賠償・違約金を請求できません。すでに施術を受けていても、その対価その他の金銭を請求できません。お支払い済みの金銭は、速やかに全額返金します。</li>
+      <li>当店は関連商品を販売していません。</li>
+    </ul>
+  </div>
+
+  <h2>8．中途解約（特定商取引法第49条）</h2>
+  <ul>
+    <li>クーリング・オフの期間を過ぎた後も、将来に向かって契約を解除（中途解約）できます。</li>
+    <li>法律が定める、事業者がお客様に請求できる金額の上限（これに法定利率による遅延損害金を加えた額）：<br>
+      施術開始前：2万円 ／ 施術開始後：提供済みの施術の対価 ＋「2万円」または「契約残額の10%」のいずれか低い額</li>
+    <li><strong>当店の取扱い（特約）：当店は、解約手数料（損害賠償額・違約金）および遅延損害金をいただきません。</strong>未使用分を「コース代金 ÷ 回数の総計 × 残り回数」でご返金します。提供済みの施術の対価は「コース代金 ÷ 回数の総計 × 提供済み回数」で精算します。</li>
+  </ul>
+
+  <h2>9．クレジットカードご利用時の抗弁の接続（割賦販売法）</h2>
+  <p>クレジットカードの分割払い・リボルビング払い等（包括信用購入あつせん）でお支払いの場合、割賦販売法第30条の4（第30条の5第1項で準用する場合を含みます）により、当店に対して生じている事由（クーリング・オフ、中途解約、施術が提供されないこと等）をもって、カード会社からの支払請求を拒むことができます（支払総額が法令で定める金額に満たない場合等を除きます）。</p>
+
+  <h2>10．前受金の保全措置</h2>
+  <p><strong>前受金の保全措置：なし。</strong>当店は、お預かりしたコース代金について、事業者の倒産等の際に返還を保証する保全措置（銀行保証・信託など）を講じていません。</p>
+
+  <h2>11．特約</h2>
+  <ol>
+    <li>コース・プランは、契約書面に記載した施術を受ける方ご本人のみご利用いただけます。他の方への譲渡・貸与・共有はできません。</li>
+    <li>妊娠・病気・けがにより有効期間内のご来店が難しくなった場合は、お申し出により有効期間を延長します（延長後の期限は書面に記入します）。</li>
+    <li>1年プランは同じ部位を最大8回、前回のご来店から6週間以上あけてご利用いただきます。プラン終了後は、同じ部位を通常料金の80%でご利用いただけます。</li>
+    <li>お客様が18歳未満の場合は、保護者の方がご契約者となります。キッズ（7〜12歳）は毎回保護者の方の同伴と、初回に保護者の同意書が必要です。13〜17歳の方も保護者の同意書が必要です。</li>
+  </ol>
+
+  <h2>12．解約・お問い合わせの申出先</h2>
+  <p>合同会社朝日越南ライフ（Yume Beauty Spa &amp; Nail）〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ　電話 070-2813-6693　電子メール booking.yumespa.takenotsuka@gmail.com</p>
+  <p class="note">※ご契約は任意です。1回ずつのお支払いでもご利用いただけます。ご不明な点は、ご契約の前に担当者にお尋ねください。</p>
+</section>
+
+<!-- ===================== 契約書面 ===================== -->
+<section class="doc keiyaku">
+  <div class="topline">
+    <span><span class="cb"></span>お客様控え　<span class="cb"></span>店舗控え</span>
+    <span>契約番号：<span class="f m"></span></span>
+  </div>
+  <h1>エステティックコース契約書（契約書面）</h1>
+  <p class="sub">特定商取引に関する法律第42条第2項に基づき、ご契約の締結時にお渡しする書面です</p>
+
+  <div class="red"><strong>【重要】本書面の内容を十分にお読みください。本書面を受け取った日を1日目として8日以内は、書面または電磁的記録によりクーリング・オフができます（第10項）。</strong></div>
+
+  <h2>1．契約締結日・担当者</h2>
+  <table>
+    <colgroup><col style="width:22%"><col style="width:28%"><col style="width:22%"><col></colgroup>
+    <tr><th>契約締結日</th><td class="h"><span class="f s"></span>年<span class="f s"></span>月<span class="f s"></span>日</td><th>契約の締結を担当した者の氏名</th><td class="h"></td></tr>
+    <tr><th>概要書面をお渡しした日</th><td class="h"><span class="f s"></span>年<span class="f s"></span>月<span class="f s"></span>日</td><th>本書面をお渡しした日</th><td class="h"><span class="f s"></span>年<span class="f s"></span>月<span class="f s"></span>日</td></tr>
+  </table>
+
+  <h2>2．役務提供事業者</h2>
+  <table>
+    <colgroup><col style="width:22%"><col></colgroup>
+    <tr><th>名称</th><td>合同会社朝日越南ライフ（Asahi VietLife LLC）　店舗名：Yume Beauty Spa &amp; Nail</td></tr>
+    <tr><th>住所（店舗）</th><td>〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ</td></tr>
+    <tr><th>本店所在地</th><td>登記上の本店が上記と異なる場合に記入：<span class="f l"></span></td></tr>
+    <tr><th>電話番号</th><td>070-2813-6693　　電子メール：booking.yumespa.takenotsuka@gmail.com</td></tr>
+    <tr><th>代表者の氏名</th><td>代表社員 <span class="f m"></span></td></tr>
+  </table>
+
+  <h2>3．お客様（施術を受ける方）</h2>
+  <table>
+    <colgroup><col style="width:13%"><col style="width:37%"><col style="width:12%"><col></colgroup>
+    <tr><th>フリガナ</th><td class="h"></td><th>生年月日</th><td class="h"><span class="f s"></span>年<span class="f s"></span>月<span class="f s"></span>日（満<span class="f s"></span>歳）</td></tr>
+    <tr><th>氏名</th><td class="h"></td><th>電話番号</th><td class="h"></td></tr>
+    <tr><th>住所</th><td colspan="3" class="h">〒</td></tr>
+  </table>
+
+  <h2>4．保護者（お客様が18歳未満の場合は、保護者の方がご契約者となります）</h2>
+  <table>
+    <colgroup><col style="width:13%"><col style="width:37%"><col style="width:12%"><col></colgroup>
+    <tr><th>氏名</th><td class="h"></td><th>続柄</th><td class="h"></td></tr>
+    <tr><th>住所</th><td class="h"><span class="cb"></span>お客様と同じ　〒</td><th>電話番号</th><td class="h"></td></tr>
+  </table>
+
+  <h2>5．役務の内容</h2>
+  <table>
+    <colgroup><col style="width:22%"><col></colgroup>
+    <tr><th>役務の種類</th><td><span class="o"><span class="cb"></span>光ムダ毛ケア</span> <span class="o"><span class="cb"></span>キッズ光ムダ毛ケア</span> <span class="o"><span class="cb"></span>WAXムダ毛ケア</span> <span class="o"><span class="cb"></span>フェイシャル</span> <span class="o"><span class="cb"></span>プレミアムフェイシャル等（<span class="f m"></span>）</span></td></tr>
+    <tr><th>コース名</th><td><span class="o"><span class="cb"></span>6回コース</span> <span class="o"><span class="cb"></span>1年プラン</span> <span class="o"><span class="cb"></span>WAX VIO 5回</span> <span class="o"><span class="cb"></span>その他（<span class="f m"></span>）</span></td></tr>
+    <tr><th>部位・内容</th><td class="h"></td></tr>
+    <tr><th>回数の総計</th><td><span class="f s"></span>回（1年プランは最大8回。前回のご来店から6週間以上あけてご利用）</td></tr>
+    <tr><th>1回の施術時間の目安</th><td>約<span class="f s"></span>分（初回はカウンセリング・肌チェックのため約15分長くなります）</td></tr>
+    <tr><th>提供の形態・方法</th><td>当店の店舗で、ご予約のうえ、当店スタッフが施術します。光ムダ毛ケアは光を用いた美容機器による除毛・減毛のケア、WAXはワックスによる除毛、フェイシャルはクレンジング・保湿・パック等による肌のお手入れです。医療行為ではなく、仕上がりには個人差があります。</td></tr>
+    <tr><th>施術を行う者の資格等に関する特約</th><td>なし</td></tr>
+  </table>
+
+  <h2>6．お支払いいただく金銭の額（税込）</h2>
+  <table>
+    <colgroup><col style="width:44%"><col></colgroup>
+    <tr><th>役務の対価（コース代金）</th><td class="h">¥<span class="f m"></span></td></tr>
+    <tr><th>1回あたりの金額（コース代金 ÷ 回数の総計。精算の基準）</th><td class="h">¥<span class="f m"></span></td></tr>
+    <tr><th>入会金・年会費</th><td>¥0（なし）</td></tr>
+    <tr><th>関連商品の代金</th><td>¥0（なし）</td></tr>
+    <tr><th>その他の費用</th><td>¥0（なし）</td></tr>
+    <tr><th>合計（税込）</th><td class="h">¥<span class="f m"></span>（うち消費税 ¥<span class="f"></span>）</td></tr>
+  </table>
+  <p class="note">※6回コースは「部位ごとの1回料金 × 5」、1年プランは「1回料金 × 6」です。1回あたりの金額に1円未満の端数が出る場合、返金額は「コース代金 × 残り回数 ÷ 回数の総計」で計算し、1円未満を切り上げます。</p>
+
+  <h2>7．お支払いの時期・方法</h2>
+  <table>
+    <colgroup><col style="width:22%"><col></colgroup>
+    <tr><th>時期</th><td><span class="o"><span class="cb"></span>ご契約時に全額一括（<span class="f s"></span>年<span class="f s"></span>月<span class="f s"></span>日）</span>　<span class="o"><span class="cb"></span>その他（<span class="f m"></span>）</span></td></tr>
+    <tr><th>方法</th><td><span class="o"><span class="cb"></span>現金</span> <span class="o"><span class="cb"></span>クレジットカード（<span class="cb"></span>VISA <span class="cb"></span>Mastercard <span class="cb"></span>JCB <span class="cb"></span>AMEX）</span> <span class="o"><span class="cb"></span>PayPay</span> <span class="o"><span class="cb"></span>au PAY</span></td></tr>
+  </table>
+
+  <h2>8．役務の提供期間（有効期間）</h2>
+  <table>
+    <colgroup><col style="width:22%"><col></colgroup>
+    <tr><th>提供期間</th><td class="h"><span class="f s"></span>年<span class="f s"></span>月<span class="f s"></span>日 から <span class="f s"></span>年<span class="f s"></span>月<span class="f s"></span>日 まで（6回コース・1年プラン・WAX VIO 5回はご契約日から12か月）</td></tr>
+    <tr><th>延長した場合</th><td class="h"><span class="o">新しい期限 <span class="f s"></span>年<span class="f s"></span>月<span class="f s"></span>日</span>　<span class="o">理由 <span class="cb"></span>妊娠 <span class="cb"></span>病気 <span class="cb"></span>けが</span>　<span class="o">確認者 <span class="f"></span></span></td></tr>
+  </table>
+
+  <h2>9．関連商品・前受金の保全措置</h2>
+  <table>
+    <colgroup><col style="width:35%"><col></colgroup>
+    <tr><th>購入が必要な商品（関連商品）</th><td>なし（関連商品の販売者：該当なし）</td></tr>
+    <tr><th>前受金の保全措置</th><td><strong>なし</strong>（当店は、お預かりしたコース代金について、銀行保証・信託などの保全措置を講じていません）</td></tr>
+  </table>
+
+  <div class="red">
+    <h2>10．クーリング・オフについて（特定商取引法第48条）</h2>
+    <ol>
+      <li>ご契約者は、この契約書面を受け取った日を1日目として8日を経過するまで（8日以内）は、書面または電磁的記録により、この契約を解除（クーリング・オフ）することができます。（例：12月12日に受け取った場合は12月19日まで）</li>
+      <li>上記1にかかわらず、当店がクーリング・オフに関する事項について事実と違うことを告げたことによりご契約者が誤認し、または当店が威迫したことによりご契約者が困惑し、これらによってクーリング・オフを行わなかった場合には、当店が改めてお渡しするクーリング・オフができる旨を記載した書面を受け取った日から8日を経過するまでは、書面または電磁的記録によりクーリング・オフを行うことができます。</li>
+      <li>クーリング・オフは、ご契約者がその旨の書面または電磁的記録による通知を発した時（はがき等を郵便で出した時、電子メール等を送信した時）に効力を生じます。</li>
+      <li>クーリング・オフがあった場合、当店はご契約者に、契約の解除に伴う損害賠償または違約金の支払いを請求することはできません。</li>
+      <li>クーリング・オフがあった場合、すでにこの契約に基づき施術が行われていても、当店はご契約者に、施術の対価その他の金銭の支払いを請求することはできません。</li>
+      <li>クーリング・オフがあった場合、当店はこの契約に関連して受け取った金銭を、速やかに全額返金します（返金にかかる費用は当店が負担します）。</li>
+      <li>当店は、この契約に関連する商品（関連商品）の販売・代理・媒介を行っていません。</li>
+    </ol>
+    <p><strong>通知の送り先</strong>　書面：〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ　合同会社朝日越南ライフ（Yume Beauty Spa &amp; Nail）宛<br>
+    電子メールでクーリング・オフを行う場合には、次のアドレスにお送りください：booking.yumespa.takenotsuka@gmail.com（その他の電磁的記録による通知も有効です）</p>
+  </div>
+  <p class="note">通知の記載例：「契約解除通知　契約年月日：○年○月○日　コース名：○○　契約金額：○○円　事業者：合同会社朝日越南ライフ（Yume Beauty Spa &amp; Nail）　担当者：○○　上記の契約を解除します。支払済みの○○円を返金してください。　通知日：○年○月○日　住所・氏名」。はがきは両面のコピーを取り、特定記録郵便・簡易書留などで送ると安心です。電子メール等の場合は、送信したメールや画面を保存してください。</p>
+
+  <h2>11．中途解約について（特定商取引法第49条）</h2>
+  <ol>
+    <li>ご契約者は、この契約書面を受け取った日から8日を経過した後は、将来に向かってこの契約を解除（中途解約）することができます。</li>
+    <li>法律上、中途解約の際に当店がご契約者に請求できる金額は、次の額にこれに対する法定利率による遅延損害金を加えた額が上限です。<br>
+      ・施術開始前：2万円（契約の締結及び履行のために通常要する費用の額）<br>
+      ・施術開始後：提供された施術の対価 ＋「2万円」または「契約残額（コース代金 − 提供された施術の対価）の10%」のいずれか低い額</li>
+    <li>提供された施術の対価の精算方法：1回あたりの金額（コース代金 ÷ 回数の総計）× 提供済みの回数</li>
+    <li>当店は関連商品を販売していないため、関連商品の解除・精算はありません。</li>
+    <li><strong>特約（当店の取扱い）：当店は、上記2の上限にかかわらず、解約手数料（損害賠償額・違約金）および遅延損害金をいただきません。返金額は「1回あたりの金額 × 残り回数」（＝コース代金 − 提供された施術の対価）です。</strong>返金は、解約のお申し出の後、速やかに、現金、ご指定口座への振込（振込手数料は当店負担）、またはお支払いに使ったカード・決済サービスの取消しにより行います。</li>
+  </ol>
+  <table class="keep">
+    <colgroup><col style="width:46%"><col style="width:27%"><col></colgroup>
+    <tr><th>計算例：光ムダ毛ケア 1年プラン 全身（顔・VIOあり）<br>コース代金 ¥105,600（¥17,600 × 6）・8回、3回受けた後に中途解約</th><th>法律上の上限で計算した場合</th><th>当店の取扱い</th></tr>
+    <tr><td>1回あたりの金額：¥105,600 ÷ 8 ＝ ¥13,200</td><td class="num">—</td><td class="num">—</td></tr>
+    <tr><td>提供された施術の対価：¥13,200 × 3回</td><td class="num">¥39,600</td><td class="num">¥39,600</td></tr>
+    <tr><td>解約手数料：「2万円」と「契約残額 ¥66,000 の10% ＝ ¥6,600」の低い方</td><td class="num">¥6,600</td><td class="num">¥0</td></tr>
+    <tr><td><strong>ご返金額</strong></td><td class="num">¥59,400 以上</td><td class="num"><strong>¥66,000</strong>（¥13,200 × 残り5回）</td></tr>
+    <tr><td>施術開始前に中途解約した場合</td><td class="num">返金 ¥85,600 以上</td><td class="num"><strong>全額 ¥105,600</strong></td></tr>
+  </table>
+
+  <h2>12．クレジットカードご利用時の抗弁の接続（割賦販売法）</h2>
+  <p>クレジットカードの分割払い・リボルビング払い等（包括信用購入あつせん）でお支払いの場合、割賦販売法第30条の4（第30条の5第1項で準用する場合を含みます）により、当店に対して生じている事由（クーリング・オフ、中途解約、施術が提供されないこと等）をもって、カード会社からの支払請求を拒むことができます（支払総額が法令で定める金額に満たない場合等を除きます）。</p>
+
+  <h2>13．特約</h2>
+  <ol>
+    <li>このコース・プランは、第3項の施術を受ける方ご本人のみご利用いただけます。他の方への譲渡・貸与・共有はできません。</li>
+    <li>妊娠・病気・けがにより有効期間内のご来店が難しくなった場合は、お申し出により有効期間を延長し、延長後の期限を第8項に記入します。</li>
+    <li>中途解約の手数料・遅延損害金はいただきません（第11項）。</li>
+    <li>1年プランは同じ部位を最大8回、前回のご来店から6週間以上あけてご利用いただきます。プラン終了後は、同じ部位を通常料金の80%でご利用いただけます。</li>
+    <li>お客様が18歳未満の場合は、保護者の方がご契約者となります。キッズ（7〜12歳の女の子）は毎回保護者の方の同伴と、初回に保護者の同意書が必要です。13〜17歳の方も保護者の同意書が必要です。</li>
+    <li>光ムダ毛ケアの前に、問診票による健康状態の確認とパッチテストを行います。結果や当日の体調・肌の状態により、施術を見合わせる場合があります。</li>
+    <li>ムダ毛ケアは現在、女性のお客様のみ承っております。</li>
+    <li>施術は医療行為ではなく、仕上がり・感じ方には個人差があり、特定の結果をお約束するものではありません。施術後に赤み・かゆみなどが続く場合は当店にご連絡ください。必要に応じて医療機関の受診をおすすめします。</li>
+    <li>その他の特約：<div class="lines"></div><div class="lines"></div></li>
+  </ol>
+
+  <h2>14．解約の申出先・方法</h2>
+  <p>クーリング・オフ・中途解約は、書面（郵送または店頭でのご提出）または電子メール等の電磁的記録で、次の宛先にお申し出ください。<br>
+  合同会社朝日越南ライフ（Yume Beauty Spa &amp; Nail）〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ　電話 070-2813-6693　電子メール booking.yumespa.takenotsuka@gmail.com</p>
+
+  <div class="keep">
+  <h2>15．署名</h2>
+  <p>上記の内容でこの契約を締結しました。本書を2通作成し、ご契約者と当店が署名のうえ、それぞれ1通を保管します。</p>
+  <table class="keep sign">
+    <colgroup><col style="width:20%"><col style="width:32%"><col style="width:16%"><col></colgroup>
+    <tr><th>役務提供事業者</th><td colspan="3">合同会社朝日越南ライフ（Yume Beauty Spa &amp; Nail）　〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ</td></tr>
+    <tr><th>代表者<br>（記名・押印）</th><td class="sg">代表社員<span class="seal">印</span></td><th>契約担当者<br>（記名・押印）</th><td class="sg"><span class="seal">印</span></td></tr>
+    <tr><th>ご契約者署名<br><span class="note">18歳以上はお客様ご本人、18歳未満は保護者の方</span></th><td class="sg"><span class="seal">印</span></td><th>署名日</th><td class="sg"><span class="f s"></span>年<span class="f s"></span>月<span class="f s"></span>日</td></tr>
+    <tr><th>受領の確認<br><span class="note">店舗控えに記入</span></th><td colspan="3" class="sg">概要書面および本契約書面を受け取りました。<br>受領日 <span class="f s"></span>年<span class="f s"></span>月<span class="f s"></span>日　ご契約者署名 <span class="f m"></span></td></tr>
+  </table>
+  <div class="box keep"><strong>お客様控えについて：</strong>本書（お客様控え）は、クーリング・オフや中途解約、有効期間の確認に必要です。契約が終わるまで大切に保管してください。</div>
+  </div>
+</section>
+
+</body>
+</html>
