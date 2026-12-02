@@ -3,7 +3,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="yume-build" content="f67c1c8e">
+<meta name="yume-build" content="28b6a5e5">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
@@ -181,7 +181,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin:12
 /* ===== Kết nối ===== */
 const EXEC = window.YUME_EXEC || "https://script.google.com/macros/s/AKfycbzCZN4zLhUl0K0emn6Rqy8HpyyqSWN4c1NJvTIBpm4sspG4p6c4Kl5jYYhxffua1I4z/exec";
 const GAS = !!(window.google && google.script && google.script.run);
-const APP_VER = "27"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
+const APP_VER = "28"; // số phiên bản hiện trong mục "Khác" – tăng mỗi lần triển khai
 const MENU_URL = window.YUME_MENU_URL || "https://yumebeautyspa.com/assets/js/menu-data.js";
 
 /* ===== Từ điển: mọi chữ là cặp [日本語, Tiếng Việt] ===== */
@@ -1368,10 +1368,10 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-sg]"
   f.querySelectorAll(`[data-sg="${n}"]`).forEach(x => x.classList.toggle("on", x === b)); f.querySelectorAll(`[data-box="${n}"]`).forEach(x => x.classList.toggle("hide", x.dataset.for !== b.dataset.v)); });
 M.staff = async () => { const cv = can("comp_view"), [r, ag, pol] = await Promise.all([api("staff_list"), cv ? api("agreements") : null, cv ? api("policies") : null]); if (!r.ok) return errCard(r); window._staff = r;
   window._ag = ag && ag.ok ? ag.list : []; window._pol = pol && pol.ok ? nbLatestApproved(pol.list) : []; window._minJpy = pol && pol.ok ? pol.min_jpy || null : window._minJpy;
-  return `<div class="row" style="margin-bottom:10px"><h1 style="margin:0">${B("staff")}</h1><span class="sp"></span><button class="btn sm" data-staff="">＋ ${B("add")}</button></div>
+  return `<div class="row" style="margin-bottom:10px"><h1 style="margin:0">${B("staff")}</h1><span class="sp"></span><button class="btn ghost sm" data-sheetcheck>${esc(JP("シート照合", "Đối chiếu Sheets"))}</button> <button class="btn sm" data-staff="">＋ ${B("add")}</button></div>
   <div class="card" style="background:var(--info-s)"><div class="hint" style="color:var(--info)">${B("sheetsHint")}</div></div>
   <div class="card">${r.list.map(a => `<div class="li"><div class="logo" style="background:${a.trang_thai === "ACTIVE" ? "var(--acc)" : "#bbb"};width:38px;height:38px">${esc((a.ten || "?").slice(0, 1))}</div><div class="m"><div class="t">${esc(a.ten)} <span class="hint">${esc(a.uid)}</span></div>
-   <div class="d">${esc(P(ROLEK[a.vai_tro]))} · ${esc(P(a.loai_ld || "unset"))}${a.trang_thai !== "ACTIVE" ? " · " + esc(JP("退職", "Đã nghỉ")) : ""}</div>${agOf(a.uid) ? `<div class="d" style="color:var(--acc2)">${esc(compBrief(agOf(a.uid)))}</div>` : ""}</div>
+   <div class="d">${esc(P(ROLEK[a.vai_tro]))} · ${esc(P(a.loai_ld || "unset"))}${a.trang_thai !== "ACTIVE" ? " · " + esc(JP("退職", "Đã nghỉ")) : ""}${a.doi_mk ? " · " + esc(JP("仮パスワード", "Đang dùng mật khẩu tạm")) : ""}</div>${a.khoa_den ? `<div class="d" style="color:var(--bad)">🔒 ${esc(JP("ログイン失敗が続きロック中（" + a.khoa_den + "まで）", "Sai mật khẩu nhiều lần – bị khóa đến " + a.khoa_den))} <button type="button" class="btn ghost sm" data-unlock="${esc(a.uid)}">${esc(JP("ロック解除", "Mở khóa"))}</button></div>` : ""}${agOf(a.uid) ? `<div class="d" style="color:var(--acc2)">${esc(compBrief(agOf(a.uid)))}</div>` : ""}</div>
    ${a.vai_tro !== "owner" && a.uid !== S.me.uid ? `<button class="btn ghost sm" data-staff="${esc(a.uid)}">${B("edit")}</button>` : ""}</div>`).join("")}</div>`; };
 document.addEventListener("click", async e => {
   const b = e.target.closest("[data-staff]"); if (!b || !window._staff) return;
@@ -1386,8 +1386,27 @@ document.addEventListener("click", async e => {
 });
 document.addEventListener("click", async e => {
   const rs = e.target.closest("[data-reset]"); if (rs) { if (!confirm(JP("仮パスワードを発行しますか？今のパスワードは使えなくなります", "Cấp mật khẩu tạm? Mật khẩu hiện tại sẽ hết dùng") + " (" + rs.dataset.reset + ")")) return; const r = await busy(rs, () => api("staff_reset", { uid: rs.dataset.reset }, newRk())); if (!r.ok) return toast(errText(r), true); showPw(rs.dataset.reset, r.temp_pw); }
+  const ul = e.target.closest("[data-unlock]"); if (ul) { const r = await busy(ul, () => api("staff_unlock", { uid: ul.dataset.unlock }, newRk())); if (!r.ok) return toast(errText(r), true); toast(JP("ロックを解除しました", "Đã mở khóa – đăng nhập lại được ngay")); render(); return; }
+  const sc = e.target.closest("[data-sheetcheck]"); if (sc) { const r = await busy(sc, () => api("sheet_check", {}, newRk())); if (!r.ok) return toast(errText(r), true); sheetCheckView(r); return; }
   const rv = e.target.closest("[data-revoke]"); if (rv) { if (!confirm(JP("全端末からログアウトさせますか？", "Đăng xuất người này khỏi mọi máy?") + " (" + rv.dataset.revoke + ")")) return; const r = await busy(rv, () => api("staff_revoke", { uid: rv.dataset.revoke }, newRk())); toast(r.ok ? P("saved") : errText(r), !r.ok); }
 });
+/* Đối chiếu tab "Nhân viên" trong Google Sheets với tài khoản app (Phiên bản 28) */
+const SCK = { chua_ma: ["社員番号が空欄", "Chưa có mã NV (gõ Tên + Mật khẩu để tạo, máy tự điền mã)"], khong_co_tk: ["アプリに該当アカウントなし", "Mã này chưa có tài khoản (cần Tên + Mật khẩu để tạo)"],
+  trung_ma: ["社員番号が重複", "Mã NV bị trùng – xóa bớt một dòng"], mk_chua_ap: ["パスワード欄に未反映の入力あり", "Ô mật khẩu còn chữ chưa áp dụng"], loi: ["エラー表示あり（G列）", "Cột G báo lỗi"],
+  ten_khac: ["名前がアプリと違う", "Tên khác trong app"], vai_khac: ["役割がアプリと違う", "Vai trò khác trong app"], loai_khac: ["雇用区分がアプリと違う", "Loại lao động khác trong app"],
+  tt_khac: ["在籍状態がアプリと違う", "Trạng thái khác trong app"], o_trong: ["役割・在籍の欄が空欄", "Ô Vai trò / Đang làm-Nghỉ còn trống"], mail_khac: ["メールがアプリと違う", "Email khác trong app"],
+  mk_tam: ["仮パスワードのまま（初回ログインで変更）", "Đang dùng mật khẩu tạm (lần đăng nhập đầu phải đổi)"] };
+function sheetCheckView(r){
+  const bad = r.rows.filter(x => x.van_de.length), txt = v => v.indexOf("khoa:") === 0 ? JP("ロック中（" + v.slice(5) + "まで）", "Đang bị khóa đến " + v.slice(5)) : SCK[v] ? JP(SCK[v][0], SCK[v][1]) : v;
+  sheet(`<h2>${esc(JP("「Nhân viên」シート照合", "Đối chiếu tab \"Nhân viên\" (Google Sheets)"))}</h2>
+   <div class="hint">${esc(JP("シートの入力を反映したうえでアプリと比較しました（パスワードは表示しません）", "Đã áp dụng bảng trước rồi so với app (không hiện mật khẩu)."))} ${esc(r.luc)}</div>
+   <div class="card" style="background:${bad.length || r.thieu.length ? "var(--warn-s, #fff6d6)" : "var(--ok-s, #e6f6ec)"}"><b>${esc(bad.length || r.thieu.length ? JP("確認が必要：" + bad.length + "行", "Cần xem: " + bad.length + " dòng") : JP("全" + r.rows.length + "行 一致", "Khớp cả " + r.rows.length + " dòng"))}</b></div>
+   <div class="card">${r.rows.map(x => `<div class="li"><div class="m"><div class="t">${esc(JP("行", "Dòng"))} ${x.dong} · ${esc(x.uid || "—")} ${esc(x.ten)}${x.trang_thai === "DISABLED" ? " · " + esc(JP("退職", "Đã nghỉ")) : ""}</div>
+     ${x.van_de.length ? x.van_de.map(v => `<div class="d" style="color:${v === "mk_tam" || v === "o_trong" ? "var(--muted, #777)" : "var(--bad)"}">• ${esc(txt(v))}</div>`).join("") : `<div class="d" style="color:var(--ok, #1a7f4b)">✓ ${esc(JP("一致", "Khớp"))}</div>`}
+     ${x.ghi ? `<div class="d hint">G: ${esc(x.ghi)}</div>` : ""}</div></div>`).join("")}</div>
+   ${r.thieu.length ? `<div class="card"><b>${esc(JP("シートにないアカウント", "Tài khoản chưa có trong bảng"))}:</b> ${esc(r.thieu.join(", "))}</div>` : ""}
+   <button class="btn block" data-closesheet>${B("close_")}</button>`);
+}
 function showPw(uid, pw){ sheet(`<h2>${esc(uid)}</h2><div class="hint">${J("仮パスワード（本人に直接渡してください。閉じると再表示できません）", "Mật khẩu tạm (đưa trực tiếp cho người đó; đóng lại sẽ không xem lại được)")}</div><div class="card" style="font:800 22px ui-monospace,monospace;text-align:center;letter-spacing:2px;background:var(--bg)">${esc(pw)}</div><button class="btn block" data-closesheet>${B("close_")}</button>`); }
 FORMS.fStaff = async (f, d, btn) => { const q = Object.keys(d).filter(k => k.indexOf("q_") === 0).map(k => k.slice(2)); const body = { uid: d.uid || undefined, ten: d.ten, vai_tro: d.vai_tro, loai_ld: d.loai_ld, trang_thai: d.trang_thai };
   if (S.me.vai_tro === "owner") body.quyen = q;
