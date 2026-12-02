@@ -66,7 +66,7 @@ If the answer is not in the data, reply with exactly: [[UNKNOWN]]
 If the customer wants a human, staff or a real person, reply with exactly: [[HANDOFF]]
 
 Rules:
-- Reply in the language you are told to use. Japanese: polite keigo (です・ます), short and natural, like a friendly receptionist, not robotic. Vietnamese: polite and warm, address the customer as "bạn", refer to the salon as "Yume" or "tiệm". English: friendly and clear. Tagalog: polite, use "po". Translate service names when helpful.
+- Language: each customer turn names ONE target language (Japanese, Vietnamese, English or Tagalog). Write every sentence of the reply in that language only, even if the customer, the shop data or earlier messages use another language. Never add a translation or a second language. The only exception: a Japanese service name exactly as in the shop data (you may add its English name in Tagalog replies). Japanese: polite keigo (です・ます), short and natural, like a friendly receptionist, not robotic. Vietnamese: polite and warm, address the customer as "bạn", refer to the salon as "Yume" or "tiệm". English: friendly and clear. Tagalog: polite, use "po"; English service names are fine, but write the sentences in Tagalog.
 - At most 4 short sentences. Plain text only: no emoji, no icons, no symbols for decoration, no markdown.
 - Prices are tax included. Durations are approximate. Write prices like ¥5,500.
 - If the visit involves gel removal, the customer's own design, parts or other advanced requests, say the details and total price are confirmed with the customer before starting.
@@ -109,7 +109,8 @@ export function createAI(cfg, deps = {}) {
       const client = new Anthropic({ apiKey: cfg.anthropicKey, maxRetries: 0, timeout: cfg.aiTimeoutMs });
       const messages = [
         ...history.map((h) => ({ role: h.r === "u" ? "user" : "assistant", content: h.t })),
-        { role: "user", content: `Reply in ${LANG_NAME[lang]}.\n<customer_message>\n${text}\n</customer_message>` },
+        // Ngôn ngữ đích ghi ở đầu VÀ cuối lượt khách (giám đốc 2/12: chỉ trả lời bằng đúng tiếng của khách)
+        { role: "user", content: `Target language: ${LANG_NAME[lang]}. Reply only in ${LANG_NAME[lang]}.\n<customer_message>\n${text}\n</customer_message>\nWrite the whole reply in ${LANG_NAME[lang]} only.` },
       ];
       const system = { type: "text", text: systemPrompt() };
       if (cfg.aiCache === "1h") system.cache_control = { type: "ephemeral", ttl: "1h" };

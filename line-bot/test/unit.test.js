@@ -128,7 +128,7 @@ test("U6 Nhận diện ngôn ngữ (gồm sai chính tả, không dấu, trộn 
 
 test("U7 Kiểm câu AI: chặn giá bịa, giờ lạ, link lạ, từ cấm, sai ngôn ngữ; cho qua câu đúng", () => {
   assert.equal(validateAiReply("ワンカラーは¥5,500（税込）、約60分です。", "ja").ok, true);
-  assert.equal(validateAiReply("ワンカラーは¥4,000です。", "ja").ok, false);
+  assert.equal(validateAiReply("ワンカラーは¥4,321です。", "ja").ok, false);
   assert.equal(validateAiReply("23:00まで受け付けております。", "ja").ok, false);
   assert.equal(validateAiReply("詳しくは https://example.com をご覧ください。", "ja").ok, false);
   assert.equal(validateAiReply("美白効果があります。", "ja").ok, false);

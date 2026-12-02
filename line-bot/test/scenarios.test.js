@@ -349,13 +349,13 @@ test("34 AI không biết ([[UNKNOWN]]) → câu dự phòng + nút nhân viên"
   assert.match(r, /can't answer that one/);
 });
 
-test("35 AI tự bịa giá (¥3,000) → bị chặn, gửi câu dự phòng", async () => {
-  const ai = mockAI(() => ({ text: "Wifi is available for ¥3,000.", usage: {} }));
+test("35 AI tự bịa giá (¥3,333 – menu bản 2 có giá thật ¥3,000) → bị chặn, gửi câu dự phòng", async () => {
+  const ai = mockAI(() => ({ text: "Wifi is available for ¥3,333.", usage: {} }));
   const h = harness({ env: { BOT_MODE: "ai" }, ai });
   const r = await h.say("U35", "Is there wifi in the salon?");
-  assert.doesNotMatch(r, /¥3,000/);
+  assert.doesNotMatch(r, /¥3,333/);
   assert.match(r, /can't answer that one/);
-  assert.ok(h.logs.some((l) => l.ai === "rejected" && /price:3000/.test(l.why)));
+  assert.ok(h.logs.some((l) => l.ai === "rejected" && /price:3333/.test(l.why)));
 });
 
 test("36 AI quá thời gian → câu dự phòng (không để khách chờ mãi)", async () => {

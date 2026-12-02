@@ -1,6 +1,7 @@
 // An toàn: không đưa thông tin cá nhân / sức khỏe vào AI, chặn từ cấm, kiểm câu trả lời của AI.
 import { analyze, hasAny, hasPictograph, stripPictographs } from "./text.js";
 import { allowedPrices, allowedTimes } from "./kb.js";
+import { langIssues } from "./lang-guard.js";
 
 // Số điện thoại (Nhật 0X0-XXXX-XXXX, quốc tế +81/+84/+63…), email, giới thiệu tên, ngày sinh.
 // Không coi ngày giờ "2026-12-12 15:00" là số điện thoại: số phải bắt đầu bằng 0 (10–11 số) hoặc có dấu +.
@@ -117,10 +118,8 @@ export function validateAiReply(reply, lang) {
       reasons.push("url:invalid");
     }
   }
-  // Đúng ngôn ngữ: tiếng Nhật phải có kana; tiếng Việt phải có dấu; en/tl không được là tiếng Nhật.
-  const kana = /[぀-ヿ]/.test(text);
-  if (lang === "ja" && !kana) reasons.push("lang");
-  if (lang === "vi" && !/[ăâđêôơưạảãắằặẳẵấầậẩẫẹẻẽếềệểễịỉĩọỏõốồộổỗớờợởỡụủũứừựửữỳýỵỷỹ]/i.test(text)) reasons.push("lang");
-  if ((lang === "en" || lang === "tl") && kana && (text.match(/[぀-ヿ]/g) || []).length > 12) reasons.push("lang");
+  // Đúng MỘT ngôn ngữ = ngôn ngữ của khách (giám đốc 2/12): sai ngôn ngữ hoặc có câu bằng tiếng khác → không gửi, bot dùng
+  // câu dự phòng đúng ngôn ngữ. Chỉ cho phép tên dịch vụ / địa chỉ tiếng Nhật như trong menu (xem lang-guard.js).
+  for (const r of langIssues(text, lang)) reasons.push(r === "lang" ? "lang" : `lang_${r}`);
   return { ok: reasons.length === 0, text, reasons };
 }

@@ -25,14 +25,14 @@ Trả lời 日本語 · Tiếng Việt · English · Tagalog; giá chỉ lấy 
 | `src/store.js` | Durable Object (SQLite, gói Free): trạng thái tối thiểu, chống trùng, trần chi tiêu AI theo yên (tháng/ngày) |
 | `src/admin.js` | Trang `/admin` cho PC/điện thoại: hộp "Khách của tôi" / "Tất cả" theo chủ đề + ngôn ngữ, giao khách, nhận/trả khách, dừng khẩn cấp |
 | `richmenu/` | Thiết kế + ảnh PNG 4 ngôn ngữ + JSON Messaging API |
-| `test/` | 105 test (77 kịch bản + 15 kiểm dữ liệu/quy tắc/tham số AI + 13 chia khách theo chủ đề/ngôn ngữ), chạy bằng Node 20+, không cần cài gì |
-| `tools/e2e-miniflare.mjs` | 19 kiểm tra trong runtime thật của Cloudflare (workerd), không ra mạng |
+| `test/` | 120 test (77 kịch bản + 16 kiểm dữ liệu/quy tắc/tham số AI + 13 chia khách theo chủ đề/ngôn ngữ + 14 ngôn ngữ trả lời / câu mẫu /admin), chạy bằng Node 20+, không cần cài gì |
+| `tools/e2e-miniflare.mjs` | 21 kiểm tra trong runtime thật của Cloudflare (workerd), không ra mạng |
 
 ## Lệnh
 ```powershell
 node tools/build-kb.mjs          # sinh lại dữ liệu giá sau khi sửa menu-data.js
 node tools/build-consult.mjs     # sinh lại câu tư vấn / chọn ngôn ngữ sau khi sửa docs/line/tra-loi-tu-dong.json
-npm run check                    # kiểm giá khớp menu-data.js + câu tư vấn khớp JSON + 105 test (không cần npm install)
+npm run check                    # kiểm giá khớp menu-data.js + câu tư vấn khớp JSON + 120 test (không cần npm install)
 npm install                      # một lần: wrangler + Anthropic SDK
 node tools/e2e-miniflare.mjs     # thử trong workerd (LINE/AI giả lập)
 node tools/render-richmenu.mjs   # xuất lại ảnh rich menu (Chrome chạy ẩn)

@@ -174,7 +174,7 @@ test("R6 Chủ đề: câu tự do chỉ ghi khi chưa có; khách bấm nút th
   assert.equal((await h.user("R6b")).topic, "nail");
 });
 
-test("R7 Ngôn ngữ: khách bấm chọn > đoán từ câu > hồ sơ LINE; chọn rồi thì giữ, đổi bằng cách chọn lại", async () => {
+test("R7 Ngôn ngữ: khách bấm chọn > đoán từ câu > hồ sơ LINE; chọn rồi thì giữ cho câu mơ hồ, câu viết rõ tiếng khác thì đổi (giám đốc 2/12)", async () => {
   // Hồ sơ LINE tiếng Việt nhưng khách viết tiếng Nhật → tiếng Nhật (câu khách viết thắng hồ sơ)
   const hv = harness({ profileLang: "vi" });
   await send(hv, "R7a", "営業時間を教えてください");
@@ -185,17 +185,22 @@ test("R7 Ngôn ngữ: khách bấm chọn > đoán từ câu > hồ sơ LINE; ch
   let u = await he.user("R7b");
   assert.equal(u.lang, "en");
   assert.equal(u.langSource, "profile");
-  // Bấm chọn "English" (hồ sơ ja) → en; sau đó viết tiếng Nhật vẫn trả tiếng Anh; chọn 日本語 → ja
+  // Bấm chọn "English" (hồ sơ ja) → en; câu mơ hồ (tên katakana, "ok") vẫn tiếng Anh.
+  // Giám đốc 2/12: khách nhắn tiếng nào trả lời tiếng đó → câu viết rõ ràng bằng tiếng Nhật thì trả tiếng Nhật.
   const h = harness({ profileLang: "ja" });
   const m = await send(h, "R7c", "English");
   assert.match(m.map((x) => x.text).join("\n"), /We are happy to assist you in English\./);
   u = await h.user("R7c");
   assert.equal(u.lang, "en");
   assert.equal(u.langSource, "pick");
+  const amb = await send(h, "R7c", "ワンカラー");
+  assert.match(amb[0].text, /One colour|tax included/);
+  assert.equal((await h.user("R7c")).langSource, "pick");
   const r = await send(h, "R7c", "営業時間は何時までですか");
-  assert.match(r[0].text, /[A-Za-z]{4,}/);
-  assert.doesNotMatch(r[0].text, /営業時間のご案内|ございます/);
-  assert.equal((await h.user("R7c")).lang, "en");
+  assert.match(r[0].text, /です。/);
+  assert.doesNotMatch(r[0].text, /Latest|We're open|tax included/);
+  assert.equal((await h.user("R7c")).lang, "ja");
+  await send(h, "R7c", "English");
   await send(h, "R7c", "日本語");
   u = await h.user("R7c");
   assert.equal(u.lang, "ja");
@@ -205,10 +210,13 @@ test("R7 Ngôn ngữ: khách bấm chọn > đoán từ câu > hồ sơ LINE; ch
   assert.equal((await h.user("R7d")).lang, "vi");
   await send(h, "R7e", "Tagalog");
   assert.equal((await h.user("R7e")).lang, "tl");
-  // Hỏi về ngôn ngữ (không phải nút) vẫn là câu hỏi, không đổi lựa chọn
+  // Giám đốc 2/12: hỏi "ベトナム語は話せますか" → đổi sang tiếng Việt, trả lời bằng tiếng Việt (chi tiết ở test L1–L4)
   const q = await send(h, "R7c", "ベトナム語は話せますか");
-  assert.match(q[0].text, /ベトナム語/);
-  assert.equal((await h.user("R7c")).lang, "ja");
+  assert.match(q[0].text, /tiếng Việt/);
+  assert.doesNotMatch(q[0].text, /[぀-ヿ]/);
+  u = await h.user("R7c");
+  assert.equal(u.lang, "vi");
+  assert.equal(u.langSource, "ask");
 });
 
 test("R8 ADMIN_USERS có kỹ năng: chủ đề + ngôn ngữ, mặc định tất cả, cảnh báo mục sai (không lộ mật khẩu)", () => {

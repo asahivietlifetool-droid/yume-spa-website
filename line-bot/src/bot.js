@@ -1,7 +1,8 @@
 // Điều phối một sự kiện webhook: chống trùng → chống spam → HUMAN_HANDOFF → định tuyến → (AI) → trả lời.
-import { A, QR_LABELS, aiMessage, withDisclosure } from "./answers.js";
+import { A, QR_LABELS, aiMessage, withDisclosure, isStaffTemplate } from "./answers.js";
 import { route } from "./intents.js";
-import { detectLang, fromProfileLanguage } from "./lang.js";
+import { detectLang, clearLang, fromProfileLanguage } from "./lang.js";
+import { askedLanguage } from "./lang-ask.js";
 import { sensitiveKind, validateAiReply } from "./safety.js";
 import { estimateUsd, worstCaseUsd, withTimeout } from "./ai.js";
 import { sha256Hex } from "./line-api.js";
@@ -9,6 +10,8 @@ import { analyze } from "./text.js";
 import { matchButton, BUTTON_INTENT, TOPIC_OF_INTENT, BUTTON_FLATS } from "./consult.js";
 
 const MIN = 60_000;
+// Ngôn ngữ khách tự chọn (nút) hoặc tự hỏi ("nói được tiếng … không?") → nhớ, câu mơ hồ không làm đổi.
+const STICKY = new Set(["pick", "ask"]);
 
 // Chữ cố định của nút (rich menu giai đoạn A, nút trả lời nhanh) – không dùng để đoán ngôn ngữ khách.
 const BUTTON_TEXTS = new Set([
@@ -69,31 +72,48 @@ export async function handleEvent(ev, deps) {
       profileLang = null;
     }
   }
-  // Thứ tự ưu tiên (giám đốc 1/12): khách bấm chọn ngôn ngữ > đoán từ câu khách viết > ngôn ngữ hồ sơ LINE.
+  // Thứ tự ưu tiên (giám đốc 1/12 + 2/12):
+  //   khách bấm chọn ngôn ngữ / hỏi "nói được tiếng … không?" (nhớ cho các tin sau)
+  //   > câu khách viết (khách nhắn tiếng nào trả lời tiếng đó; đã chọn rồi thì chỉ câu viết RÕ RÀNG bằng tiếng khác mới đổi)
+  //   > ngôn ngữ hồ sơ LINE > tiếng Nhật.
   const baseLang = user.lang || profileLang || "ja";
   let lang = baseLang;
   const text = ev.type === "message" && ev.message?.type === "text" ? String(ev.message.text || "").slice(0, 1000) : null;
   const btn = text !== null ? matchButton(text) : null; // chữ của nút giai đoạn A (chọn ngôn ngữ / tư vấn)
+  const ask = text !== null && !btn ? askedLanguage(text) : null; // "英語話せますか" / "Nói tiếng Việt được không?"…
   if (btn?.kind === "lang") {
     lang = btn.lang;
     patch.langSource = "pick";
   } else if (btn) {
     // Nút tư vấn có chữ của một ngôn ngữ → khách đang đọc ngôn ngữ đó (trừ khi khách đã tự chọn ngôn ngữ)
-    if (user.langSource !== "pick") {
+    if (!STICKY.has(user.langSource)) {
       lang = btn.lang;
       patch.langSource = "msg";
     }
+  } else if (ask?.lang) {
+    lang = ask.lang;
+    patch.langSource = "ask";
   } else if (text && !BUTTON_TEXTS.has(analyze(text).flat.trim())) {
-    if (user.langSource === "pick" && user.lang) {
-      lang = user.lang; // đã tự chọn → giữ, muốn đổi thì bấm chọn lại
+    if (STICKY.has(user.langSource) && user.lang) {
+      // Đã chọn / đã hỏi → giữ cho câu mơ hồ ("ok", "Premium?", tên katakana); câu viết rõ ràng bằng tiếng khác = khách đổi
+      const c = clearLang(text);
+      if (c && c !== user.lang) {
+        lang = c;
+        patch.langSource = "msg";
+      } else lang = user.lang;
     } else {
       const d = detectLang(text, user.lang || profileLang);
       lang = d.lang;
       if (d.confident) patch.langSource = "msg";
     }
   }
-  if (lang !== user.lang || patch.langSource === "pick") Object.assign(patch, { lang, langAt: t0 });
+  if (lang !== user.lang || STICKY.has(patch.langSource)) Object.assign(patch, { lang, langAt: t0 });
   if (!user.lang && !patch.langSource) patch.langSource = profileLang ? "profile" : "default";
+  // Hỏi một tiếng ngoài 4 tiếng: trả lời bằng tiếng khách đang viết (rõ ràng) / đang dùng, không thì tiếng Anh; không lưu.
+  if (ask && !ask.lang) {
+    const known = user.lang && user.langSource && user.langSource !== "default" ? user.lang : null;
+    lang = ask.native ? "en" : clearLang(text) || known || "en";
+  }
 
   const ctx = { lang, now: t0, code: user.code, bookingUrl: cfg.bookingUrl, flags: {}, items: [], cat: null, customerResume: cfg.customerResume, privacyUrl: cfg.privacyUrl };
   const send = async (messages, extra = {}) => {
@@ -112,6 +132,8 @@ export async function handleEvent(ev, deps) {
     return { reply: r.ok ? "ok" : `error_${r.status}`, ...(r.error ? { err: String(r.error).slice(0, 120) } : {}), ...extra };
   };
   const finish = async (result) => {
+    // Câu khách hỏi gần nhất (menu, giờ mở cửa…) → /admin chọn sẵn câu mẫu này cho nhân viên
+    if (result.intent && isStaffTemplate(result.intent) && result.intent !== user.lastIntent) patch.lastIntent = result.intent;
     if (Object.keys(patch).length) await store.updateUser({ userId, patch });
     // Đo chất lượng (chỉ đếm, không lưu nội dung): ý định, AI, lỗi gửi
     const keys = ["events", `lang_${lang}`, result.intent ? `i_${result.intent}` : null, result.skip ? `skip_${result.skip}` : null, result.ai ? `ai_${result.ai}` : null, result.reply && result.reply !== "ok" ? "reply_error" : null];
@@ -153,6 +175,14 @@ export async function handleEvent(ev, deps) {
     }
     if (btn) {
       intent = BUTTON_INTENT[btn.kind];
+      ctx.items = [];
+      ctx.cat = null;
+    }
+    // Hỏi "nói được tiếng … không?" → câu xác nhận bằng chính tiếng đó (trừ khi khách xin gặp nhân viên hoặc tin nhạy cảm:
+    // khi đó vẫn trả lời câu đó, nhưng bằng tiếng khách vừa hỏi).
+    if (ask && intent !== "handoff" && !sensitiveKind(text)) {
+      intent = ask.lang ? "langSwitch" : "langUnsupported";
+      ctx.askOther = ask.other;
       ctx.items = [];
       ctx.cat = null;
     }
@@ -228,7 +258,7 @@ export async function handleEvent(ev, deps) {
     return L({ lang, ...res });
   }
   if (intent === "image") return finish(await send(A.image(ctx), { intent }));
-  if (intent === "langPick") return finish(await send(A.langPick(ctx), { intent }));
+  if (intent === "langPick" || intent === "langSwitch" || intent === "langUnsupported") return finish(await send(A[intent](ctx), { intent }));
 
   // Khách bấm nút tư vấn móng / da mặt (hoặc postback): đúng 2 bong bóng giai đoạn A + chuyển sang nhân viên phụ trách.
   const consultTopic = intent === "consultNail" || intent === "consultFacial";

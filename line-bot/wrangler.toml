@@ -57,6 +57,9 @@ HANDOFF_AUTO_RESUME_HOURS = "0"
 CUSTOMER_RESUME = "request"
 # /admin báo đỏ khi khách chờ nhân viên quá N phút trong giờ mở cửa
 HANDOFF_ALERT_MIN = "15"
+# /admin › 返信テンプレ: copy = nhân viên chép câu mẫu rồi dán vào chat LINE (miễn phí, mặc định)
+# push = thêm nút gửi thẳng qua Push API (mỗi bong bóng tính 1 tin vào hạn mức gói LINE; gói miễn phí 200 tin/tháng)
+ADMIN_SEND = "copy"
 # Ngữ cảnh ngắn cho AI (số lượt hỏi–đáp, tự xóa sau N phút). 0 = không lưu nội dung tin nhắn.
 CONTEXT_TURNS = "2"
 CONTEXT_TTL_MIN = "30"

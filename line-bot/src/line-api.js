@@ -1,6 +1,7 @@
 // Gọi LINE Messaging API: xác thực chữ ký webhook, trả lời (Reply API – miễn phí, không tính vào hạn mức tin),
 // lấy ngôn ngữ trong hồ sơ, hiệu ứng "đang soạn", gắn rich menu theo ngôn ngữ.
-// Không dùng Push API (tốn hạn mức tin) – bot chỉ trả lời khi khách nhắn.
+// Bot KHÔNG dùng Push API (tốn hạn mức tin) – bot chỉ trả lời khi khách nhắn. Push chỉ dùng cho nút "gửi câu mẫu" của nhân viên
+// ở /admin, và chỉ khi giám đốc bật ADMIN_SEND=push (mặc định tắt: nhân viên chép câu mẫu vào chat LINE, miễn phí).
 
 const API = "https://api.line.me";
 const enc = new TextEncoder();
@@ -61,6 +62,24 @@ export class LineClient {
   /** Tối đa 5 tin / lần trả lời. */
   reply(replyToken, messages) {
     return this.call("POST", "/v2/bot/message/reply", { replyToken, messages: messages.slice(0, 5) });
+  }
+  /**
+   * Gửi chủ động (chỉ từ /admin, ADMIN_SEND=push). Tính vào hạn mức tin của gói LINE. X-Line-Retry-Key: LINE gửi lại
+   * cùng khóa trong 24 giờ thì không gửi trùng.
+   */
+  async push(userId, messages, retryKey) {
+    const res = await this.http(API + "/v2/bot/message/push", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${this.token}`, "Content-Type": "application/json", ...(retryKey ? { "X-Line-Retry-Key": retryKey } : {}) },
+      body: JSON.stringify({ to: userId, messages: messages.slice(0, 5) }),
+    });
+    return { ok: res.ok, status: res.status };
+  }
+  /** Hạn mức tin tháng này: {limit (null = không giới hạn), used} hoặc null nếu LINE không trả lời. */
+  async quota() {
+    const [q, c] = await Promise.all([this.call("GET", "/v2/bot/message/quota"), this.call("GET", "/v2/bot/message/quota/consumption")]);
+    if (!q.ok || !c.ok) return null;
+    return { limit: q.data?.type === "limited" ? q.data.value : null, used: c.data?.totalUsage ?? null };
   }
   /** Chỉ dùng trường language; không lưu tên hay ảnh đại diện. */
   async profileLanguage(userId) {

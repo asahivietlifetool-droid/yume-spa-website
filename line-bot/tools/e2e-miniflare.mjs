@@ -103,6 +103,15 @@ try {
   check("tư vấn móng (vi) → đúng 2 bong bóng giai đoạn A", m6.length === 2 && m6[0].text.endsWith(CONSULT.nail.vi.bubbles[0]) && m6[1].text === CONSULT.nail.vi.bubbles[1]);
   const row6 = (await admin({ act: "list" })).rows.find((r) => r.topic === "nail" && r.lang === "vi");
   check("lưu chủ đề + ngôn ngữ, khách chờ nhân viên", row6?.handoffStatus === "waiting" && row6?.mode === "human", row6 && `${row6.code} ${row6.topic}/${row6.lang}`);
+  // Ngôn ngữ (giám đốc 2/12): khách hỏi "英語話せますか" → xác nhận bằng tiếng Anh, nhớ; /admin › 返信テンプレ chọn sẵn tiếng của khách
+  const r7 = await say("UE7", "英語話せますか");
+  const row7 = (await admin({ act: "list" })).rows.find((r) => r.lang === "en");
+  check("hỏi '英語話せますか' → trả lời chỉ tiếng Anh, nhớ tiếng Anh", /reply in English/.test(r7 || "") && !/[぀-ヿ]/.test(r7 || "") && !!row7, row7?.code);
+  const lg = await mf.dispatchFetch("https://bot.example/admin/login", { method: "POST", redirect: "manual", headers: { origin: "https://bot.example", "content-type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ token: ADMIN }).toString() });
+  const ck = (lg.headers.get("set-cookie") || "").split(";")[0];
+  const rp = await mf.dispatchFetch(`https://bot.example/admin/reply?code=${row7?.code}&tpl=hours`, { headers: { cookie: ck } });
+  const rpHtml = await rp.text();
+  check("/admin › 返信テンプレ: mặc định tiếng của khách, CSP chỉ cho script nút chép", rp.status === 200 && /<option value="en" selected>/.test(rpHtml) && /<textarea/.test(rpHtml) && /script-src 'sha256-/.test(rp.headers.get("content-security-policy") || ""), `HTTP ${rp.status}`);
   check("không có fetch nào ngoài api.line.me", outbound.every((o) => o.url.startsWith("https://api.line.me/")));
 
   // --- Giai đoạn B: bật AI (Claude API giả lập), kiểm SDK chạy được trong workerd và tham số gửi đi ---

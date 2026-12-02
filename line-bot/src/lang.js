@@ -16,7 +16,9 @@ const TL_STRONG = new Set(
     " "
   )
 );
-const TL_WEAK = new Set(["sa", "na", "ng", "ba", "ko", "din", "rin", "ano", "ito", "oras", "lang"]);
+const TL_WEAK = new Set(["sa", "na", "ng", "ba", "ko", "din", "rin", "ano", "ito", "oras", "lang", "at"]);
+// Thêm từ Tagalog thông dụng (2/12) để câu Tagalog có "at", "staff", "book" không bị đoán nhầm là tiếng Anh
+for (const w of "at serbisyo sabihin pagdating para kung kapag muna bago pagkatapos libre minuto bawat dagdag kasama buwis inyong inyo kami tingnan pindutin magtanong ipapaliwanag lamang mula hanggang araw buwan taon bisita unang balat puwedeng pwedeng sasagot".split(" ")) TL_STRONG.add(w);
 
 const EN_FUNC = new Set(
   "the is are how much what where when can could would i you do does to for with please much many long take want my your there have it its of and or in on at this that we they me need any about which who".split(
@@ -70,6 +72,23 @@ export function detectLang(text, current = null) {
   const confident = best >= 2 && best >= second * 1.25;
   if (confident) return { lang: bestLang, confident, scores };
   return { lang: current || (best > 0 ? bestLang : "ja"), confident: false, scores };
+}
+
+/**
+ * Ngôn ngữ của câu nếu RÕ RÀNG, không thì null (giám đốc 2/12: khách nhắn tiếng nào trả lời tiếng đó).
+ * Dùng khi khách đã chọn / đã hỏi một ngôn ngữ: chỉ câu viết rõ ràng bằng ngôn ngữ khác mới đổi;
+ * câu mơ hồ ("ok", "Premium?", tên dịch vụ katakana, số) giữ ngôn ngữ đã chọn.
+ * Tiếng Nhật: cần hiragana/kanji (katakana đứng một mình là tên dịch vụ, không tính). Latin: điểm ≥ 3 và gấp đôi tiếng thứ hai.
+ */
+export function clearLang(text) {
+  const t = String(text ?? "").normalize("NFKC");
+  const s = scoreLanguages(t);
+  const jaCore = (t.match(/[぀-ゟ]/g) || []).length * 2 + (t.match(/[一-龯]/g) || []).length * 1.5;
+  const latin = [["vi", s.vi], ["en", s.en], ["tl", s.tl]].sort((a, b) => b[1] - a[1]);
+  const top = latin[0][1];
+  if (jaCore >= 4 && jaCore >= top * 2) return "ja";
+  if (top >= 3 && top >= latin[1][1] * 2 && top >= jaCore * 2) return latin[0][0];
+  return null;
 }
 
 /** Mã ngôn ngữ trong hồ sơ LINE (vd. "ja", "vi", "en", "fil") → ngôn ngữ bot hỗ trợ. */

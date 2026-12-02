@@ -5,12 +5,15 @@
 // - Danh sách khách chờ nhân viên: 未対応 (đỏ nếu chờ quá HANDOFF_ALERT_MIN phút trong giờ mở cửa) / 対応中 / 再開依頼.
 // - Nhân viên: 対応開始 (nhận khách, thành người phụ trách) · 自動応答に戻す · スタッフ対応にする · 担当変更 (giao cho người khác) · 名前を表示.
 // - Chủ (ADMIN_TOKEN): thêm công tắc toàn cục off/faq/ai và xóa dữ liệu khách.
+// - 返信テンプレ / Câu mẫu (giám đốc 2/12): chọn câu bot đã soạn sẵn + ngôn ngữ (mặc định = ngôn ngữ của khách) → xem, chép
+//   vào chat LINE; ADMIN_SEND=push thì có thêm nút gửi thẳng (Push API, tính vào hạn mức tin).
 // - Nhật ký thao tác 90 ngày (ai, lúc nào, làm gì, mã khách nào).
 // Đăng nhập: ADMIN_TOKEN (chủ) hoặc mật khẩu riêng của từng nhân viên trong secret ADMIN_USERS (kèm kỹ năng, xem config.js).
 // Không lưu tên khách: nút "名前を表示" hỏi LINE tại chỗ rồi bỏ.
-import { safeEqual, hmacBase64 } from "./line-api.js";
+import { safeEqual, hmacBase64, sha256Hex } from "./line-api.js";
 import { FACTS } from "./facts.js";
 import { ALL_TOPICS, ALL_LANGS } from "./config.js";
+import { STAFF_TEMPLATES, renderTemplate } from "./answers.js";
 
 const COOKIE = "yadm";
 const SESSION_HOURS = 12;
@@ -98,12 +101,25 @@ const qs = (v, over = {}) => {
 };
 const keepFields = (v) => Object.entries(v).filter(([, x]) => x).map(([k, x]) => `<input type="hidden" name="${k}" value="${esc(x)}">`).join("");
 
+// Nút "chép" trên trang câu mẫu: script nội tuyến duy nhất, cho phép đúng mã băm của nó trong CSP (không mở script khác).
+const COPY_JS = `document.querySelectorAll("button[data-copy]").forEach(function(b){b.addEventListener("click",function(){var t=document.getElementById(b.getAttribute("data-copy"));t.select();try{navigator.clipboard.writeText(t.value)}catch(e){document.execCommand("copy")}b.textContent="コピー済 / Đã chép"})});`;
+let COPY_HASH = null;
+async function copyCsp() {
+  if (!COPY_HASH) {
+    const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(COPY_JS));
+    let s = "";
+    for (const b of new Uint8Array(d)) s += String.fromCharCode(b);
+    COPY_HASH = btoa(s);
+  }
+  return `${HEADERS["Content-Security-Policy"]}; script-src 'sha256-${COPY_HASH}'`;
+}
+
 function page(body, status = 200, extra = {}) {
   const html = `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Yume LINE 管理</title>
 <style>body{font-family:system-ui,"Yu Gothic UI","Segoe UI",sans-serif;margin:0;background:#fbf6ef;color:#3a2e2a}main{max-width:960px;margin:0 auto;padding:16px}h1{font-size:20px}h2{font-size:16px;margin-top:24px}
 table{width:100%;border-collapse:collapse;background:#fff}th,td{padding:8px;border-bottom:1px solid #eadfce;text-align:left;font-size:14px;vertical-align:top}
 button,input,select{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #b08d57;background:#fff;color:#3a2e2a}button.on,button.main{background:#b08d57;color:#fff}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}form{display:inline}small{color:#7a6a60}.err{color:#a00}
-.tabs{display:flex;gap:8px;margin:12px 0}.tabs a{padding:8px 14px;border:1px solid #b08d57;border-radius:6px;text-decoration:none;color:#3a2e2a;background:#fff}.tabs a.on{background:#b08d57;color:#fff}
+.tabs{display:flex;gap:8px;margin:12px 0}.tabs a{padding:8px 14px;border:1px solid #b08d57;border-radius:6px;text-decoration:none;color:#3a2e2a;background:#fff}.tabs a.on{background:#b08d57;color:#fff}a.btn{display:inline-block;padding:8px 12px;border:1px solid #b08d57;border-radius:6px;text-decoration:none;color:#3a2e2a;background:#fff}
 .st{display:inline-block;padding:2px 8px;border-radius:10px;font-size:13px;font-weight:600}.st-red{background:#fde2e1;color:#a00}.st-yellow{background:#fff3d6;color:#8a5a00}.st-green{background:#e3f4e1;color:#1d6b2a}.st-blue{background:#e1ecfb;color:#1d4f91}.st-grey{background:#eee;color:#555}
 .tag{display:inline-block;padding:1px 6px;border-radius:4px;background:#f3ebe0;font-size:13px;margin:0 4px 4px 0}tr.alert td{background:#fff6f5}</style></head><body><main>${body}</main></body></html>`;
   return new Response(html, { status, headers: { ...HEADERS, ...extra } });
@@ -206,6 +222,7 @@ async function dashboard({ cfg, store, now, actor, notice = "", reveal = null, v
       if (r.mode === "human") acts.push(btn(r.code, "bot", "自動応答に戻す / Kết thúc, bật lại tự động", r.handoffStatus === "active" && !!r.resumeRequestedAt));
       else acts.push(btn(r.code, "human", "スタッフ対応にする / Chuyển nhân viên"));
       acts.push(assignForm(cfg, r, v));
+      acts.push(`<a class="btn" href="/admin/reply?${qs(v, { code: r.code })}">返信テンプレ / Câu mẫu</a>`);
       acts.push(btn(r.code, "name", "名前を表示 / Xem tên"));
       if (owner) acts.push(`<form method="post" action="/admin/action">${keepFields(v)}<input type="hidden" name="code" value="${esc(r.code)}"><input type="hidden" name="act" value="delete"><label><input type="checkbox" name="confirm" value="1" required> 確認</label> <button>データ削除 / Xóa</button></form>`);
       return `<tr class="${s.alert ? "alert" : ""}"><td><b>${esc(r.code)}</b>${name}</td><td><span class="st ${s.cls}">${esc(s.label)}</span><br><small>${esc(who)}</small></td><td>${topic}${lang}${src}</td><td>${esc(jst(r.lastActive))}${r.mode === "human" ? `<br><small>切替 ${esc(jst(r.handoffAt))} (${esc(r.handoffBy || "-")})</small>` : ""}</td><td><div class="row">${acts.join("")}</div></td></tr>`;
@@ -237,6 +254,51 @@ ${aiBox(cfg, usage)}
 <h2>操作ログ / Nhật ký thao tác (30 dòng gần nhất)</h2>
 <table><thead><tr><th>JST</th><th>Người</th><th>Thao tác</th><th>Mã</th></tr></thead><tbody>${auditRows || `<tr><td colspan="4">なし</td></tr>`}</tbody></table>
 <form method="post" action="/admin/logout" style="display:block;margin-top:24px"><button>ログアウト / Đăng xuất</button></form>`);
+}
+
+const LANG_SRC_LABEL = { pick: "khách tự chọn", ask: "khách hỏi đổi tiếng", msg: "theo tin khách viết", profile: "theo hồ sơ LINE", default: "mặc định" };
+
+/**
+ * 返信テンプレ / Câu mẫu cho một khách: chọn câu + ngôn ngữ (mặc định ngôn ngữ của khách), xem đúng một ngôn ngữ,
+ * chép vào chat LINE; ADMIN_SEND=push thì có nút gửi thẳng.
+ */
+async function replyPage({ cfg, store, line, now, actor, src, v, notice = "" }) {
+  const code = String(src.code || "").replace(/\D/g, "");
+  const back = `<p><a href="/admin?${qs(v)}">← 一覧に戻る / Về danh sách</a></p>`;
+  const userId = code ? await store.byCode({ code }) : null;
+  const u = userId ? await store.getUser({ userId }) : null;
+  if (!u) return page(`<h1>返信テンプレ / Câu mẫu</h1><p class="err">Không tìm thấy khách mã ${esc(code)}.</p>${back}`, 404);
+  const custLang = ALL_LANGS.includes(u.lang) ? u.lang : "ja";
+  const lang = ALL_LANGS.includes(src.rlang) ? src.rlang : custLang; // rlang: "lang" đã là bộ lọc của danh sách
+  const items = Array.isArray(u.lastItems) ? u.lastItems : [];
+  const avail = STAFF_TEMPLATES.filter(([k]) => !((k === "service" || k === "lastStart") && !items.length));
+  const keys = avail.map(([k]) => k);
+  const tpl = keys.includes(src.tpl) ? src.tpl : keys.includes(u.lastIntent) ? u.lastIntent : "menu";
+  const texts = renderTemplate(tpl, { lang, code: u.code, items, now: now(), bookingUrl: cfg.bookingUrl, customerResume: cfg.customerResume }) || [];
+  const opt = (val, txt, cur) => `<option value="${esc(val)}"${val === cur ? " selected" : ""}>${esc(txt)}</option>`;
+  const pickForm = `<form method="get" action="/admin/reply" class="row">${keepFields(v)}<input type="hidden" name="code" value="${esc(u.code)}">
+<label>テンプレ / Câu mẫu <select name="tpl">${avail.map(([k, label]) => opt(k, `${label}${k === u.lastIntent ? " ← khách vừa hỏi" : ""}`, tpl)).join("")}</select></label>
+<label>言語 / Ngôn ngữ gửi <select name="rlang">${ALL_LANGS.map((l) => opt(l, `${LANG_LABEL[l]}${l === custLang ? " (ngôn ngữ của khách)" : ""}`, lang)).join("")}</select></label>
+<button>表示 / Xem</button></form>`;
+  const warn = lang !== custLang ? `<p class="err">Khách đang dùng ${esc(LANG_LABEL[custLang])}; bạn đang xem bản ${esc(LANG_LABEL[lang])}. Chỉ gửi bản này khi khách đã yêu cầu ngôn ngữ đó.</p>` : "";
+  const boxes = texts
+    .map((t, i) => `<p><textarea id="t${i}" readonly rows="${Math.min(14, t.split("\n").length + 2)}" style="width:100%;font:inherit;padding:8px;box-sizing:border-box" lang="${lang}" aria-label="Bong bóng ${i + 1}">${esc(t)}</textarea><br><button type="button" data-copy="t${i}">コピー / Chép</button></p>`)
+    .join("");
+  let sendBox;
+  if (cfg.adminSend === "push") {
+    const q = line && cfg.accessToken ? await line.quota().catch(() => null) : null;
+    const quota = q ? ` Tháng này LINE đã tính ${q.used ?? "?"} tin${q.limit ? ` / hạn mức ${q.limit}` : ""}.` : "";
+    sendBox = `<form method="post" action="/admin/reply">${keepFields(v)}<input type="hidden" name="code" value="${esc(u.code)}"><input type="hidden" name="tpl" value="${esc(tpl)}"><input type="hidden" name="rlang" value="${esc(lang)}">
+<label><input type="checkbox" name="confirm" value="1" required> 確認 / Đã đọc lại</label> <button class="main">LINEで送信 / Gửi cho khách (${texts.length} tin)</button></form>
+<p><small>Gửi thẳng = Push API: mỗi bong bóng tính 1 tin vào hạn mức của gói LINE.${esc(quota)} Chép rồi dán vào chat LINE thì không tốn hạn mức.</small></p>`;
+  } else {
+    sendBox = `<p><small>Chép từng bong bóng rồi dán vào chat LINE (LINE Official Account Manager › チャット) – không tốn hạn mức tin. Nút gửi thẳng đang tắt (giám đốc bật bằng ADMIN_SEND=push).</small></p>`;
+  }
+  const info = `<p>受付番号 <b>${esc(u.code)}</b> · ngôn ngữ của khách: <span class="tag">${esc(LANG_LABEL[custLang])}</span><small>${u.langSource ? ` (${esc(LANG_SRC_LABEL[u.langSource] || u.langSource)})` : ""}</small>${u.topic ? ` · <span class="tag">${esc(TOPIC_LABEL[u.topic])}</span>` : ""}</p>`;
+  const body = `<h1>返信テンプレ / Câu mẫu</h1><p><small>Đăng nhập: ${esc(actor)}</small></p>${notice ? `<p>${esc(notice)}</p>` : ""}${info}
+<p><small>Câu bot đã soạn sẵn đủ 4 thứ tiếng (giá lấy từ menu). Mỗi bản chỉ một ngôn ngữ; mặc định là ngôn ngữ của khách.</small></p>
+${pickForm}${warn}${boxes || `<p class="err">Không dựng được câu mẫu này.</p>`}${texts.length ? sendBox : ""}${back}<script>${COPY_JS}</script>`;
+  return page(body, 200, { "Content-Security-Policy": await copyCsp() });
 }
 
 async function form(request) {
@@ -309,6 +371,36 @@ export async function handleAdmin(request, { cfg, store, line, now }) {
   if (path === "/admin/logout" && request.method === "POST") {
     await audit(actor, "logout");
     return new Response(null, { status: 303, headers: { Location: "/admin", "Set-Cookie": `${COOKIE}=; Path=/admin; Max-Age=0; HttpOnly; Secure; SameSite=Strict` } });
+  }
+
+  // 返信テンプレ / Câu mẫu (giám đốc 2/12): GET = xem / chép; POST = gửi thẳng (chỉ khi ADMIN_SEND=push)
+  if (path === "/admin/reply") {
+    if (request.method === "GET") {
+      const src = Object.fromEntries(url.searchParams);
+      return replyPage({ cfg, store, line, now, actor, src, v: viewOf(src, owner) });
+    }
+    if (request.method !== "POST") return new Response("method not allowed", { status: 405 });
+    if (!sameOrigin(request, url)) return new Response("forbidden", { status: 403 });
+    const f = await form(request);
+    const show = (notice) => replyPage({ cfg, store, line, now, actor, src: f, v: viewOf(f, owner), notice });
+    if (cfg.adminSend !== "push") return show("Gửi thẳng đang tắt (ADMIN_SEND). Hãy chép câu mẫu rồi dán vào chat LINE.");
+    if (f.confirm !== "1") return show("Chưa đánh dấu 確認 / Đã đọc lại – chưa gửi.");
+    const code = String(f.code || "").replace(/\D/g, "");
+    const userId = code ? await store.byCode({ code }) : null;
+    const u = userId ? await store.getUser({ userId }) : null;
+    if (!u) return show(`Không tìm thấy khách mã ${code}.`);
+    const lang = ALL_LANGS.includes(f.rlang) ? f.rlang : ALL_LANGS.includes(u.lang) ? u.lang : "ja";
+    const texts = renderTemplate(f.tpl, { lang, code: u.code, items: u.lastItems || [], now: now(), bookingUrl: cfg.bookingUrl, customerResume: cfg.customerResume });
+    if (!texts?.length) return show("Câu mẫu không hợp lệ – chưa gửi.");
+    if (!line || !cfg.accessToken) return show("Chưa có LINE_CHANNEL_ACCESS_TOKEN – chưa gửi được.");
+    // Khóa chống gửi trùng (bấm 2 lần trong cùng một phút): LINE trả 409 cho khóa đã dùng
+    const h = await sha256Hex(`${code}:${f.tpl}:${lang}:${Math.floor(now() / 60000)}`);
+    const retryKey = `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
+    const r = await line.push(userId, texts.map((text) => ({ type: "text", text })), retryKey).catch(() => ({ ok: false, status: 0 }));
+    const dup = r.status === 409;
+    await audit(actor, `send:${f.tpl}:${lang}${r.ok ? "" : dup ? ":duplicate" : `:error_${r.status}`}`, code);
+    if (r.ok) return show(`${code}: đã gửi ${texts.length} tin bằng ${LANG_LABEL[lang]}.`);
+    return show(dup ? `${code}: câu này vừa được gửi trong phút này – không gửi lại.` : `${code}: LINE báo lỗi ${r.status} – chưa gửi. Hãy chép câu mẫu rồi dán vào chat LINE.`);
   }
 
   if (path === "/admin/action" && request.method === "POST") {

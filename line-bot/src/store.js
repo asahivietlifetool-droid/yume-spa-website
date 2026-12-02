@@ -95,7 +95,7 @@ export class StoreCore {
     const allowed = [
       "lang", "langSource", "langAt", "topic", "topicSource", "topicAt",
       "mode", "handoffAt", "handoffBy", "handoffNoticeAt", "handoffStatus", "acceptedAt", "acceptedBy", "resumeRequestedAt",
-      "ctx", "disclosedAt", "richLang", "lastItems", "lastItemsAt", "aiConsent", "pendingQ",
+      "ctx", "disclosedAt", "richLang", "lastItems", "lastItemsAt", "lastIntent", "aiConsent", "pendingQ",
     ];
     for (const k of allowed) if (k in patch) u[k] = patch[k];
     await this.s.put(`u:${userId}`, u);

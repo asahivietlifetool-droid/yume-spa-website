@@ -60,7 +60,7 @@ export function mockAI(fn, model = "claude-sonnet-5-5") {
   return ai;
 }
 
-export function harness({ env = {}, now = T_OPEN, ai = null, replyStatus = 200, profileLang = null, random } = {}) {
+export function harness({ env = {}, now = T_OPEN, ai = null, replyStatus = 200, pushStatus = 200, profileLang = null, random } = {}) {
   let clock = now;
   let rnd = 0.4242;
   const store = memoryStore(random || (() => (rnd = (rnd * 9301 + 49297) % 233280 / 233280)));
@@ -69,11 +69,14 @@ export function harness({ env = {}, now = T_OPEN, ai = null, replyStatus = 200, 
   let status = replyStatus;
   const fetchMock = async (url, init = {}) => {
     const body = init.body ? JSON.parse(init.body) : null;
-    calls.push({ url: String(url), method: init.method || "GET", body });
+    calls.push({ url: String(url), method: init.method || "GET", body, headers: init.headers || {} });
     if (String(url).includes("/v2/bot/profile/")) {
       return profileLang ? Response.json({ displayName: "テスト 花子", language: profileLang }) : new Response("{}", { status: 404 });
     }
     if (String(url).includes("/message/reply")) return new Response(status === 200 ? "{}" : '{"message":"error"}', { status });
+    if (String(url).includes("/message/push")) return new Response("{}", { status: pushStatus });
+    if (String(url).endsWith("/message/quota")) return Response.json({ type: "limited", value: 200 });
+    if (String(url).endsWith("/quota/consumption")) return Response.json({ totalUsage: 37 });
     return new Response("{}", { status: 200 });
   };
   const fullEnv = {

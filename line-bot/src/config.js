@@ -102,6 +102,9 @@ export function readConfig(env = {}) {
     customerResume: env.CUSTOMER_RESUME === "direct" ? "direct" : "request",
     // Cảnh báo đỏ ở /admin khi khách chờ nhân viên quá N phút trong giờ mở cửa
     waitAlertMin: num(env.HANDOFF_ALERT_MIN, 15),
+    // /admin › 返信テンプレ (giám đốc 2/12): copy = nhân viên chép câu mẫu rồi dán vào chat LINE (miễn phí, mặc định)
+    // · push = thêm nút gửi thẳng cho khách qua Push API (mỗi bong bóng tính vào hạn mức tin của gói LINE, gói miễn phí 200 tin/tháng)
+    adminSend: env.ADMIN_SEND === "push" ? "push" : "copy",
     ...(() => {
       const p = parseUsers(env.ADMIN_USERS);
       return { adminUsers: p.users, adminUserWarnings: p.warnings };

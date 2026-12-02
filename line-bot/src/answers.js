@@ -10,23 +10,70 @@ const L = (o, lang) => o[lang] ?? o.en;
 
 // menu-data.js chỉ có ja/vi/en → câu ghi chú tiếng Tagalog dịch tại đây (tên dịch vụ giữ tiếng Anh như các salon ở Philippines).
 // CHƯA có người bản xứ duyệt (xem báo cáo).
-const TL_NOTES = {
-  hand: "Kasama na ang basic na pag-aalaga ng cuticle at paghubog ng kuko.",
-  fixed: "Pumili mula sa mga sample sa salon. Libre ang pagpapalit ng kulay; may dagdag na bayad ang parts na wala sa sample.",
-  custom: "Ang special art, malalaking parts at 3D art ay bibigyan muna ng presyo bago magsimula.",
-  tips: "Kasama na ang 10 standard na M-size na tip; hindi kailanman sisingilin nang dalawang beses ang extension fee.",
-  facial: "Ang nakalistang presyo ay para sa basic course, kasama na ang buwis, at makukuha ninyo ang basic course sa presyong iyon. Kung gusto ninyo ng dagdag na option, ipapaliwanag muna namin ito at ang dagdag na bayad, at magsisimula lang kami kapag pumayag kayo. Ang Yume Beauty Spa & Nail ay salon para sa relaxation at kagandahan. Hindi kami nagbibigay ng medikal na serbisyo.",
+// Giám đốc 2/12: một câu trả lời chỉ một ngôn ngữ → câu Tagalog KHÔNG được chèn ghi chú / mô tả tiếng Anh.
+// `src` = mã của câu tiếng Anh lúc dịch (srcHash). Menu đổi câu tiếng Anh → bản dịch cũ không dùng nữa, bot gửi câu chung
+// tiếng Tagalog (TL_STALE) cho tới khi dịch lại; test "L9" in ra mục nào cần dịch lại và mã mới.
+export function srcHash(s) {
+  let h = 0x811c9dc5;
+  for (const ch of String(s)) {
+    h ^= ch.codePointAt(0);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0");
+}
+export const TL_NOTES = {
+  hand: { src: "218fc94e", tl: "Kasama na ang basic na pag-aalaga ng cuticle at paghubog ng kuko." },
+  fixed: { src: "5ce999da", tl: "Pumili mula sa mga sample sa salon. Libre ang pagpapalit ng kulay; may dagdag na bayad ang parts na wala sa sample." },
+  custom: { src: "af698a50", tl: "Ang special art, malalaking parts at 3D art ay bibigyan muna ng presyo bago magsimula." },
+  tips: { src: "e14d9be4", tl: "Kasama na ang 10 standard na M-size na tip; hindi kailanman sisingilin nang dalawang beses ang extension fee." },
+  facial: {
+    src: "82552405",
+    tl: "Sa bawat bisita, nagsisimula kami sa libreng scope skin check para sabay nating makita ang inyong balat. Ang nakalistang presyo ay para sa basic course, kasama na ang buwis, at makukuha ninyo ang basic course sa presyong iyon. Kung gusto ninyo ng dagdag na option, ipapaliwanag muna namin ito at ang dagdag na bayad, at magsisimula lang kami kapag pumayag kayo. Ang 5-visit course (5 bisita sa presyo ng 4, valid nang 6 na buwan mula sa pagbili) ay nasa listahan ng presyo. Ang ibang course na maraming bisita ay iniaalok lang kapag hiniling ninyo: pagkatapos ng counselling, ipapaliwanag namin nang nakasulat ang nilalaman, kabuuang presyo, validity at kondisyon ng pagkansela (hindi kailangang bumili, at puwede palaging magbayad bawat bisita). Ang Yume Beauty Spa & Nail ay salon para sa relaxation at kagandahan. Hindi kami nagbibigay ng medikal na serbisyo.",
+  },
+  special: {
+    src: "8bc81f9c",
+    tl: "Para sa aming special care courses, nagsisimula kami sa libreng scope skin check at counselling sa salon. Pagkatapos tingnan ang inyong balat at pakinggan ang gusto ninyo, ipapaliwanag namin nang nakasulat ang nilalaman, bilang ng bisita, presyo at validity (hindi kailangang magdesisyon sa araw na iyon, at puwede ang isang bisita lang). Tinatayang oras lang ang nakasulat. Salon kami para sa relaxation at kagandahan at hindi kami nagbibigay ng medikal na serbisyo. Iba-iba ang resulta.",
+  },
+  light: {
+    src: "835e5a38",
+    tl: "Beauty care ito para hindi gaanong mapansin ang hindi gustong buhok (hair reduction). Hindi ito medikal na serbisyo. Iba-iba ang resulta sa bawat tao, at hindi namin maipapangako na titigil ang pagtubo ng buhok. Kasama sa bawat area ang magkabilang gilid; tinatayang oras lang ang nakasulat (maglaan ng mga 15 minutong dagdag sa unang bisita para sa counselling at skin check). Ang 6-visit course ay 6 na bisita sa presyo ng 5, valid nang 12 buwan; ang 12-visit course ay 12 bisita sa presyo ng 9, valid nang 24 na buwan, parehong mula sa pagbili (tingnan ang C3). Pakiahit po sa bahay isang araw bago ang bisita (tutulungan namin kayo sa likod at batok nang libre). Hindi namin ginagawa ang kilay at ang paligid ng mata. Hindi puwede habang buntis o nagpapasuso. Magtanong muna kung may bagong sunburn, namamagang balat, o umiinom ng gamot na nagpapasensitibo ng balat sa liwanag. Walang bikini-area care habang may regla. Ang bikini areas (V, I, O at VIO) ay para sa edad 16 pataas. Kailangan ng nakasulat na pahintulot ng magulang o guardian kung wala pang 18 taong gulang. Para sa babae lang ang hair care sa ngayon. Makipag-ugnayan po sa amin kung may pamumula o pangangati pa rin pagkatapos ng bisita.",
+  },
+  kids: {
+    src: "ef2bd471",
+    tl: "Para sa batang babae na wala pang 15 taong gulang (7 taon pataas). Pumili mula sa tatlong area: braso, binti at dibdib (kasama ang tiyan), isa-isa o pinagsama. ¥1,500 na mas mababa ang presyo kaysa sa parehong area para sa adult. Kailangang kasama ang magulang o guardian sa bawat bisita at pipirma sa consent form sa unang bisita (ang magulang o guardian ang kokontrata ng course). Itutuloy lang namin kung gusto ito ng bata: mahinang setting ang gamit namin, tinitingnan namin kung may hindi komportable habang ginagawa, at sinusubukan muna sa maliit na area. Walang mukha, kili-kili o bikini-area care para sa mga bata. Iniiwasan namin ang balat na may sunburn, tigyawat o iritasyon. Puwedeng kumapal o tumubo ulit ang buhok habang lumalaki ang bata, kaya maaaring kailanganin ng mas maraming bisita. Hindi ito medikal na serbisyo, at iba-iba ang resulta. Ang edad 15–17 ay puwedeng gumamit ng adult menu (C1) kung may nakasulat na pahintulot ng magulang o guardian.",
+  },
+  course: {
+    src: "d7312ca4",
+    tl: "Ang light-based hair care (kasama ang para sa bata) ay may 6-visit course (6 na bisita sa presyo ng 5, valid nang 12 buwan) at 12-visit course (12 sa presyo ng 9, valid nang 24 na buwan); nasa bawat listahan ang presyo. Ang facial ay may 5-visit course (5 sa presyo ng 4, valid nang 6 na buwan) sa listahan ng facial. Ang bumili lang ang puwedeng gumamit ng course at plan, sa loob ng validity mula sa araw ng pagbili. Kung mahirap pumunta dahil sa pagbubuntis o kalusugan, magtanong po tungkol sa pag-extend ng panahon. Ibinabalik ang bayad para sa hindi nagamit na bisita: presyo bawat bisita na pinarami sa natitirang bisita. Para sa course at plan na higit sa ¥50,000, bibigyan namin kayo ng mga dokumentong kailangan ayon sa batas ng Japan para sa ganitong kontrata (Specified Commercial Transactions Act), na may 8 araw na cooling-off at puwedeng kanselahin sa gitna ng kontrata. Bibili lang kayo pagkatapos ng counselling at pagkatapos basahin nang nakasulat ang nilalaman, kabuuang presyo, validity at kondisyon ng refund (hindi kailangang bumili, at puwede palaging magbayad bawat bisita).",
+  },
 };
-const TL_DESC = {
-  "fixed.1": "mga 2 kuko na may art; simple at bagay sa opisina",
-  "fixed.2": "mga 4–6 kuko na may art; Korean style, pang-season",
-  "fixed.3": "mga 6–10 kuko na may art; pang-bridal, wanghong style",
+export const TL_DESC = {
+  "fixed.1": { src: "f8ca64e4", tl: "mga 2 kuko na may art; simple at bagay sa opisina" },
+  "fixed.2": { src: "9dd01881", tl: "mga 4–6 kuko na may art; Korean style, pang-season" },
+  "fixed.3": { src: "fb4c15f7", tl: "mga 6–10 kuko na may art; pang-bridal, wanghong style" },
+  "set.1": { src: "20b98dbf", tl: "kamay at paa, one colour" },
+  "set.2": { src: "9d90594c", tl: "one colour sa kamay + basic moisturising facial" },
+  "set.3": { src: "bb27c359", tl: "set design na Trend + hydrating mask facial" },
+  "set.4": { src: "c5f3c591", tl: "one colour sa kamay at paa + basic moisturising facial" },
 };
-const noteOf = (c, lang) => (lang === "tl" && TL_NOTES[c] ? TL_NOTES[c] : catNote(c, lang));
+// Bản dịch cũ (menu đã đổi): câu chung, vẫn giữ câu "không phải dịch vụ y tế, kết quả tùy người" cho nhóm da / lông.
+const TL_STALE = "Para sa buong detalye at kondisyon, tingnan po ang menu page o magtanong sa staff.";
+const TL_STALE_CARE = "Salon kami para sa relaxation at kagandahan; hindi kami nagbibigay ng medikal na serbisyo, at iba-iba ang resulta sa bawat tao.";
+const CARE_CATS = new Set(["facial", "special", "light", "kids", "course"]);
+/** Bản dịch Tagalog còn khớp câu tiếng Anh hiện tại của menu không. */
+export const tlFresh = (entry, en) => !!entry && !!en && entry.src === srcHash(en);
+const noteOf = (c, lang) => {
+  if (lang !== "tl") return catNote(c, lang);
+  const en = catNote(c, "en");
+  if (!en) return "";
+  if (tlFresh(TL_NOTES[c], en)) return TL_NOTES[c].tl;
+  return CARE_CATS.has(c) ? `${TL_STALE_CARE} ${TL_STALE}` : TL_STALE;
+};
 const descOf = (it, lang) => {
   if (!it.d) return "";
   if (lang === "ja") return `（${it.d.ja}）`;
-  if (lang === "tl") return ` (${TL_DESC[it.id] || it.d.en})`;
+  // Tagalog: chỉ mô tả đã dịch và còn khớp menu; không chèn câu tiếng Anh
+  if (lang === "tl") return tlFresh(TL_DESC[it.id], it.d.en) ? ` (${TL_DESC[it.id].tl})` : "";
   return ` (${it.d[lang]})`;
 };
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => (v[k] ?? ""));
@@ -197,6 +244,23 @@ const OFF_ONLY = {
   vi: "Chỉ tháo gel (không làm bộ mới): từ {price}.",
   en: "Removal only (no new set): from {price}.",
   tl: "Pagtanggal lang (walang bagong set): mula {price}.",
+};
+
+// Tên các tiếng tiệm không hỗ trợ (lang-ask.js › OTHER), viết bằng từng ngôn ngữ trả lời
+const OTHER_LANG_NAME = {
+  ko: { ja: "韓国語", vi: "tiếng Hàn", en: "Korean", tl: "Korean" },
+  zh: { ja: "中国語", vi: "tiếng Trung", en: "Chinese", tl: "Chinese" },
+  th: { ja: "タイ語", vi: "tiếng Thái", en: "Thai", tl: "Thai" },
+  es: { ja: "スペイン語", vi: "tiếng Tây Ban Nha", en: "Spanish", tl: "Spanish" },
+  fr: { ja: "フランス語", vi: "tiếng Pháp", en: "French", tl: "French" },
+  pt: { ja: "ポルトガル語", vi: "tiếng Bồ Đào Nha", en: "Portuguese", tl: "Portuguese" },
+  id: { ja: "インドネシア語", vi: "tiếng Indonesia", en: "Indonesian", tl: "Indonesian" },
+  ne: { ja: "ネパール語", vi: "tiếng Nepal", en: "Nepali", tl: "Nepali" },
+  hi: { ja: "ヒンディー語", vi: "tiếng Hindi", en: "Hindi", tl: "Hindi" },
+  ru: { ja: "ロシア語", vi: "tiếng Nga", en: "Russian", tl: "Russian" },
+  my: { ja: "ミャンマー語", vi: "tiếng Myanmar", en: "Burmese", tl: "Burmese" },
+  de: { ja: "ドイツ語", vi: "tiếng Đức", en: "German", tl: "German" },
+  bisaya: { ja: "ビサヤ語", vi: "tiếng Bisaya", en: "Bisaya", tl: "Bisaya" },
 };
 
 // ---------- Các câu trả lời ----------
@@ -496,6 +560,27 @@ export const A = {
     return bubbleMsgs(ctx, bubbles("lang", ctx.lang));
   },
 
+  /** Khách hỏi "nói được tiếng … không?" (giám đốc 2/12): xác nhận bằng chính tiếng được hỏi; bot nhớ tiếng này cho các tin sau. */
+  langSwitch(ctx) {
+    return msg(ctx, L({
+      ja: "はい、日本語でご案内いたします。このLINEの自動応答は、日本語・ベトナム語・英語・タガログ語でお答えできます。店内では日本語・ベトナム語でご案内いたします（英語は翻訳ツールを使ってご案内いたします）。ご質問をお送りください。",
+      vi: "Dạ được ạ. Từ giờ trợ lý tự động sẽ trả lời bạn bằng tiếng Việt. Tại tiệm có nhân viên người Việt hỗ trợ (tùy ca làm việc, có lúc bạn cần chờ nhân viên phù hợp). Bạn cứ gửi câu hỏi nhé.",
+      en: "Yes, we'll reply in English from now on. At the salon we serve guests in Japanese and Vietnamese, and help in English with a translation tool. Please send us your question.",
+      tl: "Opo, sa Tagalog na po sasagot ang automated assistant mula ngayon. Sa salon, Japanese at Vietnamese po ang gamit ng staff, at tumutulong kami sa English gamit ang translation tool. I-send lang po ang inyong tanong.",
+    }, ctx.lang));
+  },
+
+  /** Khách hỏi một tiếng ngoài 4 tiếng (vd. tiếng Hàn): báo lịch sự tiệm hỗ trợ 4 tiếng; trả lời bằng tiếng khách viết, không rõ thì tiếng Anh. */
+  langUnsupported(ctx) {
+    const name = OTHER_LANG_NAME[ctx.askOther] ? L(OTHER_LANG_NAME[ctx.askOther], ctx.lang) : null;
+    return msg(ctx, L({
+      ja: `申し訳ございません。${name ? `${name}での` : "そちらの言語での"}ご案内はいたしかねます。このLINEの自動応答は、日本語・ベトナム語・英語・タガログ語でお答えできます。店内では日本語・ベトナム語でご案内いたします（英語は翻訳ツールを使ってご案内いたします）。`,
+      vi: `Xin lỗi bạn, Yume chưa hỗ trợ ${name || "ngôn ngữ này"}. Trợ lý tự động trên LINE trả lời được tiếng Nhật, tiếng Việt, tiếng Anh và tiếng Tagalog; tại tiệm phục vụ bằng tiếng Nhật và tiếng Việt (tiếng Anh hỗ trợ bằng công cụ dịch).`,
+      en: `Sorry, we can't help in ${name || "that language"}. This automated LINE assistant replies in Japanese, Vietnamese, English and Tagalog. At the salon we serve guests in Japanese and Vietnamese, and help in English with a translation tool.`,
+      tl: `Pasensya na po, hindi kami makakatulong sa ${name || "wikang iyan"}. Ang automated assistant sa LINE ay sumasagot sa Japanese, Vietnamese, English at Tagalog. Sa salon, Japanese at Vietnamese po ang gamit namin, at tumutulong kami sa English gamit ang translation tool.`,
+    }, ctx.lang));
+  },
+
   // ChatGPT rà soát 1/12: không hứa giờ trả lời cụ thể; ngoài giờ nói rõ "đã nhận tin, ngày làm việc tiếp theo".
   handoff(ctx) {
     const lang = ctx.lang;
@@ -687,4 +772,37 @@ export function withDisclosure(messages, lang) {
 /** Trả lời kèm nút cho câu AI viết (đã qua kiểm tra). */
 export function aiMessage(ctx, text) {
   return msg(ctx, text);
+}
+
+// ---------- Câu mẫu cho nhân viên (/admin › 返信テンプレ) ----------
+// Giám đốc 2/12: "Người sử dụng tài khoản quản trị có thể chọn ngôn ngữ mà nội dung AI đã soạn sẵn trước để gửi."
+// = các câu bot đã soạn sẵn đủ 4 thứ tiếng; nhân viên chọn câu + ngôn ngữ (mặc định ngôn ngữ của khách) rồi chép / gửi.
+// Không có câu nói về "trợ lý tự động" (người gửi là nhân viên). service / lastStart dùng dịch vụ khách hỏi gần nhất.
+export const STAFF_TEMPLATES = [
+  ["menu", "メニュー・料金 / Bảng giá"],
+  ["service", "直近に聞かれたメニュー / Dịch vụ khách vừa hỏi"],
+  ["lastStart", "最終受付（直近のメニュー）/ Giờ nhận cuối (dịch vụ vừa hỏi)"],
+  ["opening", "初回限定 / Ưu đãi lần đầu"],
+  ["off", "オフ料金 / Giá tháo gel"],
+  ["hours", "営業時間 / Giờ mở cửa"],
+  ["access", "アクセス / Địa chỉ"],
+  ["parking", "駐車場 / Bãi đỗ xe"],
+  ["payment", "お支払い / Thanh toán"],
+  ["repair", "亀裂補修 / Sửa móng nứt"],
+  ["consultNail", "ネイルの相談 / Tư vấn móng"],
+  ["consultFacial", "肌の相談 / Tư vấn da mặt"],
+];
+const TEMPLATE_KEYS = new Set(STAFF_TEMPLATES.map(([k]) => k));
+/** Câu mẫu có trong danh sách không (bot.js ghi lastIntent để /admin chọn sẵn câu khách vừa hỏi). */
+export const isStaffTemplate = (k) => TEMPLATE_KEYS.has(k);
+
+/**
+ * Dựng câu mẫu bằng đúng MỘT ngôn ngữ cho nhân viên xem / chép / gửi. Không kèm nút trả lời nhanh, không câu "trợ lý tự động".
+ * @returns {null | string[]} các bong bóng chữ (tối đa 5)
+ */
+export function renderTemplate(key, { lang, code, items = [], now, bookingUrl: bu, customerResume = "request" }) {
+  if (!TEMPLATE_KEYS.has(key)) return null;
+  if ((key === "service" || key === "lastStart") && !items.length) return null;
+  const ctx = { lang, now: now ?? Date.now(), code, bookingUrl: bu, flags: {}, items, cat: null, customerResume };
+  return A[key](ctx).slice(0, 5).map((m) => m.text);
 }

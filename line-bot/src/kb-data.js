@@ -122,9 +122,9 @@ export const KB = {
     "en": "Facial care"
    },
    "note": {
-    "ja": "ご来店時はまず無料のスコープ肌チェックで、肌の状態を一緒に確認します。表示価格は基本コースの税込料金で、オプションなしでも表示価格でご利用いただけます。オプション追加をご希望の場合は、施術前に内容と追加料金をご案内し、ご同意をいただいてから施術いたします。回数券・コースはご希望の方にのみ、カウンセリングでお肌の状態とご希望をうかがったうえで、内容・総額・有効期限・解約条件を店頭で書面にてご案内します（ご購入は任意で、1回ずつのお支払いも可能です）。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。",
-    "vi": "Khi đến tiệm, bạn được soi da miễn phí trước để cùng xem tình trạng da. Giá hiển thị là giá gói cơ bản đã gồm thuế, không thêm gì vẫn đúng giá này. Nếu bạn muốn thêm tùy chọn, chúng tôi báo rõ nội dung và phụ phí trước, bạn đồng ý rồi mới làm. Gói nhiều buổi (liệu trình) chỉ giới thiệu khi bạn muốn: sau khi tư vấn về da và mong muốn của bạn, chúng tôi đưa giấy ghi rõ nội dung, tổng tiền, thời hạn và điều kiện hủy ngay tại quán (mua hay không tùy bạn, trả từng buổi cũng được). Yume Beauty Spa & Nail là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế.",
-    "en": "Every visit starts with a free scope skin check so we can look at your skin together. Prices shown are for the basic course, tax included, and you can have the basic course at that price. If you would like add-ons, we explain them and the extra cost first and start only once you agree. Multi-visit courses are offered only if you ask: after a counselling session about your skin and what you would like, we explain the content, total price, validity and cancellation terms in writing at the salon (buying one is optional, and you can always pay per visit). Yume Beauty Spa & Nail is a relaxation and beauty salon. We do not provide medical treatment."
+    "ja": "ご来店時はまず無料のスコープ肌チェックで、肌の状態を一緒に確認します。表示価格は基本コースの税込料金で、オプションなしでも表示価格でご利用いただけます。オプション追加をご希望の場合は、施術前に内容と追加料金をご案内し、ご同意をいただいてから施術いたします。5回コース（5回を4回分の料金・購入日から6か月有効）は表の料金です。そのほかの回数券・コースはご希望の方にのみ、カウンセリングでお肌の状態とご希望をうかがったうえで、内容・総額・有効期限・解約条件を店頭で書面にてご案内します（ご購入は任意で、1回ずつのお支払いも可能です）。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。",
+    "vi": "Khi đến tiệm, bạn được soi da miễn phí trước để cùng xem tình trạng da. Giá hiển thị là giá gói cơ bản đã gồm thuế, không thêm gì vẫn đúng giá này. Nếu bạn muốn thêm tùy chọn, chúng tôi báo rõ nội dung và phụ phí trước, bạn đồng ý rồi mới làm. Gói 5 lần (5 lần trả giá 4 lần, dùng trong 6 tháng từ ngày mua) có giá ở bảng. Các gói khác chỉ giới thiệu khi bạn muốn: sau khi tư vấn về da và mong muốn của bạn, chúng tôi đưa giấy ghi rõ nội dung, tổng tiền, thời hạn và điều kiện hủy ngay tại quán (mua hay không tùy bạn, trả từng buổi cũng được). Yume Beauty Spa & Nail là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế.",
+    "en": "Every visit starts with a free scope skin check so we can look at your skin together. Prices shown are for the basic course, tax included, and you can have the basic course at that price. If you would like add-ons, we explain them and the extra cost first and start only once you agree. The 5-visit course (5 visits for the price of 4, valid for 6 months from purchase) is priced in the table. Other multi-visit courses are offered only if you ask: after a counselling session about your skin and what you would like, we explain the content, total price, validity and cancellation terms in writing at the salon (buying one is optional, and you can always pay per visit). Yume Beauty Spa & Nail is a relaxation and beauty salon. We do not provide medical treatment."
    },
    "hasTime": true
   },
@@ -152,9 +152,9 @@ export const KB = {
     "en": "Light-based hair care"
    },
    "note": {
-    "ja": "医療行為ではなく、ムダ毛を目立ちにくくする（除毛・減毛）ための美容ケアです。仕上がりには個人差があり、毛が生えなくなることをお約束するものではありません。部位はすべて左右セット、時間は施術の目安です（初回はカウンセリングと肌チェックで約15分多くいただきます）。6回コースは6回を5回分の料金で、購入日から12か月有効です（くわしくは「C3 ムダ毛ケア コース・1年プラン」をご覧ください）。前日までにご自宅でシェービングをお願いします（手の届きにくい背中・うなじは無料でお手伝いします）。眉・目のまわりは施術できません。妊娠中・授乳中の方はお受けできません。日焼け直後の方、肌に炎症のある方、光に反応しやすいお薬を服用中の方は事前にご相談ください。生理中のVIOはお休みです。V・I・Oライン、VIOは16歳以上です。18歳未満の方は保護者の同意書が必要です。ムダ毛ケアは現在、女性のお客様のみ承っております。施術後に赤みやかゆみが続く場合はご連絡ください。",
-    "vi": "Đây là chăm sóc làm đẹp giúp lông thưa và mờ đi, không phải hoạt động y tế. Kết quả mỗi người một khác, không cam kết lông sẽ không mọc lại. Mọi vùng đều tính cả hai bên; thời gian là ước tính (lần đầu thêm khoảng 15 phút tư vấn và kiểm tra da). Gói 6 lần: 6 lần trả giá 5 lần, dùng trong 12 tháng kể từ ngày mua (xem mục C3 \"Gói chăm sóc lông\"). Vui lòng cạo lông ở nhà trước ngày hẹn (lưng, gáy khó tự cạo thì nhân viên hỗ trợ miễn phí). Không làm lông mày và vùng quanh mắt. Không nhận khách đang mang thai hoặc cho con bú. Nếu da vừa cháy nắng, đang viêm, hoặc đang uống thuốc nhạy cảm với ánh sáng, hãy hỏi trước. Không làm vùng kín trong kỳ kinh. Vùng kín (V, I, O, VIO) từ 16 tuổi. Dưới 18 tuổi cần giấy đồng ý của phụ huynh. Hiện tiệm chỉ nhận khách nữ cho dịch vụ chăm sóc lông. Nếu sau khi làm da đỏ hoặc ngứa kéo dài, hãy liên hệ tiệm.",
-    "en": "A beauty treatment that makes unwanted hair less noticeable (hair reduction). It is not medical treatment. Results vary from person to person, and we cannot promise that hair will stop growing. Every area covers both sides; times are approximate (allow about 15 extra minutes on your first visit for counselling and a skin check). A 6-visit course gives you 6 visits for the price of 5, valid for 12 months from purchase (see C3 \"Hair care courses & 1-year plan\"). Please shave at home the day before (we help with your back and the nape of your neck, free of charge). We do not treat eyebrows or the area around the eyes. We cannot treat you while pregnant or breastfeeding. Please ask first if you have fresh sunburn, inflamed skin, or take medicine that makes skin sensitive to light. No bikini-area care during your period. Bikini areas (V, I, O and VIO) are for guests aged 16 and over. Guests under 18 need a parent's or guardian's written consent. We currently offer hair care for women only. Contact us if redness or itching continues after your visit."
+    "ja": "医療行為ではなく、ムダ毛を目立ちにくくする（除毛・減毛）ための美容ケアです。仕上がりには個人差があり、毛が生えなくなることをお約束するものではありません。部位はすべて左右セット、時間は施術の目安です（初回はカウンセリングと肌チェックで約15分多くいただきます）。6回コースは6回を5回分の料金で購入日から12か月有効、12回コースは12回を9回分の料金で購入日から24か月有効です（くわしくは「C3 ムダ毛ケア コース・1年プラン」をご覧ください）。前日までにご自宅でシェービングをお願いします（手の届きにくい背中・うなじは無料でお手伝いします）。眉・目のまわりは施術できません。妊娠中・授乳中の方はお受けできません。日焼け直後の方、肌に炎症のある方、光に反応しやすいお薬を服用中の方は事前にご相談ください。生理中のVIOはお休みです。V・I・Oライン、VIOは16歳以上です。18歳未満の方は保護者の同意書が必要です。ムダ毛ケアは現在、女性のお客様のみ承っております。施術後に赤みやかゆみが続く場合はご連絡ください。",
+    "vi": "Đây là chăm sóc làm đẹp giúp lông thưa và mờ đi, không phải hoạt động y tế. Kết quả mỗi người một khác, không cam kết lông sẽ không mọc lại. Mọi vùng đều tính cả hai bên; thời gian là ước tính (lần đầu thêm khoảng 15 phút tư vấn và kiểm tra da). Gói 6 lần: 6 lần trả giá 5 lần, dùng trong 12 tháng; gói 12 lần: 12 lần trả giá 9 lần, dùng trong 24 tháng, tính từ ngày mua (xem mục C3 \"Gói chăm sóc lông\"). Vui lòng cạo lông ở nhà trước ngày hẹn (lưng, gáy khó tự cạo thì nhân viên hỗ trợ miễn phí). Không làm lông mày và vùng quanh mắt. Không nhận khách đang mang thai hoặc cho con bú. Nếu da vừa cháy nắng, đang viêm, hoặc đang uống thuốc nhạy cảm với ánh sáng, hãy hỏi trước. Không làm vùng kín trong kỳ kinh. Vùng kín (V, I, O, VIO) từ 16 tuổi. Dưới 18 tuổi cần giấy đồng ý của phụ huynh. Hiện tiệm chỉ nhận khách nữ cho dịch vụ chăm sóc lông. Nếu sau khi làm da đỏ hoặc ngứa kéo dài, hãy liên hệ tiệm.",
+    "en": "A beauty treatment that makes unwanted hair less noticeable (hair reduction). It is not medical treatment. Results vary from person to person, and we cannot promise that hair will stop growing. Every area covers both sides; times are approximate (allow about 15 extra minutes on your first visit for counselling and a skin check). A 6-visit course gives you 6 visits for the price of 5, valid for 12 months; a 12-visit course gives you 12 visits for the price of 9, valid for 24 months, both from purchase (see C3 \"Hair care courses & 1-year plan\"). Please shave at home the day before (we help with your back and the nape of your neck, free of charge). We do not treat eyebrows or the area around the eyes. We cannot treat you while pregnant or breastfeeding. Please ask first if you have fresh sunburn, inflamed skin, or take medicine that makes skin sensitive to light. No bikini-area care during your period. Bikini areas (V, I, O and VIO) are for guests aged 16 and over. Guests under 18 need a parent's or guardian's written consent. We currently offer hair care for women only. Contact us if redness or itching continues after your visit."
    },
    "hasTime": true
   },
@@ -162,14 +162,14 @@ export const KB = {
    "id": "kids",
    "no": "C2",
    "t": {
-    "ja": "キッズ光ムダ毛ケア",
-    "vi": "Chăm sóc lông cho bé",
-    "en": "Kids' light-based hair care"
+    "ja": "キッズ光ムダ毛ケア（15歳未満）",
+    "vi": "Chăm sóc lông cho bé (dưới 15 tuổi)",
+    "en": "Kids' light-based hair care (under 15)"
    },
    "note": {
-    "ja": "7〜12歳（小学生）の女の子が対象です。毎回保護者の方の同伴と、初回に保護者の同意書が必要です（コースのご契約は保護者の方となります）。お子さまご本人が希望している場合のみ、弱めの設定で痛みを確認しながら行い、初回は小さな範囲で肌の反応を確認します。VIOは行いません。日焼け・ニキビ・肌荒れの部分は避けます。成長とともに毛が濃くなったり増えたりすることがあり、回数が多く必要になる場合があります。医療行為ではなく、仕上がりには個人差があります。13〜17歳の方は大人のメニュー（C1）をご利用いただけます（保護者の同意書が必要です。中学生の方は保護者の方の同伴をお願いします）。",
-    "vi": "Dành cho bé gái 7–12 tuổi (học tiểu học). Mỗi lần đều cần phụ huynh đi cùng; lần đầu phụ huynh ký giấy đồng ý (gói do phụ huynh đứng tên). Chỉ làm khi chính bé muốn: máy để mức nhẹ, vừa làm vừa hỏi bé có đau không, lần đầu thử một vùng nhỏ để xem da. Không làm vùng kín. Tránh chỗ da cháy nắng, có mụn hoặc đang kích ứng. Khi lớn lên, lông có thể dày và nhiều thêm, nên có thể cần thêm buổi. Không phải hoạt động y tế; kết quả mỗi người một khác. Từ 13 đến 17 tuổi dùng menu người lớn (C1) (cần giấy đồng ý của phụ huynh; học sinh cấp 2 cần phụ huynh đi cùng).",
-    "en": "For girls aged 7–12 (primary school). A parent or guardian must come to every visit and sign a consent form on the first visit (courses are contracted by the parent or guardian). We go ahead only if your child wants it: we use a gentle setting, check for discomfort as we go, and test a small area first. No bikini-area care for children. We avoid sunburned skin, acne and irritated areas. Hair can become thicker or grow back as children get older, so more visits may be needed. This is not medical treatment, and results vary. Guests aged 13–17 can use the adult menu (C1) (a parent's or guardian's written consent is required, and junior-high students need a parent or guardian with them)."
+    "ja": "15歳未満（7歳以上）の女の子が対象です。腕・脚・胸（お腹）の3部位からお選びいただけます（組み合わせも可能です）。料金は大人の同じ部位より¥1,500低く設定しています。毎回保護者の方の同伴と、初回に保護者の同意書が必要です（コースのご契約は保護者の方となります）。お子さまご本人が希望している場合のみ、弱めの設定で痛みを確認しながら行い、初回は小さな範囲で肌の反応を確認します。顔・ワキ・VIOは行いません。日焼け・ニキビ・肌荒れの部分は避けます。成長とともに毛が濃くなったり増えたりすることがあり、回数が多く必要になる場合があります。医療行為ではなく、仕上がりには個人差があります。15〜17歳の方は大人のメニュー（C1）をご利用いただけます（保護者の同意書が必要です）。",
+    "vi": "Dành cho bé gái dưới 15 tuổi (từ 7 tuổi). Chọn trong 3 vùng: tay, chân, ngực + bụng (chọn nhiều vùng cũng được). Giá thấp hơn cùng vùng của người lớn ¥1,500. Mỗi lần đều cần phụ huynh đi cùng; lần đầu phụ huynh ký giấy đồng ý (gói do phụ huynh đứng tên). Chỉ làm khi chính bé muốn: máy để mức nhẹ, vừa làm vừa hỏi bé có đau không, lần đầu thử một vùng nhỏ để xem da. Không làm mặt, nách, vùng kín cho bé. Tránh chỗ da cháy nắng, có mụn hoặc đang kích ứng. Khi lớn lên, lông có thể dày và nhiều thêm, nên có thể cần thêm buổi. Không phải hoạt động y tế; kết quả mỗi người một khác. Từ 15 đến 17 tuổi dùng menu người lớn (C1), cần giấy đồng ý của phụ huynh.",
+    "en": "For girls under 15 (aged 7 and over). Choose from three areas: arms, legs and chest (with stomach), alone or combined. Prices are ¥1,500 lower than the same area for adults. A parent or guardian must come to every visit and sign a consent form on the first visit (courses are contracted by the parent or guardian). We go ahead only if your child wants it: we use a gentle setting, check for discomfort as we go, and test a small area first. No face, underarm or bikini-area care for children. We avoid sunburned skin, acne and irritated areas. Hair can become thicker or grow back as children get older, so more visits may be needed. This is not medical treatment, and results vary. Guests aged 15–17 can use the adult menu (C1) with a parent's or guardian's written consent."
    },
    "hasTime": true
   },
@@ -182,9 +182,9 @@ export const KB = {
     "en": "Hair care courses & 1-year plan"
    },
    "note": {
-    "ja": "光ムダ毛ケア・キッズの6回コースは、各部位の表の「6回コース」の料金で、6回を5回分の料金でご利用いただけます。コース・プランは購入日から有効期限内、ご本人様のみご利用いただけます。妊娠や体調などでご来店が難しくなった場合は、期限の延長をご相談ください。未使用分は「1回あたりの料金×残り回数」でご返金します。総額5万円を超えるコース・プランは、特定商取引法にもとづく書面をお渡しし、8日間のクーリング・オフと中途解約に対応します。ご購入はカウンセリングのあと、内容・総額・有効期限・返金条件を書面でご確認いただいてからとなります（ご購入は任意で、1回ずつのお支払いも可能です）。",
-    "vi": "Gói 6 lần (ánh sáng, cả của bé): giá ở cột \"Gói 6 lần\" trong từng bảng, tức 6 lần trả giá 5 lần. Gói chỉ người mua dùng, trong thời hạn tính từ ngày mua. Nếu mang thai hay sức khỏe không cho phép đến tiệm, hãy hỏi để gia hạn. Phần chưa dùng được hoàn tiền theo \"giá mỗi lần × số lần còn lại\". Gói trên ¥50,000 có giấy tờ theo luật 特定商取引法, được hủy không lý do trong 8 ngày và được dừng giữa chừng. Chỉ mua sau buổi tư vấn và khi bạn đã xem giấy ghi rõ nội dung, tổng tiền, thời hạn và điều kiện hoàn tiền (mua hay không tùy bạn, trả từng lần cũng được).",
-    "en": "6-visit courses (light-based care, including kids) use the price in the \"6 visits\" column of each table: 6 visits for the price of 5. Courses and plans can only be used by the buyer, within the validity period from the date of purchase. If pregnancy or your health makes visits difficult, ask us about extending the period. Unused visits are refunded at the per-visit price times the visits left. For courses and plans over ¥50,000 we give you the documents required by the Specified Commercial Transactions Act, with an 8-day cooling-off period and mid-term cancellation. You buy only after counselling and after reading the content, total price, validity and refund terms in writing (buying is optional, and you can always pay per visit)."
+    "ja": "光ムダ毛ケア・キッズは各部位の表の料金で、6回コース（6回を5回分の料金・12か月有効）と12回コース（12回を9回分の料金・24か月有効）をご用意しています。フェイシャルの5回コース（5回を4回分の料金・6か月有効）はフェイシャルの表をご覧ください。コース・プランは購入日から有効期限内、ご本人様のみご利用いただけます。妊娠や体調などでご来店が難しくなった場合は、期限の延長をご相談ください。未使用分は「1回あたりの料金×残り回数」でご返金します。総額5万円を超えるコース・プランは、特定商取引法にもとづく書面をお渡しし、8日間のクーリング・オフと中途解約に対応します。ご購入はカウンセリングのあと、内容・総額・有効期限・返金条件を書面でご確認いただいてからとなります（ご購入は任意で、1回ずつのお支払いも可能です）。",
+    "vi": "Chăm sóc lông (cả của bé): gói 6 lần (6 lần trả giá 5 lần, dùng 12 tháng) và gói 12 lần (12 lần trả giá 9 lần, dùng 24 tháng), giá ở từng bảng. Da mặt: gói 5 lần (5 lần trả giá 4 lần, dùng 6 tháng) ở bảng da mặt. Gói chỉ người mua dùng, trong thời hạn tính từ ngày mua. Nếu mang thai hay sức khỏe không cho phép đến tiệm, hãy hỏi để gia hạn. Phần chưa dùng được hoàn tiền theo \"giá mỗi lần × số lần còn lại\". Gói trên ¥50,000 có giấy tờ theo luật 特定商取引法, được hủy không lý do trong 8 ngày và được dừng giữa chừng. Chỉ mua sau buổi tư vấn và khi bạn đã xem giấy ghi rõ nội dung, tổng tiền, thời hạn và điều kiện hoàn tiền (mua hay không tùy bạn, trả từng lần cũng được).",
+    "en": "Light-based hair care (including kids) has 6-visit courses (6 for the price of 5, valid 12 months) and 12-visit courses (12 for the price of 9, valid 24 months), priced in each table. Facials have a 5-visit course (5 for the price of 4, valid 6 months) in the facial table. Courses and plans can only be used by the buyer, within the validity period from the date of purchase. If pregnancy or your health makes visits difficult, ask us about extending the period. Unused visits are refunded at the per-visit price times the visits left. For courses and plans over ¥50,000 we give you the documents required by the Specified Commercial Transactions Act, with an 8-day cooling-off period and mid-term cancellation. You buy only after counselling and after reading the content, total price, validity and refund terms in writing (buying is optional, and you can always pay per visit)."
    },
    "hasTime": false
   }
@@ -2129,12 +2129,17 @@ export const KB = {
    "code": "C2-1",
    "cat": "kids",
    "n": {
-    "ja": "両ワキ",
-    "vi": "Hai nách",
-    "en": "Both underarms"
+    "ja": "全腕",
+    "vi": "Cả tay",
+    "en": "Full arms"
    },
-   "min": 10,
-   "price": 1100,
+   "d": {
+    "ja": "ひじ上〜指先（大人 ¥4,400）",
+    "vi": "Từ bắp tay đến đầu ngón (người lớn ¥4,400)",
+    "en": "Upper arms to fingertips (adult ¥4,400)"
+   },
+   "min": 20,
+   "price": 2900,
    "from": false,
    "free": false,
    "soon": false,
@@ -2146,17 +2151,17 @@ export const KB = {
    "code": "C2-2",
    "cat": "kids",
    "n": {
-    "ja": "1部位",
-    "vi": "1 vùng",
-    "en": "One area"
+    "ja": "全脚",
+    "vi": "Cả chân",
+    "en": "Full legs"
    },
    "d": {
-    "ja": "ひじ下・ひざ下・うなじ・背中から1か所",
-    "vi": "½ tay, ½ chân, gáy hoặc lưng",
-    "en": "Forearms, lower legs, nape or back"
+    "ja": "太もも〜指先（大人 ¥5,500）",
+    "vi": "Từ đùi đến đầu ngón (người lớn ¥5,500)",
+    "en": "Thighs to toes (adult ¥5,500)"
    },
-   "min": 15,
-   "price": 1650,
+   "min": 30,
+   "price": 4000,
    "from": false,
    "free": false,
    "soon": false,
@@ -2168,68 +2173,17 @@ export const KB = {
    "code": "C2-3",
    "cat": "kids",
    "n": {
-    "ja": "顔",
-    "vi": "Mặt",
-    "en": "Face"
+    "ja": "胸・お腹",
+    "vi": "Ngực + bụng",
+    "en": "Chest + stomach"
    },
    "d": {
-    "ja": "おでこ・ほほ・鼻下・あご（目のまわりを除く）",
-    "vi": "Trán, má, mép, cằm (không làm quanh mắt)",
-    "en": "Forehead, cheeks, upper lip, chin (not around the eyes)"
+    "ja": "大人 ¥3,300",
+    "vi": "Người lớn ¥3,300",
+    "en": "Adult ¥3,300"
    },
-   "min": 20,
-   "price": 2750,
-   "from": false,
-   "free": false,
-   "soon": false,
-   "ask": false,
-   "star": false
-  },
-  {
-   "id": "kids.4",
-   "code": "C2-4",
-   "cat": "kids",
-   "n": {
-    "ja": "両手足",
-    "vi": "Cả tay + cả chân",
-    "en": "Full arms + full legs"
-   },
-   "min": 35,
-   "price": 4400,
-   "from": false,
-   "free": false,
-   "soon": false,
-   "ask": false,
-   "star": false
-  },
-  {
-   "id": "kids.5",
-   "code": "C2-5",
-   "cat": "kids",
-   "n": {
-    "ja": "全身（顔・VIOなし）",
-    "vi": "Toàn thân (không mặt, không VIO)",
-    "en": "Full body (without face and VIO)"
-   },
-   "min": 45,
-   "price": 5500,
-   "from": false,
-   "free": false,
-   "soon": false,
-   "ask": false,
-   "star": false
-  },
-  {
-   "id": "kids.6",
-   "code": "C2-6",
-   "cat": "kids",
-   "n": {
-    "ja": "全身＋顔",
-    "vi": "Toàn thân + mặt",
-    "en": "Full body + face"
-   },
-   "min": 60,
-   "price": 7700,
+   "min": 15,
+   "price": 1800,
    "from": false,
    "free": false,
    "soon": false,

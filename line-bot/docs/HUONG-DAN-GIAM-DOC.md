@@ -74,7 +74,7 @@ Trên máy nhà, trong PowerShell:
 cd D:\DU_LIEU_GOC\03_CHUNG\GITHUB\yume-line-ai\line-bot
 powershell -ExecutionPolicy Bypass -File tools\trien-khai.ps1
 ```
-Script tự: kiểm giá khớp `menu-data.js` + chạy 105 test → cài thư viện → ☐ **mở trình duyệt để giám đốc đăng nhập Cloudflare** → deploy → ☐ **hỏi Channel secret** (dán từ B1) → ☐ **hỏi Channel access token** (dán từ B2) → tự tạo mật khẩu trang `/admin` của chủ và in ra **một lần** (giám đốc lưu vào trình quản lý mật khẩu).
+Script tự: kiểm giá khớp `menu-data.js` + chạy 120 test → cài thư viện → ☐ **mở trình duyệt để giám đốc đăng nhập Cloudflare** → deploy → ☐ **hỏi Channel secret** (dán từ B1) → ☐ **hỏi Channel access token** (dán từ B2) → tự tạo mật khẩu trang `/admin` của chủ và in ra **một lần** (giám đốc lưu vào trình quản lý mật khẩu).
 Kết quả: địa chỉ dạng `https://yume-line-bot.<tên>.workers.dev`.
 ### B4b. Khai nhân viên và kỹ năng (chia khách móng / da mặt theo ngôn ngữ)
 Mỗi nhân viên có mật khẩu riêng vào `/admin` và khai mình phụ trách **chủ đề** nào và **ngôn ngữ** nào. Danh sách nằm trong secret `ADMIN_USERS` trên Cloudflare (không nằm trong GitHub).
@@ -153,8 +153,16 @@ Sửa `wrangler.toml`: `AI_PROVIDER = "anthropic"`, `BOT_MODE = "ai"` → `npx w
 6. Nhân viên muốn tự nhận một khách (khách không bấm gì): `/admin` → **名前を表示** để khớp tên LINE → **スタッフ対応にする**.
 7. Dừng khẩn cấp toàn bộ bot (chỉ chủ): `/admin` → **停止**, hoặc OA Manager → 応答設定 → Webhook **オフ** (chat tay vẫn chạy bình thường).
 8. Mọi thao tác ở `/admin` được ghi nhật ký (ai, lúc nào, làm gì, mã khách) 90 ngày.
+9. **返信テンプレ / Câu mẫu** (nút trên mỗi dòng khách, giám đốc 2/12): chọn câu bot đã soạn sẵn (bảng giá, dịch vụ khách vừa hỏi, giờ nhận cuối, ưu đãi lần đầu, tháo gel, giờ mở cửa, địa chỉ, bãi xe, thanh toán, sửa móng nứt, tư vấn móng / da mặt) và **ngôn ngữ gửi**. Mặc định = ngôn ngữ của khách + câu khách vừa hỏi; chọn tiếng khác thì trang báo đỏ. Mỗi bản đúng **một** ngôn ngữ, giá lấy từ menu. Bấm **コピー / Chép** rồi dán vào chat LINE (miễn phí). Nút **LINEで送信 / Gửi cho khách** chỉ hiện khi giám đốc đặt `ADMIN_SEND = "push"` trong `wrangler.toml`: phải tích 確認, gửi qua Push API, **mỗi bong bóng tính 1 tin** vào hạn mức gói LINE (gói miễn phí 200 tin/tháng; trang hiện số đã dùng), bấm 2 lần trong 1 phút không gửi trùng. Câu AI đã trả lời trước đó không xem lại bằng tiếng khác được (phải gọi AI thêm).
 
-Ngôn ngữ của khách: khách bấm chọn ngôn ngữ (nút 日本語 / Tiếng Việt / English / Tagalog trong lời chào) thì bot giữ đúng ngôn ngữ đó; chưa chọn thì bot đoán theo câu khách viết, chưa viết gì thì theo ngôn ngữ cài trong LINE của khách. Chủ đề: nút tư vấn ghi chắc chắn; câu khách tự gõ (gel, ネイル, 肌, da mặt, skin, kuko…) chỉ ghi khi khách chưa có chủ đề.
+### Ngôn ngữ trả lời (giám đốc 2/12 khuya)
+- **Mỗi câu trả lời tự động chỉ một ngôn ngữ**, đúng tiếng khách nhắn: 日本語 · Tiếng Việt · English · Tagalog, không kèm bản dịch. Được giữ nguyên: tên dịch vụ tiếng Nhật đúng như menu, mã dịch vụ, giá, giờ, link, tên riêng (PayPay, Google Maps…); câu Tagalog giữ tên dịch vụ tiếng Anh. Câu AI viết được kiểm từng câu trước khi gửi: sai tiếng hoặc trộn tiếng → **không gửi**, thay bằng câu "chưa trả lời được, mời gặp nhân viên" đúng tiếng của khách.
+- **Khách nhắn tiếng khác 4 tiếng** (Hàn, Trung…): bot dùng tiếng đang dùng với khách đó; khách mới → ngôn ngữ cài trong LINE của khách nếu là ja / vi / tl, còn lại tiếng Anh; không có → tiếng Nhật. Chữ Hán đứng một mình được tính là tiếng Nhật.
+- **Khách hỏi "nói được tiếng … không?"** (英語話せますか · Do you speak Japanese? · Nói tiếng Việt được không / noi tieng viet dc ko · Marunong ba kayo mag-Tagalog? – nhận cả không dấu, viết sai): bot đổi sang tiếng đó, xác nhận bằng chính tiếng đó (tại tiệm phục vụ tiếng Nhật, tiếng Việt; tiếng Anh qua công cụ dịch) và **nhớ** cho các tin sau. Câu mơ hồ ("ok", tên dịch vụ katakana, "Premium?") giữ tiếng đã chọn; khách **viết rõ cả câu bằng tiếng khác** thì đổi theo câu đó. Câu kể ("I don't speak Japanese", "日本語わかりません") không làm đổi tiếng. Hỏi tiếng ngoài 4 tiếng → xin lỗi lịch sự, báo hỗ trợ 4 tiếng (bằng tiếng khách đang viết; viết bằng chữ Hàn / Trung / Thái → tiếng Anh). Đang nhân viên xử lý thì bot vẫn im, chỉ ghi ngôn ngữ mới lên `/admin`.
+- Nút chọn ngôn ngữ trong lời chào vẫn như cũ (khách bấm = chọn, bot nhớ). `/admin` ghi nguồn ngôn ngữ: khách tự chọn / khách hỏi đổi tiếng / theo tin khách viết / theo hồ sơ LINE / mặc định.
+- Câu tiếng Tagalog do Claude dịch, **chưa có người bản xứ duyệt**. Menu đổi câu tiếng Anh thì phần đó tự dùng câu Tagalog chung cho tới khi dịch lại (`npm test` in ra mục cần dịch lại).
+
+Chủ đề: nút tư vấn ghi chắc chắn; câu khách tự gõ (gel, ネイル, 肌, da mặt, skin, kuko…) chỉ ghi khi khách chưa có chủ đề.
 
 Bot **không** tự biết nhân viên đã trả lời trong LINE (LINE không báo cho bot) → trạng thái tiếp quản luôn rõ ràng qua 受付番号 và trang `/admin`. Mặc định không tự bật lại AI theo thời gian (`HANDOFF_AUTO_RESUME_HOURS = "0"`). Muốn khách tự bật lại ngay như trước: `CUSTOMER_RESUME = "direct"`.
 
