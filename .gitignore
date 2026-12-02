@@ -4,3 +4,13 @@ node_modules/
 docs/sns/reels/src/
 docs/sns/reels/build/
 docs/sns/reels/out/
+
+# bí mật / khóa / bản xuất dữ liệu – không đưa lên GitHub (rà soát bảo mật 2/12/2026)
+.env*
+.dev.vars
+*sao_luu_khoa*.json
+*ai_khoa*.json
+*credentials*.json
+*.pem
+.claude/settings.local.json
+chrome-profile/

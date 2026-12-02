@@ -57,7 +57,7 @@ window.YUME = {
   t: {
     ja: {
       "meta.title": "Yume Beauty Spa & Nail｜竹ノ塚駅徒歩1分のネイル＆フェイシャルケアサロン",
-      "meta.desc": "Yume Beauty Spa & Nail は東京都足立区竹の塚、竹ノ塚駅から徒歩1分のネイル＆フェイシャルケアサロン。ジェルネイル、定額デザイン、長さ出し、フットネイル、フェイシャルケア。日本語・ベトナム語でご案内いたします。2026年12月19日オープン予定。",
+      "meta.desc": "Yume Beauty Spa & Nail は東京都足立区竹の塚、竹ノ塚駅から徒歩1分のネイル＆フェイシャルケアサロン。ジェルネイル、定額デザイン、長さ出し、フットネイル、フェイシャルケア、光・WAXのムダ毛ケア。日本語・ベトナム語でご案内いたします。2026年12月19日オープン予定。",
       "meta.og": "夢のような、ひとときを。竹ノ塚駅徒歩1分のネイル＆フェイシャルケアサロン。2026年12月19日オープン予定。",
       "skip": "メニューへ移動",
       "nav.concept": "コンセプト", "nav.menu": "メニュー", "nav.flow": "ご来店の流れ", "nav.access": "アクセス", "nav.faq": "よくある質問", "nav.news": "美容コラム",
@@ -163,7 +163,7 @@ window.YUME = {
 
     vi: {
       "meta.title": "Yume Beauty Spa & Nail｜Nail và chăm sóc da mặt, 1 phút từ ga Takenotsuka, Tokyo",
-      "meta.desc": "Yume Beauty Spa & Nail là salon nail và chăm sóc da mặt ở Takenotsuka, Adachi-ku, Tokyo, đi bộ 1 phút từ ga Takenotsuka: gel nail, mẫu cố định, nối móng, nail chân, chăm sóc da mặt. Phục vụ bằng tiếng Việt và tiếng Nhật. Dự kiến khai trương ngày 19/12/2026.",
+      "meta.desc": "Yume Beauty Spa & Nail là salon nail và chăm sóc da mặt ở Takenotsuka, Adachi-ku, Tokyo, đi bộ 1 phút từ ga Takenotsuka: gel nail, mẫu cố định, nối móng, nail chân, chăm sóc da mặt, chăm sóc lông bằng ánh sáng và wax. Phục vụ bằng tiếng Việt và tiếng Nhật. Dự kiến khai trương ngày 19/12/2026.",
       "meta.og": "Một khoảng lặng đẹp như mơ. Salon nail và chăm sóc da mặt, 1 phút từ ga Takenotsuka, Tokyo. Dự kiến khai trương ngày 19/12/2026.",
       "skip": "Đến phần menu",
       "nav.concept": "Về Yume", "nav.menu": "Bảng giá", "nav.flow": "Quy trình", "nav.access": "Địa chỉ", "nav.faq": "Hỏi đáp", "nav.news": "Tin làm đẹp",
@@ -268,7 +268,7 @@ window.YUME = {
 
     en: {
       "meta.title": "Yume Beauty Spa & Nail | Nail and facial care salon, 1 min from Takenotsuka Station, Tokyo",
-      "meta.desc": "Yume Beauty Spa & Nail is a nail and facial care salon in Takenotsuka, Adachi-ku, Tokyo, a 1-minute walk from Takenotsuka Station: gel nails, set designs, extensions, pedicure gel and facial care. Japanese and Vietnamese spoken; English with a translation tool. Opening planned for 19 December 2026.",
+      "meta.desc": "Yume Beauty Spa & Nail is a nail and facial care salon in Takenotsuka, Adachi-ku, Tokyo, a 1-minute walk from Takenotsuka Station: gel nails, set designs, extensions, pedicure gel, facial care, and light-based hair care and waxing. Japanese and Vietnamese spoken; English with a translation tool. Opening planned for 19 December 2026.",
       "meta.og": "A moment as soft as a dream. A nail and facial care salon, 1 minute from Takenotsuka Station, Tokyo. Opening planned for 19 December 2026.",
       "skip": "Skip to menu",
       "nav.concept": "About", "nav.menu": "Menu", "nav.flow": "Your visit", "nav.access": "Access", "nav.faq": "FAQ", "nav.news": "Beauty notes",

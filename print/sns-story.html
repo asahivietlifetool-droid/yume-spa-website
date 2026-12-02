@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Yume – story Instagram/Facebook</title>
+<!-- Story dọc 1080×1920 (2/12/2026). Cùng kiểu với sns-tip.html / sns-card.html: nền kem, viền vàng, logo bướm, không icon.
+     Dữ liệu: docs/sns/story/<f>.json (mảng story). Mở: sns-story.html?f=stories-3-26-12&id=st-1203-ja
+     Xuất PNG: node docs/sns/story/render.mjs   (Chrome headless --screenshot, --window-size=1080,1920, --allow-file-access-from-files)
+     Vùng an toàn của Instagram: 250 px trên và 340 px dưới KHÔNG có chữ (chỉ nền, viền, bướm mờ). Trang tự đo và ghi
+     body[data-overflow] = "no" | "yes" và body[data-issues] (render.mjs --check đọc qua --dump-dom).
+     Quy tắc: không icon/emoji (giữ ①②③ và ※); giá chỉ lấy từ assets/js/menu-data.js (kiểm bằng docs/sns/story/kiem-tra.mjs);
+     ảnh chỉ lấy từ assets/img/menu, assets/img/photos (CREDITS.md), có ảnh là hiện nhãn ※写真はイメージです. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 1080px; height: 1920px; overflow: hidden; position: relative; color: #2A1A12;
+         font-family: "Noto Sans JP", "BIZ UDPGothic", "Yu Gothic", sans-serif;
+         background: radial-gradient(130% 60% at 85% 0%, #F3DCCB 0%, #FBF3EF 42%, #FFFFFF 78%), #FFFFFF; }
+  body.vi, body.en { font-family: "Noto Sans", "Segoe UI", "Noto Sans JP", sans-serif; }
+  /* trang trí (được nằm trong vùng an toàn vì không phải chữ) */
+  .frame { position: absolute; inset: 26px; border: 3px solid #D2AE5E; border-radius: 8px; pointer-events: none; z-index: 5; }
+  .frame::after { content: ""; position: absolute; inset: 9px; border: 1px solid #E6CC8E; border-radius: 5px; }
+  .bf { position: absolute; width: 460px; right: -90px; bottom: 60px; opacity: .07; transform: rotate(-14deg); }
+  .bf2 { position: absolute; width: 300px; left: -70px; top: 40px; opacity: .05; transform: rotate(16deg) scaleX(-1); }
+  /* đầu thẻ: bắt đầu dưới 250 px */
+  .brand { position: absolute; left: 76px; right: 76px; top: 268px; display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 60px; }
+  .brand b { font-family: "Shippori Mincho", "Noto Serif JP", serif; font-weight: 500; font-size: 34px; letter-spacing: .03em; line-height: 1.1; display: block; }
+  .brand small { display: block; font-size: 18px; letter-spacing: .12em; color: #9A7424; margin-top: 4px; }
+  /* thân thẻ: 368 → 1424 */
+  .stage { position: absolute; left: 76px; right: 76px; top: 368px; bottom: 496px; display: flex; flex-direction: column; }
+  .main { margin: auto 0; display: flex; flex-direction: column; }
+  .kicker { align-self: flex-start; font-size: 24px; letter-spacing: .18em; color: #8A6620; font-weight: 700; border: 2px solid #D2AE5E; border-radius: 40px; padding: 6px 22px; background: #fff; }
+  .photo { position: relative; height: var(--ph, 500px); margin-bottom: 34px; flex: none; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 24px; border: 5px solid #fff; box-shadow: 0 14px 30px rgba(80,40,20,.18); display: block; }
+  .phlabel { position: absolute; right: 18px; bottom: 18px; background: rgba(30,20,12,.58); color: #fff; font-size: 21px; padding: 5px 14px; border-radius: 6px; }
+  .count { margin-top: 30px; }
+  .count .lb { font-size: 34px; font-weight: 700; color: #5A4636; }
+  .count .row { display: flex; align-items: baseline; gap: 14px; margin-top: 4px; }
+  .count .pre, .count .post { font-family: "Shippori Mincho", "Noto Serif JP", serif; font-weight: 800; font-size: 84px; color: #2A1A12; }
+  body.vi .count .pre, body.vi .count .post, body.en .count .pre, body.en .count .post { font-family: "Noto Serif", "Shippori Mincho", serif; font-weight: 700; font-size: 72px; }
+  .count .n { font-family: "Shippori Mincho", "Noto Serif JP", serif; font-weight: 800; font-size: 330px; line-height: .9;
+              background: linear-gradient(160deg, #A8791F 15%, #E6C36A 55%, #A8791F 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .date { margin-top: 34px; }
+  .date .big { font-family: "Shippori Mincho", "Noto Serif JP", serif; font-weight: 800; font-size: 230px; line-height: .95; letter-spacing: .02em;
+               background: linear-gradient(160deg, #A8791F 15%, #E6C36A 55%, #A8791F 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .date .sub { font-size: 30px; letter-spacing: .22em; color: #8A6620; font-weight: 700; margin-top: 8px; }
+  h1 { font-family: "Shippori Mincho", "Noto Serif JP", "Yu Mincho", serif; font-weight: 800; font-size: var(--h1, 84px); line-height: 1.28; margin: 30px 0 0; letter-spacing: .01em; white-space: pre-line; text-wrap: balance; }
+  body.vi h1 { font-family: "Noto Serif", "Shippori Mincho", serif; font-weight: 700; line-height: 1.24; text-wrap: balance; }
+  body.en h1 { line-height: 1.18; text-wrap: balance; }
+  h1 em { font-style: normal; background: linear-gradient(110deg, #9A6E1C, #C8962E 40%, #D9B054 60%, #9A6E1C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .rule { width: 130px; height: 4px; background: linear-gradient(90deg, #B98A2E, #F0D28A, #B98A2E); margin: 28px 0 26px; flex: none; }
+  .body { font-size: var(--bd, 38px); line-height: 1.62; white-space: pre-line; font-weight: 500; }
+  body.vi .body, body.en .body { font-size: var(--bd, 36px); line-height: 1.5; }
+  .rows { list-style: none; margin: 0; padding: 6px 30px; background: #fff; border: 2px solid #EAD4A2; border-radius: 22px; box-shadow: 0 8px 20px rgba(80,40,20,.07); }
+  .rows li { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding: 18px 0; border-bottom: 2px dashed #E4D6C6; font-size: 34px; font-weight: 500; }
+  body.vi .rows li, body.en .rows li { font-size: 31px; }
+  .rows li:last-child { border-bottom: 0; }
+  .rows li .nm { line-height: 1.3; }
+  .rows li small { font-size: 24px; color: #6B6460; margin-left: 12px; white-space: nowrap; }
+  .rows li .tag { display: inline-block; font-size: 20px; font-weight: 700; color: #fff; background: #B98A2E; border-radius: 6px; padding: 2px 10px; margin-right: 12px; vertical-align: 4px; }
+  .rows li b { font-family: "Shippori Mincho", "Noto Serif JP", serif; font-size: 50px; color: #8A6620; white-space: nowrap; font-weight: 800; }
+  body.vi .rows li b, body.en .rows li b { font-family: "Noto Serif", serif; font-size: 44px; font-weight: 700; }
+  .sw { display: flex; gap: 20px; }
+  .sw div { flex: 1; text-align: center; min-width: 0; }
+  .sw i { display: block; width: 210px; height: 210px; border-radius: 50%; margin: 0 auto 16px; border: 8px solid #fff; box-shadow: 0 10px 24px rgba(80,40,20,.22); }
+  .sw b { display: block; font-size: 30px; line-height: 1.3; }
+  .opts { display: flex; flex-direction: column; gap: 18px; }
+  .opts div { display: flex; align-items: center; gap: 24px; background: #fff; border: 2px solid #EAD4A2; border-radius: 22px; padding: 18px 26px; box-shadow: 0 8px 20px rgba(80,40,20,.07); }
+  .opts .no { flex: none; width: 76px; height: 76px; border-radius: 50%; background: #2A1A12; color: #F0D28A; display: grid; place-items: center;
+              font-family: "Shippori Mincho", "Noto Serif JP", serif; font-weight: 800; font-size: 44px; }
+  .opts .c { flex: none; width: 64px; height: 64px; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 4px 12px rgba(80,40,20,.25); }
+  .opts b { font-size: 40px; line-height: 1.3; }
+  body.vi .opts b, body.en .opts b { font-size: 36px; }
+  .boxes { display: flex; gap: 18px; }
+  .boxes div { flex: 1; background: #fff; border: 2px solid #EAD4A2; border-radius: 22px; padding: 30px 10px 26px; text-align: center; box-shadow: 0 8px 20px rgba(80,40,20,.07); }
+  .boxes div.hl { border-color: #B98A2E; background: #FFF8EA; }
+  .boxes .big { display: block; font-family: "Shippori Mincho", "Noto Serif JP", serif; font-weight: 800; font-size: 66px; line-height: 1.1; color: #8A6620; }
+  .boxes .sm { display: block; font-size: 27px; font-weight: 700; margin-top: 10px; }
+  .qr { display: flex; align-items: center; gap: 30px; background: #fff; border: 4px solid #06C755; border-radius: 26px; padding: 24px 30px; }
+  .qr img { width: 250px; height: 250px; flex: none; }
+  .qr b { display: block; background: #06C755; color: #fff; border-radius: 40px; padding: 10px 24px; font-size: 34px; text-align: center; white-space: nowrap; }
+  .qr span { display: block; font-size: 26px; color: #444; margin-top: 14px; line-height: 1.45; text-align: center; }
+  .main > .x { margin-top: 34px; }
+  .body { text-wrap: pretty; }
+  .small { flex: none; padding-top: 20px; font-size: 23px; line-height: 1.5; color: #6B5A4C; white-space: pre-line; }
+  /* chân thẻ: 1440 → 1566 (trên vùng 340 px dưới cùng) */
+  .foot { position: absolute; left: 76px; right: 76px; top: 1440px; height: 126px; display: flex; align-items: center; gap: 26px;
+          background: #fff; border: 2px solid #EAD4A2; border-radius: 24px; padding: 0 28px; box-shadow: 0 8px 20px rgba(80,40,20,.08); }
+  .foot .ln { flex: none; background: #06C755; color: #fff; font-weight: 700; font-size: 30px; border-radius: 40px; padding: 12px 24px; white-space: nowrap; font-family: "Noto Sans JP", "Noto Sans", sans-serif; }
+  .foot .r { min-width: 0; }
+  .foot .url { color: #1A5FD0; font-weight: 700; font-size: 30px; text-decoration: underline; text-underline-offset: 6px; white-space: nowrap; }
+  .foot .hr { font-size: 23px; color: #4A3A2E; margin-top: 6px; white-space: nowrap; }
+  .err { color: #B00020; font-size: 40px; }
+</style>
+</head>
+<body>
+<div class="frame"></div>
+<img class="bf" src="../assets/img/icon-gold.svg" alt="">
+<img class="bf2" src="../assets/img/icon-gold.svg" alt="">
+<div class="brand"><img src="../assets/img/icon-gold.svg" alt=""><div><b>Yume Beauty Spa &amp; Nail</b><small id="sub"></small></div></div>
+<div class="stage" id="stage"></div>
+<div class="foot"><div class="ln">LINE @534zwthb</div><div class="r"><div class="url" id="url"></div><div class="hr" id="hr"></div></div></div>
+<script>
+const P = new URLSearchParams(location.search), F = P.get("f") || "stories-3-26-12", ID = P.get("id");
+// Ảnh có giấy phép (assets/img/photos/CREDITS.md). Tên ngắn → tệp.
+const MENU = ["clear","one","glitter","magnet","mirror","gradient","french","mens","simple","trend","premium","tips","custom","foot","foot-art","care","facial"];
+const PHOTO = k => MENU.includes(k) ? `../assets/img/menu/${k}-720.webp`
+  : ({ "gel-one": "../assets/img/photos/gel-one-900.webp", "set-design": "../assets/img/photos/set-design-900.webp", "foot-photo": "../assets/img/photos/foot-900.webp",
+       "facial-items": "../assets/img/photos/facial-items-900.webp", "tools": "../assets/img/photos/tools-1400.webp" })[k];
+const T = {
+  ja: { sub: "竹ノ塚駅 東口 徒歩1分", url: "yumebeautyspa.com", hr: "10:00〜22:00（最終受付 20:30）", label: "※写真はイメージです", rowTag: "初回", qr: "スクショして\nLINEのQRリーダーで" },
+  vi: { sub: "Ga Takenotsuka (竹ノ塚) · cửa Đông", url: "yumebeautyspa.com/vi", hr: "10:00–22:00 (nhận khách cuối 20:30)", label: "※写真はイメージです · Ảnh minh họa", rowTag: "Lần đầu", qr: "Chụp màn hình,\nmở LINE quét từ ảnh" },
+  en: { sub: "Takenotsuka Sta. East Exit · 1 min", url: "yumebeautyspa.com/en", hr: "10:00–22:00 (last booking 20:30)", label: "※写真はイメージです · Photo for illustration", rowTag: "First visit", qr: "Screenshot, then scan\nfrom photos in LINE" }
+};
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const wide = ch => /[　-鿿＀-￯]/.test(ch);
+function h1Size(text, lang) {
+  const lines = text.split("\n");
+  if (lang === "ja") {
+    const w = l => [...l].reduce((n, ch) => n + (wide(ch) ? 1 : /[A-Z0-9]/.test(ch) ? 0.68 : 0.54), 0);
+    const total = w(lines.join(""));
+    let fs = total <= 12 ? 104 : total <= 18 ? 94 : total <= 24 ? 86 : total <= 32 ? 78 : 70;
+    // 926 px chiều ngang, trừ letter-spacing .01em và độ rộng chữ Shippori (~1,02 em) → 900
+    if (lines.length > 1) fs = Math.min(fs, Math.floor(900 / Math.max(...lines.map(w))));
+    return Math.max(60, fs);
+  }
+  const n = text.length;
+  return n <= 26 ? 88 : n <= 36 ? 80 : n <= 48 ? 72 : 66;
+}
+function render(s) {
+  const st = document.getElementById("stage");
+  if (!s) { st.innerHTML = `<div class="err">Không có id: ${esc(ID)}</div>`; return; }
+  const L = s.audience, t = T[L], c = s.card || {};
+  document.documentElement.lang = L; document.body.className = L;
+  document.getElementById("sub").textContent = t.sub;
+  document.getElementById("url").textContent = t.url;
+  document.getElementById("hr").textContent = t.hr;
+  let h = "";
+  if (c.photo) h += `<div class="photo"${c.ph ? ` style="--ph:${c.ph}px"` : ""}><img src="${PHOTO(c.photo)}" alt=""><div class="phlabel">${esc(t.label)}</div></div>`;
+  if (c.kicker) h += `<div class="kicker">${esc(c.kicker)}</div>`;
+  if (c.count) h += `<div class="count"><div class="lb">${esc(c.count.label)}</div><div class="row">${c.count.pre ? `<span class="pre">${esc(c.count.pre)}</span>` : ""}<span class="n">${esc(c.count.n)}</span><span class="post">${esc(c.count.post)}</span></div></div>`;
+  if (c.date) h += `<div class="date"><div class="big">${esc(c.date.big)}</div><div class="sub">${esc(c.date.sub)}</div></div>`;
+  let hl = esc(s.headline);
+  if (c.em && s.headline.includes(c.em)) hl = hl.replace(esc(c.em), `<em>${esc(c.em)}</em>`);
+  const fs = Math.round(h1Size(s.headline, L) * (c.photo ? 0.86 : 1) * (c.count || c.date ? 0.82 : 1));
+  h += `<h1 style="--h1:${fs}px">${hl}</h1><div class="rule"></div>`;
+  if (s.body) h += `<div class="body">${esc(s.body)}</div>`;
+  if (c.rows) h += `<ul class="rows x">${c.rows.map(r => `<li><span class="nm">${r[3] === "opening" ? `<span class="tag">${esc(t.rowTag)}</span>` : ""}${esc(r[0])}${r[1] ? `<small>${esc(r[1])}</small>` : ""}</span><b>${esc(r[2])}</b></li>`).join("")}</ul>`;
+  if (c.swatches) h += `<div class="sw x">${c.swatches.map(w => `<div><i style="background:${w[0]}"></i><b>${esc(w[1])}</b></div>`).join("")}</div>`;
+  const plainNo = n => ({ "①": "1", "②": "2", "③": "3", "④": "4" })[n] || n; // số đã nằm trong vòng tròn → bỏ vòng của ký tự ①
+  if (c.opts) h += `<div class="opts x">${c.opts.map(o => `<div><span class="no">${esc(plainNo(o[0]))}</span>${o[2] ? `<span class="c" style="background:${o[2]}"></span>` : ""}<b>${esc(o[1])}</b></div>`).join("")}</div>`;
+  if (c.boxes) h += `<div class="boxes x">${c.boxes.map((b, i) => `<div class="${i === 1 ? "hl" : ""}"><span class="big">${esc(b[0])}</span><span class="sm">${esc(b[1])}</span></div>`).join("")}</div>`;
+  if (c.qr) h += `<div class="qr x"><img src="qr-line.svg" alt=""><div><b>LINE @534zwthb</b><span style="white-space:pre-line">${esc(t.qr)}</span></div></div>`;
+  st.innerHTML = `<div class="main">${h}</div>` + (c.small ? `<div class="small">${esc(c.small)}</div>` : "");
+  // Tự co: nếu nội dung cao hơn khung thì thu ảnh (tối thiểu 300 px) rồi mới thu tiêu đề (tối thiểu 56 px).
+  function fit() {
+    for (let g = 0; g < 40 && st.scrollHeight > st.clientHeight + 1; g++) {
+      const ph = st.querySelector(".photo");
+      if (ph && ph.offsetHeight > 300) { ph.style.setProperty("--ph", (ph.offsetHeight - 20) + "px"); continue; }
+      const h1 = st.querySelector("h1"), cur = parseFloat(getComputedStyle(h1).fontSize);
+      if (cur > 56) { h1.style.setProperty("--h1", (cur - 4) + "px"); continue; }
+      break;
+    }
+  }
+  // Tự đo: tràn khung chữ, phần tử thò ra ngoài, chữ nằm trong vùng an toàn (trên 250 px / dưới 340 px).
+  // Không dùng requestAnimationFrame: Chrome headless với --virtual-time-budget có lúc không chạy rAF → đo ngay sau khi phông tải xong.
+  document.fonts.ready.then(() => {
+    fit();
+    const issues = [], sb = st.getBoundingClientRect();
+    if (st.scrollHeight > st.clientHeight + 1) issues.push("stage-overflow");
+    st.querySelectorAll("*").forEach(e => { const r = e.getBoundingClientRect(); if (r.width && (r.right > sb.right + 1 || r.left < sb.left - 1 || r.bottom > sb.bottom + 1)) issues.push("out:" + (e.className || e.tagName)); });
+    document.querySelectorAll(".foot *").forEach(e => { const r = e.getBoundingClientRect(), p = document.querySelector(".foot").getBoundingClientRect(); if (r.right > p.right - 10) issues.push("foot-overflow"); });
+    // Dòng mồ côi (dòng cuối chỉ 1–2 chữ) ở tiêu đề / thân; thân JA bị xuống dòng ngoài ý muốn.
+    const lineBoxes = el => { const rg = document.createRange(); rg.selectNodeContents(el); const m = new Map();
+      for (const r of rg.getClientRects()) if (r.width > 1) { const k = Math.round(r.bottom / 8); m.set(k, (m.get(k) || 0) + r.width); }
+      return [...m.values()]; };
+    for (const sel of ["h1", ".body"]) {
+      const el = st.querySelector(sel); if (!el) continue;
+      const fsz = parseFloat(getComputedStyle(el).fontSize), lb = lineBoxes(el);
+      if (lb.length > 1 && lb[lb.length - 1] < fsz * 2.2) issues.push("orphan:" + sel);
+      if (sel === ".body" && L === "ja" && lb.length > s.body.split("\n").length) issues.push("body-wrap");
+    }
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      if (!n.textContent.trim() || /SCRIPT|STYLE/.test(n.parentNode.nodeName)) continue;
+      const rg = document.createRange(); rg.selectNodeContents(n);
+      for (const r of rg.getClientRects()) if (r.top < 250 || r.bottom > 1580) issues.push("safe-zone:" + n.textContent.trim().slice(0, 14));
+    }
+    document.body.dataset.issues = [...new Set(issues)].join(" | ");
+    document.body.dataset.overflow = issues.length ? "yes" : "no";
+  });
+}
+const x = new XMLHttpRequest();
+x.open("GET", `../docs/sns/story/${F}.json`);
+x.onload = () => { try { render(JSON.parse(x.responseText).find(s => s.id === ID)); } catch (e) { document.getElementById("stage").innerHTML = `<div class="err">${esc(e.message)}</div>`; } };
+x.onerror = () => { document.getElementById("stage").innerHTML = '<div class="err">Không tải được dữ liệu (Chrome cần --allow-file-access-from-files)</div>'; };
+x.send();
+</script>
+</body>
+</html>

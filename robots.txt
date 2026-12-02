@@ -1,4 +1,11 @@
 User-agent: *
 Allow: /
+Disallow: /docs/
+Disallow: /print/
+Disallow: /tools/
+Disallow: /src/
+Disallow: /staff/
+Disallow: /cham-cong
+Disallow: /*.md$
 
 Sitemap: https://yumebeautyspa.com/sitemap.xml

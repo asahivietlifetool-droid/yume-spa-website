@@ -43,7 +43,7 @@ function t(lang, key) {
 }
 
 // Bảng giá trang chủ: các nhóm chính lấy từ menu-data.js (đủ giá ở trang menu/). main.js không vẽ lại khi có data-static.
-const HOME_CATS = { hand: 8, fixed: 3, foot: 6, facial: 5 };
+const HOME_CATS = { hand: 8, fixed: 3, foot: 6, facial: 5, hair: 8 };
 function menuHtml(lang) {
   const u = M.ui[lang];
   const L = (o) => (o && (o[lang] != null ? o[lang] : o.ja)) || "";
@@ -59,7 +59,7 @@ function menuHtml(lang) {
     return `<div class="menu-card cat-${c.id}">` +
       (img ? `<img class="menu-thumb" src="assets/img/menu/${img}-360.webp" width="360" height="450" loading="lazy" decoding="async" alt="${escAttr(L(c.photos[0][1]))}">` : "") +
       `<h3><i aria-hidden="true"></i>${esc(L(c.t))}</h3>` +
-      (c.note ? `<p class="d">${esc(L(c.note))}</p>` : "") + `<ul class="price-list">${items}</ul></div>`;
+      ((c.homeNote || c.note) ? `<p class="d">${esc(L(c.homeNote || c.note))}</p>` : "") + `<ul class="price-list">${items}</ul></div>`;
   }).join("");
 }
 
@@ -125,7 +125,7 @@ function page(lang) {
   const catalog = {
     "@type": "OfferCatalog",
     name: lang === "ja" ? "メニュー・料金" : lang === "vi" ? "Bảng giá" : "Menu & prices",
-    itemListElement: M.cats.filter((c) => ["hand", "fixed", "tips", "foot", "facial"].includes(c.id)).map((c) => ({
+    itemListElement: M.cats.filter((c) => ["hand", "fixed", "tips", "foot", "facial", "hair", "wax"].includes(c.id)).map((c) => ({
       "@type": "OfferCatalog",
       name: L2(c.t),
       itemListElement: c.items.filter((it) => it.price && !it.soon).map((it) => ({
@@ -178,7 +178,10 @@ for (const l of LANGS) outputs.set(l.dir + "menu/index.html", menuPage(l.code, {
 const news = newsPages(ROOT, { Y, M, esc, escAttr, yen, BASE, LANGS });
 for (const [file, html] of news.pages) outputs.set(file, html);
 outputs.set("sitemap.xml", sitemap(["news/", ...news.slugs.map((s) => `news/${s}/`)]));
-outputs.set("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
+// Tài liệu nội bộ (bàn giao, báo cáo SNS, công cụ, app nhân viên) vẫn mở được qua đường dẫn vì repo công khai,
+// nhưng không để Google đưa lên kết quả tìm kiếm tên quán.
+const PRIVATE_PATHS = ["/docs/", "/print/", "/tools/", "/src/", "/staff/", "/cham-cong", "/*.md$"];
+outputs.set("robots.txt", `User-agent: *\nAllow: /\n${PRIVATE_PATHS.map((p) => `Disallow: ${p}\n`).join("")}\nSitemap: ${BASE}sitemap.xml\n`);
 // Trang 404 có thể hiện ở bất kỳ độ sâu thư mục nào, nên mọi đường dẫn trong đó là địa chỉ đầy đủ theo BASE.
 outputs.set("404.html", fs.readFileSync(path.join(ROOT, "src/404.html"), "utf8").replaceAll("__BASE__", BASE));
 

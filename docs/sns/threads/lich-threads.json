@@ -1,0 +1,573 @@
+{
+ "_ghichu": "Lịch Threads @yumebeautyspa_takenotsuka. Threads chỉ cho hẹn tối đa 25 bài cùng lúc, nên task 'yume-threads-nap-lich' mỗi tối nạp thêm bài theo thứ tự, cập nhật trang_thai. trang_thai: da-hen | cho | bo-qua. Nội dung lấy từ docs/sns/threads/threads-queue.md (2–19/12) và docs/sns/kho-bai/tuan-20-26-12.json (20–26/12, đã qua ChatGPT YUME-COPY-07). Không sửa chữ bài khi chưa qua kiểm.",
+ "gioi_han_hen": 25,
+ "bai": [
+  {
+   "id": "01a",
+   "ngay": "2026-12-02",
+   "gio": "12:00",
+   "tep": "docs/sns/canva/ja-01a.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "竹ノ塚に、ネイルを楽しめる新しい場所ができます！\nYume Beauty Spa & Nailは12月19日グランドオープン。ひと足早く12月12日からご来店いただけます。\n\nオープン記念のうれしいお知らせ\n・ご新規様ワンカラー ¥4,500（税込・お一人様1回）\n・12/12以降ご来店順の先着50名様は全メニュー¥500引き → ワンカラー¥4,000（税込）\n・ご新規様は付け替え時のソフトジェルオフ無料\n\n何色にしようか考える時間も、ネイルの楽しみですよね。竹ノ塚駅東口から徒歩1分です。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "01b",
+   "ngay": "2026-12-02",
+   "gio": "19:30",
+   "tep": "docs/sns/posts/01b-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "19時に退勤。そこからネイル、ありなんです。\nYumeは毎日22時まで営業（最終受付20:30）。ワンカラーなら約60分で仕上がります。\n竹ノ塚駅東口から徒歩1分なので、北千住や草加方面からのお仕事帰りにも寄りやすいですよ。\n休日はゆっくりしたい派の方、平日の夜をネイル時間にしてみませんか？ 12月12日からご来店いただけます。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "01c",
+   "ngay": "2026-12-02",
+   "gio": "21:30",
+   "tep": "docs/sns/posts/01c-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "冬のネイル、皆さんならどれにしますか？\n① ネイビー×ゴールドの大人っぽネイル\n② キラキラたっぷりのラメ\n③ 上品でかわいいパールピンク\nスタッフはどれも好きすぎて決められません…！\n番号をコメントで教えてください。投票を参考に、Yumeのサンプルを作ります。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "02a",
+   "ngay": "2026-12-03",
+   "gio": "12:00",
+   "tep": "docs/sns/canva/ja-02a.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "かわいいデザインがいい。でもお値段は先に知りたい…その気持ち、わかります。\nYumeの定額ネイルは、店内サンプルから選ぶだけ。料金は最初から決まっています。\n・Simple ¥6,600（75分）\n・Trend ¥7,700（90分）\n・Premium ¥9,900（120分）\nご新規様はSimpleが¥5,500、12/12以降ご来店順の先着50名様はさらに¥500引きで¥5,000（いずれも税込）。\nオフィスになじむ控えめデザインもありますよ。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "02b",
+   "ngay": "2026-12-03",
+   "gio": "19:30",
+   "tep": "docs/sns/posts/02b-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "スマホの中に「いつかやりたいネイル」の写真、たまっていませんか？\nそのお気に入り、Yumeにも見せてください！ご来店前にLINEで画像を送っていただければ、料金と施術時間の目安をお伝えします。\n時間の目安がわかると、お仕事帰りの予定も立てやすいですよね。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "02c",
+   "ngay": "2026-12-03",
+   "gio": "21:30",
+   "tep": "docs/sns/posts/02c-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "ネイル行きたい！と思ったら、そのままスマホで予約できます。\nWEB予約は24時間受付中、たった3ステップ！\n① メニューを選ぶ\n② 12月12日以降の空いている日時を選ぶ\n③ お名前とご連絡先を入力\n夜中にふとネイルを変えたくなっても大丈夫。迷ったらLINEで聞いてくださいね。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "03a",
+   "ngay": "2026-12-04",
+   "gio": "12:00",
+   "tep": "docs/sns/canva/ja-03a.png",
+   "chu_de": "フェイシャルエステ",
+   "trang_thai": "da-hen",
+   "noi_dung": "ネイルだけじゃないんです。Yumeはフェイシャルケアもご用意しています。\n・ベーシック保湿フェイシャル 40分 ¥5,500〜\n・うるおいマスクコース 60分 ¥7,700〜\n・毛穴クレンジングコース 60分 ¥8,800〜\n（税込・基本コースの料金です。オプションを追加する場合は施術前にご案内します）\n12/12以降ご来店順の先着50名様は、フェイシャルも¥500引き。\n竹ノ塚駅東口から徒歩1分、草加・北千住方面からもどうぞ。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "r1",
+   "ngay": "2026-12-04",
+   "gio": "17:00",
+   "tep": "docs/sns/reels/out/r1-ja.mp4",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "12月12日（土）からご来店いただけます。グランドオープンは19日です。\n初回のワンカラーは¥4,500（税込）、先着50名様はさらに500円引きの¥4,000。\n竹ノ塚駅東口から徒歩1分、10時から22時まで（最終受付20:30）。\n※映像はイメージです\nご予約：yumebeautyspa.com\nLINE：@534zwthb"
+  },
+  {
+   "id": "03b",
+   "ngay": "2026-12-04",
+   "gio": "19:30",
+   "tep": "docs/sns/posts/03b-ja.png",
+   "chu_de": "フェイシャルエステ",
+   "trang_thai": "da-hen",
+   "noi_dung": "暖房は大好き。でも、この季節のお肌のカサカサ感はちょっと苦手です…\nYumeでは、しっとり感やツヤ感を楽しみたい方に向けたフェイシャルケアをご用意しています。\n忙しい毎日の中で、お肌をいたわる時間もつくりたいですね。\nメニューの料金と施術時間は、LINEでお気軽にご相談ください。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "03c",
+   "ngay": "2026-12-04",
+   "gio": "21:30",
+   "tep": "docs/sns/posts/03c-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "ちょっと聞いてみたいことがあります。\n初めてYumeに来るなら、どれから楽しみたいですか？\n① ハンドネイル\n② フェイシャルケア\n③ フットネイル\n指先も、お肌も、足元も…美容好きには悩ましい選択ですね。\nコメントで番号を教えてください。スタッフも楽しみにしています！\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "04a",
+   "ngay": "2026-12-05",
+   "gio": "12:00",
+   "tep": "docs/sns/canva/ja-04a.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "他店でつけたソフトジェルも、もちろんオフできます！\nご新規様は付け替え時のソフトジェルオフ無料。ワンカラージェルは初回4,500円（税込）です。\n12/12から先着50名様はさらに500円引き。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "04b",
+   "ngay": "2026-12-05",
+   "gio": "19:30",
+   "tep": "docs/sns/posts/04b-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "Yumeまで、意外と近いんです！\n西新井・谷塚から各駅停車で1駅。北千住から約11分。上野からは日比谷線の竹ノ塚行きで乗り換えなし！\n急行・準急は竹ノ塚に停まりませんのでご注意を。\n花畑・保木間方面からは東武バス竹15で竹ノ塚駅東口へ。駅から徒歩1分です。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "04c",
+   "ngay": "2026-12-05",
+   "gio": "21:30",
+   "tep": "docs/sns/posts/04c-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "皆さんはどの長さのネイルがお好きですか？\n① ショート\n② ミディアム\n③ ロング（長さ出し）\n私はどれも好きで迷っちゃいます。\nお仕事で爪を短くする必要がある方も、丁寧に仕上げます。\nコメントで教えてくださいね！\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "05a",
+   "ngay": "2026-12-06",
+   "gio": "12:00",
+   "tep": "docs/sns/canva/ja-05a.png",
+   "chu_de": "フットネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "冬だってフットネイルを楽しみたい！\n靴下の中にも、自分だけのおしゃれを忍ばせませんか？\nフットジェルワンカラーはご新規様5,500円（税込）。\n12/12から先着50名様は初回5,000円（税込）です。\nフットネイルのご予約もLINEでどうぞ。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "r2",
+   "ngay": "2026-12-06",
+   "gio": "17:00",
+   "tep": "docs/sns/reels/out/r2-ja.mp4",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "年末は赤いネイルがよく似合います。\nご新規様のワンカラーは¥4,500（税込）、先着50名様は¥4,000です。\n他店のソフトジェルが付いていても、ご新規様は付け替えオフ無料。\n※映像はイメージです\nご予約：yumebeautyspa.com"
+  },
+  {
+   "id": "05b",
+   "ngay": "2026-12-06",
+   "gio": "19:30",
+   "tep": "docs/sns/posts/05b-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "実は今、脱毛メニューの準備も進めています！\n皆さんにご案内できる日が楽しみで、私たちもワクワクしています。\nメニューの詳細や料金は後日お知らせしますね。\n気になる方はLINEでお気軽にお問い合わせください。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "05c",
+   "ngay": "2026-12-06",
+   "gio": "21:30",
+   "tep": "docs/sns/posts/05c-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "ネイルの付け替え、皆さんはどのくらいのペースですか？\n① 3週間\n② 4週間\n③ それ以上\nぜひコメントで教えてください。\nYumeでは爪やジェルの状態に合わせて、付け替えのタイミングもご相談いただけます。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "06a",
+   "ngay": "2026-12-07",
+   "gio": "12:00",
+   "tep": "docs/sns/canva/ja-06a.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "指先にキラキラを仕込みませんか？\n光の当たり方で輝きや色の見え方が変わるマグネット・フラッシュネイル。年末のパーティーにもぴったりです！\nご新規様4,980円（税込）。12/12から先着50名様は初回4,480円（税込）です。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "06b",
+   "ngay": "2026-12-07",
+   "gio": "19:30",
+   "tep": "docs/sns/posts/06b-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "「Yume」は日本語の「夢」から名付けました。\n美しさに、夢という魔法を。\n忙しい毎日を少しだけ忘れて、自分を大切にする時間を。\n指先からお肌まで、皆さんの美容時間をお手伝いできることを楽しみにしています。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "06c",
+   "ngay": "2026-12-07",
+   "gio": "21:30",
+   "tep": "docs/sns/posts/06c-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "お客様をお迎えする12/12まで、あと5日！\n準備もいよいよ大詰めです。皆さんにお会いできる日が待ち遠しいです。\n12/19グランドオープン！\n竹ノ塚駅東口から徒歩1分。\n営業時間10:00〜22:00（最終受付20:30）。WEB予約は24時間受付中です。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "07a",
+   "ngay": "2026-12-08",
+   "gio": "12:00",
+   "tep": "docs/sns/canva/ja-07a.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "竹ノ塚ネイルで、年末のおしゃれ準備を。\n長さ出し10本＋ワンカラーはご新規様¥9,900、先着50名様は¥9,400（どちらも税込）。\n爪が短い方も、折れてしまった方も、年末は憧れのロングネイルを楽しみませんか？\n12/12よりご来店いただけます。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "r3",
+   "ngay": "2026-12-08",
+   "gio": "17:00",
+   "tep": "docs/sns/reels/out/r3-ja.mp4",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "色が決まらなくても大丈夫です。カラーサンプルを見ながら一緒に選びます。\n気になるデザインの写真があれば、LINE @534zwthb へ先に送ってください。\n初回ワンカラー¥4,500（先着50名様¥4,000）。\n※映像はイメージです\nご予約：yumebeautyspa.com"
+  },
+  {
+   "id": "07b",
+   "ngay": "2026-12-08",
+   "gio": "19:30",
+   "tep": "docs/sns/posts/07b-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "忘年会とクリスマスの準備、指先からはじめませんか。\n乾杯するたびに目に入る指先。お気に入りのネイルなら、ちょっと自信が持てそうですよね。\nYumeは毎日22:00まで営業！最終受付は20:30なので、お仕事帰りにもどうぞ。\n12/12よりご来店いただけます。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "07c",
+   "ngay": "2026-12-08",
+   "gio": "21:30",
+   "tep": "docs/sns/posts/07c-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "竹ノ塚ネイル好きの皆さん、今日は二択です。\nA：上品なフレンチ\nB：きらめくマグネット\nどちらがお好みですか？\n私はどっちも気になって選べません…\nA派・B派、ぜひコメントで教えてください！\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "08a",
+   "ngay": "2026-12-09",
+   "gio": "12:00",
+   "tep": "docs/sns/canva/ja-08a.png",
+   "chu_de": "フットネイル",
+   "trang_thai": "da-hen",
+   "noi_dung": "竹ノ塚ネイルで、手元も足元もおしゃれに。\nHand & Foot Setは¥11,000（単品合計¥12,100）。先着50名様は¥10,500！すべて税込です。\nハンドとフットのジェルワンカラーをまとめて楽しめるセットです。\nフットを含むセットのご予約はLINEからお願いします。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "08b",
+   "ngay": "2026-12-09",
+   "gio": "19:30",
+   "tep": "docs/sns/posts/08b-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "お仕事帰りでも間に合います。\n営業時間は毎日10:00〜22:00、最終受付は20:30です。\n夜の時間帯をご希望の方は、早めのご予約がおすすめです。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "08c",
+   "ngay": "2026-12-09",
+   "gio": "21:30",
+   "tep": "docs/sns/posts/08c-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "Yumeのご来店受付スタートまであと3日。\n12/12からご来店順に先着50名様、全メニュー¥500引き（税込）です。\n皆さんにお会いできる日が近づいてきて、今からワクワクしています。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "09a",
+   "ngay": "2026-12-10",
+   "gio": "12:00",
+   "tep": "docs/sns/canva/ja-09a.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "先着50名様は¥500引き（税込）\n・12/12からのご来店順\n・ご新規様価格を含む全メニュー対象\n・お一人様1回限り\n・残り人数は公式サイトでご案内\n気になるメニューと一緒にチェックしてみてくださいね。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "r4",
+   "ngay": "2026-12-10",
+   "gio": "17:00",
+   "tep": "docs/sns/reels/out/r4-ja.mp4",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "仕事帰りに駅を出てからでも間に合います。\n22時まで営業（最終受付20:30）、ワンカラーは約60分です。\n初回¥4,500、先着50名様は¥4,000。\n※映像はイメージです\nご予約：yumebeautyspa.com"
+  },
+  {
+   "id": "09b",
+   "ngay": "2026-12-10",
+   "gio": "19:30",
+   "tep": "docs/sns/posts/09b-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "職場のルールがあっても、ネイルはあきらめなくて大丈夫。\n工場や飲食店、オフィスなど、爪の長さや色に決まりがある方もいらっしゃいますよね。\n短めネイルや肌なじみのよいヌードカラーなど、ご希望の長さや色をお気軽にご相談ください。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "09c",
+   "ngay": "2026-12-10",
+   "gio": "21:30",
+   "tep": "docs/sns/posts/09c-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "Yumeのご来店受付スタートまであと2日。\nネイルサロンが初めての方も、お気軽にどうぞ。\n竹ノ塚駅東口から徒歩1分！\n12/12から皆さんにお会いできるのを楽しみにしています。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "10a",
+   "ngay": "2026-12-11",
+   "gio": "12:00",
+   "tep": "docs/sns/canva/ja-10a.png",
+   "chu_de": "フットネイル",
+   "trang_thai": "cho",
+   "noi_dung": "オープン記念の初回限定価格です！\n・ワンカラー・ラメグラ ¥4,500\n・マグネット・フラッシュ ¥4,980\n・定額 Simple ¥5,500／Trend ¥6,600\n・長さ出し10本＋ワンカラー ¥9,900\n・フットワンカラー ¥5,500\n12/12からご来店順に先着50名様は各500円引き。お一人様1回限り、すべて税込です。\nフットのご予約はLINEで承ります。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "10b",
+   "ngay": "2026-12-11",
+   "gio": "19:30",
+   "tep": "docs/sns/posts/10b-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "いよいよ明日12月12日からお客様をお迎えします！\nどんなネイルをオーダーしていただけるのか、今から楽しみです。\nご予約の方は、お時間の5分前を目安にお越しくださいね。\n明日、Yumeでお待ちしております！\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "10c",
+   "ngay": "2026-12-11",
+   "gio": "21:30",
+   "tep": "docs/sns/posts/10c-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "カウントダウンはあと1日！\n明日12月12日から、Yumeでネイルやフェイシャルをお楽しみいただけます。\n今夜もWEB予約は24時間受付中です。\n明日が待ち遠しいです！\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "11a",
+   "ngay": "2026-12-12",
+   "gio": "10:00",
+   "tep": "docs/sns/canva/ja-11a.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "本日12月12日からご来店受付スタート！\n本日からご来店順に先着50名様は全メニュー¥500引き（税込）。初回限定価格にも適用、お一人様1回限りです。\n竹ノ塚駅東口から徒歩1分。\n毎日10:00〜22:00、最終受付20:30です。\nYumeでお待ちしております！\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "11b",
+   "ngay": "2026-12-12",
+   "gio": "19:30",
+   "tep": "docs/sns/posts/11b-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "初日からご来店いただきありがとうございます！\n写真はスタッフもお気に入りの定額Trend。ご新規様¥6,600、先着50名様は¥6,100（税込）です。韓国っぽいネイルが好きな方にもおすすめですよ。\n明日以降の空き時間はWEBからご確認いただけます。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "11c",
+   "ngay": "2026-12-12",
+   "gio": "21:30",
+   "tep": "docs/sns/posts/11c-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "12月19日のグランドオープンまであと7日！\nグランドオープン前ですが、Yumeはもう毎日営業しています。\nネイルを楽しむ日も、ゆっくりお肌のお手入れをする日も。お気軽にお立ち寄りくださいね。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "12a",
+   "ngay": "2026-12-13",
+   "gio": "12:00",
+   "tep": "docs/sns/posts/12a-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "日曜日は指先にちょっとラメを。\n初回ワンカラー・ラメグラ¥4,500、マグネット¥4,980。ご来店順に先着50名様はさらに500円引き（すべて税込）。\n昨日から営業しています！\n竹ノ塚駅東口から徒歩1分、10:00〜22:00です。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "r5",
+   "ngay": "2026-12-13",
+   "gio": "19:30",
+   "tep": "docs/sns/reels/out/r5-ja.mp4",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "短い爪でも、長さ出しで指先がすっと見えます。\n長さ出し10本＋ワンカラーはご新規様¥9,900（税込）、先着50名様は¥9,400。\n標準Mサイズのチップ10本分を含みます。\n※映像はイメージです\nご予約：yumebeautyspa.com"
+  },
+  {
+   "id": "13a",
+   "ngay": "2026-12-14",
+   "gio": "12:00",
+   "tep": "docs/sns/posts/13a-ja.png",
+   "chu_de": "フェイシャルエステ",
+   "trang_thai": "cho",
+   "noi_dung": "月曜日のお仕事帰りにひと休み。\n・ベーシック保湿フェイシャル40分 ¥5,500〜\n・うるおいマスクコース60分 ¥7,700〜\nいずれも税込の基本コース料金です。\nオプションの内容と追加料金は施術前にご案内します。\n最終受付20:30。ゆっくりお肌のお手入れをしませんか？\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "r6",
+   "ngay": "2026-12-14",
+   "gio": "19:30",
+   "tep": "docs/sns/reels/out/r6-ja.mp4",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "デザインに迷ったら定額のSimpleがおすすめです。アート2本程度の、お仕事にも合う上品なデザインです。\nご新規様¥5,500（税込）、先着50名様は¥5,000。\n※映像はイメージです\nご予約：yumebeautyspa.com"
+  },
+  {
+   "id": "14a",
+   "ngay": "2026-12-15",
+   "gio": "12:00",
+   "tep": "docs/sns/posts/14a-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "グランドオープンまであと4日！\n12月19日が少しずつ近づいてきました。\nYumeは今日も通常どおり営業していますので、19日まで待たなくても大丈夫ですよ。\n今週のネイル、どんな色にしましょう？\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "r7",
+   "ngay": "2026-12-15",
+   "gio": "19:30",
+   "tep": "docs/sns/reels/out/r7-ja.mp4",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "他店のジェルが付いたままでもご来店いただけます。\nご新規様はソフトジェルの付け替えオフが無料です。\n初回ワンカラー¥4,500、先着50名様は¥4,000。\n※映像はイメージです\nご予約：yumebeautyspa.com"
+  },
+  {
+   "id": "15a",
+   "ngay": "2026-12-16",
+   "gio": "12:00",
+   "tep": "docs/sns/posts/15a-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "忘年会にはマグネット・フラッシュ！\n初回¥4,980、先着50名様は¥4,480（いずれも税込）。\n光の角度で表情が変わるネイルは、ついつい指先を眺めたくなります。\n忘年会の写真にも、さりげないきらめきを。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "r8",
+   "ngay": "2026-12-16",
+   "gio": "19:30",
+   "tep": "docs/sns/reels/out/r8-ja.mp4",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "SNSで見つけたデザインは、写真をLINE @534zwthb に送ってください。\nご来店前に、料金と所要時間の目安をお伝えします。\n日本語・ベトナム語・英語でご案内します。\n※映像はイメージです"
+  },
+  {
+   "id": "16a",
+   "ngay": "2026-12-17",
+   "gio": "12:00",
+   "tep": "docs/sns/posts/16a-ja.png",
+   "chu_de": "フットネイル",
+   "trang_thai": "cho",
+   "noi_dung": "手も足も一緒にお正月の準備を。\nHand & Foot Set ¥11,000（単品合計¥12,100）、先着50名様は¥10,500。すべて税込です。\nハンドもフットもワンカラー。おそろいの色にするのも可愛いですよ。\n※フットを含むセットのご予約はLINEへ。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "r9",
+   "ngay": "2026-12-17",
+   "gio": "19:30",
+   "tep": "docs/sns/reels/out/r9-ja.mp4",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "冬は手を洗うたびに指先が乾きやすくなります。\n洗ったあとにハンドクリームを塗る習慣、おすすめです。\nネイルのご相談はLINE @534zwthb まで。\n※映像はイメージです"
+  },
+  {
+   "id": "17a",
+   "ngay": "2026-12-18",
+   "gio": "12:00",
+   "tep": "docs/sns/posts/17a-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "いよいよ明日12月19日はグランドオープンです！\nなんだか今夜はそわそわしてしまいそうです。\n明日も通常どおり10:00〜22:00で営業します。\n夜のお時間をご希望の方は、事前のご予約がおすすめです。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "18a",
+   "ngay": "2026-12-19",
+   "gio": "10:00",
+   "tep": "docs/sns/posts/18a-ja.png",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "本日12月19日グランドオープン！\n初回ワンカラー¥4,500。先着50名様の500円引きは定員に達するまで（いずれも税込）。残りの状況はWEBでご確認ください。\n今日という日を迎えられてうれしいです！\n竹ノ塚駅東口から徒歩1分、10:00〜22:00営業、最終受付20:30。\nご予約：https://yumebeautyspa.com/\nLINE：https://line.me/R/ti/p/@534zwthb"
+  },
+  {
+   "id": "th-1220-1200",
+   "ngay": "2026-12-20",
+   "gio": "12:00",
+   "tep": "",
+   "chu_de": "竹ノ塚",
+   "trang_thai": "cho",
+   "noi_dung": "12月も残り12日。年内にやっておきたいこと、まだ残っていますか？\n大掃除、年賀状、ネイルの付け替え、美容院。\n皆さんの「年内にやりたいことリスト」、ひとつだけ教えてください。"
+  },
+  {
+   "id": "th-1220-2200",
+   "ngay": "2026-12-20",
+   "gio": "22:00",
+   "tep": "",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "ネイルの色って、服に合わせて選びますか？それとも、その日の気分？\n私は気分で決めて、あとから服を合わせる派です。\n皆さんはどっちですか？"
+  },
+  {
+   "id": "th-1221-1200",
+   "ngay": "2026-12-21",
+   "gio": "12:00",
+   "tep": "",
+   "chu_de": "スキンケア",
+   "trang_thai": "cho",
+   "noi_dung": "明日は冬至ですね。\nゆずを見ると、お風呂に入れたくなるし、ゆず茶も飲みたくなります。\n皆さんは冬至に何かする習慣、ありますか？"
+  },
+  {
+   "id": "th-1221-2200",
+   "ngay": "2026-12-21",
+   "gio": "22:00",
+   "tep": "",
+   "chu_de": "ムダ毛ケア",
+   "trang_thai": "cho",
+   "noi_dung": "寝る前にムダ毛の自己処理をする派の方へ。\n乾いた肌にカミソリは当てずに、シェービングフォームかジェルを使って、終わったらすぐ保湿。\n冬は乾きやすいので、保湿までを1セットにしてみてください。\nムダ毛ケアのご相談は、LINEでいつでもどうぞ。"
+  },
+  {
+   "id": "th-1222-1200",
+   "ngay": "2026-12-22",
+   "gio": "12:00",
+   "tep": "",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "マグネットネイルもかわいいけど、冬になるとツイード柄にも目がいきます。\n皆さんは、きらきら系と落ち着いた柄もの、どっち派ですか？"
+  },
+  {
+   "id": "th-1222-2200",
+   "ngay": "2026-12-22",
+   "gio": "22:00",
+   "tep": "",
+   "chu_de": "竹ノ塚",
+   "trang_thai": "cho",
+   "noi_dung": "竹ノ塚駅東口のイルミネーション、もう見ましたか？\n「光の祭典2026」は、けやき大通りに沿って元渕江公園まで続いていて、駅前を通るだけでも明るい気分になります。\n写真を撮るとき、手も一緒に入れて撮る派ですか？景色だけ派ですか？"
+  },
+  {
+   "id": "th-1223-1200",
+   "ngay": "2026-12-23",
+   "gio": "12:00",
+   "tep": "",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "定額デザインって、サンプルの中から選ぶ分、料金が最初から決まっているのがいいところなんです。\nYumeだと、Simpleがアート2本くらい、Trendが4〜6本くらい、Premiumが6〜10本くらい。\nお会計の前にドキドキしたくない派の方に、こっそりおすすめしています。"
+  },
+  {
+   "id": "th-1223-2200",
+   "ngay": "2026-12-23",
+   "gio": "22:00",
+   "tep": "",
+   "chu_de": "スキンケア",
+   "trang_thai": "cho",
+   "noi_dung": "忘年会シーズン、今年は何回ありますか？\n帰ってきてクタクタの夜も、メイクを落として保湿まではしておきたい…けど、そのまま寝ちゃう日もありますよね。\n皆さんの「疲れた夜の最低限ケア」、教えてください。"
+  },
+  {
+   "id": "th-1224-1200",
+   "ngay": "2026-12-24",
+   "gio": "12:00",
+   "tep": "",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "クリスマスイブのお昼です。\n今夜はチキン派？ケーキ派？それともいつも通りの夜ごはん派？\nネイルを変えたばかりの方は、ケーキの写真に指先もちょっと入れてみてください。"
+  },
+  {
+   "id": "th-1224-2200",
+   "ngay": "2026-12-24",
+   "gio": "22:00",
+   "tep": "",
+   "chu_de": "スキンケア",
+   "trang_thai": "cho",
+   "noi_dung": "暖房の部屋にいる時間が長い日は、顔も手も乾きやすいですよね。\n保湿クリームを机の上とかばんに1つずつ置いておくと、塗り忘れが減ります。\n皆さんの乾燥対策、ひとつ教えてください。"
+  },
+  {
+   "id": "th-1225-1200",
+   "ngay": "2026-12-25",
+   "gio": "12:00",
+   "tep": "",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "メリークリスマス。\n今年いちばん気に入ったネイル、どんな色でしたか？\n写真がなくても、色の名前だけでも大歓迎です。"
+  },
+  {
+   "id": "th-1225-2200",
+   "ngay": "2026-12-25",
+   "gio": "22:00",
+   "tep": "",
+   "chu_de": "ムダ毛ケア",
+   "trang_thai": "cho",
+   "noi_dung": "ムダ毛ケアのご相談って、何から話せばいいのか迷いますよね。\nLINEで「気になる部位」と「ご都合のいい曜日・時間帯」を送っていただければ、内容と料金をご案内します。\n相談だけでも大丈夫です。"
+  },
+  {
+   "id": "th-1226-1200",
+   "ngay": "2026-12-26",
+   "gio": "12:00",
+   "tep": "",
+   "chu_de": "竹ノ塚ネイル",
+   "trang_thai": "cho",
+   "noi_dung": "振袖に合わせるネイルって、着物と同じ色にしてもかわいいし、帯の色を拾うのも素敵ですよね。\n成人式のネイル、皆さんなら振袖とおそろいの色にしますか？それとも差し色を入れますか？"
+  },
+  {
+   "id": "th-1226-2200",
+   "ngay": "2026-12-26",
+   "gio": "22:00",
+   "tep": "",
+   "chu_de": "スキンケア",
+   "trang_thai": "cho",
+   "noi_dung": "年末年始のお休み、お肌のお手入れは何をしますか？\nシートマスク、いつもより早く寝る、とくに何もしない…。\nゆっくりできる日こそ、何をするか聞いてみたいです。"
+  }
+ ]
+}

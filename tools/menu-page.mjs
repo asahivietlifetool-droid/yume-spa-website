@@ -123,6 +123,7 @@ ${sets}
       <p class="m-legal">${esc(t(lang, "menu.legal"))}</p>
     </footer>
   </main>
+<script src="${up}assets/js/stats.js" defer></script>
 </body>
 </html>
 `;

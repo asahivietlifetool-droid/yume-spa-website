@@ -1,0 +1,495 @@
+{
+ "_ghichu": "2/12 chiều: (1) thêm từ khóa chào hỏi để khách gõ câu chào là nhận câu trả lời + menu đúng tiếng (VI: Xin chào, Chào shop, Alo…; câu Gặp nhân viên thêm Cho em hỏi / Shop ơi…; câu Tư vấn thêm Tôi cần tư vấn…; EN: Hello, Hi, Good morning…; TL: Kumusta, Hello po, Magandang araw…). LINE giới hạn 10 từ khóa mỗi câu và không phân biệt hoa thường (đã bỏ \"tiếng Việt\" trùng). (2) Rich menu đổi sang mẫu 小 3 nút (giám đốc: menu 6 ô chiếm nhiều màn hình): メニュー・料金 / WEB予約 / アクセス, đều là liên kết, ảnh docs/line/richmenu-nho-ja.png (print/line-richmenu-nho.html, node tools/render-line-richmenu.mjs); chạy từ 2/12 16:00, menu 6 ô cũ kết thúc 15:59 (vẫn còn trong danh sách, dùng lại thì sửa thời gian). Câu chào và câu 日本語 bỏ chữ 営業時間 khỏi danh sách nút, thêm (営業時間 10:00〜22:00). Văn mẫu cho nhân viên trả lời tay: docs/line/van-mau-nhan-vien.json. 2/12: thêm dòng ムダ毛ケア ¥1,650〜 vào câu Menu 4 ngôn ngữ, đã sửa trong LINE OA Manager (EN/TL viết ngắn và bỏ \"· glitter gradient\" vì giới hạn 500 ký tự). Câu trả lời tự động LINE @534zwthb (OA Manager, giai đoạn A chưa có bot). Giám đốc 1/12: mỗi lần chỉ 1 ngôn ngữ, khách tự chọn; gạch đầu dòng, ngắn, lịch sự trang trọng; tư vấn tách móng / da. Đã qua ChatGPT YUME-LINE-01 (thêm hỏi tháo gel, số móng nối, da thường/chưa rõ, dị ứng, làm đẹp gần đây, khuyên khám da liễu khi đau/sưng; câu ngày đặt lịch) + Claude tự kiểm. Giá lấy từ assets/js/menu-data.js (qua line-bot/docs/GIAI-DOAN-A-tra-loi-tu-dong.md). Không icon. Bong bóng {rich: tên} = リッチメッセージ đã tạo trong OA Manager (ảnh docs/line/rich-*.png, dựng bằng print/line-rich.html). Sau 12/12 và 19/12 sửa câu nhận khách / khai trương. Liên kết menu (câu trả lời, ô 1 rich message VI/EN/TL, ô 1 rich menu JA) = trang chủ + #menu-list (mở bảng menu trượt), không dùng /menu/ (trang bản in, PDF) – giám đốc 1/12.",
+ "greeting": [
+  "友だち追加いただき、誠にありがとうございます。Yume Beauty Spa & Nail（竹ノ塚駅東口 徒歩1分）です。\n・画面下のメニューから、メニュー・料金、WEB予約、アクセスをご覧いただけます（営業時間 10:00〜22:00）\n・ご相談はこのトークにお送りください。スタッフより順番にご返信いたします\n・お名前・お電話番号などの個人情報は、必要な場合のみお送りください\nほかの言語をご希望の方は、下のボタンからお選びください。",
+  {
+   "rich": "言語を選択 / Chọn ngôn ngữ / Choose language"
+  }
+ ],
+ "ja": [
+  {
+   "title": "言語 日本語",
+   "keywords": [
+    "日本語"
+   ],
+   "bubbles": [
+    "日本語でご案内いたします。\n・画面下のメニューから、メニュー・料金、WEB予約、アクセスをご覧いただけます（営業時間 10:00〜22:00）\n・ご相談はこのトークにそのままお送りください。スタッフより順番にご返信いたします"
+   ]
+  },
+  {
+   "title": "営業時間",
+   "keywords": [
+    "営業時間"
+   ],
+   "bubbles": [
+    "営業時間のご案内です。\n・営業時間：10:00〜22:00（当面は毎日営業）\n・最終受付：20:30\n・施術時間の長いメニューは最終受付が早まります\n　定額デザイン Premium（約120分）：19:30\n　チップ長さ出し 定額 Trend（約150分）：19:00\n・12月12日よりご来店いただけます（グランドオープンは12月19日）\n空き状況はWEB予約でご確認いただけます。\nhttps://yumebeautyspa.com/#booking"
+   ]
+  },
+  {
+   "title": "ネイル・フェイシャル相談",
+   "keywords": [
+    "ネイル・フェイシャル相談"
+   ],
+   "bubbles": [
+    "ご相談いただき、ありがとうございます。\nご相談の内容を、下のボタンからお選びください。",
+    {
+     "rich": "相談 ネイル / 肌"
+    }
+   ]
+  },
+  {
+   "title": "ネイルの相談",
+   "keywords": [
+    "ネイルの相談",
+    "ネイル相談"
+   ],
+   "bubbles": [
+    "【ネイルのご相談】\n次の点をお知らせください。\n・ご希望のデザイン（画像もお送りいただけます）\n・現在のジェルの有無（当店／他店）とオフのご希望\n・長さ出しのご希望（本数）\n・お爪のお悩みや気になる点（薄い、割れやすい など）\n・ご希望の日時",
+    "※お差し支えない範囲でお知らせください。\n※お爪や周りの皮膚に痛み・腫れ・変色などがある場合は、施術を見合わせ、皮膚科へのご相談をおすすめすることがございます。\nネイル担当スタッフより順番にご返信いたします。"
+   ]
+  },
+  {
+   "title": "肌の相談",
+   "keywords": [
+    "肌の相談",
+    "肌相談",
+    "フェイシャル相談"
+   ],
+   "bubbles": [
+    "【フェイシャル（肌）のご相談】\n次の点をお知らせください。\n・お肌のお悩み（乾燥、毛穴 など）\n・肌質（乾燥肌・脂性肌・混合肌・普通肌・わからない）と、敏感肌かどうか\n・化粧品などによるアレルギーや肌トラブルの有無\n・現在のお肌の状態（日焼け・赤み・傷 など）と、最近受けた美容施術の有無\n・ご希望の日時",
+    "※お差し支えない範囲でお知らせください。\n※お肌の状態によっては施術を見合わせ、皮膚科へのご相談をおすすめすることがございます。\n※当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。\nフェイシャル担当スタッフより順番にご返信いたします。"
+   ]
+  },
+  {
+   "title": "スタッフに相談",
+   "keywords": [
+    "スタッフに相談",
+    "スタッフ"
+   ],
+   "bubbles": [
+    "お問い合わせいただき、ありがとうございます。\n・スタッフより順番にご返信いたします（受付 10:00〜22:00）\n・ご用件やデザイン画像は、このトークにそのままお送りください\n・お急ぎの場合はお電話ください：070-2813-6693"
+   ]
+  },
+  {
+   "title": "メニュー・料金",
+   "keywords": [
+    "メニュー",
+    "料金",
+    "メニュー・料金"
+   ],
+   "bubbles": [
+    "メニューと料金の一部をご案内いたします（税込）。\n・ハンドネイル ¥4,400〜\n・定額デザイン ¥6,600〜\n・チップ長さ出し ¥11,000〜\n・フットネイル ¥3,300〜\n・ネイルケア ¥550〜\n・フェイシャル ¥5,500〜\n・光ムダ毛ケア ¥1,650〜（WAX・回数券もございます）\n・初めての方向けの初回限定メニューもございます（例：ワンカラー・ラメグラ ¥4,500）\n全メニューとご利用条件：https://yumebeautyspa.com/#menu-list\nメニュー名をお送りいただければ、料金と所要時間をご案内いたします。"
+   ]
+  },
+  {
+   "title": "WEB予約",
+   "keywords": [
+    "予約",
+    "WEB予約"
+   ],
+   "bubbles": [
+    "WEB予約は24時間承っております。\n・ご予約ページ：https://yumebeautyspa.com/#booking\n・12月12日以降のご予約を承っております\n・自動応答では、空き状況の確認やご予約の変更・キャンセルは承っておりません。「スタッフに相談」からお問い合わせください"
+   ]
+  },
+  {
+   "title": "アクセス",
+   "keywords": [
+    "アクセス",
+    "住所"
+   ],
+   "bubbles": [
+    "アクセスのご案内です。\n・住所：〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ\n・東武スカイツリーライン 竹ノ塚駅 東口より徒歩1分\n・Googleマップ：https://www.google.com/maps?cid=10276560440520517902\n※急行・準急は竹ノ塚駅に停車いたしません。上野からは日比谷線直通の竹ノ塚行きで、乗り換えなしでお越しいただけます。"
+   ]
+  },
+  {
+   "title": "お支払い方法",
+   "keywords": [
+    "支払い",
+    "お支払い",
+    "PayPay"
+   ],
+   "bubbles": [
+    "お支払い方法のご案内です。\n・現金\n・PayPay\nそのほかのお支払い方法は、店頭にてお尋ねください。"
+   ]
+  }
+ ],
+ "vi": [
+  {
+   "title": "言語 Tiếng Việt",
+   "keywords": [
+    "Tiếng Việt",
+    "Tieng Viet",
+    "Xin chào",
+    "xin chao",
+    "Chào",
+    "Chào shop",
+    "Chào bạn",
+    "Chào em",
+    "Alo",
+    "chao"
+   ],
+   "bubbles": [
+    "Yume hân hạnh hỗ trợ quý khách bằng tiếng Việt.\n- Bảng giá, đặt lịch, địa chỉ, giờ mở cửa: quý khách vui lòng bấm các nút bên dưới\n- Cần tư vấn: quý khách nhắn trực tiếp tại đây, nhân viên sẽ lần lượt phản hồi\nChủ salon là người Nhật, có nhân viên người Việt hỗ trợ quý khách.",
+    {
+     "rich": "Menu Yume (Tiếng Việt)"
+    }
+   ]
+  },
+  {
+   "title": "VI Giờ mở cửa",
+   "keywords": [
+    "Giờ mở cửa",
+    "giờ mở cửa"
+   ],
+   "bubbles": [
+    "Giờ mở cửa của Yume:\n- Mở cửa: 10:00–22:00 (hiện mở cửa tất cả các ngày trong tuần)\n- Giờ tiếp nhận khách cuối: 20:30\n- Các dịch vụ có thời gian thực hiện dài sẽ ngừng nhận khách sớm hơn:\n  Gel mẫu cố định Premium (khoảng 120 phút): 19:30\n  Nối móng (gel tip) mẫu cố định Trend (khoảng 150 phút): 19:00\n- Đón khách từ 12/12, khai trương 19/12\nQuý khách xem giờ còn trống tại trang đặt lịch:\nhttps://yumebeautyspa.com/vi/#booking"
+   ]
+  },
+  {
+   "title": "VI Tư vấn",
+   "keywords": [
+    "Tư vấn nail & da mặt",
+    "Tư vấn nail",
+    "Tư vấn",
+    "tư vấn",
+    "Tôi cần tư vấn",
+    "Cần tư vấn",
+    "Mình cần tư vấn",
+    "Em cần tư vấn"
+   ],
+   "bubbles": [
+    "Cảm ơn quý khách đã liên hệ với Yume.\nQuý khách vui lòng chọn nội dung cần tư vấn ở nút bên dưới.",
+    {
+     "rich": "Tư vấn: Móng / Da mặt"
+    }
+   ]
+  },
+  {
+   "title": "VI Tư vấn móng",
+   "keywords": [
+    "Tư vấn móng"
+   ],
+   "bubbles": [
+    "[Tư vấn móng]\nQuý khách vui lòng cho Yume biết:\n- Mẫu móng mong muốn (có thể gửi kèm ảnh)\n- Gel hiện tại (làm tại Yume hay tiệm khác) và nhu cầu tháo gel\n- Nhu cầu nối móng và số móng cần nối\n- Tình trạng móng cần lưu ý (móng mỏng, dễ gãy...)\n- Ngày giờ mong muốn",
+    "* Quý khách chỉ cần chia sẻ trong phạm vi thuận tiện.\n* Nếu móng hoặc da quanh móng bị đau, sưng, đổi màu, Yume có thể hoãn dịch vụ và khuyên quý khách đến khám bác sĩ da liễu.\nNhân viên phụ trách móng sẽ lần lượt phản hồi quý khách."
+   ]
+  },
+  {
+   "title": "VI Tư vấn da mặt",
+   "keywords": [
+    "Tư vấn da mặt"
+   ],
+   "bubbles": [
+    "[Tư vấn chăm sóc da mặt]\nQuý khách vui lòng cho Yume biết:\n- Mối quan tâm về da (khô, lỗ chân lông...)\n- Loại da (khô, dầu, hỗn hợp, thường, chưa rõ) và da có nhạy cảm không\n- Tiền sử dị ứng hoặc kích ứng với mỹ phẩm\n- Tình trạng da hiện tại (ửng đỏ, cháy nắng, vết thương) và dịch vụ làm đẹp gần đây\n- Ngày giờ mong muốn",
+    "* Quý khách chỉ cần chia sẻ trong phạm vi thuận tiện.\n* Tùy tình trạng da, Yume có thể hoãn dịch vụ và khuyên quý khách đến khám bác sĩ da liễu.\n* Yume cung cấp dịch vụ làm đẹp và thư giãn, không thực hiện hành vi y tế.\nNhân viên phụ trách da mặt sẽ lần lượt phản hồi quý khách."
+   ]
+  },
+  {
+   "title": "VI Gặp nhân viên",
+   "keywords": [
+    "Gặp nhân viên",
+    "nhân viên",
+    "Nhân viên",
+    "Cho em hỏi",
+    "Cho mình hỏi",
+    "Cho hỏi",
+    "Shop ơi",
+    "Em ơi",
+    "Hỏi chút"
+   ],
+   "bubbles": [
+    "Cảm ơn quý khách đã liên hệ.\n- Nhân viên sẽ lần lượt phản hồi trong giờ mở cửa (10:00–22:00)\n- Quý khách vui lòng nhắn nội dung cần hỏi tại đây, có thể gửi kèm ảnh mẫu\n- Trường hợp gấp, xin vui lòng gọi: 070-2813-6693"
+   ]
+  },
+  {
+   "title": "VI Bảng giá",
+   "keywords": [
+    "Bảng giá",
+    "bảng giá",
+    "giá",
+    "Giá"
+   ],
+   "bubbles": [
+    "Một số dịch vụ và giá (đã gồm thuế):\n- Nail tay: từ ¥4,400\n- Gel mẫu cố định: từ ¥6,600\n- Nối móng (gel tip): từ ¥11,000\n- Nail chân: từ ¥3,300\n- Chăm sóc móng: từ ¥550\n- Chăm sóc da mặt: từ ¥5,500\n- Chăm sóc lông (ánh sáng, wax): từ ¥1,650\n- Có dịch vụ dành riêng cho quý khách đến lần đầu (ví dụ: Gel một màu · ombre nhũ ¥4,500)\nBảng giá đầy đủ và điều kiện: https://yumebeautyspa.com/vi/#menu-list\nQuý khách gửi tên dịch vụ, nhân viên sẽ báo giá và thời gian thực hiện."
+   ]
+  },
+  {
+   "title": "VI Đặt lịch",
+   "keywords": [
+    "Đặt lịch",
+    "đặt lịch"
+   ],
+   "bubbles": [
+    "Quý khách có thể đặt lịch trực tuyến 24/24:\n- Trang đặt lịch: https://yumebeautyspa.com/vi/#booking\n- Nhận đặt lịch cho các ngày từ 12/12 trở đi\n- Tin trả lời tự động không kiểm tra được lịch trống, cũng không đổi hay hủy lịch được. Quý khách vui lòng bấm \"Gặp nhân viên\" để được hỗ trợ."
+   ]
+  },
+  {
+   "title": "VI Địa chỉ",
+   "keywords": [
+    "Địa chỉ",
+    "địa chỉ"
+   ],
+   "bubbles": [
+    "Địa chỉ của Yume:\n- 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813 (tòa Urban Stage)\n- Đi bộ 1 phút từ cửa Đông (東口) ga Takenotsuka, tuyến Tobu Skytree\n- Google Maps: https://www.google.com/maps?cid=10276560440520517902\n* Tàu nhanh (急行・準急) không dừng ở Takenotsuka. Từ Ueno, quý khách đi tàu tuyến Hibiya chạy thẳng tới Takenotsuka, không cần đổi tàu."
+   ]
+  },
+  {
+   "title": "VI Thanh toán",
+   "keywords": [
+    "Thanh toán",
+    "thanh toán"
+   ],
+   "bubbles": [
+    "Hình thức thanh toán:\n- Tiền mặt\n- PayPay\nĐối với các hình thức thanh toán khác, quý khách vui lòng hỏi nhân viên tại salon."
+   ]
+  }
+ ],
+ "en": [
+  {
+   "title": "言語 English",
+   "keywords": [
+    "English",
+    "english",
+    "Hello",
+    "Hi",
+    "Hey",
+    "Hi there",
+    "Good morning",
+    "Good afternoon",
+    "Good evening"
+   ],
+   "bubbles": [
+    "We are happy to assist you in English.\n- Prices, online booking, directions and opening hours: please tap the buttons below\n- For any other questions, please send us a message here. Our staff will reply in the order received.",
+    {
+     "rich": "Yume menu (English)"
+    }
+   ]
+  },
+  {
+   "title": "EN Opening hours",
+   "keywords": [
+    "Opening hours",
+    "Hours",
+    "hours"
+   ],
+   "bubbles": [
+    "Our opening hours:\n- Open: 10:00–22:00 (every day for now)\n- Last appointment: 20:30\n- Earlier last appointment times apply to longer services:\n  Set designs Premium (about 120 min): 19:30\n  Gel tip extensions Set design Trend (about 150 min): 19:00\n- We welcome guests from 12 December (grand opening 19 December)\nPlease check available times on our booking page:\nhttps://yumebeautyspa.com/en/#booking"
+   ]
+  },
+  {
+   "title": "EN Advice",
+   "keywords": [
+    "Nail & facial advice",
+    "Advice",
+    "advice"
+   ],
+   "bubbles": [
+    "Thank you for contacting Yume.\nPlease select your enquiry topic using the buttons below.",
+    {
+     "rich": "Advice: Nails / Skin"
+    }
+   ]
+  },
+  {
+   "title": "EN Nail advice",
+   "keywords": [
+    "Nail advice"
+   ],
+   "bubbles": [
+    "[Nail advice]\nPlease let us know:\n- The design you would like (photos are welcome)\n- Existing gel (from Yume or another salon) and whether you need removal\n- Extensions needed (number of nails)\n- Any concerns about your nails (thin, easily broken, etc.)\n- Your preferred date and time",
+    "* Please share only what you are comfortable sharing.\n* If you have pain, swelling or discolouration of the nail or surrounding skin, we may postpone the service and suggest seeing a dermatologist.\nOur nail team will reply in the order received."
+   ]
+  },
+  {
+   "title": "EN Skin advice",
+   "keywords": [
+    "Skin advice"
+   ],
+   "bubbles": [
+    "[Facial care advice]\nPlease let us know:\n- Skin concerns (dryness, pores, etc.)\n- Skin type (dry, oily, combination, normal, unsure) and sensitivity\n- Cosmetic allergies or past reactions\n- Current skin condition (sunburn, redness, wounds) and recent beauty procedures\n- Your preferred date and time",
+    "* Please share only what you are comfortable sharing.\n* Depending on your skin condition, we may postpone the service and suggest seeing a dermatologist.\n* We offer beauty and relaxation services only, not medical care.\nOur facial team will reply in the order received."
+   ]
+  },
+  {
+   "title": "EN Talk to staff",
+   "keywords": [
+    "Talk to staff",
+    "Staff",
+    "staff"
+   ],
+   "bubbles": [
+    "Thank you for your message.\n- Our staff will respond in the order received during opening hours (10:00–22:00)\n- Please send your question here; photos of designs are welcome\n- If it is urgent, please call 070-2813-6693"
+   ]
+  },
+  {
+   "title": "EN Menu & prices",
+   "keywords": [
+    "Menu & prices",
+    "Menu",
+    "menu",
+    "Price",
+    "price",
+    "Prices",
+    "prices"
+   ],
+   "bubbles": [
+    "Some of our services and prices (tax included):\n- Hand nails: from ¥4,400\n- Set designs: from ¥6,600\n- Gel tip extensions: from ¥11,000\n- Foot nails: from ¥3,300\n- Nail care: from ¥550\n- Facial care: from ¥5,500\n- Body hair care: from ¥1,650\n- Special menu options are available for first-time clients (e.g. One colour ¥4,500)\nFull menu and conditions: https://yumebeautyspa.com/en/#menu-list\nPlease send us the name of a service and we will confirm the price and service duration."
+   ]
+  },
+  {
+   "title": "EN Book online",
+   "keywords": [
+    "Book online",
+    "Book",
+    "book",
+    "Booking",
+    "booking"
+   ],
+   "bubbles": [
+    "You can book online at any time:\n- Booking page: https://yumebeautyspa.com/en/#booking\n- Appointments are available from 12 December onwards\n- Automatic replies cannot check availability or change or cancel bookings. Please tap \"Talk to staff\" for assistance."
+   ]
+  },
+  {
+   "title": "EN Access",
+   "keywords": [
+    "Access",
+    "access",
+    "Address",
+    "address"
+   ],
+   "bubbles": [
+    "How to find us:\n- Urban Stage, 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813\n- 1 minute on foot from the East Exit of Takenotsuka Station (Tobu Skytree Line)\n- Google Maps: https://www.google.com/maps?cid=10276560440520517902\n* Express and semi-express trains do not stop at Takenotsuka. From Ueno, take a Hibiya Line train bound for Takenotsuka; no transfer is required."
+   ]
+  },
+  {
+   "title": "EN Payment",
+   "keywords": [
+    "Payment",
+    "payment"
+   ],
+   "bubbles": [
+    "Payment methods:\n- Cash\n- PayPay\nFor other payment methods, please ask our staff at the salon."
+   ]
+  }
+ ],
+ "tl": [
+  {
+   "title": "言語 Tagalog",
+   "keywords": [
+    "Tagalog",
+    "tagalog",
+    "Kumusta",
+    "Kumusta po",
+    "Hello po",
+    "Hi po",
+    "Magandang araw",
+    "Magandang umaga po",
+    "Magandang hapon po",
+    "Magandang gabi po"
+   ],
+   "bubbles": [
+    "Ikinalulugod po naming tulungan kayo sa Tagalog.\n- Presyo, online booking, lokasyon at oras: pindutin po ang mga button sa ibaba\n- Para sa iba pang katanungan, maaari po kayong magpadala ng mensahe rito. Sasagot ang aming staff ayon sa pagkakasunod-sunod.",
+    {
+     "rich": "Yume menu (Tagalog)"
+    }
+   ]
+  },
+  {
+   "title": "TL Oras ng salon",
+   "keywords": [
+    "Oras ng salon",
+    "Oras",
+    "oras"
+   ],
+   "bubbles": [
+    "Oras ng salon:\n- Bukas: 10:00–22:00 (araw-araw sa ngayon)\n- Huling oras ng pagtanggap ng kliyente: 20:30\n- Mas maaga po ang huling oras ng pagtanggap para sa mga serbisyong mas matagal:\n  Set designs Premium (mga 120 minuto): 19:30\n  Gel tip extensions Set design Trend (mga 150 minuto): 19:00\n- Tatanggap po kami ng mga kliyente simula Disyembre 12 (grand opening sa Disyembre 19)\nTingnan po ang bakanteng oras sa booking page:\nhttps://yumebeautyspa.com/en/#booking"
+   ]
+  },
+  {
+   "title": "TL Konsulta",
+   "keywords": [
+    "Nails at facial",
+    "Konsulta",
+    "konsulta"
+   ],
+   "bubbles": [
+    "Salamat po sa pakikipag-ugnayan sa Yume.\nPakipili po ang paksa ng inyong katanungan sa mga button sa ibaba.",
+    {
+     "rich": "Konsulta: Kuko / Balat"
+    }
+   ]
+  },
+  {
+   "title": "TL Tungkol sa kuko",
+   "keywords": [
+    "Tungkol sa kuko"
+   ],
+   "bubbles": [
+    "[Tungkol sa kuko]\nPakisabi po sa amin:\n- Nais na disenyo (puwedeng magpadala ng larawan)\n- Kung may gel (Yume o ibang salon) at kung ipatatanggal ito\n- Kung nais ng extension at ilang kuko\n- Alalahanin sa kuko (manipis, madaling mabali, atbp.)\n- Nais na petsa at oras",
+    "* Ibahagi lamang po ang impormasyong komportable kayong ibigay.\n* Kung masakit, namamaga o nag-iiba ang kulay ng kuko o balat sa paligid, maaari po naming ipagpaliban ang serbisyo at irekomendang kumonsulta sa dermatologist.\nSasagot po kami ayon sa pagkakasunod-sunod ng mga mensahe."
+   ]
+  },
+  {
+   "title": "TL Tungkol sa balat",
+   "keywords": [
+    "Tungkol sa balat"
+   ],
+   "bubbles": [
+    "[Tungkol sa facial]\nPakisabi po sa amin:\n- Alalahanin sa balat (tuyo, pores, atbp.)\n- Uri ng balat (tuyo, mamantika, halo, normal, di tiyak) at kung sensitibo\n- Allergy o iritasyon sa kosmetiko\n- Kalagayan ng balat (sunburn, pamumula, sugat) at huling beauty procedure\n- Nais na petsa at oras",
+    "* Ibahagi lamang po ang impormasyong komportable kayong ibigay.\n* Kung kailangan, ipagpapaliban po ang serbisyo at ipapayong magpatingin sa dermatologist.\n* Para po sa pagpapaganda at pagpapahinga lamang, hindi medikal na serbisyo.\nSasagot po kami ayon sa pagkakasunod-sunod."
+   ]
+  },
+  {
+   "title": "TL Kausapin staff",
+   "keywords": [
+    "Kausapin ang staff",
+    "tao po",
+    "Tao po"
+   ],
+   "bubbles": [
+    "Salamat po sa inyong mensahe.\n- Sasagot ang aming staff ayon sa pagkakasunod-sunod sa oras ng salon (10:00–22:00)\n- Maaari po ninyong ipadala rito ang inyong katanungan; puwede ring magpadala ng larawan ng design\n- Kung kinakailangan ng agarang tugon, tumawag po sa 070-2813-6693"
+   ]
+  },
+  {
+   "title": "TL Menu at presyo",
+   "keywords": [
+    "Menu at presyo",
+    "Presyo",
+    "presyo"
+   ],
+   "bubbles": [
+    "Ilan sa aming serbisyo at presyo (kasama ang buwis):\n- Hand nails: mula ¥4,400\n- Set designs: mula ¥6,600\n- Gel tip extensions: mula ¥11,000\n- Foot nails: mula ¥3,300\n- Nail care: mula ¥550\n- Facial care: mula ¥5,500\n- Body hair care: mula ¥1,650\n- May espesyal na menu po para sa mga unang beses na kliyente (halimbawa, One colour ¥4,500)\nBuong menu at kondisyon: https://yumebeautyspa.com/en/#menu-list\nIpadala po ang pangalan ng serbisyo upang maipabatid namin ang presyo at tagal nito."
+   ]
+  },
+  {
+   "title": "TL Mag-book online",
+   "keywords": [
+    "Mag-book online",
+    "Mag-book"
+   ],
+   "bubbles": [
+    "Puwede po kayong mag-book online anumang oras:\n- Booking page: https://yumebeautyspa.com/en/#booking\n- Maaari na po kayong mag-book para sa Disyembre 12 at mga susunod na araw\n- Hindi po kayang tingnan ng automatic reply ang bakanteng oras, at hindi rin nito mababago o makakansela ang booking. Pindutin po ang \"Kausapin ang staff\" para sa tulong."
+   ]
+  },
+  {
+   "title": "TL Lokasyon",
+   "keywords": [
+    "Lokasyon",
+    "Saan po kayo"
+   ],
+   "bubbles": [
+    "Paano po kami puntahan:\n- Urban Stage, 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813\n- 1 minutong lakad mula sa East Exit ng Takenotsuka Station (Tobu Skytree Line)\n- Google Maps: https://www.google.com/maps?cid=10276560440520517902\n* Hindi humihinto sa Takenotsuka ang express at semi-express na tren. Mula Ueno, sumakay po sa Hibiya Line na papuntang Takenotsuka; hindi na kailangang lumipat ng tren."
+   ]
+  },
+  {
+   "title": "TL Bayad",
+   "keywords": [
+    "Bayad",
+    "bayad"
+   ],
+   "bubbles": [
+    "Paraan ng pagbabayad:\n- Cash\n- PayPay\nPara sa ibang paraan ng pagbabayad, magtanong po sa aming staff sa salon."
+   ]
+  }
+ ]
+}

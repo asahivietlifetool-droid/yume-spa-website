@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- App nhân viên đã chuyển sang https://staff.yumebeautyspa.com (bản 33). Trang này chỉ chuyển hướng, xóa phiên đăng nhập cũ trên website và gỡ bộ nhớ app cũ. Dựng bằng tools/build_staff.js (repo yume-staff-app). -->
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yume スタッフ – 移転しました / Đã chuyển địa chỉ</title>
+<script>
+(function () {
+  var dich = 'https://staff.yumebeautyspa.com/' + location.hash;
+  try { [localStorage, sessionStorage].forEach(function (s) { Object.keys(s).forEach(function (k) { if (/^yume_/.test(k)) s.removeItem(k); }); }); } catch (e) {}
+  try { if (navigator.serviceWorker) navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { if (r.scope.indexOf('/staff/') >= 0) r.unregister(); }); }); } catch (e) {}
+  try { if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { if (/^yume-staff/.test(k)) caches.delete(k); }); }); } catch (e) {}
+  setTimeout(function () { location.replace(dich); }, 400);
+})();
+</script></head>
+<body style="font-family:system-ui,sans-serif;padding:24px;line-height:1.7">
+<p>スタッフアプリは新しいアドレスに移転しました。<br>App nhân viên đã chuyển sang địa chỉ mới:</p>
+<p><a href="https://staff.yumebeautyspa.com/" style="font-size:20px">https://staff.yumebeautyspa.com/</a></p>
+<p style="color:#777">ホーム画面のアイコンは新しいアドレスで追加し直してください。<br>Biểu tượng trên màn hình chính: mở địa chỉ mới rồi thêm lại.</p>
+</body></html>

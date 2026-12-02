@@ -1,0 +1,2041 @@
+[
+ {
+  "id": "st-1203-ja",
+  "date": "2026-12-03",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "12月12日（土）受付スタート",
+  "body": "12月19日（土）グランドオープン\n竹ノ塚駅東口 徒歩1分",
+  "image": "docs/sns/story/img/st-1203-ja.png",
+  "notes": "Đếm ngược tới ngày nhận khách 12/12 (thứ Bảy): 3/12 còn 9 ngày. Feed IG 3/12 nói 定額デザイン + WEB予約 nênstory không lặp. | Rút gọn theo ChatGPT YUME-COPY-08: Dài đối với story 3 giây, chưa làm nổi bật hai mốc thời gian. | Rút gọn theo ChatGPT YUME-COPY-08: Dài đối với story 3 giây, chưa làm nổi bật hai mốc thời gian.",
+  "card": {
+   "kicker": "COUNTDOWN",
+   "count": {
+    "label": "ご来店受付スタートまで",
+    "pre": "あと",
+    "n": 9,
+    "post": "日"
+   }
+  }
+ },
+ {
+  "id": "st-1203-en",
+  "date": "2026-12-03",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "Welcoming guests from 12 Dec",
+  "body": "Grand opening: 19 Dec\nTakenotsuka East Exit · 1 min walk",
+  "image": "docs/sns/story/img/st-1203-en.png",
+  "notes": "Đếm ngược 9 ngày tới 12/12. | Rút gọn theo ChatGPT YUME-COPY-08: Headline dài, có thể rút gọn. | Rút gọn theo ChatGPT YUME-COPY-08: Headline dài, có thể rút gọn.",
+  "card": {
+   "kicker": "COUNTDOWN",
+   "count": {
+    "label": "until we welcome our first guests",
+    "pre": "",
+    "n": 9,
+    "post": "days"
+   }
+  }
+ },
+ {
+  "id": "st-1203-vi",
+  "date": "2026-12-03",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "Yume đón khách từ 12/12",
+  "body": "Khai trương 19/12\nCách cửa Đông ga 竹ノ塚 1 phút đi bộ",
+  "image": "docs/sns/story/img/st-1203-vi.png",
+  "notes": "Đếm ngược 9 ngày tới 12/12. | Rút gọn theo ChatGPT YUME-COPY-08: Nhiều chữ, khó đọc nhanh. | Rút gọn theo ChatGPT YUME-COPY-08: Nhiều chữ, khó đọc nhanh.",
+  "card": {
+   "kicker": "ĐẾM NGƯỢC",
+   "count": {
+    "label": "Đến ngày Yume bắt đầu đón khách",
+    "pre": "Còn",
+    "n": 9,
+    "post": "ngày"
+   }
+  }
+ },
+ {
+  "id": "st-1204-ja",
+  "date": "2026-12-04",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "tip",
+  "service": "mudage",
+  "headline": "ムダ毛の自己処理、肌にやさしく",
+  "body": "ジェルを使い、毛の流れに沿って\n処理後は保湿を",
+  "image": "docs/sns/story/img/st-1204-ja.png",
+  "notes": "ムダ毛ケア: mẹo tự chăm sóc chung trước/sau khi cạo, không giá, không thời lượng, không tên máy, không hứa kết quả. Feed 4/12 là facial + Reel r1 nênkhông trùng. CẦN KIỂM: ムダ毛ケア trên Square vẫn 準備中 nêncâu chỉ mời hỏi qua LINE, không mời đặt lịch. | Rút gọn theo ChatGPT YUME-COPY-08: Cách diễn đạt hơi cứng, phần hướng dẫn dài. | Rút gọn theo ChatGPT YUME-COPY-08: Cách diễn đạt hơi cứng, phần hướng dẫn dài.",
+  "card": {
+   "kicker": "BODY CARE",
+   "small": "ムダ毛ケアのメニュー・料金は、LINEでご案内します。"
+  }
+ },
+ {
+  "id": "st-1204-en",
+  "date": "2026-12-04",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "tip",
+  "service": "mudage",
+  "headline": "Shaving at home?",
+  "body": "Use shaving gel, follow hair growth\nMoisturise afterwards",
+  "image": "docs/sns/story/img/st-1204-en.png",
+  "notes": "ムダ毛ケア: mẹo chung, không giá/thời lượng/máy, không 'permanent', không hứa kết quả. | Rút gọn theo ChatGPT YUME-COPY-08: Never mang tính tuyệt đối, nội dung dài. | Rút gọn theo ChatGPT YUME-COPY-08: Never mang tính tuyệt đối, nội dung dài.",
+  "card": {
+   "kicker": "BODY CARE TIP",
+   "small": "Body hair care (ムダ毛ケア) at Yume: ask us on LINE for the menu and prices."
+  }
+ },
+ {
+  "id": "st-1204-vi",
+  "date": "2026-12-04",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "tip",
+  "service": "mudage",
+  "headline": "Tự cạo lông tại nhà?",
+  "body": "Dùng gel, cạo xuôi chiều lông\nDưỡng ẩm sau khi cạo",
+  "image": "docs/sns/story/img/st-1204-vi.png",
+  "notes": "Dùng 'chăm sóc lông', không dùng 'triệt'. Không giá/thời lượng/máy. | Rút gọn theo ChatGPT YUME-COPY-08: Dài, cách xưng hô các nàng không cần thiết. | Rút gọn theo ChatGPT YUME-COPY-08: Dài, cách xưng hô các nàng không cần thiết.",
+  "card": {
+   "kicker": "MẸO CHĂM SÓC LÔNG",
+   "small": "Chăm sóc lông (ムダ毛ケア) tại Yume: hỏi menu và giá qua LINE."
+  }
+ },
+ {
+  "id": "st-1205-ja",
+  "date": "2026-12-05",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "colours",
+  "service": "nail",
+  "headline": "冬ネイルはボルドー",
+  "body": "深みのある赤をワンカラーで",
+  "image": "docs/sns/story/img/st-1205-ja.png",
+  "notes": "Màu tuần 1 (3–6/12). Nguồn (ghi chú kho-bai x-1226-1230): ホットペッパービューティーマガジン 「冬のネイルデザイン30選」 (cập nhật 2026-10-29) https://beauty.hotpepper.jp/magazine/727631/ – ヌーディー・ネイビー・ボルドー là màu một màu kinh điển mùa đông. Không ghi tên trang trên ảnh (nền tảng đặt lịch khác). Vòng màu là hình CSS, có ghi 色見本はイメージ. ワンカラー 60分 ¥5,500 khớp menu-data.js. | Rút gọn theo ChatGPT YUME-COPY-08: Phần mô tả và câu hỏi khiến story dài. | Rút gọn theo ChatGPT YUME-COPY-08: Phần mô tả và câu hỏi khiến story dài.",
+  "card": {
+   "kicker": "COLOUR OF THE WEEK",
+   "em": "ボルドー",
+   "swatches": [
+    [
+     "#7A2434",
+     "ワイン"
+    ],
+    [
+     "#94303F",
+     "ベリー"
+    ],
+    [
+     "#561B27",
+     "ダーク"
+    ]
+   ],
+   "small": "ワンカラー 60分 ¥5,500（税込）\n※色見本はイメージです"
+  }
+ },
+ {
+  "id": "st-1205-en",
+  "date": "2026-12-05",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "colours",
+  "service": "nail",
+  "headline": "Winter burgundy",
+  "body": "A rich shade for your next manicure",
+  "image": "docs/sns/story/img/st-1205-en.png",
+  "notes": "Nguồn như bản JA (Hot Pepper Beauty Magazine, màu kinh điển mùa đông). | Rút gọn theo ChatGPT YUME-COPY-08: Câu quảng cáo hơi sáo, nhiều chữ. | Rút gọn theo ChatGPT YUME-COPY-08: Câu quảng cáo hơi sáo, nhiều chữ.",
+  "card": {
+   "kicker": "COLOUR OF THE WEEK",
+   "em": "burgundy",
+   "swatches": [
+    [
+     "#7A2434",
+     "Wine"
+    ],
+    [
+     "#94303F",
+     "Berry"
+    ],
+    [
+     "#561B27",
+     "Dark"
+    ]
+   ],
+   "small": "One colour, 60 min, ¥5,500 (tax incl.)\nColours are for illustration"
+  }
+ },
+ {
+  "id": "st-1205-vi",
+  "date": "2026-12-05",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "colours",
+  "service": "nail",
+  "headline": "Nail đỏ rượu vang",
+  "body": "Một màu đậm cho mùa đông",
+  "image": "docs/sns/story/img/st-1205-vi.png",
+  "notes": "Nguồn như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Bordeaux và đỏ rượu vang trùng nghĩa, câu dẫn dài. | Rút gọn theo ChatGPT YUME-COPY-08: Bordeaux và đỏ rượu vang trùng nghĩa, câu dẫn dài.",
+  "card": {
+   "kicker": "MÀU CỦA TUẦN",
+   "em": "đỏ rượu vang",
+   "swatches": [
+    [
+     "#7A2434",
+     "Đỏ vang"
+    ],
+    [
+     "#94303F",
+     "Đỏ mọng"
+    ],
+    [
+     "#561B27",
+     "Đỏ sẫm"
+    ]
+   ],
+   "small": "Gel một màu 60 phút ¥5,500 (đã gồm thuế)\nMàu chỉ mang tính minh họa"
+  }
+ },
+ {
+  "id": "st-1206-ja",
+  "date": "2026-12-06",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "offer",
+  "service": "nail",
+  "headline": "オープン記念 初回限定価格",
+  "body": "12月12日から\n特典の詳細はLINEへ",
+  "image": "docs/sns/story/img/st-1206-ja.png",
+  "notes": "Ưu đãi tuần 1 (lần 1/1). Giá = menu-data.js opening.items; điều kiện = opening.cond. Không gạch giá, không nói còn suất. CẦN KIỂM: ngày kết thúc オープン記念期間 chưa có trong menu-data.js. | Rút gọn theo ChatGPT YUME-COPY-08: Chưa có căn cứ xác nhận điều kiện thực tế của chương trình 50 khách đầu tiên trong dữ kiện chính. Nên tránh công bố giới hạn khi chưa xác nhận. | Rút gọn theo ChatGPT YUME-COPY-08: Chưa có căn cứ xác nhận điều kiện thực tế của chương trình 50 khách đầu tiên trong dữ kiện chính. Nên tránh công bố giới hạn khi chưa xác nhận.",
+  "card": {
+   "kicker": "OPENING OFFER",
+   "em": "初回限定価格",
+   "rows": [
+    [
+     "ワンカラー・ラメグラ",
+     "",
+     "¥4,500",
+     "opening"
+    ],
+    [
+     "マグネット・フラッシュ",
+     "",
+     "¥4,980",
+     "opening"
+    ],
+    [
+     "定額 Simple",
+     "",
+     "¥5,500",
+     "opening"
+    ]
+   ],
+   "small": "税込・ご新規様のみ・お一人様1回限り。この2つ以外の割引との併用はできません。オープン記念期間中のご案内です。"
+  }
+ },
+ {
+  "id": "st-1206-en",
+  "date": "2026-12-06",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "offer",
+  "service": "nail",
+  "headline": "Opening offer for first-time guests",
+  "body": "From 12 Dec\nAsk us on LINE for details",
+  "image": "docs/sns/story/img/st-1206-en.png",
+  "notes": "Ưu đãi tuần 1. Giá + điều kiện = menu-data.js opening (bản en). | Rút gọn theo ChatGPT YUME-COPY-08: Điều kiện giới hạn 50 khách cần được xác nhận, nội dung dài. | Rút gọn theo ChatGPT YUME-COPY-08: Điều kiện giới hạn 50 khách cần được xác nhận, nội dung dài.",
+  "card": {
+   "kicker": "OPENING OFFER",
+   "rows": [
+    [
+     "One colour · glitter gradient",
+     "",
+     "¥4,500",
+     "opening"
+    ],
+    [
+     "Magnet · flash",
+     "",
+     "¥4,980",
+     "opening"
+    ],
+    [
+     "Set design Simple",
+     "",
+     "¥5,500",
+     "opening"
+    ]
+   ],
+   "small": "Tax incl. · new guests only · once per person · not combined with other offers · during our opening period."
+  }
+ },
+ {
+  "id": "st-1206-vi",
+  "date": "2026-12-06",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "offer",
+  "service": "nail",
+  "headline": "Ưu đãi khách lần đầu",
+  "body": "Từ 12/12\nChi tiết ưu đãi qua LINE",
+  "image": "docs/sns/story/img/st-1206-vi.png",
+  "notes": "Ưu đãi tuần 1. Giá + điều kiện = menu-data.js opening (bản vi). | Rút gọn theo ChatGPT YUME-COPY-08: Chưa xác nhận điều kiện giới hạn ưu đãi, tránh tạo cảm giác khan hiếm. | Rút gọn theo ChatGPT YUME-COPY-08: Chưa xác nhận điều kiện giới hạn ưu đãi, tránh tạo cảm giác khan hiếm.",
+  "card": {
+   "kicker": "ƯU ĐÃI KHAI TRƯƠNG",
+   "em": "khách lần đầu",
+   "rows": [
+    [
+     "Gel một màu · ombre nhũ",
+     "",
+     "¥4,500",
+     "opening"
+    ],
+    [
+     "Mắt mèo · flash",
+     "",
+     "¥4,980",
+     "opening"
+    ],
+    [
+     "Mẫu cố định Simple",
+     "",
+     "¥5,500",
+     "opening"
+    ]
+   ],
+   "small": "Đã gồm thuế · chỉ khách mới · mỗi người 1 lần · không cộng ưu đãi khác · trong thời gian khai trương."
+  }
+ },
+ {
+  "id": "st-1207-ja",
+  "date": "2026-12-07",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "access",
+  "service": "general",
+  "headline": "竹ノ塚駅東口から徒歩1分",
+  "body": "各駅停車でお越しください",
+  "image": "docs/sns/story/img/st-1207-ja.png",
+  "notes": "Số liệu theo ảnh access đã đăng 1/12 (print/sns-access.html, print/sns-card.html id=3): 西新井・谷塚 1駅, 北千住 約11分, 上野 日比谷線直通. Feed 04b (5/12) có cùng thông tin dạng chữ; story là bản tóm tắt nhìn nhanh, câu chữ khác. | Rút gọn theo ChatGPT YUME-COPY-08: Giải thích các loại tàu dài hơn cần thiết. | Rút gọn theo ChatGPT YUME-COPY-08: Giải thích các loại tàu dài hơn cần thiết.",
+  "card": {
+   "kicker": "ACCESS",
+   "em": "徒歩1分",
+   "rows": [
+    [
+     "西新井・谷塚から",
+     "",
+     "1駅"
+    ],
+    [
+     "北千住から",
+     "",
+     "約11分"
+    ],
+    [
+     "上野から（日比谷線直通）",
+     "",
+     "乗換なし"
+    ]
+   ],
+   "small": "東武スカイツリーライン。所要時間は目安です。"
+  }
+ },
+ {
+  "id": "st-1207-en",
+  "date": "2026-12-07",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "access",
+  "service": "general",
+  "headline": "Takenotsuka East Exit · 1 min walk",
+  "body": "Take a local train",
+  "image": "docs/sns/story/img/st-1207-en.png",
+  "notes": "Như bản JA. Giữ chữ 普通 để khách nhận ra trên bảng điện ở ga. | Rút gọn theo ChatGPT YUME-COPY-08: Nhiều thông tin về loại tàu, khó đọc nhanh. | Rút gọn theo ChatGPT YUME-COPY-08: Nhiều thông tin về loại tàu, khó đọc nhanh.",
+  "card": {
+   "kicker": "GETTING HERE",
+   "rows": [
+    [
+     "From Nishiarai / Yatsuka",
+     "",
+     "1 stop"
+    ],
+    [
+     "From Kita-Senju",
+     "",
+     "about 11 min"
+    ],
+    [
+     "From Ueno (Hibiya Line)",
+     "",
+     "no transfer"
+    ]
+   ],
+   "small": "Tobu Skytree Line. Travel times are approximate."
+  }
+ },
+ {
+  "id": "st-1207-vi",
+  "date": "2026-12-07",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "access",
+  "service": "general",
+  "headline": "Cách cửa Đông ga 竹ノ塚 1 phút đi bộ",
+  "body": "Đi tàu thường (普通)",
+  "image": "docs/sns/story/img/st-1207-vi.png",
+  "notes": "Như bản JA. Giữ chữ Nhật tên tàu/ga để khách nhận ra ở ga. | Rút gọn theo ChatGPT YUME-COPY-08: Lặp tên ga, quá nhiều thuật ngữ tiếng Nhật. | Rút gọn theo ChatGPT YUME-COPY-08: Lặp tên ga, quá nhiều thuật ngữ tiếng Nhật.",
+  "card": {
+   "kicker": "ĐƯỜNG ĐẾN YUME",
+   "rows": [
+    [
+     "Từ Nishiarai (西新井) / Yatsuka (谷塚)",
+     "",
+     "1 ga"
+    ],
+    [
+     "Từ Kita-Senju (北千住)",
+     "",
+     "~11 phút"
+    ],
+    [
+     "Từ Ueno (tuyến Hibiya)",
+     "",
+     "không đổi tàu"
+    ]
+   ],
+   "small": "Tuyến Tobu Skytree. Thời gian chỉ là ước tính."
+  }
+ },
+ {
+  "id": "st-1208-ja",
+  "date": "2026-12-08",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "spotlight",
+  "service": "facial",
+  "headline": "お仕事帰りに40分フェイシャル",
+  "body": "12月12日から\n最終受付20:30",
+  "image": "docs/sns/story/img/st-1208-ja.png",
+  "notes": "ベーシック保湿フェイシャル 40分 ¥5,500〜 khớp menu-data.js; câu phụ phí theo facial.note. Facial 40 phút nhận cuối 20:30 đã kiểm trên Square (BAN-GIAO 2/12). Ảnh facial-items (Unsplash W71jxsXrwyQ, assets/img/photos/CREDITS.md). | Rút gọn theo ChatGPT YUME-COPY-08: Đăng trước ngày nhận khách, cần tránh hiểu nhầm có thể đến ngay. Câu cuối dài. | Rút gọn theo ChatGPT YUME-COPY-08: Đăng trước ngày nhận khách, cần tránh hiểu nhầm có thể đến ngay. Câu cuối dài.",
+  "card": {
+   "kicker": "FACIAL CARE",
+   "photo": "facial-items",
+   "ph": 440,
+   "rows": [
+    [
+     "ベーシック保湿フェイシャル",
+     "40分",
+     "¥5,500〜"
+    ]
+   ],
+   "small": "税込・基本コースの料金。オプションは施術前に内容と料金をご案内します。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行いません。"
+  }
+ },
+ {
+  "id": "st-1208-en",
+  "date": "2026-12-08",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "spotlight",
+  "service": "facial",
+  "headline": "A 40-minute facial after work",
+  "body": "From 12 Dec\nLast appointment: 20:30",
+  "image": "docs/sns/story/img/st-1208-en.png",
+  "notes": "Như bản JA; câu y tế theo facial.note.en. | Rút gọn theo ChatGPT YUME-COPY-08: Chưa đến ngày nhận khách. Easy after work mang tính suy diễn. | Rút gọn theo ChatGPT YUME-COPY-08: Chưa đến ngày nhận khách. Easy after work mang tính suy diễn.",
+  "card": {
+   "kicker": "FACIAL CARE",
+   "em": "40-minute facial",
+   "photo": "facial-items",
+   "ph": 440,
+   "rows": [
+    [
+     "Basic moisturising facial",
+     "40 min",
+     "from ¥5,500"
+    ]
+   ],
+   "small": "Tax incl., basic course price. Add-ons are explained with their cost before we start. We are a relaxation and beauty salon and do not provide medical treatment."
+  }
+ },
+ {
+  "id": "st-1208-vi",
+  "date": "2026-12-08",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "spotlight",
+  "service": "facial",
+  "headline": "Facial 40 phút sau giờ làm",
+  "body": "Từ 12/12\nNhận khách cuối 20:30",
+  "image": "docs/sns/story/img/st-1208-vi.png",
+  "notes": "Như bản JA; câu y tế theo facial.note.vi. | Rút gọn theo ChatGPT YUME-COPY-08: Có thể khiến khách hiểu nhầm tiệm đã mở. Không nên khẳng định tan ca vẫn kịp. | Rút gọn theo ChatGPT YUME-COPY-08: Có thể khiến khách hiểu nhầm tiệm đã mở. Không nên khẳng định tan ca vẫn kịp.",
+  "card": {
+   "kicker": "CHĂM SÓC DA MẶT",
+   "photo": "facial-items",
+   "ph": 440,
+   "rows": [
+    [
+     "Facial dưỡng ẩm cơ bản",
+     "40 phút",
+     "từ ¥5,500"
+    ]
+   ],
+   "small": "Đã gồm thuế, là giá gói cơ bản. Thêm tùy chọn thì Yume báo nội dung và phụ phí trước. Yume là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế."
+  }
+ },
+ {
+  "id": "st-1209-ja",
+  "date": "2026-12-09",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "colours",
+  "service": "nail",
+  "headline": "冬のネイビーネイル",
+  "body": "ゴールドラメを少し添えて",
+  "image": "docs/sns/story/img/st-1209-ja.png",
+  "notes": "Màu tuần 2 (7–13/12). Nguồn: Hot Pepper Beauty Magazine https://beauty.hotpepper.jp/magazine/727631/ (ネイビー là màu kinh điển mùa đông). Thêm nhũ = オプション ラメ追加（1本）¥220 – story không ghi giá này. Feed 2/12 (01c) có 'ネイビー×ゴールド' trong bình chọn nênnối tiếp tự nhiên. | Rút gọn theo ChatGPT YUME-COPY-08: Phần mô tả quá dài. | Rút gọn theo ChatGPT YUME-COPY-08: Phần mô tả quá dài.",
+  "card": {
+   "kicker": "COLOUR OF THE WEEK",
+   "em": "ネイビー",
+   "swatches": [
+    [
+     "#1E2747",
+     "ミッドナイト"
+    ],
+    [
+     "#2B3C66",
+     "ネイビー"
+    ],
+    [
+     "#46577D",
+     "スモーキー"
+    ]
+   ],
+   "small": "ワンカラー 60分 ¥5,500（税込）\n※色見本はイメージです"
+  }
+ },
+ {
+  "id": "st-1209-en",
+  "date": "2026-12-09",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "colours",
+  "service": "nail",
+  "headline": "Navy with a touch of gold",
+  "body": "A winter nail colour we love",
+  "image": "docs/sns/story/img/st-1209-en.png",
+  "notes": "Nguồn như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Grown-up navy và quiet enough thiếu tự nhiên. | Rút gọn theo ChatGPT YUME-COPY-08: Grown-up navy và quiet enough thiếu tự nhiên.",
+  "card": {
+   "kicker": "COLOUR OF THE WEEK",
+   "swatches": [
+    [
+     "#1E2747",
+     "Midnight"
+    ],
+    [
+     "#2B3C66",
+     "Navy"
+    ],
+    [
+     "#46577D",
+     "Smoky"
+    ]
+   ],
+   "small": "One colour, 60 min, ¥5,500 (tax incl.)\nColours are for illustration"
+  }
+ },
+ {
+  "id": "st-1209-vi",
+  "date": "2026-12-09",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "colours",
+  "service": "nail",
+  "headline": "Nail xanh navy",
+  "body": "Điểm thêm chút nhũ vàng",
+  "image": "docs/sns/story/img/st-1209-vi.png",
+  "notes": "Nguồn như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Nhiều tính từ quảng cáo, dài. | Rút gọn theo ChatGPT YUME-COPY-08: Nhiều tính từ quảng cáo, dài.",
+  "card": {
+   "kicker": "MÀU CỦA TUẦN",
+   "em": "xanh navy",
+   "swatches": [
+    [
+     "#1E2747",
+     "Xanh đêm"
+    ],
+    [
+     "#2B3C66",
+     "Navy"
+    ],
+    [
+     "#46577D",
+     "Navy khói"
+    ]
+   ],
+   "small": "Gel một màu 60 phút ¥5,500 (đã gồm thuế)\nMàu chỉ mang tính minh họa"
+  }
+ },
+ {
+  "id": "st-1210-ja",
+  "date": "2026-12-10",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "line",
+  "service": "general",
+  "headline": "LINEでご予約・ご相談",
+  "body": "@534zwthb\nネイルの参考写真もどうぞ",
+  "image": "docs/sns/story/img/st-1210-ja.png",
+  "notes": "QR = print/qr-line.svg (đã giải mã thử bằng ZXing – BAN-GIAO). LINE có nút đọc QR từ ảnh trong máy (QRコードリーダー nênbiểu tượng ảnh). Story không bấm được link khi hẹn giờ nêncó thể gắn nhãn dán Liên kết https://line.me/R/ti/p/@534zwthb lúc đăng tay. | Rút gọn theo ChatGPT YUME-COPY-08: Thiếu LINE ID, nội dung dài. | Rút gọn theo ChatGPT YUME-COPY-08: Thiếu LINE ID, nội dung dài.",
+  "card": {
+   "kicker": "LINE",
+   "qr": true
+  }
+ },
+ {
+  "id": "st-1210-en",
+  "date": "2026-12-10",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "line",
+  "service": "general",
+  "headline": "Book or chat with us on LINE",
+  "body": "@534zwthb\nEnglish via translation app",
+  "image": "docs/sns/story/img/st-1210-en.png",
+  "notes": "Ngôn ngữ phục vụ theo BAN-GIAO mục 6.5: 日本語・ベトナム語, tiếng Anh qua công cụ dịch nênnói thật là dùng app dịch. | Rút gọn theo ChatGPT YUME-COPY-08: Thiếu LINE ID, giải thích ứng dụng dịch không cần thiết trên story. | Rút gọn theo ChatGPT YUME-COPY-08: Thiếu LINE ID, giải thích ứng dụng dịch không cần thiết trên story.",
+  "card": {
+   "kicker": "ADD US ON LINE",
+   "em": "LINE",
+   "qr": true
+  }
+ },
+ {
+  "id": "st-1210-vi",
+  "date": "2026-12-10",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "line",
+  "service": "general",
+  "headline": "Đặt lịch với Yume qua LINE",
+  "body": "@534zwthb\nGửi ảnh mẫu nail để được tư vấn",
+  "image": "docs/sns/story/img/st-1210-vi.png",
+  "notes": "Câu chuẩn 'Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ' (KE-HOACH-1-TUAN) để ở dòng nhỏ. | Rút gọn theo ChatGPT YUME-COPY-08: Thiếu LINE ID, lời kêu gọi hành động dài. | Rút gọn theo ChatGPT YUME-COPY-08: Thiếu LINE ID, lời kêu gọi hành động dài.",
+  "card": {
+   "kicker": "KẾT BẠN LINE",
+   "em": "LINE",
+   "qr": true,
+   "small": "Chủ tiệm là người Nhật, có nhân viên người Việt hỗ trợ."
+  }
+ },
+ {
+  "id": "st-1211-ja",
+  "date": "2026-12-11",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "いよいよ明日、受付スタート",
+  "body": "12月12日（土）10:00〜\n最終受付20:30",
+  "image": "docs/sns/story/img/st-1211-ja.png",
+  "notes": "Đếm ngược: 11/12 còn 1 ngày. Feed 10b/10c cùng ngày cũng đếm ngược – câu chữ story khác. | Rút gọn theo ChatGPT YUME-COPY-08: Câu thông báo và lời chào dài. | Rút gọn theo ChatGPT YUME-COPY-08: Câu thông báo và lời chào dài.",
+  "card": {
+   "kicker": "COUNTDOWN",
+   "count": {
+    "label": "ご来店受付スタートまで",
+    "pre": "あと",
+    "n": 1,
+    "post": "日"
+   }
+  }
+ },
+ {
+  "id": "st-1211-en",
+  "date": "2026-12-11",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "See you tomorrow!",
+  "body": "12 Dec · Doors open at 10:00\nLast appointment: 20:30",
+  "image": "docs/sns/story/img/st-1211-en.png",
+  "notes": "Đếm ngược 1 ngày. | Rút gọn theo ChatGPT YUME-COPY-08: Headline quá dài, lời chào không cần thiết. | Rút gọn theo ChatGPT YUME-COPY-08: Headline quá dài, lời chào không cần thiết.",
+  "card": {
+   "kicker": "COUNTDOWN",
+   "count": {
+    "label": "until we welcome our first guests",
+    "pre": "",
+    "n": 1,
+    "post": "day to go"
+   }
+  }
+ },
+ {
+  "id": "st-1211-vi",
+  "date": "2026-12-11",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "Ngày mai Yume đón khách!",
+  "body": "12/12, từ 10:00\nNhận khách cuối 20:30",
+  "image": "docs/sns/story/img/st-1211-vi.png",
+  "notes": "Đếm ngược 1 ngày. | Rút gọn theo ChatGPT YUME-COPY-08: Headline dài, nhiều từ thừa. | Rút gọn theo ChatGPT YUME-COPY-08: Headline dài, nhiều từ thừa.",
+  "card": {
+   "kicker": "ĐẾM NGƯỢC",
+   "count": {
+    "label": "Đến ngày Yume bắt đầu đón khách",
+    "pre": "Còn",
+    "n": 1,
+    "post": "ngày"
+   }
+  }
+ },
+ {
+  "id": "st-1212-ja",
+  "date": "2026-12-12",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "本日、ご来店受付スタート",
+  "body": "営業時間 10:00〜22:00\n最終受付20:30",
+  "image": "docs/sns/story/img/st-1212-ja.png",
+  "notes": "Ngày đầu nhận khách; đếm ngược tới 19/12 còn 7 ngày. Cố ý không nhắc giá/50 khách (để story không bán hàng; ưu đãi để 13/12). | Rút gọn theo ChatGPT YUME-COPY-08: Nhiều thông tin trong một story, cần rút gọn. | Rút gọn theo ChatGPT YUME-COPY-08: Nhiều thông tin trong một story, cần rút gọn.",
+  "card": {
+   "kicker": "TODAY",
+   "em": "ご来店受付スタート",
+   "count": {
+    "label": "グランドオープン（12/19）まで",
+    "pre": "あと",
+    "n": 7,
+    "post": "日"
+   }
+  }
+ },
+ {
+  "id": "st-1212-en",
+  "date": "2026-12-12",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "We're open!",
+  "body": "10:00–22:00\nLast appointment: 20:30",
+  "image": "docs/sns/story/img/st-1212-en.png",
+  "notes": "Ngày đầu nhận khách; còn 7 ngày tới 19/12. | Rút gọn theo ChatGPT YUME-COPY-08: Cách diễn đạt hơi trang trọng, nhiều chữ. | Rút gọn theo ChatGPT YUME-COPY-08: Cách diễn đạt hơi trang trọng, nhiều chữ.",
+  "card": {
+   "kicker": "TODAY",
+   "count": {
+    "label": "until our grand opening on 19 Dec",
+    "pre": "",
+    "n": 7,
+    "post": "days"
+   }
+  }
+ },
+ {
+  "id": "st-1212-vi",
+  "date": "2026-12-12",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "Yume bắt đầu đón khách hôm nay",
+  "body": "10:00–22:00\nNhận khách cuối 20:30",
+  "image": "docs/sns/story/img/st-1212-vi.png",
+  "notes": "Ngày đầu nhận khách; còn 7 ngày tới 19/12. | Rút gọn theo ChatGPT YUME-COPY-08: Từ chính thức dễ nhầm với ngày khai trương 19/12. | Rút gọn theo ChatGPT YUME-COPY-08: Từ chính thức dễ nhầm với ngày khai trương 19/12.",
+  "card": {
+   "kicker": "HÔM NAY",
+   "count": {
+    "label": "Đến ngày khai trương 19/12",
+    "pre": "Còn",
+    "n": 7,
+    "post": "ngày"
+   }
+  }
+ },
+ {
+  "id": "st-1213-ja",
+  "date": "2026-12-13",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "offer",
+  "service": "nail",
+  "headline": "初めてのご来店をお考えの方へ",
+  "body": "初回価格・特典はLINEでご確認ください",
+  "image": "docs/sns/story/img/st-1213-ja.png",
+  "notes": "Ưu đãi tuần 2 (lần 1/2). Điều kiện = menu-data.js opening.cond. Không nói 'còn suất'. CẦN KIỂM trước khi đăng: 50 suất đã hết chưa (nếu hết thì bỏ story này hoặc đổi sang chỉ giá lần đầu). | Rút gọn theo ChatGPT YUME-COPY-08: Chưa xác nhận ưu đãi còn lượt sau ngày bắt đầu nhận khách. Phạm vi toàn bộ menu có thể bao gồm dịch vụ chưa có giá. | Rút gọn theo ChatGPT YUME-COPY-08: Chưa xác nhận ưu đãi còn lượt sau ngày bắt đầu nhận khách. Phạm vi toàn bộ menu có thể bao gồm dịch vụ chưa có giá.",
+  "card": {
+   "kicker": "OPENING OFFER",
+   "rows": [
+    [
+     "ワンカラー・ラメグラ",
+     "",
+     "¥4,500",
+     "opening"
+    ],
+    [
+     "定額 Trend",
+     "",
+     "¥6,600",
+     "opening"
+    ]
+   ],
+   "small": "税込・ご新規様のみ・お一人様1回限り。この2つ以外の割引との併用はできません。"
+  }
+ },
+ {
+  "id": "st-1213-en",
+  "date": "2026-12-13",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "offer",
+  "service": "nail",
+  "headline": "Planning your first visit?",
+  "body": "Ask about first-visit offers on LINE",
+  "image": "docs/sns/story/img/st-1213-en.png",
+  "notes": "Như bản JA. CẦN KIỂM số suất trước khi đăng. | Rút gọn theo ChatGPT YUME-COPY-08: Any service có thể bao gồm chăm sóc lông chưa có giá. Chưa xác nhận tình trạng ưu đãi. | Rút gọn theo ChatGPT YUME-COPY-08: Any service có thể bao gồm chăm sóc lông chưa có giá. Chưa xác nhận tình trạng ưu đãi.",
+  "card": {
+   "kicker": "OPENING OFFER",
+   "rows": [
+    [
+     "One colour · glitter gradient",
+     "",
+     "¥4,500",
+     "opening"
+    ],
+    [
+     "Set design Trend",
+     "",
+     "¥6,600",
+     "opening"
+    ]
+   ],
+   "small": "In order of visit. Tax incl. · new guests only · once per person · not combined with other offers · latest status on our website."
+  }
+ },
+ {
+  "id": "st-1213-vi",
+  "date": "2026-12-13",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "offer",
+  "service": "nail",
+  "headline": "Lần đầu đến Yume?",
+  "body": "Nhắn LINE hỏi giá và ưu đãi dành cho khách mới",
+  "image": "docs/sns/story/img/st-1213-vi.png",
+  "notes": "Như bản JA. CẦN KIỂM số suất trước khi đăng. | Rút gọn theo ChatGPT YUME-COPY-08: Không nên khẳng định ưu đãi còn suất hoặc áp dụng cho mọi dịch vụ khi chưa xác nhận. | Rút gọn theo ChatGPT YUME-COPY-08: Không nên khẳng định ưu đãi còn suất hoặc áp dụng cho mọi dịch vụ khi chưa xác nhận.",
+  "card": {
+   "kicker": "ƯU ĐÃI KHAI TRƯƠNG",
+   "rows": [
+    [
+     "Gel một màu · ombre nhũ",
+     "",
+     "¥4,500",
+     "opening"
+    ],
+    [
+     "Mẫu cố định Trend",
+     "",
+     "¥6,600",
+     "opening"
+    ]
+   ],
+   "small": "Đã gồm thuế · chỉ khách mới · mỗi người 1 lần · không cộng ưu đãi khác."
+  }
+ },
+ {
+  "id": "st-1214-ja",
+  "date": "2026-12-14",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "colours",
+  "service": "nail",
+  "headline": "冬のマグネットネイル",
+  "body": "角度によって変わる輝き",
+  "image": "docs/sns/story/img/st-1214-ja.png",
+  "notes": "Màu/xu hướng tuần 3. Nguồn (ghi chú kho-bai ig-1222-a, đã đọc 2/12): minimo room 「2026年秋冬《トレンドネイル総特集》」 2026-09-08 https://minimodel.jp/room/nail/naildesigntrend-2026aw – thiết kế 1 マグネット (2 năm liền). Tên nguồn ghi trên ảnh. Feed IG 15a (16/12) và 22/12 cũng nói magnet nênstory 14/12 đi trước, câu chữ khác. マグネット・フラッシュ 70分 ¥6,050 khớp menu-data.js. Ảnh menu/magnet (Unsplash samx9TulLD0). | Rút gọn theo ChatGPT YUME-COPY-08: Tuyên bố 100 thợ nail bình chọn và xếp hạng số 1 không có nguồn chứng minh, rủi ro 景品表示法. | Rút gọn theo ChatGPT YUME-COPY-08: Tuyên bố 100 thợ nail bình chọn và xếp hạng số 1 không có nguồn chứng minh, rủi ro 景品表示法.",
+  "card": {
+   "kicker": "TREND",
+   "em": "マグネット",
+   "photo": "magnet",
+   "ph": 420,
+   "rows": [
+    [
+     "マグネット・フラッシュ",
+     "70分",
+     "¥6,050"
+    ]
+   ],
+   "small": "税込。出典：minimo「2026年秋冬トレンドネイル」現役ネイリスト100名調査（デザイン部門、2年連続1位）"
+  }
+ },
+ {
+  "id": "st-1214-en",
+  "date": "2026-12-14",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "colours",
+  "service": "nail",
+  "headline": "Winter cat-eye nails",
+  "body": "A shimmer that shifts with the light",
+  "image": "docs/sns/story/img/st-1214-en.png",
+  "notes": "Nguồn như bản JA (minimo). | Rút gọn theo ChatGPT YUME-COPY-08: Số liệu bình chọn và xếp hạng chưa được chứng minh. Magnet nails thiếu tự nhiên hơn cat-eye nails. | Rút gọn theo ChatGPT YUME-COPY-08: Số liệu bình chọn và xếp hạng chưa được chứng minh. Magnet nails thiếu tự nhiên hơn cat-eye nails.",
+  "card": {
+   "kicker": "TREND",
+   "photo": "magnet",
+   "ph": 420,
+   "rows": [
+    [
+     "Magnet · flash",
+     "70 min",
+     "¥6,050"
+    ]
+   ],
+   "small": "Tax incl. Source: minimo autumn/winter 2026 survey of 100 nail artists (top design two years running)."
+  }
+ },
+ {
+  "id": "st-1214-vi",
+  "date": "2026-12-14",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "colours",
+  "service": "nail",
+  "headline": "Nail mắt mèo mùa đông",
+  "body": "Vệt sáng thay đổi theo góc nhìn",
+  "image": "docs/sns/story/img/st-1214-vi.png",
+  "notes": "Nguồn như bản JA (minimo). | Rút gọn theo ChatGPT YUME-COPY-08: Tuyên bố 100 thợ nail bình chọn đứng đầu mùa chưa có căn cứ. | Rút gọn theo ChatGPT YUME-COPY-08: Tuyên bố 100 thợ nail bình chọn đứng đầu mùa chưa có căn cứ.",
+  "card": {
+   "kicker": "XU HƯỚNG",
+   "em": "mắt mèo",
+   "photo": "magnet",
+   "ph": 420,
+   "rows": [
+    [
+     "Mắt mèo · flash",
+     "70 phút",
+     "¥6,050"
+    ]
+   ],
+   "small": "Đã gồm thuế. Nguồn: khảo sát 100 thợ nail của minimo, thu đông 2026 (đứng đầu 2 năm liền)."
+  }
+ },
+ {
+  "id": "st-1215-ja",
+  "date": "2026-12-15",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "hours",
+  "service": "general",
+  "headline": "夜22時まで営業しています",
+  "body": "10:00〜22:00\n最終受付20:30",
+  "image": "docs/sns/story/img/st-1215-ja.png",
+  "notes": "Giờ theo BAN-GIAO (10:00–22:00, nhận cuối 20:30, cả tuần). Không ghi '22時まで予約OK' (YUME-MKT-02). Câu nhỏ: dịch vụ dài nhận cuối sớm hơn (vd. 定額 Premium cuối 19:30 trên Square) – đúng thực tế. Không nêu lịch nghỉ cuối năm (chưa có). | Rút gọn theo ChatGPT YUME-COPY-08: Khẳng định kiểm tra mọi lúc không cần thiết, nội dung quá dài. | Rút gọn theo ChatGPT YUME-COPY-08: Khẳng định kiểm tra mọi lúc không cần thiết, nội dung quá dài.",
+  "card": {
+   "kicker": "OPEN HOURS",
+   "boxes": [
+    [
+     "10:00",
+     "OPEN"
+    ],
+    [
+     "20:30",
+     "最終受付"
+    ],
+    [
+     "22:00",
+     "CLOSE"
+    ]
+   ],
+   "small": "メニューによって、最終受付の時間が早くなる場合があります。"
+  }
+ },
+ {
+  "id": "st-1215-en",
+  "date": "2026-12-15",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "hours",
+  "service": "general",
+  "headline": "Open until 10 pm",
+  "body": "Hours: 10:00–22:00\nLast appointment: 20:30",
+  "image": "docs/sns/story/img/st-1215-en.png",
+  "notes": "Như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Free slots có thể hiểu nhầm là suất miễn phí. Nội dung dài. | Rút gọn theo ChatGPT YUME-COPY-08: Free slots có thể hiểu nhầm là suất miễn phí. Nội dung dài.",
+  "card": {
+   "kicker": "OPENING HOURS",
+   "boxes": [
+    [
+     "10:00",
+     "Open"
+    ],
+    [
+     "20:30",
+     "Last booking"
+    ],
+    [
+     "22:00",
+     "Close"
+    ]
+   ],
+   "small": "Longer services may have an earlier last booking time."
+  }
+ },
+ {
+  "id": "st-1215-vi",
+  "date": "2026-12-15",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "hours",
+  "service": "general",
+  "headline": "Yume mở cửa đến 22:00",
+  "body": "Mở từ 10:00\nNhận khách cuối 20:30",
+  "image": "docs/sns/story/img/st-1215-vi.png",
+  "notes": "Như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Không phải mọi khách tan ca đều đến kịp. Nên tập trung vào giờ hoạt động. | Rút gọn theo ChatGPT YUME-COPY-08: Không phải mọi khách tan ca đều đến kịp. Nên tập trung vào giờ hoạt động.",
+  "card": {
+   "kicker": "GIỜ MỞ CỬA",
+   "boxes": [
+    [
+     "10:00",
+     "Mở cửa"
+    ],
+    [
+     "20:30",
+     "Nhận khách cuối"
+    ],
+    [
+     "22:00",
+     "Đóng cửa"
+    ]
+   ],
+   "small": "Dịch vụ dài thì giờ nhận khách cuối có thể sớm hơn."
+  }
+ },
+ {
+  "id": "st-1216-ja",
+  "date": "2026-12-16",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "spotlight",
+  "service": "mudage",
+  "headline": "ムダ毛ケアのご相談",
+  "body": "料金は未定です\nLINE @534zwthb",
+  "image": "docs/sns/story/img/st-1216-ja.png",
+  "notes": "ムダ毛ケア: không giá/thời lượng/máy, không 永久/効果, không hứa lông ngừng mọc. CẦN KIỂM: Square ghi 美容脱毛（準備中）'現在はご予約を受け付けておりません' (ghi chú kho-bai ig-1222-c) – story chỉ nói nhận TƯ VẤN qua LINE, không mời đặt lịch; nếu giám đốc muốn thêm 'メニューは準備中です' thì sửa body dòng 2. | Rút gọn theo ChatGPT YUME-COPY-08: ムダ毛ケア chưa có giá và chưa đặt online. Không nên hứa cung cấp giá hoặc yêu cầu chọn lịch như dịch vụ đã sẵn sàng đặt. | Rút gọn theo ChatGPT YUME-COPY-08: ムダ毛ケア chưa có giá và chưa đặt online. Không nên hứa cung cấp giá hoặc yêu cầu chọn lịch như dịch vụ đã sẵn sàng đặt.",
+  "card": {
+   "kicker": "BODY CARE",
+   "em": "ムダ毛ケア",
+   "qr": true,
+   "small": "相談だけでも大丈夫です。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行いません。"
+  }
+ },
+ {
+  "id": "st-1216-en",
+  "date": "2026-12-16",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "spotlight",
+  "service": "mudage",
+  "headline": "Questions about body hair care?",
+  "body": "Prices pending\nLINE @534zwthb",
+  "image": "docs/sns/story/img/st-1216-en.png",
+  "notes": "Như bản JA. CẦN KIỂM trạng thái 準備中. | Rút gọn theo ChatGPT YUME-COPY-08: Hứa gửi giá trong khi dịch vụ chưa có giá chính thức. | Rút gọn theo ChatGPT YUME-COPY-08: Hứa gửi giá trong khi dịch vụ chưa có giá chính thức.",
+  "card": {
+   "kicker": "BODY HAIR CARE",
+   "qr": true,
+   "small": "Questions only are fine. We are a relaxation and beauty salon and do not provide medical treatment."
+  }
+ },
+ {
+  "id": "st-1216-vi",
+  "date": "2026-12-16",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "spotlight",
+  "service": "mudage",
+  "headline": "Tư vấn chăm sóc lông",
+  "body": "Giá chưa công bố\nLINE @534zwthb",
+  "image": "docs/sns/story/img/st-1216-vi.png",
+  "notes": "Như bản JA. 'Chăm sóc lông', không 'triệt'. CẦN KIỂM trạng thái 準備中. | Rút gọn theo ChatGPT YUME-COPY-08: Chưa có giá nhưng lại hứa báo giá cụ thể. | Rút gọn theo ChatGPT YUME-COPY-08: Chưa có giá nhưng lại hứa báo giá cụ thể.",
+  "card": {
+   "kicker": "CHĂM SÓC LÔNG",
+   "qr": true,
+   "small": "Chỉ hỏi thôi cũng được. Yume là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế."
+  }
+ },
+ {
+  "id": "st-1217-ja",
+  "date": "2026-12-17",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "behind",
+  "service": "facial",
+  "headline": "フェイシャルは施術前に料金確認",
+  "body": "基本料金は税込\nオプションは同意後に",
+  "image": "docs/sns/story/img/st-1217-ja.png",
+  "notes": "Hậu trường = cách tiệm báo giá facial (chính sách thật trong menu-data.js facial.note), không bịa quy trình, không ảnh nội thất. 2 giá khớp menu-data.js. Feed kho-bai ig-1220-b nói cùng chính sách ngày 20/12 nênstory đi trước. | Rút gọn theo ChatGPT YUME-COPY-08: Nội dung minh bạch tốt nhưng diễn đạt quá dài. | Rút gọn theo ChatGPT YUME-COPY-08: Nội dung minh bạch tốt nhưng diễn đạt quá dài.",
+  "card": {
+   "kicker": "HOW WE WORK",
+   "rows": [
+    [
+     "ベーシック保湿フェイシャル",
+     "40分",
+     "¥5,500〜"
+    ],
+    [
+     "うるおいマスクコース",
+     "60分",
+     "¥7,700〜"
+    ]
+   ],
+   "small": "当店はリラクゼーションと美容を目的としたサロンです。医療行為は行いません。"
+  }
+ },
+ {
+  "id": "st-1217-en",
+  "date": "2026-12-17",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "behind",
+  "service": "facial",
+  "headline": "Facial prices confirmed upfront",
+  "body": "Tax included\nAdd-ons with your approval",
+  "image": "docs/sns/story/img/st-1217-en.png",
+  "notes": "Như bản JA (facial.note.en). | Rút gọn theo ChatGPT YUME-COPY-08: Câu giải thích dài, chưa phù hợp story 3 giây. | Rút gọn theo ChatGPT YUME-COPY-08: Câu giải thích dài, chưa phù hợp story 3 giây.",
+  "card": {
+   "kicker": "HOW WE WORK",
+   "rows": [
+    [
+     "Basic moisturising facial",
+     "40 min",
+     "from ¥5,500"
+    ],
+    [
+     "Hydrating mask course",
+     "60 min",
+     "from ¥7,700"
+    ]
+   ],
+   "small": "We are a relaxation and beauty salon and do not provide medical treatment."
+  }
+ },
+ {
+  "id": "st-1217-vi",
+  "date": "2026-12-17",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "behind",
+  "service": "facial",
+  "headline": "Facial: báo giá trước khi làm",
+  "body": "Giá cơ bản đã gồm thuế\nChỉ thêm dịch vụ khi bạn đồng ý",
+  "image": "docs/sns/story/img/st-1217-vi.png",
+  "notes": "Như bản JA (facial.note.vi). | Rút gọn theo ChatGPT YUME-COPY-08: Nhiều chữ, có thể giữ nguyên thông điệp bằng câu ngắn. | Rút gọn theo ChatGPT YUME-COPY-08: Nhiều chữ, có thể giữ nguyên thông điệp bằng câu ngắn.",
+  "card": {
+   "kicker": "CÁCH YUME LÀM VIỆC",
+   "rows": [
+    [
+     "Facial dưỡng ẩm cơ bản",
+     "40 phút",
+     "từ ¥5,500"
+    ],
+    [
+     "Facial mặt nạ dưỡng ẩm",
+     "60 phút",
+     "từ ¥7,700"
+    ]
+   ],
+   "small": "Yume là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế."
+  }
+ },
+ {
+  "id": "st-1218-ja",
+  "date": "2026-12-18",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "明日19日、グランドオープン",
+  "body": "10:00からお待ちしております",
+  "image": "docs/sns/story/img/st-1218-ja.png",
+  "notes": "Đếm ngược: còn 1 ngày tới 19/12. Feed 17a (18/12 12:00) có ý tương tự – story câu chữ khác. | Rút gọn theo ChatGPT YUME-COPY-08: Thông tin chuẩn bị dài, không cần lặp đầy đủ giờ hoạt động. | Rút gọn theo ChatGPT YUME-COPY-08: Thông tin chuẩn bị dài, không cần lặp đầy đủ giờ hoạt động.",
+  "card": {
+   "kicker": "COUNTDOWN",
+   "em": "グランドオープン",
+   "count": {
+    "label": "グランドオープンまで",
+    "pre": "あと",
+    "n": 1,
+    "post": "日"
+   }
+  }
+ },
+ {
+  "id": "st-1218-en",
+  "date": "2026-12-18",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "Grand opening tomorrow!",
+  "body": "Saturday 19 Dec · From 10:00",
+  "image": "docs/sns/story/img/st-1218-en.png",
+  "notes": "Còn 1 ngày tới 19/12. | Rút gọn theo ChatGPT YUME-COPY-08: Headline và body quá dài. | Rút gọn theo ChatGPT YUME-COPY-08: Headline và body quá dài.",
+  "card": {
+   "kicker": "COUNTDOWN",
+   "count": {
+    "label": "until our grand opening",
+    "pre": "",
+    "n": 1,
+    "post": "day to go"
+   }
+  }
+ },
+ {
+  "id": "st-1218-vi",
+  "date": "2026-12-18",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "Ngày mai Yume khai trương!",
+  "body": "Thứ Bảy 19/12 · Từ 10:00",
+  "image": "docs/sns/story/img/st-1218-vi.png",
+  "notes": "Còn 1 ngày tới 19/12. | Rút gọn theo ChatGPT YUME-COPY-08: Nhiều thông tin phụ làm loãng thông báo khai trương. | Rút gọn theo ChatGPT YUME-COPY-08: Nhiều thông tin phụ làm loãng thông báo khai trương.",
+  "card": {
+   "kicker": "ĐẾM NGƯỢC",
+   "count": {
+    "label": "Đến ngày khai trương",
+    "pre": "Còn",
+    "n": 1,
+    "post": "ngày"
+   }
+  }
+ },
+ {
+  "id": "st-1219-ja",
+  "date": "2026-12-19",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "本日グランドオープン",
+  "body": "12月19日\n竹ノ塚でお待ちしております",
+  "image": "docs/sns/story/img/st-1219-ja.png",
+  "notes": "Ngày khai trương – mục đếm ngược cuối cùng (sau 19/12 không đếm nữa). Có nhắc ưu đãi nêntính là 1 lần nhắc ưu đãi của tuần 3 (14–20/12). Không nói còn suất. CẦN KIỂM: 50 suất đã hết chưa – nếu hết thì bỏ dòng 2 của body. | Rút gọn theo ChatGPT YUME-COPY-08: Chưa xác nhận số lượt ưu đãi còn lại kể từ 12/12. Nên tập trung vào khai trương. | Rút gọn theo ChatGPT YUME-COPY-08: Chưa xác nhận số lượt ưu đãi còn lại kể từ 12/12. Nên tập trung vào khai trương.",
+  "card": {
+   "kicker": "GRAND OPEN",
+   "em": "グランドオープン",
+   "date": {
+    "big": "12.19",
+    "sub": "SATURDAY · GRAND OPEN"
+   },
+   "small": "税込・ご新規様のみ・お一人様1回限り。最新の状況はWEBでご確認ください。"
+  }
+ },
+ {
+  "id": "st-1219-en",
+  "date": "2026-12-19",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "It's our grand opening!",
+  "body": "19 Dec\nWelcome to Yume Beauty Spa & Nail",
+  "image": "docs/sns/story/img/st-1219-en.png",
+  "notes": "Như bản JA. CẦN KIỂM số suất. | Rút gọn theo ChatGPT YUME-COPY-08: Có thể tạo hiểu nhầm 50 lượt ưu đãi vẫn còn hoặc bắt đầu tính lại hôm nay. | Rút gọn theo ChatGPT YUME-COPY-08: Có thể tạo hiểu nhầm 50 lượt ưu đãi vẫn còn hoặc bắt đầu tính lại hôm nay.",
+  "card": {
+   "kicker": "GRAND OPENING",
+   "em": "grand opening",
+   "date": {
+    "big": "19 DEC",
+    "sub": "SATURDAY · GRAND OPENING"
+   },
+   "small": "The ¥500 off ends once all 50 places are taken. Tax incl. · new guests only · once per person · see our website for the latest."
+  }
+ },
+ {
+  "id": "st-1219-vi",
+  "date": "2026-12-19",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "countdown",
+  "service": "general",
+  "headline": "Yume chính thức khai trương!",
+  "body": "19/12\nHẹn gặp bạn tại Takenotsuka",
+  "image": "docs/sns/story/img/st-1219-vi.png",
+  "notes": "Như bản JA. CẦN KIỂM số suất. | Rút gọn theo ChatGPT YUME-COPY-08: Chưa xác nhận ưu đãi còn lượt, không nên tiếp tục quảng cáo giới hạn. | Rút gọn theo ChatGPT YUME-COPY-08: Chưa xác nhận ưu đãi còn lượt, không nên tiếp tục quảng cáo giới hạn.",
+  "card": {
+   "kicker": "KHAI TRƯƠNG",
+   "date": {
+    "big": "19.12",
+    "sub": "THỨ BẢY · KHAI TRƯƠNG"
+   },
+   "small": "Đủ 50 suất là kết thúc phần giảm ¥500. Đã gồm thuế · chỉ khách mới · mỗi người 1 lần · xem tình trạng mới nhất trên web."
+  }
+ },
+ {
+  "id": "st-1220-ja",
+  "date": "2026-12-20",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "seijin",
+  "service": "nail",
+  "headline": "成人式ネイル ご予約受付中",
+  "body": "振袖の写真をLINEでお送りください",
+  "image": "docs/sns/story/img/st-1220-ja.png",
+  "notes": "Nhận lịch 成人式 từ 20/12 theo CHIEN-LUOC-NOI-DUNG.md. Nguồn: Quận Adachi https://www.city.adachi.tokyo.jp/seshonen/documents/r9hatachi.html (令和9年1月11日（月・祝）, 東京武道館); 成人の日: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html. Trend/Premium khớp menu-data.js. Không hứa 和柄 (持ち込み tắt online). CẦN KIỂM: (1) Square cho đặt tới 9–10/1 chưa (giới hạn đặt trước bao nhiêu ngày); (2) lịch nghỉ 年末年始 chưa có nênstory không ghi ngày mở đầu năm. | Rút gọn theo ChatGPT YUME-COPY-08: Nhiều chữ. Có thể tập trung vào đặt lịch và phối màu với振袖, tránh phụ thuộc ngày tổ chức lễ của quận chưa được xác minh độc lập. | Rút gọn theo ChatGPT YUME-COPY-08: Nhiều chữ. Có thể tập trung vào đặt lịch và phối màu với振袖, tránh phụ thuộc ngày tổ chức lễ của quận chưa được xác minh độc lập.",
+  "card": {
+   "kicker": "COMING OF AGE",
+   "em": "成人式ネイル",
+   "rows": [
+    [
+     "定額デザイン Trend",
+     "90分",
+     "¥7,700"
+    ],
+    [
+     "定額デザイン Premium",
+     "120分",
+     "¥9,900"
+    ]
+   ],
+   "small": "税込。年末年始をはさむので、早めのご予約がおすすめです。"
+  }
+ },
+ {
+  "id": "st-1220-en",
+  "date": "2026-12-20",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "seijin",
+  "service": "nail",
+  "headline": "Coming of Age nails",
+  "body": "Send your furisode photo on LINE",
+  "image": "docs/sns/story/img/st-1220-en.png",
+  "notes": "Như bản JA. CẦN KIỂM như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Headline dài, thông tin ngày lễ không cần thiết trong story này. | Rút gọn theo ChatGPT YUME-COPY-08: Headline dài, thông tin ngày lễ không cần thiết trong story này.",
+  "card": {
+   "kicker": "COMING OF AGE DAY",
+   "rows": [
+    [
+     "Set design Trend",
+     "90 min",
+     "¥7,700"
+    ],
+    [
+     "Set design Premium",
+     "120 min",
+     "¥9,900"
+    ]
+   ],
+   "small": "Tax incl. The New Year holidays fall in between, so we recommend booking early."
+  }
+ },
+ {
+  "id": "st-1220-vi",
+  "date": "2026-12-20",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "seijin",
+  "service": "nail",
+  "headline": "Nail cho lễ Thành nhân",
+  "body": "Gửi ảnh kimono qua LINE để chọn màu",
+  "image": "docs/sns/story/img/st-1220-vi.png",
+  "notes": "Như bản JA. CẦN KIỂM như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Headline quá dài, nên tập trung vào nhu cầu làm nail và phối màu. | Rút gọn theo ChatGPT YUME-COPY-08: Headline quá dài, nên tập trung vào nhu cầu làm nail và phối màu.",
+  "card": {
+   "kicker": "NAIL LỄ THÀNH NHÂN",
+   "rows": [
+    [
+     "Mẫu cố định Trend",
+     "90 phút",
+     "¥7,700"
+    ],
+    [
+     "Mẫu cố định Premium",
+     "120 phút",
+     "¥9,900"
+    ]
+   ],
+   "small": "Đã gồm thuế. Dịp cuối năm và năm mới xen giữa, nên đặt sớm."
+  }
+ },
+ {
+  "id": "st-1221-ja",
+  "date": "2026-12-21",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "colours",
+  "service": "nail",
+  "headline": "年末年始はヌーディーネイル",
+  "body": "短めの爪にも似合う肌なじみカラー",
+  "image": "docs/sns/story/img/st-1221-ja.png",
+  "notes": "Màu tuần 4. Nguồn: Hot Pepper Beauty Magazine https://beauty.hotpepper.jp/magazine/727631/ (ヌーディー là màu kinh điển mùa đông). Feed 21/12: gel bong, 冬至, フレンチ nênkhông trùng. | Rút gọn theo ChatGPT YUME-COPY-08: Phần mô tả dài và hơi giống văn quảng cáo. | Rút gọn theo ChatGPT YUME-COPY-08: Phần mô tả dài và hơi giống văn quảng cáo.",
+  "card": {
+   "kicker": "COLOUR OF THE WEEK",
+   "em": "ヌーディー",
+   "swatches": [
+    [
+     "#E9CDBB",
+     "ベージュ"
+    ],
+    [
+     "#DDB0A2",
+     "ピンクベージュ"
+    ],
+    [
+     "#C29A86",
+     "モカ"
+    ]
+   ],
+   "small": "ワンカラー 60分 ¥5,500（税込）\n※色見本はイメージです"
+  }
+ },
+ {
+  "id": "st-1221-en",
+  "date": "2026-12-21",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "colours",
+  "service": "nail",
+  "headline": "Soft nude nails",
+  "body": "Lovely on short nails, too",
+  "image": "docs/sns/story/img/st-1221-en.png",
+  "notes": "Nguồn như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Polished for family visits hơi gượng, nhiều chữ. | Rút gọn theo ChatGPT YUME-COPY-08: Polished for family visits hơi gượng, nhiều chữ.",
+  "card": {
+   "kicker": "COLOUR OF THE WEEK",
+   "em": "nude",
+   "swatches": [
+    [
+     "#E9CDBB",
+     "Beige"
+    ],
+    [
+     "#DDB0A2",
+     "Pink beige"
+    ],
+    [
+     "#C29A86",
+     "Mocha"
+    ]
+   ],
+   "small": "One colour, 60 min, ¥5,500 (tax incl.)\nColours are for illustration"
+  }
+ },
+ {
+  "id": "st-1221-vi",
+  "date": "2026-12-21",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "question",
+  "service": "mudage",
+  "headline": "Bạn muốn hỏi gì về chăm sóc lông?",
+  "body": "Nhắn Yume qua LINE @534zwthb",
+  "image": "docs/sns/story/img/st-1221-vi.png",
+  "notes": "Riêng trang VI: câu hỏi tương tác về chăm sóc lông (để tỷ lệ ムダ毛ケア gần 15%). Hẹn giờ không gắn được nhãn dán nêncâu hỏi ghi trong ảnh, mời trả lời qua tin nhắn. Không giá/thời lượng; trả lời qua tin nhắn riêng. Feed VI 24/12 là hỏi đáp chăm sóc lông nênstory 21/12 gom câu hỏi trước. CẦN KIỂM trạng thái 準備中. | Rút gọn theo ChatGPT YUME-COPY-08: Yêu cầu gửi số lựa chọn nhưng không có danh sách lựa chọn trong nội dung cung cấp. Chăm sóc lông chưa có giá. Chủ đề khác bản Nhật và Anh, giữ nguyên nếu đây là chủ ý riêng cho thị trường Việt. | Rút gọn theo ChatGPT YUME-COPY-08: Yêu cầu gửi số lựa chọn nhưng không có danh sách lựa chọn trong nội dung cung cấp. Chăm sóc lông chưa có giá. Chủ đề khác bản Nhật và Anh, giữ nguyên nếu đây là chủ ý riêng cho thị trường Việt.",
+  "card": {
+   "kicker": "HỎI NHANH",
+   "em": "chăm sóc lông",
+   "opts": [
+    [
+     "①",
+     "Menu và giá"
+    ],
+    [
+     "②",
+     "Cần bao nhiêu thời gian"
+    ],
+    [
+     "③",
+     "Chuẩn bị da thế nào"
+    ]
+   ],
+   "small": "Yume là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế."
+  }
+ },
+ {
+  "id": "st-1222-ja",
+  "date": "2026-12-22",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "tip",
+  "service": "facial",
+  "headline": "今日は冬至、ゆず湯の日",
+  "body": "お風呂上がりは保湿を忘れずに",
+  "image": "docs/sns/story/img/st-1222-ja.png",
+  "notes": "冬至 2026 = 22/12 (国立天文台 暦要項: https://eco.mtk.nao.ac.jp/koyomi/yoko/2026/rekiyou262.html). Mẹo dưỡng ẩm chung, không hứa kết quả. Feed 21/12 (threads/X/IG) nói 冬至 ngày mai – story đúng ngày, câu chữ khác. | Rút gọn theo ChatGPT YUME-COPY-08: Câu mô tả dài, mang tính cường điệu không cần thiết. | Rút gọn theo ChatGPT YUME-COPY-08: Câu mô tả dài, mang tính cường điệu không cần thiết.",
+  "card": {
+   "kicker": "SKIN TIP"
+  }
+ },
+ {
+  "id": "st-1222-en",
+  "date": "2026-12-22",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "tip",
+  "service": "facial",
+  "headline": "Winter solstice in Japan",
+  "body": "Enjoy a yuzu bath\nMoisturise afterwards",
+  "image": "docs/sns/story/img/st-1222-en.png",
+  "notes": "Như bản JA, giải thích ゆず湯 cho người nước ngoài. | Rút gọn theo ChatGPT YUME-COPY-08: Dries faster than you think mang tính sáo và không cần thiết. | Rút gọn theo ChatGPT YUME-COPY-08: Dries faster than you think mang tính sáo và không cần thiết.",
+  "card": {
+   "kicker": "SKIN TIP"
+  }
+ },
+ {
+  "id": "st-1222-vi",
+  "date": "2026-12-22",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "tip",
+  "service": "facial",
+  "headline": "Đông chí, mùa tắm yuzu",
+  "body": "Đừng quên dưỡng ẩm sau khi tắm",
+  "image": "docs/sns/story/img/st-1222-vi.png",
+  "notes": "Như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Headline dài, câu cuối mang tính cường điệu. | Rút gọn theo ChatGPT YUME-COPY-08: Headline dài, câu cuối mang tính cường điệu.",
+  "card": {
+   "kicker": "MẸO DƯỠNG DA"
+  }
+ },
+ {
+  "id": "st-1223-ja",
+  "date": "2026-12-23",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "question",
+  "service": "nail",
+  "headline": "お正月ネイル、何色にする？",
+  "body": "好きなカラーをDMで教えてください",
+  "image": "docs/sns/story/img/st-1223-ja.png",
+  "notes": "Câu hỏi tương tác gom 3 màu của tháng (ボルドー/ネイビー/ヌーディー). Hẹn giờ không thêm được nhãn dán bình chọn nêncâu hỏi ghi trong ảnh, mời trả lời qua DM/LINE. Feed 23/12 là bình chọn facial (IG) nênkhác chủ đề. | Rút gọn theo ChatGPT YUME-COPY-08: Yêu cầu gửi số nhưng chưa có danh sách màu đánh số trong nội dung cung cấp. | Rút gọn theo ChatGPT YUME-COPY-08: Yêu cầu gửi số nhưng chưa có danh sách màu đánh số trong nội dung cung cấp.",
+  "card": {
+   "kicker": "QUESTION",
+   "opts": [
+    [
+     "①",
+     "ボルドー",
+     "#7A2434"
+    ],
+    [
+     "②",
+     "ネイビー",
+     "#2B3C66"
+    ],
+    [
+     "③",
+     "ヌーディー",
+     "#DDB0A2"
+    ]
+   ],
+   "small": "※色見本はイメージです"
+  }
+ },
+ {
+  "id": "st-1223-en",
+  "date": "2026-12-23",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "tip",
+  "service": "nail",
+  "headline": "Holiday nail essentials",
+  "body": "Cuticle oil and a nail file\nAvoid peeling gel",
+  "image": "docs/sns/story/img/st-1223-en.png",
+  "notes": "Riêng trang EN (nhiều khách Philippines về quê dịp Giáng sinh). Feed EN 23/12 đã có bình chọn Noche Buena nênstory là mẹo, không lặp bình chọn. Không nói quy định hãng bay. Ảnh tools (Unsplash vZrRwTOrIL0, assets/img/photos/CREDITS.md). | Rút gọn theo ChatGPT YUME-COPY-08: Headline và hướng dẫn quá dài. Chủ đề khác bản Nhật và Việt, giữ nguyên nếu đây là chủ ý riêng cho thị trường tiếng Anh. | Rút gọn theo ChatGPT YUME-COPY-08: Headline và hướng dẫn quá dài. Chủ đề khác bản Nhật và Việt, giữ nguyên nếu đây là chủ ý riêng cho thị trường tiếng Anh.",
+  "card": {
+   "kicker": "TRAVEL TIP",
+   "photo": "tools",
+   "ph": 500
+  }
+ },
+ {
+  "id": "st-1223-vi",
+  "date": "2026-12-23",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "question",
+  "service": "nail",
+  "headline": "Nail năm mới, bạn chọn màu nào?",
+  "body": "Inbox màu bạn thích cho Yume nhé",
+  "image": "docs/sns/story/img/st-1223-vi.png",
+  "notes": "Như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Yêu cầu inbox số nhưng chưa có danh sách lựa chọn tương ứng. | Rút gọn theo ChatGPT YUME-COPY-08: Yêu cầu inbox số nhưng chưa có danh sách lựa chọn tương ứng.",
+  "card": {
+   "kicker": "CÁC NÀNG CHỌN SỐ MẤY?",
+   "em": "màu nào",
+   "opts": [
+    [
+     "①",
+     "Đỏ rượu vang",
+     "#7A2434"
+    ],
+    [
+     "②",
+     "Xanh navy",
+     "#2B3C66"
+    ],
+    [
+     "③",
+     "Nude",
+     "#DDB0A2"
+    ]
+   ],
+   "small": "Màu chỉ mang tính minh họa"
+  }
+ },
+ {
+  "id": "st-1224-ja",
+  "date": "2026-12-24",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "christmas",
+  "service": "nail",
+  "headline": "クリスマスイブは赤ネイル",
+  "body": "本日22:00まで営業\n最終受付20:30",
+  "image": "docs/sns/story/img/st-1224-ja.png",
+  "notes": "Giờ 24/12 = giờ thường (chưa có lịch đặc biệt). Chọn ワンカラー 60 phút để khớp nhận cuối 20:30. Feed IG 24-b (17:00) nói ラメグラ/マグネット + đèn 光の祭典 nênstory nói món khác. | Rút gọn theo ChatGPT YUME-COPY-08: 指先も今夜の主役に mang tính khẩu hiệu sáo. Nội dung dài. | Rút gọn theo ChatGPT YUME-COPY-08: 指先も今夜の主役に mang tính khẩu hiệu sáo. Nội dung dài.",
+  "card": {
+   "kicker": "CHRISTMAS EVE",
+   "rows": [
+    [
+     "ワンカラー",
+     "60分",
+     "¥5,500"
+    ]
+   ],
+   "small": "税込"
+  }
+ },
+ {
+  "id": "st-1224-en",
+  "date": "2026-12-24",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "christmas",
+  "service": "nail",
+  "headline": "Christmas Eve nails",
+  "body": "Red or gold\nLast appointment: 20:30",
+  "image": "docs/sns/story/img/st-1224-en.png",
+  "notes": "Noche Buena = bữa tối đêm 24/12 của người Philippines (phong tục, không phải tin tức). | Rút gọn theo ChatGPT YUME-COPY-08: Noche Buena không phù hợp với toàn bộ khách nói tiếng Anh. Đăng lúc 19:30 nên ưu tiên giờ nhận khách cuối. | Rút gọn theo ChatGPT YUME-COPY-08: Noche Buena không phù hợp với toàn bộ khách nói tiếng Anh. Đăng lúc 19:30 nên ưu tiên giờ nhận khách cuối.",
+  "card": {
+   "kicker": "CHRISTMAS EVE",
+   "rows": [
+    [
+     "One colour",
+     "60 min",
+     "¥5,500"
+    ]
+   ],
+   "small": "Tax incl."
+  }
+ },
+ {
+  "id": "st-1224-vi",
+  "date": "2026-12-24",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "christmas",
+  "service": "nail",
+  "headline": "Nail đỏ cho đêm Noel",
+  "body": "Tối nay mở đến 22:00\nNhận khách cuối 20:30",
+  "image": "docs/sns/story/img/st-1224-vi.png",
+  "notes": "Như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Móng cũng phải lung linh mang tính áp đặt. 60 phút là xong có thể bị hiểu thành cam kết thời lượng. | Rút gọn theo ChatGPT YUME-COPY-08: Móng cũng phải lung linh mang tính áp đặt. 60 phút là xong có thể bị hiểu thành cam kết thời lượng.",
+  "card": {
+   "kicker": "GIÁNG SINH",
+   "rows": [
+    [
+     "Gel một màu",
+     "60 phút",
+     "¥5,500"
+    ]
+   ],
+   "small": "Đã gồm thuế."
+  }
+ },
+ {
+  "id": "st-1225-ja",
+  "date": "2026-12-25",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "christmas",
+  "service": "nail",
+  "headline": "メリークリスマス",
+  "body": "お正月ネイルのご予約はWEBから",
+  "image": "docs/sns/story/img/st-1225-ja.png",
+  "notes": "定額 Trend 90分 ¥7,700, 'アート4〜6本程度／季節限定', chọn từ mẫu tại tiệm – khớp menu-data.js. Không ghi lịch nghỉ cuối năm (chưa có). Feed 25/12 là ưu đãi + Reel ワンカラー nênstory không nhắc ưu đãi. Ảnh menu/trend (Unsplash mciNDxIq4J0), không phải mẫu của tiệm. | Rút gọn theo ChatGPT YUME-COPY-08: Lặp màu đỏ và vàng với ngày 24/12, nhiều chữ. | Rút gọn theo ChatGPT YUME-COPY-08: Lặp màu đỏ và vàng với ngày 24/12, nhiều chữ.",
+  "card": {
+   "kicker": "MERRY CHRISTMAS",
+   "photo": "trend",
+   "ph": 420,
+   "rows": [
+    [
+     "定額デザイン Trend",
+     "90分",
+     "¥7,700"
+    ]
+   ],
+   "small": "税込。アート4〜6本程度、季節のサンプルからお選びいただけます。"
+  }
+ },
+ {
+  "id": "st-1225-en",
+  "date": "2026-12-25",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "christmas",
+  "service": "nail",
+  "headline": "Merry Christmas from Yume",
+  "body": "Book your New Year nails online",
+  "image": "docs/sns/story/img/st-1225-en.png",
+  "notes": "Như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Lặp ý màu sắc với ngày trước. Free slots dễ hiểu nhầm. | Rút gọn theo ChatGPT YUME-COPY-08: Lặp ý màu sắc với ngày trước. Free slots dễ hiểu nhầm.",
+  "card": {
+   "kicker": "MERRY CHRISTMAS",
+   "photo": "trend",
+   "ph": 420,
+   "rows": [
+    [
+     "Set design Trend",
+     "90 min",
+     "¥7,700"
+    ]
+   ],
+   "small": "Tax incl. About 4–6 art nails, chosen from our seasonal samples."
+  }
+ },
+ {
+  "id": "st-1225-vi",
+  "date": "2026-12-25",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "christmas",
+  "service": "nail",
+  "headline": "Giáng sinh vui vẻ!",
+  "body": "Đặt lịch nail đón năm mới trên web",
+  "image": "docs/sns/story/img/st-1225-vi.png",
+  "notes": "Như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Vàng gold trùng nghĩa, lặp gợi ý màu với ngày trước. | Rút gọn theo ChatGPT YUME-COPY-08: Vàng gold trùng nghĩa, lặp gợi ý màu với ngày trước.",
+  "card": {
+   "kicker": "GIÁNG SINH VUI VẺ",
+   "photo": "trend",
+   "ph": 420,
+   "rows": [
+    [
+     "Mẫu cố định Trend",
+     "90 phút",
+     "¥7,700"
+    ]
+   ],
+   "small": "Đã gồm thuế. Khoảng 4–6 móng vẽ, chọn từ bảng mẫu theo mùa tại tiệm."
+  }
+ },
+ {
+  "id": "st-1226-ja",
+  "date": "2026-12-26",
+  "time": "18:00",
+  "audience": "ja",
+  "platforms": [
+   "Instagram @yumebeautyspa_takenotsuka",
+   "Facebook Yume Beauty Spa & Nail 竹ノ塚"
+  ],
+  "type": "yearend",
+  "service": "facial",
+  "headline": "年末に40分のフェイシャル",
+  "body": "お買い物の合間にひと休み\nご予約はWEBから",
+  "image": "docs/sns/story/img/st-1226-ja.png",
+  "notes": "Cuối năm, không ghi giờ nghỉ Tết (chưa có). Feed IG 26-b (17:00) nói khóa 60/90 phút trước các buổi tiệc nênstory chọn gói 40 phút, câu chữ khác. Giá khớp menu-data.js. | Rút gọn theo ChatGPT YUME-COPY-08: Câu dẫn và mô tả dài, chưa nêu ngay dịch vụ chính. | Rút gọn theo ChatGPT YUME-COPY-08: Câu dẫn và mô tả dài, chưa nêu ngay dịch vụ chính.",
+  "card": {
+   "kicker": "YEAR END",
+   "rows": [
+    [
+     "ベーシック保湿フェイシャル",
+     "40分",
+     "¥5,500〜"
+    ]
+   ],
+   "small": "税込・基本コースの料金。オプションは施術前にご案内します。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行いません。"
+  }
+ },
+ {
+  "id": "st-1226-en",
+  "date": "2026-12-26",
+  "time": "19:30",
+  "audience": "en",
+  "platforms": [
+   "Facebook Yume Beauty Spa & Nail Tokyo"
+  ],
+  "type": "yearend",
+  "service": "facial",
+  "headline": "Your year-end facial",
+  "body": "40 minutes for yourself\nBook online",
+  "image": "docs/sns/story/img/st-1226-en.png",
+  "notes": "Như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Headline giống khẩu hiệu AI. Chưa nêu rõ dịch vụ facial, free slots dễ hiểu nhầm. | Rút gọn theo ChatGPT YUME-COPY-08: Headline giống khẩu hiệu AI. Chưa nêu rõ dịch vụ facial, free slots dễ hiểu nhầm.",
+  "card": {
+   "kicker": "YEAR END",
+   "rows": [
+    [
+     "Basic moisturising facial",
+     "40 min",
+     "from ¥5,500"
+    ]
+   ],
+   "small": "Tax incl., basic course price; add-ons are explained first. We are a relaxation and beauty salon and do not provide medical treatment."
+  }
+ },
+ {
+  "id": "st-1226-vi",
+  "date": "2026-12-26",
+  "time": "20:00",
+  "audience": "vi",
+  "platforms": [
+   "Facebook YUME SPA"
+  ],
+  "type": "yearend",
+  "service": "facial",
+  "headline": "Facial 40 phút dịp cuối năm",
+  "body": "Dành chút thời gian cho mình\nĐặt lịch online",
+  "image": "docs/sns/story/img/st-1226-vi.png",
+  "notes": "Như bản JA. | Rút gọn theo ChatGPT YUME-COPY-08: Headline dài, thiếu tên dịch vụ, lời dẫn sáo. | Rút gọn theo ChatGPT YUME-COPY-08: Headline dài, thiếu tên dịch vụ, lời dẫn sáo.",
+  "card": {
+   "kicker": "CUỐI NĂM",
+   "rows": [
+    [
+     "Facial dưỡng ẩm cơ bản",
+     "40 phút",
+     "từ ¥5,500"
+    ]
+   ],
+   "small": "Đã gồm thuế, giá gói cơ bản; tùy chọn thêm được báo trước. Yume là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế."
+  }
+ }
+]
