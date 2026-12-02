@@ -90,6 +90,11 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
   - **LINE OA Manager (đã sửa trực tiếp):** câu Menu 4 thứ tiếng theo nhóm A/B/C + mã dịch vụ; câu tư vấn da 4 thứ tiếng thêm dòng soi da miễn phí.
   - **Bot giai đoạn B** (nhánh claude/line-ai-01): tra mã dịch vụ (C1-6…), liệu trình giá tại quán; 106/106 test.
   - **App quản trị:** nhãn nhóm mới (special, light, kids, wax, course); dịch vụ tự đồng bộ khi tài khoản có quyền menu mở Tổng quan.
+  - **Giấy tờ 特商法 (2/12 khuya):**
+    - `docs/hop-dong/tokusho-ja.html` / `.pdf` (bản chính), `-vi`, `-en` (bản dịch tham khảo).
+    - Mỗi bản 6 trang A4: 概要書面 2 trang + 契約書面 4 trang. In 100%, không thu nhỏ.
+    - Giám đốc phải điền / quyết: tên 代表社員, 本店所在地, làm tròn tiền hoàn, cách hoàn tiền, lần chưa dùng khi hết hạn, mẫu giấy đồng ý phụ huynh.
+    - Nên nhờ 行政書士 hoặc 消費生活センター xem trước khi dùng. Xem `docs/hop-dong/README.md`.
   - **Square: CHƯA LÀM** (cần giám đốc đăng nhập Square trong Chrome). Danh sách thay đổi: `docs/square/square-ban-2.md` / `.json`.
 - Giá:
   - 顔全体 ¥4,400, VIO ¥5,500, 全身 ¥14,300 / ¥17,600.
