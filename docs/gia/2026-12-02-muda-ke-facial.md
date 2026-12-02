@@ -4,7 +4,7 @@ Người làm: Claude (box SNS/LINE). Giám đốc 2/12: "tham khảo các bên 
 
 Cách làm: tra giá thường của 15+ tiệm quanh 竹ノ塚・西新井・梅島・北千住・草加 (Hot Pepper Beauty, 2/12) và 14 tiệm facial; đọc luật (医師法, 特定商取引法, 景品表示法, quy chuẩn ngành JEPA); hỏi ChatGPT phản biện (trò chuyện tạm thời, mã YUME-PRICE-01, câu hỏi ở `chatgpt-YUME-PRICE-01-hoi.txt`); chốt giá, đưa vào `assets/js/menu-data.js` (nguồn giá duy nhất).
 
-## 1. Giá đã đưa lên web (đã gồm thuế, giá cho khách nữ)
+## 1. Giá đã đưa lên web (đã gồm thuế; tạm chỉ nhận khách nữ, giám đốc 2/12)
 
 **光ムダ毛ケア (1 lần, mọi vùng tính cả hai bên)**
 
@@ -54,7 +54,7 @@ Vị trí: ngang hoặc thấp hơn trung vị 10–20%, không phá giá như Z
 | Không để 両ワキ còn ¥600 (lần đầu ¥1,100 trừ ¥500) | Nhận: bỏ giá lần đầu 両ワキ, chỉ giữ giá thường ¥1,650 |
 | Ghi phạm vi vùng, hai bên, thời gian có gồm tư vấn không | Nhận: "左右セット", "初回は約15分多く" |
 | Thêm "không phải y tế, mục đích 除毛・減毛"; từ chối khách mang thai | Nhận |
-| Ghi 女性専用 hoặc giá cho nữ; chính sách khi da đỏ | Nhận: "表示料金は女性のお客様の料金", "赤みやかゆみが続く場合はご連絡" |
+| Ghi 女性専用 hoặc giá cho nữ; chính sách khi da đỏ | Nhận: "赤みやかゆみが続く場合はご連絡". Câu giá nữ đổi thành "ムダ毛ケアは現在、女性のお客様のみ承っております" sau khi giám đốc chốt tạm chưa nhận khách nam (2/12) |
 | Bỏ dấu 〜 ở facial, công khai giá liệu trình facial | Không làm: giám đốc dặn chỉ ghi giá khởi điểm, liệu trình tư vấn tại quán |
 | Phí hủy (miễn phí trước 24 giờ, trong ngày 30%, không đến 50%) | Chưa làm: chờ giám đốc quyết, web hiện chưa có phí hủy |
 | Vé 12 tháng có thể thuộc 資金決済法 | Ghi chú: chỉ phải báo cục tài chính khi tiền vé chưa dùng > ¥10 triệu vào 31/3 hoặc 30/9; quán theo dõi số dư hằng tháng |
@@ -78,7 +78,8 @@ Vị trí: ngang hoặc thấp hơn trung vị 10–20%, không phá giá như Z
 
 - **Square: XONG 2/12 chiều.** 2 nhóm `07 光ムダ毛ケア`, `08 WAXムダ毛ケア`, 16 dịch vụ đúng giá và thời gian, +10 phút dọn, đặt online bật, gán người làm facial (担当 フェイシャル, tài khoản chủ). Trang đặt lịch đã hiện. Vé nhiều lần bán tại quầy, không đặt online.
 - **LINE OA Manager: XONG 2/12 chiều.** Câu "メニュー・料金" 4 ngôn ngữ đã thêm dòng chăm sóc lông ¥1,650〜 (EN/TL viết ngắn "Body hair care" vì giới hạn 500 ký tự).
-- **Giám đốc xác nhận:** tên/đời máy ánh sáng và chuẩn JEPA; nhân viên nào làm, đã đào tạo chưa; bảo hiểm trách nhiệm; có nhận khách nam không; có đặt phí hủy không.
+- **Khách nam: giám đốc 2/12 "tạm chưa làm khách Nam".** Đã sửa: ghi chú mục 11 光 và 12 WAX trong `menu-data.js` (web 3 ngôn ngữ + PDF/PNG menu) và mô tả cả 16 dịch vụ Square ghi 「ムダ毛ケアは現在、女性のお客様のみ承っております。」. Câu trả lời tự động LINE chỉ có dòng giá, không sửa; khách nam hỏi qua LINE thì nhân viên trả lời. Nail và facial vẫn nhận khách nam. Khi mở lại cho khách nam: giám đốc duyệt bảng giá nam riêng (vùng rộng hơn, lông dày hơn), rồi sửa `menu-data.js`, 16 mô tả Square, ghi chú này.
+- **Giám đốc xác nhận:** tên/đời máy ánh sáng và chuẩn JEPA; nhân viên nào làm, đã đào tạo chưa; bảo hiểm trách nhiệm; có đặt phí hủy không.
 - **Bài 05b (6/12):** câu "料金は後日お知らせ" giờ đã có giá; vẫn nên đổi chữ 脱毛 → ムダ毛ケア.
 
 ## 7. Nguồn chính
