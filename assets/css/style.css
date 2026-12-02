@@ -189,11 +189,11 @@ html[lang="ja"] .concept-poem { font-family: var(--mincho); font-size: 1.04rem; 
 .note.small { font-size: .8rem; margin-top: 2.5rem; }
 .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3.5rem); }
 @media (max-width: 760px) { .menu-grid { grid-template-columns: 1fr; } }
-/* Thẻ ムダ毛ケア (2/12/2026): thẻ thứ 5 nằm ngang cả hàng, bảng giá chia 2 cột trên máy tính */
-.menu-card.cat-hair { grid-column: 1 / -1; }
+/* Thẻ ムダ毛ケア (2/12/2026, mã nhóm light từ list bản 2): thẻ thứ 5 nằm ngang cả hàng, bảng giá chia 2 cột trên máy tính */
+.menu-card.cat-light { grid-column: 1 / -1; }
 @media (min-width: 761px) {
-  .cat-hair .price-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 3.5rem); }
-  .cat-hair .price-list li:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+  .cat-light .price-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 3.5rem); }
+  .cat-light .price-list li:nth-last-child(2) { border-bottom: 1px solid var(--line); }
 }
 .menu-thumb { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 1.1rem; }
 .menu-card h3 { font-size: 1.2rem; display: flex; align-items: center; gap: .6rem; margin-bottom: .2rem; }
@@ -535,6 +535,17 @@ html.ms-open, html.ms-open body { overflow: hidden; }
 .ms-free { font-family: var(--body); font-size: .78rem; color: #2E7D5B; }
 .ms-note { font-size: .7rem; color: var(--ink-mute); line-height: 1.7; margin: .5rem 0 0; }
 .ms-empty { text-align: center; color: var(--ink-mute); padding: 2rem 0; }
+/* 3 nhóm lớn trong bảng trượt (2/12/2026): ネイル / フェイシャル / ムダ毛ケア */
+.ms-grp > h3 { font-size: 1.25rem; margin-bottom: .55rem; }
+.ms-sub { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 0 .7rem; }
+.ms-subchip { font: inherit; font-size: .72rem; padding: .28rem .65rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-warm, #FAF7F4); color: var(--ink-soft); cursor: pointer; }
+.ms-cat { padding: .6rem 0 .4rem; }
+.ms-cat + .ms-cat { border-top: 1px dotted var(--line); }
+.ms-cat h4 { font-size: .95rem; font-weight: 600; letter-spacing: .04em; margin: .2rem 0 .5rem; }
+.ms-subh { padding: .8rem 0 .25rem; font-size: .72rem; font-weight: 600; letter-spacing: .08em; color: #8A6A5C; border-bottom: 1px solid #E3C9BC; }
+.ms-subh + .ms-item { border-top: 0; }
+.ms-no { display: inline-block; min-width: 2.9em; margin-right: .35rem; font-size: .66rem; font-weight: 600; letter-spacing: .02em; color: #A07E6E; white-space: nowrap; }
+.ms-p .ms-six { display: block; font-family: var(--body); font-size: .64rem; color: var(--ink-mute); margin-top: .1rem; }
 .ms-photo-note { font-size: .68rem; color: var(--ink-mute); margin: 1rem 0 .4rem; }
 .ms-links { font-size: .76rem; margin: 0; }
 .ms-links a { color: var(--ink-soft); }

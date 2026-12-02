@@ -1,7 +1,8 @@
 /* Yume – bảng menu trượt ngay trên trang chủ (1/12/2026, thay cho việc nhảy sang trang menu kiểu bản in A4).
    Bấm mọi liên kết tới menu/ (nút メニューはこちら của cô gái, dải khuyến mãi, huy hiệu ¥4,500, 初回限定価格はこちら…)
    → mở bảng ngay tại chỗ:
-   - Thanh chọn nhóm cố định (初回クーポン / ハンド / 定額 / …), tự sáng theo nhóm đang xem.
+   - Thanh chọn nhóm cố định (初回クーポン / ネイル / フェイシャル / ムダ毛ケア / セット, từ 2/12/2026), tự sáng theo nhóm đang xem;
+     trong mỗi nhóm có nút nhỏ tới từng mục (ハンド, 定額, 光, キッズ…).
    - Ảnh mẫu từng nhóm vuốt ngang (ảnh minh họa, ghi イメージ).
    - Lọc nhanh: ¥6,000以下 · 60分以内.
    - Nút WEB予約 + LINE luôn ở đáy bảng.
@@ -17,11 +18,11 @@
   var L = function (o) { return (o && (o[lang] != null ? o[lang] : o.ja)) || ""; };
   var S = ({
     ja: { title: "メニュー・料金", close: "閉じる", coupon: "初回クーポン", cheap: "¥6,000以下", quick: "60分以内", all: "すべて", book: "WEB予約", line: "LINEで相談",
-          pdf: "印刷用メニュー（PDF）", page: "全メニューページ", none: "条件に合うメニューはありません", short: { hand: "ハンド", fixed: "定額", custom: "持ち込み", tips: "長さ出し", foot: "フット", care: "ケア", addon: "オプション", off: "付替オフ", offonly: "オフのみ", facial: "フェイシャル", hair: "光ムダ毛", wax: "WAX", hairpass: "回数券", sets: "セット" } },
+          pdf: "印刷用メニュー（PDF）", page: "全メニューページ", none: "条件に合うメニューはありません", short: { hand: "ハンド", fixed: "定額", custom: "持ち込み", tips: "長さ出し", foot: "フット", care: "ケア", addon: "オプション", off: "付替オフ", offonly: "オフのみ", facial: "フェイシャル", special: "スペシャル", light: "光（部位別）", kids: "キッズ", wax: "WAX", course: "コース・1年", sets: "セット" } },
     vi: { title: "Bảng giá", close: "Đóng", coupon: "Ưu đãi lần đầu", cheap: "Dưới ¥6,000", quick: "Trong 60 phút", all: "Tất cả", book: "Đặt lịch", line: "Nhắn LINE",
-          pdf: "Bảng giá để in (PDF)", page: "Trang bảng giá đầy đủ", none: "Không có dịch vụ hợp điều kiện", short: { hand: "Nail tay", fixed: "Mẫu cố định", custom: "Mẫu riêng", tips: "Nối móng", foot: "Nail chân", care: "Chăm sóc", addon: "Tùy chọn", off: "Tháo khi làm mới", offonly: "Chỉ tháo", facial: "Da mặt", hair: "Lông (ánh sáng)", wax: "Wax", hairpass: "Vé nhiều lần", sets: "Combo" } },
+          pdf: "Bảng giá để in (PDF)", page: "Trang bảng giá đầy đủ", none: "Không có dịch vụ hợp điều kiện", short: { hand: "Nail tay", fixed: "Mẫu cố định", custom: "Mẫu riêng", tips: "Nối móng", foot: "Nail chân", care: "Chăm sóc", addon: "Tùy chọn", off: "Tháo khi làm mới", offonly: "Chỉ tháo", facial: "Da mặt", special: "Chuyên sâu", light: "Ánh sáng", kids: "Trẻ em", wax: "Wax", course: "Gói", sets: "Combo" } },
     en: { title: "Menu & prices", close: "Close", coupon: "First visit", cheap: "Under ¥6,000", quick: "60 min or less", all: "All", book: "Book online", line: "LINE",
-          pdf: "Printable menu (PDF)", page: "Full menu page", none: "No services match", short: { hand: "Hand", fixed: "Set designs", custom: "Custom", tips: "Extensions", foot: "Foot", care: "Care", addon: "Add-ons", off: "Removal", offonly: "Removal only", facial: "Facial", hair: "Light hair care", wax: "Waxing", hairpass: "Tickets", sets: "Sets" } }
+          pdf: "Printable menu (PDF)", page: "Full menu page", none: "No services match", short: { hand: "Hand", fixed: "Set designs", custom: "Custom", tips: "Extensions", foot: "Foot", care: "Care", addon: "Add-ons", off: "Removal", offonly: "Removal only", facial: "Facial", special: "Special", light: "Light-based", kids: "Kids", wax: "Waxing", course: "Courses", sets: "Sets" } }
   })[lang] || null;
   if (!S) return;
 
@@ -36,13 +37,14 @@
   var LINE = Y && Y.links && Y.links.line && !/XXXX/.test(Y.links.line) ? Y.links.line : "";
   var pdf = BASE + "assets/menu/yume-spa-menu-" + lang + ".pdf";
 
-  function row(it) {
+  // sub: tiêu đề nhóm nhỏ (人気セット, 顔…); six: giá 6回コース
+  function row(it, code) {
     var cheap = it.price != null && it.price <= 6000 ? 1 : 0, quick = it.min != null && it.min <= 60 ? 1 : 0;
-    return '<li class="ms-item" data-cheap="' + cheap + '" data-quick="' + quick + '">' +
-      '<span class="ms-n">' + (it.star ? '<em class="ms-star">' + esc(U.star) + "</em>" : "") + esc(L(it.n)) +
+    return (it.sub ? '<li class="ms-subh">' + esc(L(it.sub)) + '</li>' : '') + '<li class="ms-item" data-cheap="' + cheap + '" data-quick="' + quick + '">' +
+      '<span class="ms-n">' + (code ? '<b class="ms-no">' + esc(code) + '</b>' : '') + (it.star ? '<em class="ms-star">' + esc(U.star) + "</em>" : "") + esc(L(it.n)) +
       (it.d ? '<small>' + esc(L(it.d)) + "</small>" : "") + "</span>" +
       (it.min ? '<span class="ms-t">' + it.min + esc(U.min) + "</span>" : '<span class="ms-t"></span>') +
-      '<span class="ms-p">' + priceHtml(it) + "</span></li>";
+      '<span class="ms-p">' + priceHtml(it) + (it.six ? '<small class="ms-six">' + esc(U.six) + ' ' + yen(it.six) + '</small>' : '') + "</span></li>";
   }
   function photos(c) {
     if (!c.photos || !c.photos.length) return "";
@@ -55,14 +57,25 @@
   var body = '<section class="ms-sec ms-coupon" id="ms-coupon"><p class="ms-en">' + esc(M.opening.en) + '</p><h3>' + esc(L(M.opening.t)) + '</h3><ul class="ms-cards">' +
     M.opening.items.map(function (it) { return '<li><span class="ms-tag">' + esc(U.coupon) + "</span><b>" + esc(L(it.n)) + "</b><strong>" + yen(it.price) + "</strong></li>"; }).join("") +
     '</ul><p class="ms-note">' + esc(L(M.opening.cond)) + "</p></section>";
-  M.cats.forEach(function (c) {
-    chips.push('<button type="button" class="ms-chip" data-go="ms-' + c.id + '">' + esc(S.short[c.id] || L(c.t)) + "</button>");
-    body += '<section class="ms-sec" id="ms-' + c.id + '"><p class="ms-en">' + esc(c.en) + "</p><h3>" + esc(L(c.t)) + "</h3>" + photos(c) +
-      '<ul class="ms-list">' + c.items.map(row).join("") + "</ul>" + (c.note ? '<p class="ms-note">' + esc(L(c.note)) + "</p>" : "") + "</section>";
+  // 3 nhóm lớn (giám đốc 2/12): ネイル / フェイシャル / ムダ毛ケア – mỗi nhóm một nút ở thanh trên, trong nhóm có nút nhỏ tới từng mục
+  var byId = {};
+  M.cats.forEach(function (c) { byId[c.id] = c; });
+  var groups = M.groups || [{ id: "g-all", key: "", en: "MENU", t: { ja: "メニュー", vi: "Dịch vụ", en: "Menu" }, cats: M.cats.map(function (c) { return c.id; }) }];
+  groups.forEach(function (g) {
+    var list = g.cats.map(function (id) { return byId[id]; }).filter(Boolean);
+    chips.push('<button type="button" class="ms-chip" data-go="ms-' + g.id + '">' + (g.key ? g.key + ' ' : '') + esc(L(g.t)) + "</button>");
+    var sub = list.length > 1 ? '<nav class="ms-sub">' + list.map(function (c) {
+      return '<button type="button" class="ms-subchip" data-go="ms-' + c.id + '">' + esc((c.no ? c.no + ' ' : '') + (S.short[c.id] || L(c.t))) + "</button>";
+    }).join("") + "</nav>" : "";
+    body += '<section class="ms-sec ms-grp" id="ms-' + g.id + '"><p class="ms-en">' + (g.key ? g.key + " · " : "") + esc(g.en) + "</p><h3>" + esc(L(g.t)) + "</h3>" + sub +
+      list.map(function (c) {
+        return '<div class="ms-cat" id="ms-' + c.id + '">' + (list.length > 1 ? "<h4>" + esc((c.no ? c.no + " " : "") + L(c.t)) + "</h4>" : "") + photos(c) +
+          '<ul class="ms-list">' + c.items.map(function (it, i) { return row(it, c.no ? c.no + '-' + (i + 1) : ''); }).join("") + "</ul>" + (c.note ? '<p class="ms-note">' + esc(L(c.note)) + "</p>" : "") + "</div>";
+      }).join("") + "</section>";
   });
-  chips.push('<button type="button" class="ms-chip" data-go="ms-sets">' + esc(S.short.sets) + "</button>");
+  chips.push('<button type="button" class="ms-chip" data-go="ms-sets">' + esc((M.sets.no ? M.sets.no + " " : "") + S.short.sets) + "</button>");
   body += '<section class="ms-sec" id="ms-sets"><p class="ms-en">' + esc(M.sets.en) + "</p><h3>" + esc(L(M.sets.t)) + '</h3><ul class="ms-list">' +
-    M.sets.items.map(row).join("") + '</ul><p class="ms-note">' + esc(L(M.sets.note)) + "</p></section>" +
+    M.sets.items.map(function (it, i) { return row(it, M.sets.no ? M.sets.no + "-" + (i + 1) : ""); }).join("") + '</ul><p class="ms-note">' + esc(L(M.sets.note)) + "</p></section>" +
     '<p class="ms-empty" hidden>' + esc(S.none) + "</p>" +
     '<p class="ms-photo-note">' + esc(U.photo) + "</p>" +
     '<p class="ms-links"><a href="' + pdf + '" target="_blank" rel="noopener">' + esc(S.pdf) + '</a> · <a href="' + BASE + 'menu/" data-ms-skip>' + esc(S.page) + "</a></p>";
@@ -119,7 +132,7 @@
       if (to && to.charAt(0) === "#") setTimeout(function () { var el = document.querySelector(to); if (el) el.scrollIntoView({ behavior: "smooth" }); }, 320);
       return;
     }
-    var g = e.target.closest(".ms-chip");
+    var g = e.target.closest(".ms-chip, .ms-subchip");
     if (g) { var s = wrap.querySelector("#" + g.getAttribute("data-go")); if (s) scroller.scrollTo({ top: s.offsetTop - 4, behavior: "smooth" }); }
     var f = e.target.closest(".ms-f");
     if (f) { f.setAttribute("aria-pressed", f.getAttribute("aria-pressed") === "true" ? "false" : "true"); filter(); }
@@ -137,6 +150,9 @@
         li.hidden = !ok; if (ok) shown++;
       });
       sec.hidden = shown === 0; if (shown) any = true;
+      sec.querySelectorAll('.ms-cat').forEach(function (cat) { cat.hidden = !cat.querySelector('.ms-item:not([hidden])'); });
+      sec.querySelectorAll('.ms-subh').forEach(function (h) { h.hidden = on.length > 0; });
+      sec.querySelectorAll('.ms-subchip').forEach(function (b) { var t = wrap.querySelector('#' + b.getAttribute('data-go')); b.hidden = !t || t.hidden; });
     });
     wrap.querySelector(".ms-empty").hidden = any || on.length === 0;
     wrap.querySelectorAll(".ms-chip").forEach(function (c) { var s = wrap.querySelector("#" + c.getAttribute("data-go")); c.hidden = !s || s.hidden; });

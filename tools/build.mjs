@@ -43,12 +43,14 @@ function t(lang, key) {
 }
 
 // Bảng giá trang chủ: các nhóm chính lấy từ menu-data.js (đủ giá ở trang menu/). main.js không vẽ lại khi có data-static.
-const HOME_CATS = { hand: 8, fixed: 3, foot: 6, facial: 5, hair: 8 };
+// light: chỉ các món có top: true (list theo vùng dài 20 món, trang chủ chỉ hiện món tiêu biểu)
+const HOME_CATS = { hand: 8, fixed: 3, foot: 6, facial: 5, light: 8 };
 function menuHtml(lang) {
   const u = M.ui[lang];
   const L = (o) => (o && (o[lang] != null ? o[lang] : o.ja)) || "";
   return M.cats.filter((c) => HOME_CATS[c.id]).map((c) => {
-    const items = c.items.slice(0, HOME_CATS[c.id]).map((it) => {
+    const pool = c.items.some((it) => it.top) ? c.items.filter((it) => it.top) : c.items;
+    const items = pool.slice(0, HOME_CATS[c.id]).map((it) => {
       const p = it.soon ? esc(u.soon) : it.free ? esc(u.free) : it.ask ? `<small>${esc(u.ask)}</small>`
         : (lang === "ja" ? yen(it.price) + (it.from ? "<small>" + esc(u.from) + "</small>" : "")
           : (it.from ? "<small>" + esc(u.from) + "</small>" : "") + yen(it.price));
@@ -125,7 +127,7 @@ function page(lang) {
   const catalog = {
     "@type": "OfferCatalog",
     name: lang === "ja" ? "メニュー・料金" : lang === "vi" ? "Bảng giá" : "Menu & prices",
-    itemListElement: M.cats.filter((c) => ["hand", "fixed", "tips", "foot", "facial", "hair", "wax"].includes(c.id)).map((c) => ({
+    itemListElement: M.cats.filter((c) => ["hand", "fixed", "tips", "foot", "facial", "light", "kids", "wax"].includes(c.id)).map((c) => ({
       "@type": "OfferCatalog",
       name: L2(c.t),
       itemListElement: c.items.filter((it) => it.price && !it.soon).map((it) => ({
