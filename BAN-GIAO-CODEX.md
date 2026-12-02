@@ -107,15 +107,23 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
     - Bản tiếng Việt: tên tiếng Anh giữ nguyên nhưng kèm giải thích ngắn trong ngoặc (French, Simple/Trend/Premium, Head spa, B2-2…B2-8, C3-2, D-1…D-4) cho nhân viên Việt dễ đọc; app nội bộ lấy theo menu-data.js.
     - Ảnh menu: ảnh thật Pexels cho từng tiêu đề nhỏ của C1 (セット / 顔 / ワキ・VIO / 腕・脚 / 体 / 全身) và B1/B2 (có mặt người), thẻ B/C trang chủ; キッズ chỉ dùng hình vẽ 3 vùng, không ảnh trẻ em. Nguồn + luật dùng: `assets/img/photos/CREDITS.md`.
     - LINE OA Manager (đã sửa trực tiếp): 4 câu Menu bỏ WAX, ghi trẻ dưới 15 tuổi, gói 6/12 lần; 3 văn mẫu "khách nam" (VI/EN/TL) bỏ chữ wax.
-    - App nội bộ: Phiên bản 39 (yume-staff-app) – **giám đốc dán NoiBo.gs + MenuSeed.gs vào Apps Script rồi triển khai phiên bản mới**.
+    - App nội bộ: Phiên bản 39 (yume-staff-app) – ~~giám đốc dán~~ **đã triển khai 3/12 00:14** (xem dưới).
+  - **Rạng sáng 3/12 (giám đốc: "update hết tất cả các cải tiến và thay đổi cho all hệ sinh thái của quán"):**
+    - **Square:** trang đặt lịch công khai khớp menu-data.js (giá + thời gian mọi dịch vụ online: A1, A2, A4-1/2/5/6, B1, B2-1, C1-1…20, C2-1…3); dịch vụ không online (A3-1/2, A5-1…5 – フットワンカラー đã ¥6,050) cũng khớp. **Đã tạo B2-2…B2-8**: giá Variable (店頭でご案内), không đặt online, category B2, thời lượng theo menu (B2-7 đặt 120 phút), +10 phút dọn, chỉ フェイシャル担当 + tài khoản chủ. Mẹo: ô "Assigned team members" chỉ hiện khi bật "Bookable by customers online" → bật, gán người, rồi tắt. Chưa có trên Square (chưa từng tạo): A3-3…5, A4-3/4/7/8, A5-6…9.
+    - **Hồ sơ Google (Dịch vụ, chờ Google duyệt ~1 ngày):** ペディキュア và フットネイル（ジェル） sửa フットワンカラー ¥6,050; ネイル＋フェイシャル セット bỏ giá ¥9,900〜 (Beauty/Luxury/Special = 店頭でご案内, Hand & Foot ¥11,000); thêm スコープ肌チェック＆カウンセリング（無料）, スペシャルケアコース（店頭でご案内）, 光のムダ毛ケア（女性） ¥1,650〜, キッズ ムダ毛ケア（15歳未満の女の子） ¥1,800〜. Mô tả thêm 1 câu về ムダ毛ケア + soi da miễn phí. Ảnh bìa mới (chữ ムダ毛ケア) đang chờ duyệt. **Thư viện ảnh Google còn vài tấm bìa cũ ghi 脱毛 (dạng ảnh thường) – giám đốc từng dặn không xóa → chờ giám đốc quyết.** Mở thẳng trang ảnh: `https://www.google.com/local/business/<GBP_ID>/promote/photos/mediatool?authuser=7` (trong trang tìm kiếm là iframe, không tải tệp được).
+    - **Bài 6/12 19:30 (05b)** trước báo "đang chuẩn bị menu 脱毛" → nay giới thiệu menu ムダ毛ケア có giá (nách ¥1,650, VIO ¥5,500, toàn thân ¥14,300〜, gói 6/12 lần, キッズ, chỉ khách nữ); ảnh `docs/sns/posts/05b-*.png` có dải giá ムダ毛ケア. Đã thay trên IG, 3 Trang FB, X (sửa bài hẹn giờ), Threads (xóa bài hẹn cũ, hẹn lại 19:30, chủ đề ムダ毛ケア). Chữ ở `docs/sns/rewrite/lo5.json`; `tools/sns-ig-queue.mjs` có hashtag riêng cho bài có chữ ムダ毛.
+    - **Ảnh bìa + giới thiệu:** `print/brand-cover-light.html` đổi 脱毛 → ムダ毛ケア, Triệt lông/Massage tay → Chăm sóc lông/Dưỡng tay, Hair removal → Body hair care (cả `print/sns-access.html`); đã thay bìa 3 Trang FB + X. Tiểu sử X và giới thiệu 3 Trang FB bỏ 脱毛 / Triệt lông / hair removal (Trang JA rút còn 99 ký tự vì Business Suite giới hạn 101; VI/EN sửa trên facebook.com ở vai Trang, giới hạn 255, xong đã chuyển về trang cá nhân).
+    - **Giấy tờ 特商法** (`docs/hop-dong/`, 3 thứ tiếng, vẫn 6 trang): bỏ WAX, thêm 12回 (24 tháng), facial 5回 (6 tháng), キッズ dưới 15, liệu trình B2/C3 giá tại quán; ví dụ tính tiền đổi sang 12回 全身 ¥158,400. Giám đốc cần xác nhận điều kiện 1年プラン (tối đa 8 lần, cách ≥6 tuần, sau gói 80%) vì nằm trong 特約.
+    - **App nội bộ bản 39 đã chạy** (yume-staff-app 01d60fe, tag v39; 9 tệp khớp SHA-256; cùng link /exec). Lần đầu đăng nhập nên thử lưu 1 gói 12回 và 1 gói フェイシャル5回 xem đúng loại.
+    - **Bot LINE:** dữ liệu đã dựng lại theo menu này (nhánh `claude/line-ai-01` 430bba2, 121/121 test) nhưng **chưa deploy được**: Worker chưa từng có trên Cloudflare – chờ giám đốc làm B1 (bật Messaging API), B2 (token), B3 (tài khoản Cloudflare), B4 (`tools\trien-khai.ps1` tự deploy bản mới nhất). Chưa gộp nhánh vào main.
 - Giá:
   - 顔全体 ¥4,400, VIO ¥5,500, 全身 ¥14,300 / ¥17,600.
   - フットワンカラー ¥6,050 (giá lần đầu ¥5,500 giữ).
 - Lý do, nghiên cứu Nhật / Việt / nước ngoài, so giá khu vực: `docs/gia/2026-12-02-de-xuat-menu-muda-ke-v2.md`.
 - **Còn phải làm:**
-  1. Square: B2-2…B2-8 nếu muốn bán qua POS; xem lại trang đặt lịch công khai.
-  2. Giám đốc điền và nhờ người xem giấy 特商法 (`docs/hop-dong/`) trước khi bán gói > ¥50,000.
-  3. Bot LINE giai đoạn B dựng lại dữ liệu theo menu mới (đã nhờ phiên bot làm sau phần quy tắc ngôn ngữ).
+  1. ~~Square B2-2…B2-8, xem lại trang đặt lịch~~ – xong 3/12. Còn tùy chọn: tạo A3-3…5, A4-3/4/7/8, A5-6…9 trên Square nếu muốn xếp lịch qua điện thoại cho các món này.
+  2. Giám đốc điền và nhờ người xem giấy 特商法 (`docs/hop-dong/`, đã cập nhật 3/12) trước khi bán gói > ¥50,000; xác nhận điều kiện 1年プラン.
+  3. Bot LINE: dữ liệu xong; deploy chờ giám đốc làm B1–B4 (xem mục rạng sáng 3/12).
   4. Quy trình trẻ em: giấy đồng ý phụ huynh, nhân viên được hướng dẫn mức máy cho trẻ.
   5. Thay ảnh Pexels bằng ảnh chụp thật tại quán khi có (giữ tên tệp, khổ 4:5).
 - Giờ cửa hàng (location): 10:00–22:00 cả 7 ngày.
