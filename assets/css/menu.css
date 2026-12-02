@@ -96,6 +96,11 @@ h1, h2 { margin: 0; font-weight: 500; }
 .m-table tbody tr.m-sub { border-bottom: 0; }
 .m-table tbody tr.m-sub th { padding: 1rem 0 .3rem; font-size: .8rem; font-weight: 600; letter-spacing: .08em; color: #8A6A5C; border-bottom: 1px solid var(--gold); }
 .m-table tbody tr.m-sub:first-child th { padding-top: .2rem; }
+/* ảnh minh họa cho từng tiêu đề nhỏ (ムダ毛ケア: セット / 顔 / ワキ・VIO / 腕・脚 / 体 / 全身) */
+.m-table tbody tr.m-sub.has-img th { padding-top: 1.4rem; }
+.m-subimg { float: left; width: 104px; height: 130px; object-fit: cover; margin: 0 1rem .45rem 0; border-radius: 6px; background: var(--silk-deep); box-shadow: 0 6px 16px -10px rgba(61,58,54,.45); }
+.m-sub.has-img th span { display: block; padding-top: 104px; font-size: .9rem; }
+@media (max-width: 640px) { .m-subimg { width: 88px; height: 110px; } .m-sub.has-img th span { padding-top: 84px; } }
 
 /* nhóm menu */
 .m-cat { margin-bottom: 2rem; }
@@ -199,6 +204,8 @@ h1, h2 { margin: 0; font-weight: 500; }
   .is-side { grid-template-columns: 38mm 1fr; column-gap: 6mm; }
   .is-side .m-photos img { width: 38mm; }
   .m-photos figcaption { font-size: 6.5pt; }
+  .m-subimg { width: 16mm; height: 20mm; margin-right: 3mm; }
+  .m-sub.has-img th span { padding-top: 14mm; }
   .m-cat { margin-bottom: 6mm; }
   a { text-decoration: none; }
 }

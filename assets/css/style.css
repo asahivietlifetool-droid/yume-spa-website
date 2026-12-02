@@ -569,6 +569,8 @@ html.ms-open, html.ms-open body { overflow: hidden; }
 .ms-cat h4 { font-size: .95rem; font-weight: 600; letter-spacing: .04em; margin: .2rem 0 .5rem; }
 .ms-subh { padding: .8rem 0 .25rem; font-size: .72rem; font-weight: 600; letter-spacing: .08em; color: #8A6A5C; border-bottom: 1px solid #E3C9BC; }
 .ms-subh + .ms-item { border-top: 0; }
+.ms-subh.has-img { display: flex; align-items: flex-end; gap: .8rem; padding-top: 1rem; font-size: .8rem; }
+.ms-subh.has-img img { flex: none; width: 84px; height: 105px; object-fit: cover; border-radius: 10px; background: var(--paper-warm); margin-bottom: .35rem; }
 .ms-no { display: inline-block; min-width: 2.9em; margin-right: .35rem; font-size: .66rem; font-weight: 600; letter-spacing: .02em; color: #A07E6E; white-space: nowrap; }
 /* tổng quan 3 nhóm ở đầu bảng trượt + dòng gói tiết kiệm (2/12/2026 khuya) */
 .ms-over { padding-top: .9rem; }

@@ -41,3 +41,24 @@ Từ 28/11/2026 sáu ảnh trang chủ trong thư mục này là **ảnh chụp 
 | facial | https://unsplash.com/photos/W71jxsXrwyQ |
 
 Ba ảnh tham khảo trong tệp Word của nhân viên là ảnh của tiệm khác (có tên tiệm trên ảnh) nên **không** dùng.
+
+## Ảnh ムダ毛ケア và フェイシャル trong menu (`assets/img/menu/hair-*`, `facial-*`, 2/12/2026)
+Giám đốc 2/12: ảnh triệt lông gần như khỏa thân nhưng không lộ vùng nhạy cảm, đẹp, gợi cảm, đặt ở từng tiêu đề nhỏ; ảnh da mặt hấp dẫn, thực tế, **có mặt người thật**, không logo, không hình tiệm khác; trẻ em không dùng ảnh, chỉ hình mô phỏng.
+
+Nguồn: **Pexels**, giấy phép Pexels (https://www.pexels.com/license/): dùng miễn phí, kể cả kinh doanh. Không được làm người trong ảnh trông xấu đi và không được ngụ ý họ xác nhận dịch vụ → luôn ghi イメージ, không dùng làm ảnh "khách của quán" hay ảnh trước/sau, không cắt ghép kèm lời khen. Đã loại ảnh có logo trên khăn và ảnh thấy nội thất phòng khám/tiệm khác. Ảnh gốc tải bản rộng 1200px, cắt 4:5, xuất 360/720 webp.
+
+| Tệp | Chỗ dùng | Ảnh Pexels |
+|---|---|---|
+| `hair-set` | C1 人気セット + thẻ C trang chủ (áo tắm trắng, không thấy mặt) | https://www.pexels.com/photo/6959030/ |
+| `hair-face` | C1 顔 | https://www.pexels.com/photo/3762754/ |
+| `hair-underarm` | C1 ワキ・VIO (áo tắm liền, giơ tay) | https://www.pexels.com/photo/28654062/ |
+| `hair-legs` | C1 腕・脚 | https://www.pexels.com/photo/26850852/ |
+| `hair-back` | C1 体 (lưng trần, quấn khăn) | https://www.pexels.com/photo/6810846/ |
+| `hair-body` | C1 全身 (quấn khăn) | https://www.pexels.com/photo/6811379/ |
+| `facial-mask` | B1 + thẻ B trang chủ | https://www.pexels.com/photo/37229301/ |
+| `facial-glow` | B1 | https://www.pexels.com/photo/3762405/ |
+| `facial-scope` | B2 (đèn kính lúp) | https://www.pexels.com/photo/29908196/ |
+| `facial-drop` | B2 | https://www.pexels.com/photo/37229305/ |
+| `kids-map` | C2 キッズ – **hình vẽ** do Claude dựng (SVG), không có ảnh trẻ em | – |
+
+Ảnh `facial` cũ (chai lọ) vẫn giữ vì app nội bộ dùng cho ô dịch vụ.
