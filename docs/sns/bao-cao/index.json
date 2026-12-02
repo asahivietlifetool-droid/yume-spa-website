@@ -3,6 +3,21 @@
   "reports": [
     {
       "date": "2026-12-02",
+      "title": "Kiểm tra tổng thể trưa 2/12: 6 kênh khớp lịch, task tự động chưa chạy trọn lần nào, bài 05b còn chữ 脱毛, chặn Google lấy tài liệu nội bộ",
+      "path": "/docs/sns/bao-cao/2026-12-02-kiem-tra-tong.md",
+      "author": "Claude (box SNS/LINE)",
+      "can_giam_doc": [
+        "Cho sửa bài 05b (6/12 19:30) trên 6 kênh: 脱毛 → ムダ毛ケア",
+        "Cho cập nhật task kiểm 21:00 (thêm Instagram, Threads, chạy sau 8/12)",
+        "Có tách tài liệu nội bộ sang repo riêng tư không"
+      ],
+      "viec_giam_doc": [
+        "Tối 2/12 ở cạnh máy khoảng 21:06 và 22:54, khi app Claude hỏi quyền thì chọn cho phép luôn cho task",
+        "Thử tải tay 1 video lên Trang FB để xem lỗi tải Reels"
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "Lịch đăng đã hẹn giờ 2/12: Instagram, Facebook 3 Trang, X, Threads (25 bài đầu), 72 story; kho bài 20–26/12 qua ChatGPT",
       "path": "/docs/sns/bao-cao/2026-12-02-lich-dang.md",
       "author": "Claude (box SNS/LINE)",
@@ -14,7 +29,7 @@
         "Square nhận đặt lịch đến 9–10/1 cho 成人式 không"
       ],
       "viec_giam_doc": [
-        "Task nạp lịch Threads mỗi tối đã tạo: mở task trong mục Scheduled của app Claude, bấm Run now một lần để duyệt quyền Chrome",
+        "Task nạp lịch Threads mỗi tối đã tạo; lần chạy thử dừng chờ quyền → tối 2/12 khoảng 22:54 có mặt để chọn cho phép luôn",
         "Instagram app: ghim bài 01a, thêm link web vào tiểu sử",
         "Logo + ảnh bìa Apple Maps (エキテン tạm bỏ qua theo lời giám đốc)"
       ]

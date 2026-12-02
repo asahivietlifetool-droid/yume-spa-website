@@ -178,7 +178,10 @@ for (const l of LANGS) outputs.set(l.dir + "menu/index.html", menuPage(l.code, {
 const news = newsPages(ROOT, { Y, M, esc, escAttr, yen, BASE, LANGS });
 for (const [file, html] of news.pages) outputs.set(file, html);
 outputs.set("sitemap.xml", sitemap(["news/", ...news.slugs.map((s) => `news/${s}/`)]));
-outputs.set("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
+// Tài liệu nội bộ (bàn giao, báo cáo SNS, công cụ, app nhân viên) vẫn mở được qua đường dẫn vì repo công khai,
+// nhưng không để Google đưa lên kết quả tìm kiếm tên quán.
+const PRIVATE_PATHS = ["/docs/", "/print/", "/tools/", "/src/", "/staff/", "/cham-cong", "/*.md$"];
+outputs.set("robots.txt", `User-agent: *\nAllow: /\n${PRIVATE_PATHS.map((p) => `Disallow: ${p}\n`).join("")}\nSitemap: ${BASE}sitemap.xml\n`);
 // Trang 404 có thể hiện ở bất kỳ độ sâu thư mục nào, nên mọi đường dẫn trong đó là địa chỉ đầy đủ theo BASE.
 outputs.set("404.html", fs.readFileSync(path.join(ROOT, "src/404.html"), "utf8").replaceAll("__BASE__", BASE));
 
