@@ -1,5 +1,5 @@
 {
- "_ghichu": "2/12 tối: câu Menu 4 thứ tiếng theo 3 nhóm A ネイル / B フェイシャル / C ムダ毛ケア + mã dịch vụ (C1-6), soi da miễn phí, liệu trình B2 giá tại quán; câu tư vấn da mặt thêm dòng soi da miễn phí. 2/12 chiều: (1) thêm từ khóa chào hỏi để khách gõ câu chào là nhận câu trả lời + menu đúng tiếng (VI: Xin chào, Chào shop, Alo…; câu Gặp nhân viên thêm Cho em hỏi / Shop ơi…; câu Tư vấn thêm Tôi cần tư vấn…; EN: Hello, Hi, Good morning…; TL: Kumusta, Hello po, Magandang araw…). LINE giới hạn 10 từ khóa mỗi câu và không phân biệt hoa thường (đã bỏ \"tiếng Việt\" trùng). (2) Rich menu đổi sang mẫu 小 3 nút (giám đốc: menu 6 ô chiếm nhiều màn hình): メニュー・料金 / WEB予約 / アクセス, đều là liên kết, ảnh docs/line/richmenu-nho-ja.png (print/line-richmenu-nho.html, node tools/render-line-richmenu.mjs); chạy từ 2/12 16:00, menu 6 ô cũ kết thúc 15:59 (vẫn còn trong danh sách, dùng lại thì sửa thời gian). Câu chào và câu 日本語 bỏ chữ 営業時間 khỏi danh sách nút, thêm (営業時間 10:00〜22:00). Văn mẫu cho nhân viên trả lời tay: docs/line/van-mau-nhan-vien.json. 2/12: thêm dòng ムダ毛ケア ¥1,650〜 vào câu Menu 4 ngôn ngữ, đã sửa trong LINE OA Manager (EN/TL viết ngắn và bỏ \"· glitter gradient\" vì giới hạn 500 ký tự). Câu trả lời tự động LINE @534zwthb (OA Manager, giai đoạn A chưa có bot). Giám đốc 1/12: mỗi lần chỉ 1 ngôn ngữ, khách tự chọn; gạch đầu dòng, ngắn, lịch sự trang trọng; tư vấn tách móng / da. Đã qua ChatGPT YUME-LINE-01 (thêm hỏi tháo gel, số móng nối, da thường/chưa rõ, dị ứng, làm đẹp gần đây, khuyên khám da liễu khi đau/sưng; câu ngày đặt lịch) + Claude tự kiểm. Giá lấy từ assets/js/menu-data.js (qua line-bot/docs/GIAI-DOAN-A-tra-loi-tu-dong.md). Không icon. Bong bóng {rich: tên} = リッチメッセージ đã tạo trong OA Manager (ảnh docs/line/rich-*.png, dựng bằng print/line-rich.html). Sau 12/12 và 19/12 sửa câu nhận khách / khai trương. Liên kết menu (câu trả lời, ô 1 rich message VI/EN/TL, ô 1 rich menu JA) = trang chủ + #menu-list (mở bảng menu trượt), không dùng /menu/ (trang bản in, PDF) – giám đốc 1/12.",
+ "_ghichu": "2/12 khuya: bỏ WAX khỏi câu Menu (giám đốc: tạm dừng WAX). 2/12 tối: câu Menu 4 thứ tiếng theo 3 nhóm A ネイル / B フェイシャル / C ムダ毛ケア + mã dịch vụ (C1-6), soi da miễn phí, liệu trình B2 giá tại quán; câu tư vấn da mặt thêm dòng soi da miễn phí. 2/12 chiều: (1) thêm từ khóa chào hỏi để khách gõ câu chào là nhận câu trả lời + menu đúng tiếng (VI: Xin chào, Chào shop, Alo…; câu Gặp nhân viên thêm Cho em hỏi / Shop ơi…; câu Tư vấn thêm Tôi cần tư vấn…; EN: Hello, Hi, Good morning…; TL: Kumusta, Hello po, Magandang araw…). LINE giới hạn 10 từ khóa mỗi câu và không phân biệt hoa thường (đã bỏ \"tiếng Việt\" trùng). (2) Rich menu đổi sang mẫu 小 3 nút (giám đốc: menu 6 ô chiếm nhiều màn hình): メニュー・料金 / WEB予約 / アクセス, đều là liên kết, ảnh docs/line/richmenu-nho-ja.png (print/line-richmenu-nho.html, node tools/render-line-richmenu.mjs); chạy từ 2/12 16:00, menu 6 ô cũ kết thúc 15:59 (vẫn còn trong danh sách, dùng lại thì sửa thời gian). Câu chào và câu 日本語 bỏ chữ 営業時間 khỏi danh sách nút, thêm (営業時間 10:00〜22:00). Văn mẫu cho nhân viên trả lời tay: docs/line/van-mau-nhan-vien.json. 2/12: thêm dòng ムダ毛ケア ¥1,650〜 vào câu Menu 4 ngôn ngữ, đã sửa trong LINE OA Manager (EN/TL viết ngắn và bỏ \"· glitter gradient\" vì giới hạn 500 ký tự). Câu trả lời tự động LINE @534zwthb (OA Manager, giai đoạn A chưa có bot). Giám đốc 1/12: mỗi lần chỉ 1 ngôn ngữ, khách tự chọn; gạch đầu dòng, ngắn, lịch sự trang trọng; tư vấn tách móng / da. Đã qua ChatGPT YUME-LINE-01 (thêm hỏi tháo gel, số móng nối, da thường/chưa rõ, dị ứng, làm đẹp gần đây, khuyên khám da liễu khi đau/sưng; câu ngày đặt lịch) + Claude tự kiểm. Giá lấy từ assets/js/menu-data.js (qua line-bot/docs/GIAI-DOAN-A-tra-loi-tu-dong.md). Không icon. Bong bóng {rich: tên} = リッチメッセージ đã tạo trong OA Manager (ảnh docs/line/rich-*.png, dựng bằng print/line-rich.html). Sau 12/12 và 19/12 sửa câu nhận khách / khai trương. Liên kết menu (câu trả lời, ô 1 rich message VI/EN/TL, ô 1 rich menu JA) = trang chủ + #menu-list (mở bảng menu trượt), không dùng /menu/ (trang bản in, PDF) – giám đốc 1/12.",
  "greeting": [
   "友だち追加いただき、誠にありがとうございます。Yume Beauty Spa & Nail（竹ノ塚駅東口 徒歩1分）です。\n・画面下のメニューから、メニュー・料金、WEB予約、アクセスをご覧いただけます（営業時間 10:00〜22:00）\n・ご相談はこのトークにお送りください。スタッフより順番にご返信いたします\n・お名前・お電話番号などの個人情報は、必要な場合のみお送りください\nほかの言語をご希望の方は、下のボタンからお選びください。",
   {
@@ -78,7 +78,7 @@
     "メニュー・料金"
    ],
    "bubbles": [
-    "メニューと料金の一部をご案内いたします（税込）。\n【A ネイル】ハンド ¥4,400〜／定額デザイン ¥6,600〜／長さ出し ¥11,000〜／フット ¥3,300〜／ケア ¥550〜\n【B フェイシャル】¥5,500〜。ご来店時のスコープ肌チェック＆カウンセリングは無料です。スペシャルケアコースは店頭でご案内します\n【C ムダ毛ケア】光 ¥1,650〜。キッズ（7〜12歳の女の子）・WAX・6回コース・1年プランもございます\n初めての方向けの初回限定メニューもございます（例：ワンカラー・ラメグラ ¥4,500）\n全メニュー：https://yumebeautyspa.com/#menu-list\nメニューの番号（例：C1-6）か名前をお送りいただければ、料金と所要時間をご案内いたします。"
+    "メニューと料金の一部をご案内いたします（税込）。\n【A ネイル】ハンド ¥4,400〜／定額デザイン ¥6,600〜／長さ出し ¥11,000〜／フット ¥3,300〜／ケア ¥550〜\n【B フェイシャル】¥5,500〜。ご来店時のスコープ肌チェック＆カウンセリングは無料です。スペシャルケアコースは店頭でご案内します\n【C ムダ毛ケア】光 ¥1,650〜。キッズ（7〜12歳の女の子）・6回コース・1年プランもございます\n初めての方向けの初回限定メニューもございます（例：ワンカラー・ラメグラ ¥4,500）\n全メニュー：https://yumebeautyspa.com/#menu-list\nメニューの番号（例：C1-6）か名前をお送りいただければ、料金と所要時間をご案内いたします。"
    ]
   },
   {
@@ -210,7 +210,7 @@
     "Giá"
    ],
    "bubbles": [
-    "Một số dịch vụ và giá (đã gồm thuế):\n[A Nail] tay từ ¥4,400, mẫu cố định từ ¥6,600, nối móng từ ¥11,000, chân từ ¥3,300\n[B Da mặt] từ ¥5,500; soi da và tư vấn miễn phí khi đến tiệm; liệu trình chuyên sâu báo giá tại quán\n[C Chăm sóc lông] ánh sáng từ ¥1,650; có cho bé gái 7–12 tuổi, wax, gói 6 lần, gói 1 năm\nKhách lần đầu: gel một màu ¥4,500\nBảng giá đầy đủ: https://yumebeautyspa.com/vi/#menu-list\nGửi mã (vd C1-6) hoặc tên dịch vụ để được báo giá và thời gian."
+    "Một số dịch vụ và giá (đã gồm thuế):\n[A Nail] tay từ ¥4,400, mẫu cố định từ ¥6,600, nối móng từ ¥11,000, chân từ ¥3,300\n[B Da mặt] từ ¥5,500; soi da và tư vấn miễn phí khi đến tiệm; liệu trình chuyên sâu báo giá tại quán\n[C Chăm sóc lông] ánh sáng từ ¥1,650; có cho bé gái 7–12 tuổi, gói 6 lần, gói 1 năm\nKhách lần đầu: gel một màu ¥4,500\nBảng giá đầy đủ: https://yumebeautyspa.com/vi/#menu-list\nGửi mã (vd C1-6) hoặc tên dịch vụ để được báo giá và thời gian."
    ]
   },
   {
@@ -333,7 +333,7 @@
     "prices"
    ],
    "bubbles": [
-    "Some services and prices (tax incl.):\n[A Nails] hand from ¥4,400, set designs from ¥6,600, extensions from ¥11,000, foot from ¥3,300\n[B Facial] from ¥5,500; free scope skin check and counselling at the salon; special courses quoted in store\n[C Body hair care] light-based from ¥1,650; kids (girls 7-12), waxing, 6-visit courses, 1-year plan\nFirst visit: one colour ¥4,500\nFull menu: https://yumebeautyspa.com/en/#menu-list\nSend a code (e.g. C1-6) or a service name for the price and time."
+    "Some services and prices (tax incl.):\n[A Nails] hand from ¥4,400, set designs from ¥6,600, extensions from ¥11,000, foot from ¥3,300\n[B Facial] from ¥5,500; free scope skin check and counselling at the salon; special courses quoted in store\n[C Body hair care] light-based from ¥1,650; kids (girls 7-12), 6-visit courses, 1-year plan\nFirst visit: one colour ¥4,500\nFull menu: https://yumebeautyspa.com/en/#menu-list\nSend a code (e.g. C1-6) or a service name for the price and time."
    ]
   },
   {
@@ -458,7 +458,7 @@
     "presyo"
    ],
    "bubbles": [
-    "Ilang serbisyo at presyo (kasama ang buwis):\n[A Nails] hand mula ¥4,400, set designs mula ¥6,600, extensions mula ¥11,000, foot mula ¥3,300\n[B Facial] mula ¥5,500; libre ang scope skin check at counselling sa salon; special courses: presyo sa salon\n[C Body hair care] light-based mula ¥1,650; kids (girls 7-12), waxing, 6-visit, 1-year plan\nFirst visit: one colour ¥4,500\nBuong menu: https://yumebeautyspa.com/en/#menu-list\nIpadala po ang code (hal. C1-6) o pangalan ng serbisyo."
+    "Ilang serbisyo at presyo (kasama ang buwis):\n[A Nails] hand mula ¥4,400, set designs mula ¥6,600, extensions mula ¥11,000, foot mula ¥3,300\n[B Facial] mula ¥5,500; libre ang scope skin check at counselling sa salon; special courses: presyo sa salon\n[C Body hair care] light-based mula ¥1,650; kids (girls 7-12), 6-visit, 1-year plan\nFirst visit: one colour ¥4,500\nBuong menu: https://yumebeautyspa.com/en/#menu-list\nIpadala po ang code (hal. C1-6) o pangalan ng serbisyo."
    ]
   },
   {
