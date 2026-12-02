@@ -63,6 +63,10 @@ export function allowedPrices() {
   for (const s of KB.sets) if (s.price) base.add(s.price);
   for (const o of KB.opening.items) base.add(o.price);
   base.add(500); // 先着50名様 500円引き (menu-data.js › opening.cond)
+  // Số tiền ghi trong mô tả món / ghi chú nhóm của menu-data.js (vd. vé nhiều lần「1回あたり¥1,375」) cũng là giá thật.
+  const yenIn = (s) => [...String(s || "").matchAll(/¥\s?(\d[\d,]*)/g)].map((m) => Number(m[1].replace(/,/g, "")));
+  for (const it of KB.items) for (const t of Object.values(it.d || {})) for (const n of yenIn(t)) base.add(n);
+  for (const c of KB.cats) for (const t of Object.values(c.note || {})) for (const n of yenIn(t)) base.add(n);
   const list = [...base];
   const all = new Set(list);
   for (let i = 0; i < list.length; i++) for (let j = i; j < list.length; j++) all.add(list[i] + list[j]);

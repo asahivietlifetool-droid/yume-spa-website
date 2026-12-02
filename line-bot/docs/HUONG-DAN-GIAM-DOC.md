@@ -118,8 +118,8 @@ Lúc này bot chạy chế độ **FAQ** (câu trả lời cố định, chưa c
 $env:LINE_CHANNEL_ACCESS_TOKEN = "<dán token B2>"
 node tools/richmenu.mjs --apply
 ```
-Script tạo 4 rich menu (ja/vi/en/tl; ô メニュー・料金 mở thẳng bảng menu trượt `#menu-list` của trang chủ đúng ngôn ngữ, như rich menu giai đoạn A), đặt bản tiếng Nhật làm mặc định và in dòng `RICHMENU_IDS = '...'` → dán vào `wrangler.toml`, đổi `RICHMENU_PER_LANGUAGE = "true"` → `npx wrangler deploy`. Đóng cửa sổ PowerShell sau khi xong (xóa token khỏi bộ nhớ).
-☐ Rồi vào OA Manager → リッチメニュー → kết thúc (終了) rich menu tạo ở A5 (LINE khuyên mỗi rich menu chỉ quản lý ở một nơi).
+Script tạo 4 rich menu **cỡ nhỏ 2500×843, 6 nút 2 hàng** (giám đốc 2/12: menu lớn chiếm nhiều màn hình; ảnh `richmenu/richmenu-<lang>.png`) (ja/vi/en/tl; ô メニュー・料金 mở thẳng bảng menu trượt `#menu-list` của trang chủ đúng ngôn ngữ, như rich menu giai đoạn A), đặt bản tiếng Nhật làm mặc định và in dòng `RICHMENU_IDS = '...'` → dán vào `wrangler.toml`, đổi `RICHMENU_PER_LANGUAGE = "true"` → `npx wrangler deploy`. Đóng cửa sổ PowerShell sau khi xong (xóa token khỏi bộ nhớ).
+☐ Rồi vào OA Manager → リッチメニュー → mở "Yume メニュー小（3分割）" (rich menu giai đoạn A đang chạy từ 2/12 16:00) → 編集 → đổi ngày giờ kết thúc về lúc này → 保存 (OA Manager không có nút 終了; LINE khuyên mỗi rich menu chỉ quản lý ở một nơi).
 
 ### B7. Thử thật bằng tài khoản thử (trước khi cho khách dùng)
 ☐ Chạy bảng thử trong `YUME-LINE-AI-01-REVIEW.md` mục 3 trên LINE thật, cả PC và điện thoại. Đạt hết mới báo khách.

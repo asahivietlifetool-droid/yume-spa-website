@@ -1,7 +1,7 @@
 {
- "_ghichu": "Câu trả lời tự động LINE @534zwthb (OA Manager, giai đoạn A chưa có bot). Giám đốc 1/12: mỗi lần chỉ 1 ngôn ngữ, khách tự chọn; gạch đầu dòng, ngắn, lịch sự trang trọng; tư vấn tách móng / da. Đã qua ChatGPT YUME-LINE-01 (thêm hỏi tháo gel, số móng nối, da thường/chưa rõ, dị ứng, làm đẹp gần đây, khuyên khám da liễu khi đau/sưng; câu ngày đặt lịch) + Claude tự kiểm. Giá lấy từ assets/js/menu-data.js (qua line-bot/docs/GIAI-DOAN-A-tra-loi-tu-dong.md). Không icon. Bong bóng {rich: tên} = リッチメッセージ đã tạo trong OA Manager (ảnh docs/line/rich-*.png, dựng bằng print/line-rich.html). Sau 12/12 và 19/12 sửa câu nhận khách / khai trương. Liên kết menu (câu trả lời, ô 1 rich message VI/EN/TL, ô 1 rich menu JA) = trang chủ + #menu-list (mở bảng menu trượt), không dùng /menu/ (trang bản in, PDF) – giám đốc 1/12.",
+ "_ghichu": "2/12 chiều: (1) thêm từ khóa chào hỏi để khách gõ câu chào là nhận câu trả lời + menu đúng tiếng (VI: Xin chào, Chào shop, Alo…; câu Gặp nhân viên thêm Cho em hỏi / Shop ơi…; câu Tư vấn thêm Tôi cần tư vấn…; EN: Hello, Hi, Good morning…; TL: Kumusta, Hello po, Magandang araw…). LINE giới hạn 10 từ khóa mỗi câu và không phân biệt hoa thường (đã bỏ \"tiếng Việt\" trùng). (2) Rich menu đổi sang mẫu 小 3 nút (giám đốc: menu 6 ô chiếm nhiều màn hình): メニュー・料金 / WEB予約 / アクセス, đều là liên kết, ảnh docs/line/richmenu-nho-ja.png (print/line-richmenu-nho.html, node tools/render-line-richmenu.mjs); chạy từ 2/12 16:00, menu 6 ô cũ kết thúc 15:59 (vẫn còn trong danh sách, dùng lại thì sửa thời gian). Câu chào và câu 日本語 bỏ chữ 営業時間 khỏi danh sách nút, thêm (営業時間 10:00〜22:00). Văn mẫu cho nhân viên trả lời tay: docs/line/van-mau-nhan-vien.json. 2/12: thêm dòng ムダ毛ケア ¥1,650〜 vào câu Menu 4 ngôn ngữ, đã sửa trong LINE OA Manager (EN/TL viết ngắn và bỏ \"· glitter gradient\" vì giới hạn 500 ký tự). Câu trả lời tự động LINE @534zwthb (OA Manager, giai đoạn A chưa có bot). Giám đốc 1/12: mỗi lần chỉ 1 ngôn ngữ, khách tự chọn; gạch đầu dòng, ngắn, lịch sự trang trọng; tư vấn tách móng / da. Đã qua ChatGPT YUME-LINE-01 (thêm hỏi tháo gel, số móng nối, da thường/chưa rõ, dị ứng, làm đẹp gần đây, khuyên khám da liễu khi đau/sưng; câu ngày đặt lịch) + Claude tự kiểm. Giá lấy từ assets/js/menu-data.js (qua line-bot/docs/GIAI-DOAN-A-tra-loi-tu-dong.md). Không icon. Bong bóng {rich: tên} = リッチメッセージ đã tạo trong OA Manager (ảnh docs/line/rich-*.png, dựng bằng print/line-rich.html). Sau 12/12 và 19/12 sửa câu nhận khách / khai trương. Liên kết menu (câu trả lời, ô 1 rich message VI/EN/TL, ô 1 rich menu JA) = trang chủ + #menu-list (mở bảng menu trượt), không dùng /menu/ (trang bản in, PDF) – giám đốc 1/12.",
  "greeting": [
-  "友だち追加いただき、誠にありがとうございます。Yume Beauty Spa & Nail（竹ノ塚駅東口 徒歩1分）です。\n・画面下のメニューから、メニュー・料金、WEB予約、アクセス、営業時間をご覧いただけます\n・ご相談はこのトークにお送りください。スタッフより順番にご返信いたします\n・お名前・お電話番号などの個人情報は、必要な場合のみお送りください\nほかの言語をご希望の方は、下のボタンからお選びください。",
+  "友だち追加いただき、誠にありがとうございます。Yume Beauty Spa & Nail（竹ノ塚駅東口 徒歩1分）です。\n・画面下のメニューから、メニュー・料金、WEB予約、アクセスをご覧いただけます（営業時間 10:00〜22:00）\n・ご相談はこのトークにお送りください。スタッフより順番にご返信いたします\n・お名前・お電話番号などの個人情報は、必要な場合のみお送りください\nほかの言語をご希望の方は、下のボタンからお選びください。",
   {
    "rich": "言語を選択 / Chọn ngôn ngữ / Choose language"
   }
@@ -13,7 +13,7 @@
     "日本語"
    ],
    "bubbles": [
-    "日本語でご案内いたします。\n・画面下のメニューから、メニュー・料金、WEB予約、アクセス、営業時間をご覧いただけます\n・ご相談はこのトークにそのままお送りください。スタッフより順番にご返信いたします"
+    "日本語でご案内いたします。\n・画面下のメニューから、メニュー・料金、WEB予約、アクセスをご覧いただけます（営業時間 10:00〜22:00）\n・ご相談はこのトークにそのままお送りください。スタッフより順番にご返信いたします"
    ]
   },
   {
@@ -78,7 +78,7 @@
     "メニュー・料金"
    ],
    "bubbles": [
-    "メニューと料金の一部をご案内いたします（税込）。\n・ハンドネイル ¥4,400〜\n・定額デザイン ¥6,600〜\n・チップ長さ出し ¥11,000〜\n・フットネイル ¥3,300〜\n・ネイルケア ¥550〜\n・フェイシャル ¥5,500〜\n・初めての方向けの初回限定メニューもございます（例：ワンカラー・ラメグラ ¥4,500）\n全メニューとご利用条件：https://yumebeautyspa.com/#menu-list\nメニュー名をお送りいただければ、料金と所要時間をご案内いたします。"
+    "メニューと料金の一部をご案内いたします（税込）。\n・ハンドネイル ¥4,400〜\n・定額デザイン ¥6,600〜\n・チップ長さ出し ¥11,000〜\n・フットネイル ¥3,300〜\n・ネイルケア ¥550〜\n・フェイシャル ¥5,500〜\n・光ムダ毛ケア ¥1,650〜（WAX・回数券もございます）\n・初めての方向けの初回限定メニューもございます（例：ワンカラー・ラメグラ ¥4,500）\n全メニューとご利用条件：https://yumebeautyspa.com/#menu-list\nメニュー名をお送りいただければ、料金と所要時間をご案内いたします。"
    ]
   },
   {
@@ -118,8 +118,15 @@
    "title": "言語 Tiếng Việt",
    "keywords": [
     "Tiếng Việt",
-    "tiếng Việt",
-    "Tieng Viet"
+    "Tieng Viet",
+    "Xin chào",
+    "xin chao",
+    "Chào",
+    "Chào shop",
+    "Chào bạn",
+    "Chào em",
+    "Alo",
+    "chao"
    ],
    "bubbles": [
     "Yume hân hạnh hỗ trợ quý khách bằng tiếng Việt.\n- Bảng giá, đặt lịch, địa chỉ, giờ mở cửa: quý khách vui lòng bấm các nút bên dưới\n- Cần tư vấn: quý khách nhắn trực tiếp tại đây, nhân viên sẽ lần lượt phản hồi\nChủ salon là người Nhật, có nhân viên người Việt hỗ trợ quý khách.",
@@ -144,7 +151,11 @@
     "Tư vấn nail & da mặt",
     "Tư vấn nail",
     "Tư vấn",
-    "tư vấn"
+    "tư vấn",
+    "Tôi cần tư vấn",
+    "Cần tư vấn",
+    "Mình cần tư vấn",
+    "Em cần tư vấn"
    ],
    "bubbles": [
     "Cảm ơn quý khách đã liên hệ với Yume.\nQuý khách vui lòng chọn nội dung cần tư vấn ở nút bên dưới.",
@@ -178,7 +189,13 @@
    "keywords": [
     "Gặp nhân viên",
     "nhân viên",
-    "Nhân viên"
+    "Nhân viên",
+    "Cho em hỏi",
+    "Cho mình hỏi",
+    "Cho hỏi",
+    "Shop ơi",
+    "Em ơi",
+    "Hỏi chút"
    ],
    "bubbles": [
     "Cảm ơn quý khách đã liên hệ.\n- Nhân viên sẽ lần lượt phản hồi trong giờ mở cửa (10:00–22:00)\n- Quý khách vui lòng nhắn nội dung cần hỏi tại đây, có thể gửi kèm ảnh mẫu\n- Trường hợp gấp, xin vui lòng gọi: 070-2813-6693"
@@ -193,7 +210,7 @@
     "Giá"
    ],
    "bubbles": [
-    "Một số dịch vụ và giá (đã gồm thuế):\n- Nail tay: từ ¥4,400\n- Gel mẫu cố định: từ ¥6,600\n- Nối móng (gel tip): từ ¥11,000\n- Nail chân: từ ¥3,300\n- Chăm sóc móng: từ ¥550\n- Chăm sóc da mặt: từ ¥5,500\n- Có dịch vụ dành riêng cho quý khách đến lần đầu (ví dụ: Gel một màu · ombre nhũ ¥4,500)\nBảng giá đầy đủ và điều kiện: https://yumebeautyspa.com/vi/#menu-list\nQuý khách gửi tên dịch vụ, nhân viên sẽ báo giá và thời gian thực hiện."
+    "Một số dịch vụ và giá (đã gồm thuế):\n- Nail tay: từ ¥4,400\n- Gel mẫu cố định: từ ¥6,600\n- Nối móng (gel tip): từ ¥11,000\n- Nail chân: từ ¥3,300\n- Chăm sóc móng: từ ¥550\n- Chăm sóc da mặt: từ ¥5,500\n- Chăm sóc lông (ánh sáng, wax): từ ¥1,650\n- Có dịch vụ dành riêng cho quý khách đến lần đầu (ví dụ: Gel một màu · ombre nhũ ¥4,500)\nBảng giá đầy đủ và điều kiện: https://yumebeautyspa.com/vi/#menu-list\nQuý khách gửi tên dịch vụ, nhân viên sẽ báo giá và thời gian thực hiện."
    ]
   },
   {
@@ -232,7 +249,14 @@
    "title": "言語 English",
    "keywords": [
     "English",
-    "english"
+    "english",
+    "Hello",
+    "Hi",
+    "Hey",
+    "Hi there",
+    "Good morning",
+    "Good afternoon",
+    "Good evening"
    ],
    "bubbles": [
     "We are happy to assist you in English.\n- Prices, online booking, directions and opening hours: please tap the buttons below\n- For any other questions, please send us a message here. Our staff will reply in the order received.",
@@ -309,7 +333,7 @@
     "prices"
    ],
    "bubbles": [
-    "Some of our services and prices (tax included):\n- Hand nails: from ¥4,400\n- Set designs: from ¥6,600\n- Gel tip extensions: from ¥11,000\n- Foot nails: from ¥3,300\n- Nail care: from ¥550\n- Facial care: from ¥5,500\n- Special menu options are available for first-time clients (e.g. One colour · glitter gradient ¥4,500)\nFull menu and conditions: https://yumebeautyspa.com/en/#menu-list\nPlease send us the name of a service and we will confirm the price and service duration."
+    "Some of our services and prices (tax included):\n- Hand nails: from ¥4,400\n- Set designs: from ¥6,600\n- Gel tip extensions: from ¥11,000\n- Foot nails: from ¥3,300\n- Nail care: from ¥550\n- Facial care: from ¥5,500\n- Body hair care: from ¥1,650\n- Special menu options are available for first-time clients (e.g. One colour ¥4,500)\nFull menu and conditions: https://yumebeautyspa.com/en/#menu-list\nPlease send us the name of a service and we will confirm the price and service duration."
    ]
   },
   {
@@ -353,7 +377,15 @@
    "title": "言語 Tagalog",
    "keywords": [
     "Tagalog",
-    "tagalog"
+    "tagalog",
+    "Kumusta",
+    "Kumusta po",
+    "Hello po",
+    "Hi po",
+    "Magandang araw",
+    "Magandang umaga po",
+    "Magandang hapon po",
+    "Magandang gabi po"
    ],
    "bubbles": [
     "Ikinalulugod po naming tulungan kayo sa Tagalog.\n- Presyo, online booking, lokasyon at oras: pindutin po ang mga button sa ibaba\n- Para sa iba pang katanungan, maaari po kayong magpadala ng mensahe rito. Sasagot ang aming staff ayon sa pagkakasunod-sunod.",
@@ -426,7 +458,7 @@
     "presyo"
    ],
    "bubbles": [
-    "Ilan sa aming serbisyo at presyo (kasama ang buwis):\n- Hand nails: mula ¥4,400\n- Set designs: mula ¥6,600\n- Gel tip extensions: mula ¥11,000\n- Foot nails: mula ¥3,300\n- Nail care: mula ¥550\n- Facial care: mula ¥5,500\n- May espesyal na menu po para sa mga unang beses na kliyente (halimbawa, One colour · glitter gradient ¥4,500)\nBuong menu at kondisyon: https://yumebeautyspa.com/en/#menu-list\nIpadala po ang pangalan ng serbisyo upang maipabatid namin ang presyo at tagal nito."
+    "Ilan sa aming serbisyo at presyo (kasama ang buwis):\n- Hand nails: mula ¥4,400\n- Set designs: mula ¥6,600\n- Gel tip extensions: mula ¥11,000\n- Foot nails: mula ¥3,300\n- Nail care: mula ¥550\n- Facial care: mula ¥5,500\n- Body hair care: mula ¥1,650\n- May espesyal na menu po para sa mga unang beses na kliyente (halimbawa, One colour ¥4,500)\nBuong menu at kondisyon: https://yumebeautyspa.com/en/#menu-list\nIpadala po ang pangalan ng serbisyo upang maipabatid namin ang presyo at tagal nito."
    ]
   },
   {

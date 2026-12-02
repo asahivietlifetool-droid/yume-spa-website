@@ -52,7 +52,7 @@ export function sensitiveKind(text) {
 
 // Từ cấm (薬機法・景品表示法・あん摩マッサージ指圧師法 + chỉ thị giám đốc). Câu trả lời ra khách không được chứa.
 export const FORBIDDEN = [
-  "治療", "治す", "治る", "改善", "医療効果", "マッサージ", "美白", "小顔", "アンチエイジング", "若返", "肩こり解消", "発毛", "デトックス", "必ず", "No.1", "ナンバーワン", "永久", "エステ", "完治", "効果抜群", "最安",
+  "治療", "治す", "治る", "改善", "医療効果", "マッサージ", "美白", "小顔", "アンチエイジング", "若返", "肩こり解消", "発毛", "デトックス", "必ず", "No.1", "ナンバーワン", "永久", "エステ", "完治", "効果抜群", "最安", "脱毛",
   "điều trị", "chữa", "trị mụn", "trắng da", "làm trắng", "massage", "mát xa", "vĩnh viễn", "cam kết hiệu quả", "chắc chắn hết", "số 1",
   "treatment for", "cure", "cures", "whitening", "anti-aging", "anti-ageing", "permanent", "guaranteed", "guarantee", "massage", "number one", "detox",
   "gamutin", "garantisado", "pampaputi", "permanente",

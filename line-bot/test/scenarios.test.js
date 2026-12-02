@@ -4,6 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { harness, mockAI, textEvent, postbackEvent, imageEvent, unfollowEvent, followEvent, T_OPEN, T_BEFORE, T_NIGHT, ADMIN } from "./helpers.js";
 import { readConfig } from "../src/config.js";
+import { worstCaseUsd } from "../src/ai.js";
 
 const readTimeout = (env) => readConfig(env).aiTimeoutMs;
 
@@ -618,9 +619,12 @@ test("63 Chạm trần tháng (thử ¥10) → không gọi AI nữa, về FAQ +
   assert.match(dash, /chạm trần ¥10/);
 });
 
-test("64 Chạm trần ngày (thử ¥3) → AI nghỉ tới hôm sau", async () => {
+// Trần thử = chi phí xấu nhất 1 lần gọi + ¥1: lần 1 lọt, lần 2 (đã tiêu ¥1,62 + giữ chỗ xấu nhất) bị chặn – không phụ thuộc độ dài menu.
+const TEST_CAP = (worstCaseUsd(readConfig({})) * 160 + 1).toFixed(2);
+
+test("64 Chạm trần ngày (thử trần nhỏ) → AI nghỉ tới hôm sau", async () => {
   const ai = mockAI(() => ({ text: "This information is not available here. Please ask our staff.", usage: COSTLY }));
-  const h = harness({ env: { BOT_MODE: "ai", AI_DAILY_BUDGET_JPY: "3" }, ai });
+  const h = harness({ env: { BOT_MODE: "ai", AI_DAILY_BUDGET_JPY: TEST_CAP }, ai });
   await h.say("U64a", unknownQs[0]);
   await h.say("U64b", unknownQs[1]);
   assert.equal(ai.calls.length, 1);
@@ -639,10 +643,10 @@ test("65 Câu FAQ trả lời được thì KHÔNG gọi AI (kể cả khi đã 
 
 test("66 Hai câu lạ cùng lúc không cùng lọt qua trần (giữ chỗ chi phí xấu nhất)", async () => {
   const ai = mockAI(() => ({ text: "This information is not available here. Please ask our staff.", usage: COSTLY }));
-  const h = harness({ env: { BOT_MODE: "ai", AI_MONTHLY_BUDGET_JPY: "4" }, ai });
+  const h = harness({ env: { BOT_MODE: "ai", AI_MONTHLY_BUDGET_JPY: TEST_CAP }, ai });
   await Promise.all([h.say("U66a", unknownQs[0]), h.say("U66b", unknownQs[1])]);
   assert.equal(ai.calls.length, 1);
-  assert.ok((await h.store.usage({ now: h.now })).month.usd * 160 <= 4);
+  assert.ok((await h.store.usage({ now: h.now })).month.usd * 160 <= Number(TEST_CAP));
 });
 
 test("67 Đọc cache rẻ hơn ghi cache: chi phí ghi theo usage thật (cache_read_input_tokens)", async () => {

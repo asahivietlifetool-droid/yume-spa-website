@@ -248,9 +248,11 @@ export class StoreCore {
     const mo = jstMonth(now);
     const day = (await this.s.get(`g:ai:${d}`)) || { n: 0, usd: 0 };
     const mon = (await this.s.get(`g:aim:${mo}`)) || { n: 0, usd: 0 };
+    // Làm tròn phần giữ chỗ giống lúc giữ (6 chữ số) để trả xong pend về đúng 0, không còn dư 0,000001.
+    const reserved6 = Math.round(reservedUsd * 1e6) / 1e6;
     for (const x of [day, mon]) {
       x.usd = Math.round(((x.usd || 0) + usd) * 1e6) / 1e6;
-      x.pend = Math.max(0, Math.round(((x.pend || 0) - reservedUsd) * 1e6) / 1e6);
+      x.pend = Math.max(0, Math.round(((x.pend || 0) - reserved6) * 1e6) / 1e6);
       x.inTok = (x.inTok || 0) + inTok;
       x.outTok = (x.outTok || 0) + outTok;
       x.cacheRead = (x.cacheRead || 0) + cacheRead;

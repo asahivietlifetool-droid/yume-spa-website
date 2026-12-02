@@ -14,18 +14,19 @@ const DIR = path.resolve(HERE, "../richmenu");
 const LANGS = ["ja", "vi", "en", "tl"];
 const labels = JSON.parse(fs.readFileSync(path.join(DIR, "labels.json"), "utf8"));
 
-// Lưới 3×2 trên ảnh 2500×1686
+// Lưới 3×2 trên ảnh NHỎ 2500×843 (giám đốc 2/12: menu lớn chiếm nhiều màn hình khách; Messaging API cho 6 ô ở cỡ nhỏ, OA Manager thì không)
+export const SIZE = { width: 2500, height: 843 };
 const W = [833, 834, 833];
-const H = 843;
+const H = [421, 422];
 function bounds(i) {
   const col = i % 3;
   const row = Math.floor(i / 3);
-  return { x: W.slice(0, col).reduce((a, b) => a + b, 0), y: row * H, width: W[col], height: H };
+  return { x: W.slice(0, col).reduce((a, b) => a + b, 0), y: H.slice(0, row).reduce((a, b) => a + b, 0), width: W[col], height: H[row] };
 }
 
 export function buildMenu(lang) {
   return {
-    size: { width: 2500, height: 1686 },
+    size: { ...SIZE },
     selected: true,
     name: `yume-${lang}-v1`,
     chatBarText: labels.chatBar[lang],

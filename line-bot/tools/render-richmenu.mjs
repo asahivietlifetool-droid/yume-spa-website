@@ -1,4 +1,4 @@
-// Xuất ảnh Rich Menu (PNG 2500×1686, < 1 MB) cho 4 ngôn ngữ bằng Chrome chạy ẩn.
+// Xuất ảnh Rich Menu NHỎ (PNG 2500×843, 6 ô, < 1 MB) cho 4 ngôn ngữ bằng Chrome chạy ẩn.
 // Dùng hồ sơ Chrome tạm riêng (không đụng Chrome đang mở của người dùng).
 // Chạy: node tools/render-richmenu.mjs   [CHROME=đường dẫn chrome.exe]
 import fs from "node:fs";
@@ -29,7 +29,7 @@ for (const lang of ["ja", "vi", "en", "tl"]) {
     "--hide-scrollbars",
     "--force-device-scale-factor=1",
     `--user-data-dir=${path.join(tmp, "profile")}`,
-    "--window-size=2500,1686",
+    "--window-size=2500,843",
     `--screenshot=${out}`,
     `${pathToFileURL(built).href}?lang=${lang}`,
   ], { stdio: "ignore" });

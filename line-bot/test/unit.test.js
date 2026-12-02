@@ -156,27 +156,27 @@ test("U8 Phát hiện thông tin nhạy cảm, không nhầm ngày giờ là s�
   assert.equal(sensitiveKind("住所は？"), null); // hỏi địa chỉ quán không phải thông tin cá nhân
 });
 
-test("U9 Rich Menu: 4 ngôn ngữ, 2500×1686, 6 ô không chồng nhau, ảnh PNG < 1MB", () => {
+test("U9 Rich Menu: 4 ngôn ngữ, cỡ nhỏ 2500×843, 6 ô không chồng nhau, ảnh PNG < 1MB", () => {
   for (const lang of LANGS) {
     const m = buildMenu(lang);
     const saved = JSON.parse(fs.readFileSync(path.join(HERE, `../richmenu/richmenu-${lang}.json`), "utf8"));
     assert.deepEqual(saved, m, `richmenu-${lang}.json cũ → chạy node tools/richmenu.mjs`);
-    assert.deepEqual(m.size, { width: 2500, height: 1686 });
+    assert.deepEqual(m.size, { width: 2500, height: 843 });
     assert.equal(m.areas.length, 6);
     assert.ok([...m.chatBarText].length <= 14);
     let area = 0;
     for (const a of m.areas) {
       const b = a.bounds;
-      assert.ok(b.x >= 0 && b.y >= 0 && b.x + b.width <= 2500 && b.y + b.height <= 1686);
+      assert.ok(b.x >= 0 && b.y >= 0 && b.x + b.width <= 2500 && b.y + b.height <= 843);
       area += b.width * b.height;
       assert.ok([...a.action.label].length <= 20, a.action.label);
       if (a.action.type === "uri") assert.match(a.action.uri, /^https:\/\/yumebeautyspa\.com\/((vi|en)\/)?#(booking|menu-list)$/);
     }
-    assert.equal(area, 2500 * 1686);
+    assert.equal(area, 2500 * 843);
     assert.match(m.areas[0].action.uri, /#menu-list$/, "ô メニュー・料金 mở bảng menu trượt trang chủ");
     const png = fs.readFileSync(path.join(HERE, `../richmenu/richmenu-${lang}.png`));
     assert.equal(png.readUInt32BE(16), 2500);
-    assert.equal(png.readUInt32BE(20), 1686);
+    assert.equal(png.readUInt32BE(20), 843);
     assert.ok(png.length < 1024 * 1024);
   }
 });
@@ -261,10 +261,16 @@ test("U15 Chi phí Sonnet 5.5 theo usage: ≤ ~¥1,000/tháng với 540 lần AI
   assert.ok(Math.abs(miss - 0.0101) < 1e-9 && Math.abs(hit - 0.0029) < 1e-9);
   assert.ok(hit < miss);
   const worst = worstCaseUsd(readConfig({}));
-  assert.ok(worst >= miss && worst * rate < 4, `chi phí xấu nhất ¥${(worst * rate).toFixed(2)}`);
+  assert.ok(worst >= miss && worst * rate < 5, `chi phí xấu nhất ¥${(worst * rate).toFixed(2)}`);
   const monthly = 540 * ((miss + hit) / 2) * rate; // một nửa trúng cache
   assert.ok(monthly < 1000, `ước tính ¥${monthly.toFixed(0)}/tháng`);
-  assert.ok(roughTokens(systemPrompt()) < 4500); // dữ liệu quán gửi AI đã được làm gọn
+  // Ước tính theo đúng độ dài dữ liệu quán hiện tại (2/12 thêm ムダ毛ケア: ~5.100 token → ~¥800/tháng)
+  const sys = roughTokens(systemPrompt());
+  const realMiss = estimateUsd("claude-sonnet-5-5", { input_tokens: 300, cache_creation_input_tokens: sys, output_tokens: 200 });
+  const realHit = estimateUsd("claude-sonnet-5-5", { input_tokens: 300, cache_read_input_tokens: sys, output_tokens: 200 });
+  const realMonthly = 540 * ((realMiss + realHit) / 2) * rate;
+  assert.ok(realMonthly < 1000, `ước tính theo dữ liệu thật ¥${realMonthly.toFixed(0)}/tháng`);
+  assert.ok(sys < 6500, `lời dặn AI ${sys} token – cần làm gọn kbText()`); // dữ liệu quán gửi AI đã được làm gọn
   assert.ok(roughTokens(systemPrompt()) > 512); // vẫn đủ dài để cache (tối thiểu 512 token)
 });
 

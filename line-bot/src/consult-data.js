@@ -20,15 +20,22 @@ export const CONSULT = {
         "日本語"
       ],
       "bubbles": [
-        "日本語でご案内いたします。\n・画面下のメニューから、メニュー・料金、WEB予約、アクセス、営業時間をご覧いただけます\n・ご相談はこのトークにそのままお送りください。スタッフより順番にご返信いたします"
+        "日本語でご案内いたします。\n・画面下のメニューから、メニュー・料金、WEB予約、アクセスをご覧いただけます（営業時間 10:00〜22:00）\n・ご相談はこのトークにそのままお送りください。スタッフより順番にご返信いたします"
       ]
     },
     "vi": {
       "title": "言語 Tiếng Việt",
       "keywords": [
         "Tiếng Việt",
-        "tiếng Việt",
-        "Tieng Viet"
+        "Tieng Viet",
+        "Xin chào",
+        "xin chao",
+        "Chào",
+        "Chào shop",
+        "Chào bạn",
+        "Chào em",
+        "Alo",
+        "chao"
       ],
       "bubbles": [
         "Yume hân hạnh hỗ trợ quý khách bằng tiếng Việt.\n- Bảng giá, đặt lịch, địa chỉ, giờ mở cửa: quý khách vui lòng bấm các nút bên dưới\n- Cần tư vấn: quý khách nhắn trực tiếp tại đây, nhân viên sẽ lần lượt phản hồi\nChủ salon là người Nhật, có nhân viên người Việt hỗ trợ quý khách."
@@ -41,7 +48,14 @@ export const CONSULT = {
       "title": "言語 English",
       "keywords": [
         "English",
-        "english"
+        "english",
+        "Hello",
+        "Hi",
+        "Hey",
+        "Hi there",
+        "Good morning",
+        "Good afternoon",
+        "Good evening"
       ],
       "bubbles": [
         "We are happy to assist you in English.\n- Prices, online booking, directions and opening hours: please tap the buttons below\n- For any other questions, please send us a message here. Our staff will reply in the order received."
@@ -54,7 +68,15 @@ export const CONSULT = {
       "title": "言語 Tagalog",
       "keywords": [
         "Tagalog",
-        "tagalog"
+        "tagalog",
+        "Kumusta",
+        "Kumusta po",
+        "Hello po",
+        "Hi po",
+        "Magandang araw",
+        "Magandang umaga po",
+        "Magandang hapon po",
+        "Magandang gabi po"
       ],
       "bubbles": [
         "Ikinalulugod po naming tulungan kayo sa Tagalog.\n- Presyo, online booking, lokasyon at oras: pindutin po ang mga button sa ibaba\n- Para sa iba pang katanungan, maaari po kayong magpadala ng mensahe rito. Sasagot ang aming staff ayon sa pagkakasunod-sunod."
@@ -83,7 +105,11 @@ export const CONSULT = {
         "Tư vấn nail & da mặt",
         "Tư vấn nail",
         "Tư vấn",
-        "tư vấn"
+        "tư vấn",
+        "Tôi cần tư vấn",
+        "Cần tư vấn",
+        "Mình cần tư vấn",
+        "Em cần tư vấn"
       ],
       "bubbles": [
         "Cảm ơn quý khách đã liên hệ với Yume.\nQuý khách vui lòng chọn nội dung cần tư vấn ở nút bên dưới."
