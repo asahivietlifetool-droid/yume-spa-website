@@ -203,7 +203,7 @@ window.YUME_MENU = {
     // Máy ánh sáng là chính (WAX tạm dừng 2/12 khuya, xem paused), nhận khách từ 12/12. Xếp theo vùng cơ thể (bỏ S/M/L), set phổ biến đặt đầu, cột 6回コース (six = 5 × giá 1 lần).
     // Mã nhóm mới light / kids / course (thay hair / hairpass) để mã dịch vụ cũ trong app nhân viên tự ẩn, không đổi nghĩa.
     // sub: tiêu đề nhóm nhỏ, hiện trước món đó. top: món hiện ở thẻ trang chủ.
-    // Chữ cho khách: chỉ "ムダ毛ケア", không 脱毛/永久/効果/tên máy; luôn kèm câu không phải y tế + 個人差.
+    // Chữ cho khách: tên menu "ムダ毛ケア"; giám đốc 3/12: chữ 脱毛 vẫn dùng được (không 永久/効果/tên máy); luôn kèm câu không phải y tế + 個人差.
     {
       id: "light", no: "C1", en: "LIGHT HAIR CARE", time: true, course: true, courses: [["six", 5, 6], ["twelve", 9, 12]],
       t: { ja: "光ムダ毛ケア", vi: "Chăm sóc lông bằng ánh sáng", en: "Light-based hair care" },

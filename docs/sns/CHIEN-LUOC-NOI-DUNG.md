@@ -30,7 +30,7 @@ Khuyến mãi không quá 1/6 số bài. Mỗi bài chỉ một ý chính.
 
 - Triệt lông **có bảng giá từ 2/12/2026** (`assets/js/menu-data.js` mục light / kids / wax / course; list bản 2 từ 2/12 tối, lý do: `docs/gia/2026-12-02-de-xuat-menu-muda-ke-v2.md`): 光 両ワキ ¥1,650, 顔全体 ¥4,400, VIO ¥5,500, 全腕 ¥4,400, 全脚 ¥5,500, 全身 ¥14,300 / ¥17,600, 6回コース = 6 lần trả giá 5 lần, キッズ (bé gái 7–12 tuổi) từ ¥1,100, 1年プラン chỉ ghi 店頭でご案内, WAX VIO ¥5,500, giá lần đầu VIO ¥4,950 (光) / ¥4,400 (WAX). Bài về trẻ em: chỉ ghi điều kiện (phụ huynh đi cùng, bé tự muốn), không dùng ảnh trẻ em. Bài có giá thì: lấy đúng menu-data, ghi 税込, kèm 「仕上がりには個人差があります」 và 「医療行為ではありません」, không so sánh "通常→", không %OFF. Bài và story 3–26/12 soạn trước 2/12 vẫn không có giá (đúng lúc soạn); script kiem-tra.mjs của hai lô đó vẫn chặn giá ムダ毛ケア – lô mới thì sửa luật trong script.
 - Facial: chỉ ghi giá khởi điểm (¥5,500〜…); không ghi giá liệu trình/vé, chỉ nói "回数券・コースは店頭でご案内（任意）".
-- Pháp lý: ở Nhật, làm hỏng nang lông bằng năng lượng (laser…) là hành vi y tế. Bài chỉ dùng chữ ムダ毛ケア, không 永久, không 脱毛効果, không tên thiết bị, không hứa "không mọc lại" ([Bộ Y tế 厚生労働省](https://www.mhlw.go.jp/)).
+- Pháp lý: ở Nhật, làm hỏng nang lông bằng năng lượng (laser…) là hành vi y tế. Giám đốc 3/12/2026: chữ 脱毛 (光脱毛, triệt lông, hair removal) vẫn dùng được như các salon エステ khác; tên chính trong menu vẫn là ムダ毛ケア. Không 永久 / triệt vĩnh viễn, không 脱毛効果, không tên thiết bị, không hứa "không mọc lại" ([Bộ Y tế 厚生労働省](https://www.mhlw.go.jp/)).
 - ChatGPT (YUME-GROWTH-02) khuyên tháng đầu 70/25/5 để khách nhớ Yume là tiệm nail trước; giám đốc muốn cân đối → chốt 60/25/15, xem số liệu sau 2 tuần rồi chỉnh.
 
 ### Mốc địa phương
