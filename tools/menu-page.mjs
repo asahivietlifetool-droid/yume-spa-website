@@ -43,7 +43,7 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS }) {
     // sub: tiêu đề nhóm nhỏ (人気セット, 顔…) hiện trước món
     // mã dịch vụ <mục>-<thứ tự> (A1-1, C1-6…) để khách, nhân viên, LINE gọi đúng món
     const rows = c.items.map((it, i) =>
-      (it.sub ? `<tr class="m-sub"><th scope="colgroup" colspan="${cols}">${esc(L(it.sub))}</th></tr>` : "") +
+      (it.sub ? `<tr class="m-sub${it.simg ? " has-img" : ""}"><th scope="colgroup" colspan="${cols}">${it.simg ? `<img class="m-subimg" src="${up}assets/img/menu/${it.simg}-360.webp" srcset="${up}assets/img/menu/${it.simg}-360.webp 360w, ${up}assets/img/menu/${it.simg}-720.webp 720w" sizes="110px" width="360" height="450" loading="lazy" decoding="async" alt="">` : ""}<span>${esc(L(it.sub))}</span></th></tr>` : "") +
       `<tr${it.star ? ' class="is-star"' : ""}><th scope="row"><span class="m-no">${c.no}-${i + 1}</span>${esc(L(it.n))}${it.star ? ` <span class="m-star">${esc(u.star)}</span>` : ""}${it.d ? `<small>${esc(L(it.d))}</small>` : ""}${c.time && it.min && cc.length ? `<small class="m-tm">${esc(it.min + u.min)}</small>` : ""}</th>` +
       (c.time ? `<td class="m-min">${it.min ? esc(it.min + u.min) : "—"}</td>` : "") +
       `<td class="m-price">${fmtPrice(it)}</td>` +

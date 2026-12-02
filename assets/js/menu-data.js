@@ -4,7 +4,7 @@
    KHÔNG đưa lên web hai phần nội bộ của tệp gốc: "経営方針・導入前の確認" và "料金比較・変更点（社内検討用）".
    Ưu đãi khai trương: chỉ ghi giá ưu đãi và điều kiện, KHÔNG gạch giá thường (二重価格表示).
    Sửa xong chạy: node tools/build.mjs  rồi  NODE_PATH=$(npm root -g) node tools/menu-pdf.mjs
-   Ảnh: assets/img/menu/*.webp là ảnh minh họa do AI tạo (Canva), luôn ghi "イメージ".
+   Ảnh: assets/img/menu/*.webp là ảnh minh họa (Unsplash, Pexels – nguồn ở assets/img/photos/CREDITS.md; kids-map là hình vẽ), luôn ghi "イメージ".
 */
 window.YUME_MENU = {
   cats: [
@@ -19,7 +19,7 @@ window.YUME_MENU = {
         ["magnet", { ja: "マグネット", vi: "Mắt mèo", en: "Magnet" }],
         ["mirror", { ja: "オーロラ", vi: "Aurora", en: "Aurora" }],
         ["gradient", { ja: "カラーグラデーション", vi: "Ombre màu", en: "Colour gradient" }],
-        ["french", { ja: "フレンチ", vi: "French", en: "French" }],
+        ["french", { ja: "フレンチ", vi: "French (đầu móng trắng)", en: "French" }],
         ["mens", { ja: "メンズ", vi: "Nail nam", en: "Men's" }]
       ],
       items: [
@@ -29,7 +29,7 @@ window.YUME_MENU = {
         { n: { ja: "マグネット・フラッシュ", vi: "Mắt mèo · flash", en: "Magnet · flash" }, min: 70, price: 6050 },
         { n: { ja: "ミラー・オーロラ", vi: "Tráng gương · aurora", en: "Mirror · aurora" }, min: 70, price: 6600 },
         { n: { ja: "カラーグラデーション", vi: "Ombre màu", en: "Colour gradient" }, min: 75, price: 6600 },
-        { n: { ja: "フレンチ", vi: "French", en: "French" }, min: 75, price: 7150 },
+        { n: { ja: "フレンチ", vi: "French (đầu móng trắng)", en: "French" }, min: 75, price: 7150 },
         { n: { ja: "メンズジェルネイル", vi: "Gel cho nam", en: "Men's gel nails" }, min: 60, price: 5500 }
       ]
     },
@@ -43,9 +43,9 @@ window.YUME_MENU = {
         ["premium", { ja: "Premium", vi: "Premium", en: "Premium" }]
       ],
       items: [
-        { n: { ja: "Simple", vi: "Simple", en: "Simple" }, d: { ja: "アート2本程度／オフィス・上品なデザイン", vi: "Khoảng 2 móng vẽ; nhẹ nhàng, hợp đi làm", en: "About 2 art nails; understated, office-friendly" }, min: 75, price: 6600 },
-        { n: { ja: "Trend", vi: "Trend", en: "Trend" }, d: { ja: "アート4〜6本程度／韓国ネイル・季節限定", vi: "Khoảng 4–6 móng vẽ; kiểu Hàn, mẫu theo mùa", en: "About 4–6 art nails; Korean style, seasonal" }, min: 90, price: 7700, star: true },
-        { n: { ja: "Premium", vi: "Premium", en: "Premium" }, d: { ja: "アート6〜10本程度／ブライダル・ワンホン", vi: "Khoảng 6–10 móng vẽ; cô dâu, kiểu wanghong", en: "About 6–10 art nails; bridal, wanghong style" }, min: 120, price: 9900 }
+        { n: { ja: "Simple", vi: "Simple (mẫu đơn giản)", en: "Simple" }, d: { ja: "アート2本程度／オフィス・上品なデザイン", vi: "Khoảng 2 móng vẽ; nhẹ nhàng, hợp đi làm", en: "About 2 art nails; understated, office-friendly" }, min: 75, price: 6600 },
+        { n: { ja: "Trend", vi: "Trend (mẫu theo mùa)", en: "Trend" }, d: { ja: "アート4〜6本程度／韓国ネイル・季節限定", vi: "Khoảng 4–6 móng vẽ; kiểu Hàn, mẫu theo mùa", en: "About 4–6 art nails; Korean style, seasonal" }, min: 90, price: 7700, star: true },
+        { n: { ja: "Premium", vi: "Premium (mẫu cầu kỳ)", en: "Premium" }, d: { ja: "アート6〜10本程度／ブライダル・ワンホン", vi: "Khoảng 6–10 móng vẽ; cô dâu, kiểu wanghong", en: "About 6–10 art nails; bridal, wanghong style" }, min: 120, price: 9900 }
       ]
     },
     {
@@ -70,7 +70,7 @@ window.YUME_MENU = {
         { n: { ja: "ワンカラー・ラメグラ", vi: "Một màu · ombre nhũ", en: "One colour · glitter gradient" }, min: 120, price: 11000 },
         { n: { ja: "マグネット・フラッシュ", vi: "Mắt mèo · flash", en: "Magnet · flash" }, min: 130, price: 11550 },
         { n: { ja: "カラーグラデーション", vi: "Ombre màu", en: "Colour gradient" }, min: 135, price: 12100 },
-        { n: { ja: "フレンチ", vi: "French", en: "French" }, min: 135, price: 12650 },
+        { n: { ja: "フレンチ", vi: "French (đầu móng trắng)", en: "French" }, min: 135, price: 12650 },
         { n: { ja: "定額 Simple", vi: "Mẫu cố định Simple", en: "Set design Simple" }, min: 135, price: 12100 },
         { n: { ja: "定額 Trend", vi: "Mẫu cố định Trend", en: "Set design Trend" }, min: 150, price: 13200 },
         { n: { ja: "アート6本", vi: "Vẽ 6 móng", en: "Art on 6 nails" }, min: 165, price: 14300, from: true },
@@ -170,13 +170,13 @@ window.YUME_MENU = {
       // Giám đốc 2026-12-02: các nhóm lớn chỉ ghi giá khởi điểm, giá liệu trình (回数券・コース) tư vấn tại quán, không in trên web.
       // Giữ tên うるおいマスクコース / 毛穴クレンジングコース vì đã dùng trong >100 bài SNS hẹn giờ và Square.
       note: { ja: "ご来店時はまず無料のスコープ肌チェックで、肌の状態を一緒に確認します。表示価格は基本コースの税込料金で、オプションなしでも表示価格でご利用いただけます。オプション追加をご希望の場合は、施術前に内容と追加料金をご案内し、ご同意をいただいてから施術いたします。5回コース（5回を4回分の料金・購入日から6か月有効）は表の料金です。そのほかの回数券・コースはご希望の方にのみ、カウンセリングでお肌の状態とご希望をうかがったうえで、内容・総額・有効期限・解約条件を店頭で書面にてご案内します（ご購入は任意で、1回ずつのお支払いも可能です）。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。", vi: "Khi đến tiệm, bạn được soi da miễn phí trước để cùng xem tình trạng da. Giá hiển thị là giá gói cơ bản đã gồm thuế, không thêm gì vẫn đúng giá này. Nếu bạn muốn thêm tùy chọn, chúng tôi báo rõ nội dung và phụ phí trước, bạn đồng ý rồi mới làm. Gói 5 lần (5 lần trả giá 4 lần, dùng trong 6 tháng từ ngày mua) có giá ở bảng. Các gói khác chỉ giới thiệu khi bạn muốn: sau khi tư vấn về da và mong muốn của bạn, chúng tôi đưa giấy ghi rõ nội dung, tổng tiền, thời hạn và điều kiện hủy ngay tại quán (mua hay không tùy bạn, trả từng buổi cũng được). Yume Beauty Spa & Nail là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế.", en: "Every visit starts with a free scope skin check so we can look at your skin together. Prices shown are for the basic course, tax included, and you can have the basic course at that price. If you would like add-ons, we explain them and the extra cost first and start only once you agree. The 5-visit course (5 visits for the price of 4, valid for 6 months from purchase) is priced in the table. Other multi-visit courses are offered only if you ask: after a counselling session about your skin and what you would like, we explain the content, total price, validity and cancellation terms in writing at the salon (buying one is optional, and you can always pay per visit). Yume Beauty Spa & Nail is a relaxation and beauty salon. We do not provide medical treatment." },
-      photos: [["facial", { ja: "フェイシャル", vi: "Da mặt", en: "Facial" }]],
+      photos: [["facial-mask", { ja: "パック", vi: "Đắp mặt nạ", en: "Face mask" }], ["facial-glow", { ja: "フェイシャル", vi: "Da mặt", en: "Facial" }]],
       items: [
         { n: { ja: "ベーシック保湿フェイシャル", vi: "Facial dưỡng ẩm cơ bản", en: "Basic moisturising facial" }, d: { ja: "クレンジングと保湿パックの基本のケア", vi: "Làm sạch và đắp mặt nạ dưỡng ẩm cơ bản", en: "Cleansing and a moisturising pack" }, min: 40, price: 5500, five: 22000, from: true },
         { n: { ja: "うるおいマスクコース", vi: "Facial mặt nạ dưỡng ẩm", en: "Hydrating mask course" }, d: { ja: "保湿マスクで、肌にうるおいを与えます", vi: "Mặt nạ dưỡng ẩm, cấp ẩm cho da", en: "A hydrating mask that gives skin moisture" }, min: 60, price: 7700, five: 30800, from: true },
         { n: { ja: "毛穴クレンジングコース", vi: "Facial làm sạch lỗ chân lông", en: "Pore cleansing course" }, d: { ja: "毛穴まわりの汚れをやさしく落とし、肌を整えます", vi: "Làm sạch nhẹ nhàng bụi bẩn quanh lỗ chân lông", en: "Gently lifts dirt around the pores" }, min: 60, price: 8800, five: 35200, from: true },
         { n: { ja: "プレミアムフェイシャル", vi: "Facial cao cấp", en: "Premium facial" }, d: { ja: "時間をかけた保湿ケアで、肌にハリとツヤを与えます", vi: "Dưỡng ẩm kỹ, cho da căng và có độ bóng", en: "Unhurried moisturising care that gives skin firmness and a healthy glow" }, min: 90, price: 11000, five: 44000, from: true },
-        { n: { ja: "ヘッドスパ", vi: "Head spa", en: "Head spa" }, soon: true }
+        { n: { ja: "ヘッドスパ", vi: "Head spa (gội đầu thư giãn)", en: "Head spa" }, soon: true }
       ]
     },
     {
@@ -185,17 +185,18 @@ window.YUME_MENU = {
       // ハリとツヤを与える…): không 治療/改善/美白/リフトアップ/アンチエイジング, không hứa kết quả.
       // Giá không in (ask): chỉ báo bằng giấy tại quán sau buổi soi da miễn phí. Gói > ¥50,000 dùng giấy tờ 特商法 (docs/hop-dong/).
       id: "special", no: "B2", en: "SPECIAL CARE COURSES", time: true,
+      photos: [["facial-scope", { ja: "肌チェック", vi: "Soi da", en: "Skin check" }], ["facial-drop", { ja: "スペシャルケア", vi: "Liệu trình đặc biệt", en: "Special care" }]],
       t: { ja: "スペシャルケアコース", vi: "Liệu trình chăm sóc chuyên sâu", en: "Special care courses" },
       note: { ja: "スペシャルケアコースは、ご来店時の無料スコープ肌チェックとカウンセリングで肌の状態とご希望をうかがってから、内容・回数・料金・有効期限を店頭で書面にてご案内します（その日に決めなくても大丈夫です。1回ずつのご利用も可能です）。時間は目安です。当店はリラクゼーションと美容を目的としたサロンで、医療行為は行っておりません。仕上がりには個人差があります。", vi: "Với các liệu trình chuyên sâu, khi đến tiệm bạn được soi da trực tiếp và tư vấn miễn phí; sau khi xem tình trạng da và mong muốn của bạn, tiệm đưa giấy ghi rõ nội dung, số buổi, giá và thời hạn ngay tại quán (không cần quyết trong ngày, làm từng buổi cũng được). Thời gian là ước tính. Yume là salon thư giãn và làm đẹp, không thực hiện hoạt động y tế. Kết quả mỗi người một khác.", en: "For our special care courses, we start with a free scope skin check and counselling at the salon. After looking at your skin and hearing what you would like, we explain the content, number of visits, price and validity in writing (no need to decide on the day, and single visits are fine). Times are approximate. We are a relaxation and beauty salon and do not provide medical treatment. Results vary." },
       items: [
         { n: { ja: "スコープ肌チェック＆カウンセリング", vi: "Soi da trực tiếp + tư vấn", en: "Scope skin check & counselling" }, d: { ja: "拡大スコープで肌の状態を画面に映し、一緒に確認しながら、お手入れ方法とコースをご提案します", vi: "Soi da bằng kính phóng đại, xem cùng bạn trên màn hình, rồi gợi ý cách chăm sóc và liệu trình", en: "We show your skin on screen with a magnifying scope, look at it together and suggest care and courses" }, min: 20, free: true },
-        { n: { ja: "Yume シグネチャーフェイシャル", vi: "Yume Signature Facial", en: "Yume Signature Facial" }, d: { ja: "肌チェックの結果に合わせて、クレンジング・パック・ハンドトリートメントを組み合わせる当店のフルコース", vi: "Liệu trình đầy đủ của Yume: làm sạch, đắp mặt nạ, thư giãn bằng tay theo kết quả soi da", en: "Our full course: cleansing, packs and a hand treatment chosen from your skin check" }, min: 120, ask: true },
-        { n: { ja: "プラチナ・ハイドレーション", vi: "Platinum Hydration", en: "Platinum Hydration" }, d: { ja: "保湿パックを重ねて、肌にうるおいを与える集中保湿コース", vi: "Đắp nhiều lớp mặt nạ, cấp ẩm chuyên sâu cho da khô", en: "Layered moisturising packs that give skin plenty of moisture" }, min: 90, ask: true },
-        { n: { ja: "ダイヤモンド・ポアクリア", vi: "Diamond Pore Clear", en: "Diamond Pore Clear" }, d: { ja: "毛穴まわりの汚れを丁寧に落とし、肌を整えるクレンジングコース", vi: "Làm sạch kỹ quanh lỗ chân lông, cho da gọn gàng", en: "Careful cleansing around the pores that leaves skin smooth" }, min: 90, ask: true },
-        { n: { ja: "ロイヤル・ハリツヤケア", vi: "Royal Firm & Glow", en: "Royal Firm & Glow" }, d: { ja: "時間をかけた保湿ケアで、肌にハリとツヤを与えるコース", vi: "Dưỡng ẩm kỹ, cho da căng và có độ bóng", en: "Unhurried moisturising care that gives skin firmness and a healthy glow" }, min: 120, ask: true },
+        { n: { ja: "Yume シグネチャーフェイシャル", vi: "Yume Signature Facial (liệu trình da đầy đủ)", en: "Yume Signature Facial" }, d: { ja: "肌チェックの結果に合わせて、クレンジング・パック・ハンドトリートメントを組み合わせる当店のフルコース", vi: "Liệu trình đầy đủ của Yume: làm sạch, đắp mặt nạ, thư giãn bằng tay theo kết quả soi da", en: "Our full course: cleansing, packs and a hand treatment chosen from your skin check" }, min: 120, ask: true },
+        { n: { ja: "プラチナ・ハイドレーション", vi: "Platinum Hydration (cấp ẩm chuyên sâu)", en: "Platinum Hydration" }, d: { ja: "保湿パックを重ねて、肌にうるおいを与える集中保湿コース", vi: "Đắp nhiều lớp mặt nạ, cấp ẩm chuyên sâu cho da khô", en: "Layered moisturising packs that give skin plenty of moisture" }, min: 90, ask: true },
+        { n: { ja: "ダイヤモンド・ポアクリア", vi: "Diamond Pore Clear (làm sạch lỗ chân lông)", en: "Diamond Pore Clear" }, d: { ja: "毛穴まわりの汚れを丁寧に落とし、肌を整えるクレンジングコース", vi: "Làm sạch kỹ quanh lỗ chân lông, cho da gọn gàng", en: "Careful cleansing around the pores that leaves skin smooth" }, min: 90, ask: true },
+        { n: { ja: "ロイヤル・ハリツヤケア", vi: "Royal Firm & Glow (dưỡng da căng, bóng)", en: "Royal Firm & Glow" }, d: { ja: "時間をかけた保湿ケアで、肌にハリとツヤを与えるコース", vi: "Dưỡng ẩm kỹ, cho da căng và có độ bóng", en: "Unhurried moisturising care that gives skin firmness and a healthy glow" }, min: 120, ask: true },
         { n: { ja: "デコルテ＆バックケア", vi: "Décolleté & Back Care", en: "Décolleté & Back Care" }, d: { ja: "首・デコルテ・背中のクレンジングと保湿", vi: "Làm sạch và dưỡng ẩm cổ, ngực trên và lưng", en: "Cleansing and moisturising for the neck, décolleté and back" }, min: 60, ask: true },
-        { n: { ja: "ブライダル・ビューティーコース", vi: "Bridal Beauty Course", en: "Bridal Beauty Course" }, d: { ja: "挙式・前撮りの日に合わせて、フェイシャル・デコルテ・ネイル・ムダ毛ケアを組み合わせるプラン", vi: "Kết hợp chăm sóc da mặt, cổ vai, nail và chăm sóc lông theo ngày cưới, ngày chụp ảnh", en: "Facial, décolleté, nails and hair care planned around your wedding or photo day" }, ask: true },
-        { n: { ja: "メンズ・プレミアムフェイシャル", vi: "Men's Premium Facial", en: "Men's Premium Facial" }, d: { ja: "皮脂や毛穴の汚れが気になる方向けのクレンジングと保湿", vi: "Làm sạch và dưỡng ẩm cho da nhiều dầu, lỗ chân lông dễ bám bẩn", en: "Cleansing and moisturising for oily skin and clogged-looking pores" }, min: 90, ask: true }
+        { n: { ja: "ブライダル・ビューティーコース", vi: "Bridal Beauty Course (gói cô dâu)", en: "Bridal Beauty Course" }, d: { ja: "挙式・前撮りの日に合わせて、フェイシャル・デコルテ・ネイル・ムダ毛ケアを組み合わせるプラン", vi: "Kết hợp chăm sóc da mặt, cổ vai, nail và chăm sóc lông theo ngày cưới, ngày chụp ảnh", en: "Facial, décolleté, nails and hair care planned around your wedding or photo day" }, ask: true },
+        { n: { ja: "メンズ・プレミアムフェイシャル", vi: "Men's Premium Facial (da mặt cho nam)", en: "Men's Premium Facial" }, d: { ja: "皮脂や毛穴の汚れが気になる方向けのクレンジングと保湿", vi: "Làm sạch và dưỡng ẩm cho da nhiều dầu, lỗ chân lông dễ bám bẩn", en: "Cleansing and moisturising for oily skin and clogged-looking pores" }, min: 90, ask: true }
       ]
     },
     // ---- Chăm sóc lông, list bản 2 (giám đốc 2/12/2026 lần 2–3, docs/gia/2026-12-02-de-xuat-menu-muda-ke-v2.md).
@@ -209,25 +210,25 @@ window.YUME_MENU = {
       homeNote: { ja: "医療行為ではなく、ムダ毛を目立ちにくくする（除毛・減毛）ための美容ケアです。仕上がりには個人差があり、毛が生えなくなることをお約束するものではありません。キッズ（15歳未満の女の子）、6回コース・1年プランもご用意しています。", vi: "Chăm sóc làm đẹp giúp lông thưa và mờ đi, không phải hoạt động y tế. Kết quả mỗi người một khác, không cam kết lông không mọc lại. Tiệm có cả dịch vụ cho bé gái dưới 15 tuổi, gói 6 lần và gói 1 năm.", en: "A beauty treatment that makes unwanted hair less noticeable; not medical treatment. Results vary, and we cannot promise hair will stop growing. We also offer kids' care (girls under 15), 6-visit courses and a 1-year plan." },
       note: { ja: "医療行為ではなく、ムダ毛を目立ちにくくする（除毛・減毛）ための美容ケアです。仕上がりには個人差があり、毛が生えなくなることをお約束するものではありません。部位はすべて左右セット、時間は施術の目安です（初回はカウンセリングと肌チェックで約15分多くいただきます）。6回コースは6回を5回分の料金で購入日から12か月有効、12回コースは12回を9回分の料金で購入日から24か月有効です（くわしくは「C3 ムダ毛ケア コース・1年プラン」をご覧ください）。前日までにご自宅でシェービングをお願いします（手の届きにくい背中・うなじは無料でお手伝いします）。眉・目のまわりは施術できません。妊娠中・授乳中の方はお受けできません。日焼け直後の方、肌に炎症のある方、光に反応しやすいお薬を服用中の方は事前にご相談ください。生理中のVIOはお休みです。V・I・Oライン、VIOは16歳以上です。18歳未満の方は保護者の同意書が必要です。ムダ毛ケアは現在、女性のお客様のみ承っております。施術後に赤みやかゆみが続く場合はご連絡ください。", vi: "Đây là chăm sóc làm đẹp giúp lông thưa và mờ đi, không phải hoạt động y tế. Kết quả mỗi người một khác, không cam kết lông sẽ không mọc lại. Mọi vùng đều tính cả hai bên; thời gian là ước tính (lần đầu thêm khoảng 15 phút tư vấn và kiểm tra da). Gói 6 lần: 6 lần trả giá 5 lần, dùng trong 12 tháng; gói 12 lần: 12 lần trả giá 9 lần, dùng trong 24 tháng, tính từ ngày mua (xem mục C3 \"Gói chăm sóc lông\"). Vui lòng cạo lông ở nhà trước ngày hẹn (lưng, gáy khó tự cạo thì nhân viên hỗ trợ miễn phí). Không làm lông mày và vùng quanh mắt. Không nhận khách đang mang thai hoặc cho con bú. Nếu da vừa cháy nắng, đang viêm, hoặc đang uống thuốc nhạy cảm với ánh sáng, hãy hỏi trước. Không làm vùng kín trong kỳ kinh. Vùng kín (V, I, O, VIO) từ 16 tuổi. Dưới 18 tuổi cần giấy đồng ý của phụ huynh. Hiện tiệm chỉ nhận khách nữ cho dịch vụ chăm sóc lông. Nếu sau khi làm da đỏ hoặc ngứa kéo dài, hãy liên hệ tiệm.", en: "A beauty treatment that makes unwanted hair less noticeable (hair reduction). It is not medical treatment. Results vary from person to person, and we cannot promise that hair will stop growing. Every area covers both sides; times are approximate (allow about 15 extra minutes on your first visit for counselling and a skin check). A 6-visit course gives you 6 visits for the price of 5, valid for 12 months; a 12-visit course gives you 12 visits for the price of 9, valid for 24 months, both from purchase (see C3 \"Hair care courses & 1-year plan\"). Please shave at home the day before (we help with your back and the nape of your neck, free of charge). We do not treat eyebrows or the area around the eyes. We cannot treat you while pregnant or breastfeeding. Please ask first if you have fresh sunburn, inflamed skin, or take medicine that makes skin sensitive to light. No bikini-area care during your period. Bikini areas (V, I, O and VIO) are for guests aged 16 and over. Guests under 18 need a parent's or guardian's written consent. We currently offer hair care for women only. Contact us if redness or itching continues after your visit." },
       items: [
-        { sub: { ja: "人気セット", vi: "Set phổ biến", en: "Popular sets" }, n: { ja: "両ワキ＋Vライン", vi: "Nách + viền bikini", en: "Underarms + bikini line" }, d: { ja: "単品合計 ¥3,850", vi: "Mua lẻ ¥3,850", en: "¥3,850 if booked separately" }, min: 25, price: 3300, six: 16500, twelve: 29700, top: true },
+        { simg: "hair-set", sub: { ja: "人気セット", vi: "Set phổ biến", en: "Popular sets" }, n: { ja: "両ワキ＋Vライン", vi: "Nách + viền bikini", en: "Underarms + bikini line" }, d: { ja: "単品合計 ¥3,850", vi: "Mua lẻ ¥3,850", en: "¥3,850 if booked separately" }, min: 25, price: 3300, six: 16500, twelve: 29700, top: true },
         { n: { ja: "両ワキ＋VIO", vi: "Nách + vùng kín (VIO)", en: "Underarms + VIO" }, d: { ja: "単品合計 ¥7,150", vi: "Mua lẻ ¥7,150", en: "¥7,150 if booked separately" }, min: 50, price: 6600, six: 33000, twelve: 59400 },
         { n: { ja: "両手足（全腕＋全脚）", vi: "Cả tay + cả chân", en: "Full arms + full legs" }, d: { ja: "単品合計 ¥9,900", vi: "Mua lẻ ¥9,900", en: "¥9,900 if booked separately" }, min: 60, price: 8800, six: 44000, twelve: 79200 },
-        { sub: { ja: "顔（眉・目のまわりを除く）", vi: "Mặt (không làm lông mày, quanh mắt)", en: "Face (not eyebrows or around the eyes)" }, n: { ja: "顔1か所", vi: "Mặt 1 vùng", en: "Face, one area" }, d: { ja: "鼻下・あご・ほほ・おでこから1か所", vi: "Mép, cằm, má hoặc trán (1 vùng)", en: "Upper lip, chin, cheeks or forehead (one)" }, min: 15, price: 2200, six: 11000, twelve: 19800 },
+        { simg: "hair-face", sub: { ja: "顔（眉・目のまわりを除く）", vi: "Mặt (không làm lông mày, quanh mắt)", en: "Face (not eyebrows or around the eyes)" }, n: { ja: "顔1か所", vi: "Mặt 1 vùng", en: "Face, one area" }, d: { ja: "鼻下・あご・ほほ・おでこから1か所", vi: "Mép, cằm, má hoặc trán (1 vùng)", en: "Upper lip, chin, cheeks or forehead (one)" }, min: 15, price: 2200, six: 11000, twelve: 19800 },
         { n: { ja: "顔全体", vi: "Toàn mặt", en: "Full face" }, min: 30, price: 4400, six: 22000, twelve: 39600, top: true },
-        { sub: { ja: "ワキ・VIO", vi: "Nách, vùng kín", en: "Underarms & bikini area" }, n: { ja: "両ワキ", vi: "Hai nách", en: "Both underarms" }, min: 15, price: 1650, six: 8250, twelve: 14850, top: true },
+        { simg: "hair-underarm", sub: { ja: "ワキ・VIO", vi: "Nách, vùng kín", en: "Underarms & bikini area" }, n: { ja: "両ワキ", vi: "Hai nách", en: "Both underarms" }, min: 15, price: 1650, six: 8250, twelve: 14850, top: true },
         { n: { ja: "Vライン", vi: "Viền bikini (V)", en: "Bikini line (V)" }, min: 15, price: 2200, six: 11000, twelve: 19800 },
         { n: { ja: "Iライン", vi: "Vùng kín hai bên (I)", en: "I line" }, min: 15, price: 2200, six: 11000, twelve: 19800 },
         { n: { ja: "Oライン", vi: "Quanh hậu môn (O)", en: "O line" }, min: 15, price: 2200, six: 11000, twelve: 19800 },
         { n: { ja: "VIO", vi: "Bikini toàn vùng (VIO)", en: "VIO (full bikini area)" }, min: 40, price: 5500, six: 27500, twelve: 49500, top: true },
-        { sub: { ja: "腕・脚", vi: "Tay, chân", en: "Arms & legs" }, n: { ja: "ひじ下", vi: "½ tay dưới", en: "Forearms" }, d: { ja: "手の甲・指を含む", vi: "Gồm mu bàn tay và ngón", en: "Includes backs of hands and fingers" }, min: 20, price: 2750, six: 13750, twelve: 24750 },
+        { simg: "hair-legs", sub: { ja: "腕・脚", vi: "Tay, chân", en: "Arms & legs" }, n: { ja: "ひじ下", vi: "½ tay dưới", en: "Forearms" }, d: { ja: "手の甲・指を含む", vi: "Gồm mu bàn tay và ngón", en: "Includes backs of hands and fingers" }, min: 20, price: 2750, six: 13750, twelve: 24750 },
         { n: { ja: "全腕", vi: "Cả tay", en: "Full arms" }, d: { ja: "ひじ上〜指先", vi: "Từ bắp tay đến đầu ngón", en: "Upper arms to fingertips" }, min: 25, price: 4400, six: 22000, twelve: 39600, top: true },
         { n: { ja: "ひざ下", vi: "½ chân dưới", en: "Lower legs" }, d: { ja: "足の甲・指を含む", vi: "Gồm mu bàn chân và ngón", en: "Includes tops of feet and toes" }, min: 20, price: 3300, six: 16500, twelve: 29700 },
         { n: { ja: "全脚", vi: "Cả chân", en: "Full legs" }, d: { ja: "太もも〜指先", vi: "Từ đùi đến đầu ngón", en: "Thighs to toes" }, min: 35, price: 5500, six: 27500, twelve: 49500, top: true },
-        { sub: { ja: "体", vi: "Thân", en: "Body" }, n: { ja: "うなじ", vi: "Gáy", en: "Nape" }, min: 15, price: 2200, six: 11000, twelve: 19800 },
+        { simg: "hair-back", sub: { ja: "体", vi: "Thân", en: "Body" }, n: { ja: "うなじ", vi: "Gáy", en: "Nape" }, min: 15, price: 2200, six: 11000, twelve: 19800 },
         { n: { ja: "胸・お腹", vi: "Ngực + bụng", en: "Chest + stomach" }, min: 20, price: 3300, six: 16500, twelve: 29700 },
         { n: { ja: "背中（上・下）", vi: "Cả lưng", en: "Full back" }, min: 25, price: 4400, six: 22000, twelve: 39600 },
         { n: { ja: "お尻", vi: "Mông", en: "Buttocks" }, min: 15, price: 3300, six: 16500, twelve: 29700 },
-        { sub: { ja: "全身", vi: "Toàn thân", en: "Full body" }, n: { ja: "全身（顔・VIOなし）", vi: "Toàn thân (không mặt, không VIO)", en: "Full body (without face and VIO)" }, min: 90, price: 14300, six: 71500, twelve: 128700, top: true },
+        { simg: "hair-body", sub: { ja: "全身", vi: "Toàn thân", en: "Full body" }, n: { ja: "全身（顔・VIOなし）", vi: "Toàn thân (không mặt, không VIO)", en: "Full body (without face and VIO)" }, min: 90, price: 14300, six: 71500, twelve: 128700, top: true },
         { n: { ja: "全身（顔・VIOあり）", vi: "Toàn thân (có mặt và VIO)", en: "Full body (with face and VIO)" }, min: 120, price: 17600, six: 88000, twelve: 158400, top: true }
       ]
     },
@@ -235,6 +236,7 @@ window.YUME_MENU = {
       // Trẻ em (giám đốc 2/12 khuya): bé gái dưới 15 tuổi (từ 7 tuổi), chọn 3 vùng tay – chân – ngực, giá = giá người lớn cùng vùng − ¥1,500.
       // Theo chuẩn JEPA (người chưa thành niên cần đồng ý của phụ huynh). Không làm VIO, mặt, nách cho trẻ em.
       id: "kids", no: "C2", en: "KIDS HAIR CARE", time: true, course: true, courses: [["six", 5, 6], ["twelve", 9, 12]], short: { ja: "キッズ", vi: "Bé", en: "Kids" },
+      photos: [["kids-map", { ja: "選べる3部位（イラスト）", vi: "3 vùng cho bé (hình vẽ)", en: "3 areas for kids (drawing)" }]],
       t: { ja: "キッズ光ムダ毛ケア（15歳未満）", vi: "Chăm sóc lông cho bé (dưới 15 tuổi)", en: "Kids' light-based hair care (under 15)" },
       note: { ja: "15歳未満（7歳以上）の女の子が対象です。腕・脚・胸（お腹）の3部位からお選びいただけます（組み合わせも可能です）。料金は大人の同じ部位より¥1,500低く設定しています。毎回保護者の方の同伴と、初回に保護者の同意書が必要です（コースのご契約は保護者の方となります）。お子さまご本人が希望している場合のみ、弱めの設定で痛みを確認しながら行い、初回は小さな範囲で肌の反応を確認します。顔・ワキ・VIOは行いません。日焼け・ニキビ・肌荒れの部分は避けます。成長とともに毛が濃くなったり増えたりすることがあり、回数が多く必要になる場合があります。医療行為ではなく、仕上がりには個人差があります。15〜17歳の方は大人のメニュー（C1）をご利用いただけます（保護者の同意書が必要です）。", vi: "Dành cho bé gái dưới 15 tuổi (từ 7 tuổi). Chọn trong 3 vùng: tay, chân, ngực + bụng (chọn nhiều vùng cũng được). Giá thấp hơn cùng vùng của người lớn ¥1,500. Mỗi lần đều cần phụ huynh đi cùng; lần đầu phụ huynh ký giấy đồng ý (gói do phụ huynh đứng tên). Chỉ làm khi chính bé muốn: máy để mức nhẹ, vừa làm vừa hỏi bé có đau không, lần đầu thử một vùng nhỏ để xem da. Không làm mặt, nách, vùng kín cho bé. Tránh chỗ da cháy nắng, có mụn hoặc đang kích ứng. Khi lớn lên, lông có thể dày và nhiều thêm, nên có thể cần thêm buổi. Không phải hoạt động y tế; kết quả mỗi người một khác. Từ 15 đến 17 tuổi dùng menu người lớn (C1), cần giấy đồng ý của phụ huynh.", en: "For girls under 15 (aged 7 and over). Choose from three areas: arms, legs and chest (with stomach), alone or combined. Prices are ¥1,500 lower than the same area for adults. A parent or guardian must come to every visit and sign a consent form on the first visit (courses are contracted by the parent or guardian). We go ahead only if your child wants it: we use a gentle setting, check for discomfort as we go, and test a small area first. No face, underarm or bikini-area care for children. We avoid sunburned skin, acne and irritated areas. Hair can become thicker or grow back as children get older, so more visits may be needed. This is not medical treatment, and results vary. Guests aged 15–17 can use the adult menu (C1) with a parent's or guardian's written consent." },
       items: [
@@ -254,7 +256,7 @@ window.YUME_MENU = {
       items: [
         { n: { ja: "1年プラン", vi: "Gói đặc biệt 1 năm", en: "1-year plan" }, d: { ja: "1年間、同じ部位を続けて通っていただく特別プラン。回数・料金・お支払い方法は店頭で書面にてご案内します", vi: "Làm cùng một vùng đều đặn trong 1 năm. Số buổi, giá và cách trả: tư vấn tại quán, có giấy ghi rõ", en: "A special plan for regular visits to the same area over a year. Visits, price and payment are explained in writing at the salon" }, ask: true },
         // Gói lông cao cấp (giám đốc 2/12): giá báo tại quán, dùng giấy tờ 特商法 khi > ¥50,000.
-        { n: { ja: "ハイジニーナ・プレミアム（VIO・1年）", vi: "Hygienic Premium (VIO, 1 năm)", en: "Hygienic Premium (VIO, 1 year)" }, d: { ja: "VIOを1年間続けて通っていただく特別プラン（16歳以上）", vi: "Gói đặc biệt làm vùng kín đều đặn trong 1 năm (từ 16 tuổi)", en: "A special plan for regular VIO care over a year (aged 16 and over)" }, ask: true },
+        { n: { ja: "ハイジニーナ・プレミアム（VIO・1年）", vi: "Hygienic Premium (gói vùng kín 1 năm)", en: "Hygienic Premium (VIO, 1 year)" }, d: { ja: "VIOを1年間続けて通っていただく特別プラン（16歳以上）", vi: "Gói đặc biệt làm vùng kín đều đặn trong 1 năm (từ 16 tuổi)", en: "A special plan for regular VIO care over a year (aged 16 and over)" }, ask: true },
         { n: { ja: "全身ラグジュアリープラン（顔・VIO込み・1年）", vi: "Luxury toàn thân (gồm mặt và VIO, 1 năm)", en: "Full-body Luxury Plan (with face and VIO, 1 year)" }, d: { ja: "全身・顔・VIOを1年間続けて通っていただく最上位プラン", vi: "Gói cao nhất: toàn thân, mặt và vùng kín đều đặn trong 1 năm", en: "Our top plan: full body, face and VIO over a year" }, ask: true },
         { n: { ja: "ブライダル・ムダ毛ケア", vi: "Chăm sóc lông cho cô dâu", en: "Bridal hair care" }, d: { ja: "挙式・前撮りの日程に合わせて、背中・うなじ・腕などを計画的にお手入れ", vi: "Lên lịch chăm sóc lưng, gáy, tay… theo ngày cưới, ngày chụp ảnh", en: "Back, nape, arms and more, planned around your wedding or photo day" }, ask: true }
       ]
@@ -304,10 +306,10 @@ window.YUME_MENU = {
     t: { ja: "Yume Beauty Spa & Nail 限定セットメニュー", vi: "Combo riêng của Yume Beauty Spa & Nail", en: "Yume Beauty Spa & Nail set menus" },
     note: { ja: "ネイルと美容ケアを組み合わせたセットです。", vi: "Combo kết hợp nail và chăm sóc làm đẹp.", en: "Sets that combine nails and beauty care." },
     items: [
-      { n: { ja: "Hand & Foot Set", vi: "Hand & Foot Set", en: "Hand & Foot Set" }, d: { ja: "ハンド＋フット ワンカラー", vi: "Gel một màu tay + chân", en: "Hand and foot, one colour" }, sum: 12100, price: 11000 },
-      { n: { ja: "Beauty Set", vi: "Beauty Set", en: "Beauty Set" }, d: { ja: "ハンドワンカラー＋ベーシックフェイシャル", vi: "Gel tay một màu + facial dưỡng ẩm cơ bản", en: "Hand one colour + basic moisturising facial" }, ask: true },
-      { n: { ja: "Luxury Set", vi: "Luxury Set", en: "Luxury Set" }, d: { ja: "定額Trend＋うるおいフェイシャル", vi: "Mẫu cố định Trend + facial mặt nạ dưỡng ẩm", en: "Set design Trend + hydrating mask facial" }, ask: true },
-      { n: { ja: "Yume Special Set", vi: "Yume Special Set", en: "Yume Special Set" }, d: { ja: "ハンド＋フット ワンカラー＋ベーシックフェイシャル", vi: "Gel một màu tay + chân + facial dưỡng ẩm cơ bản", en: "Hand and foot one colour + basic moisturising facial" }, ask: true }
+      { n: { ja: "Hand & Foot Set", vi: "Hand & Foot Set (combo tay + chân)", en: "Hand & Foot Set" }, d: { ja: "ハンド＋フット ワンカラー", vi: "Gel một màu tay + chân", en: "Hand and foot, one colour" }, sum: 12100, price: 11000 },
+      { n: { ja: "Beauty Set", vi: "Beauty Set (gel tay + da mặt)", en: "Beauty Set" }, d: { ja: "ハンドワンカラー＋ベーシックフェイシャル", vi: "Gel tay một màu + facial dưỡng ẩm cơ bản", en: "Hand one colour + basic moisturising facial" }, ask: true },
+      { n: { ja: "Luxury Set", vi: "Luxury Set (mẫu Trend + mặt nạ dưỡng ẩm)", en: "Luxury Set" }, d: { ja: "定額Trend＋うるおいフェイシャル", vi: "Mẫu cố định Trend + facial mặt nạ dưỡng ẩm", en: "Set design Trend + hydrating mask facial" }, ask: true },
+      { n: { ja: "Yume Special Set", vi: "Yume Special Set (tay + chân + da mặt)", en: "Yume Special Set" }, d: { ja: "ハンド＋フット ワンカラー＋ベーシックフェイシャル", vi: "Gel một màu tay + chân + facial dưỡng ẩm cơ bản", en: "Hand and foot one colour + basic moisturising facial" }, ask: true }
     ]
   },
 

@@ -42,7 +42,7 @@
     var cheap = it.price != null && it.price <= 6000 ? 1 : 0, quick = it.min != null && it.min <= 60 ? 1 : 0;
     var cc = (c && c.courses) || [];
     var courses = cc.map(function (x) { var v = it[x[0]]; return v ? '<small class="ms-six">' + esc(U[x[0]] || "") + " " + yen(v) + (it.from ? "〜" : "") + " · " + esc(U.per || "") + " " + yen(Math.round(v / x[2])) + "</small>" : ""; }).join("");
-    return (it.sub ? '<li class="ms-subh">' + esc(L(it.sub)) + '</li>' : '') + '<li class="ms-item" data-cheap="' + cheap + '" data-quick="' + quick + '">' +
+    return (it.sub ? '<li class="ms-subh' + (it.simg ? ' has-img' : '') + '">' + (it.simg ? '<img loading="lazy" decoding="async" width="360" height="450" alt="" src="' + BASE + 'assets/img/menu/' + it.simg + '-360.webp">' : '') + '<span>' + esc(L(it.sub)) + '</span></li>' : '') + '<li class="ms-item" data-cheap="' + cheap + '" data-quick="' + quick + '">' +
       '<span class="ms-n">' + (code ? '<b class="ms-no">' + esc(code) + '</b>' : '') + (it.star ? '<em class="ms-star">' + esc(U.star) + "</em>" : "") + esc(L(it.n)) +
       (it.d ? '<small>' + esc(L(it.d)) + "</small>" : "") + "</span>" +
       (it.min ? '<span class="ms-t">' + it.min + esc(U.min) + "</span>" : '<span class="ms-t"></span>') +
