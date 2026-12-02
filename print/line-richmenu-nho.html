@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- Ảnh Rich Menu NHỎ 2500×843 (3 ô, mẫu 小 của LINE OA Manager) – giám đốc 2/12: menu 6 ô chiếm nhiều màn hình khách.
+     Xuất PNG: node tools/render-line-richmenu.mjs  → docs/line/richmenu-nho-ja.png
+     Hành động (đặt trong OA Manager): A = liên kết https://yumebeautyspa.com/#menu-list · B = liên kết https://yumebeautyspa.com/#booking · C = liên kết Google Maps của quán.
+     Không icon/emoji. Màu theo ảnh rich menu 6 ô cũ (line-bot/richmenu/richmenu.html). -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { width: 2500px; height: 843px; overflow: hidden; background: #fbf6ef; color: #3a2e2a;
+    font-family: "Yu Gothic UI", "Yu Gothic", "Meiryo", "Segoe UI", sans-serif; }
+  .grid { display: grid; grid-template-columns: 833px 834px 833px; width: 2500px; height: 843px; }
+  .cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    border-right: 4px solid #e6d5b8; box-sizing: border-box; padding: 40px 48px; }
+  .cell:last-child { border-right: none; }
+  .cell::before { content: ""; position: absolute; inset: 28px; border: 2px solid #eadfce; border-radius: 28px; pointer-events: none; }
+  .no { font-family: "Georgia", "Times New Roman", serif; font-size: 56px; letter-spacing: 6px; color: #b08d57; margin-bottom: 24px; }
+  .label { font-size: 120px; font-weight: 700; line-height: 1.15; letter-spacing: 2px; }
+  .rule { width: 120px; height: 4px; background: #b08d57; margin: 36px 0 30px; border-radius: 2px; }
+  .sub { font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; font-size: 50px; color: #7a6a60; line-height: 1.35; }
+  .cta { background: #b08d57; color: #fff; }
+  .cta::before { border-color: rgba(255,255,255,.55); }
+  .cta .no, .cta .sub { color: #fff7ea; }
+  .cta .rule { background: #fff7ea; }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="cell"><div class="no">01</div><div class="label">メニュー・料金</div><div class="rule"></div><div class="sub">Menu &amp; prices<br>Bảng giá</div></div>
+  <div class="cell cta"><div class="no">02</div><div class="label">WEB予約</div><div class="rule"></div><div class="sub">Book online<br>Đặt lịch</div></div>
+  <div class="cell"><div class="no">03</div><div class="label">アクセス</div><div class="rule"></div><div class="sub">竹ノ塚駅 東口 徒歩1分<br>10:00–22:00</div></div>
+</div>
+</body>
+</html>
