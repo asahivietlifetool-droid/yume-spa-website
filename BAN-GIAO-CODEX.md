@@ -64,6 +64,9 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
   - 05 フットネイル: フットワンカラー 60p · フット ラメグラデーション 60p ¥6,600 · フット マグネット・フラッシュ 75p · フット 親指2本アート 75p ¥7,700 · フット 定額デザイン 90p ¥8,800
   - 06 フェイシャル: ベーシック保湿 40p ¥5,500 · うるおいマスク 60p ¥7,700 · 毛穴クレンジング 60p ¥8,800 · プレミアム 90p ¥11,000
 - Chưa tạo: Off, Care, Add-on, Combo, ưu đãi khai trương (thiếu thời lượng / điều kiện). Dịch vụ mẫu "ヘアカット（サービス例）": đã tắt đặt online.
+- **Chưa tạo (cần trước 12/12): ムダ毛ケア** – giá có từ 2/12 trong menu-data.js: 光 両ワキ 15p ¥1,650 · Sパーツ 20p ¥2,200 · Mパーツ 30p ¥3,300 · Lパーツ 40p ¥4,400 · 顔 30p ¥5,500 · VIO 40p ¥6,600 · 全身なし 90p ¥13,200 · 全身あり 120p ¥16,500; WAX 顔1パーツ 15p ¥2,200 · 両ワキ 15p ¥2,200 · うなじ 20p ¥2,750 · ひじ下 30p ¥3,850 · ひざ下 40p ¥4,950 · 背中 40p ¥4,950 · VIO 45p ¥5,500 · 顔全体 40p ¥7,700. Vé nhiều lần bán tại quầy (không đặt online).
+
+**Menu ムダ毛ケア + facial (2/12/2026, giám đốc: tham khảo các bên, giá hợp lý; facial chỉ giá khởi điểm, liệu trình tư vấn tại quán):** menu-data.js thêm mục 11 光ムダ毛ケア, 12 WAX, 13 回数券 (Set thành 14), giá lần đầu VIO (光 ¥4,950, WAX ¥4,400) ở cuối `opening.items` (giữ chỉ số {op0}… của news.json). Facial giữ giá, thêm mô tả + câu liệu trình tư vấn tại quán. Lý do giá, góp ý ChatGPT YUME-PRICE-01, quy tắc vận hành (vé ≤ ¥50,000, không bán gộp > ¥50,000, theo dõi tiền vé chưa dùng, máy chuẩn JEPA, kính bảo vệ, giấy đồng ý dưới 18 tuổi, bảo hiểm): `docs/gia/2026-12-02-muda-ke-facial.md`. Chữ cho khách chỉ dùng ムダ毛ケア, không 脱毛/永久/tên máy.
 - Giờ cửa hàng (location): 10:00–22:00 cả 7 ngày.
 - **Mạng xã hội – HIỆN TRẠNG (kiểm trực tiếp 2/12 trưa; đọc mục này trước, các gạch đầu dòng bên dưới là nhật ký cũ theo thời gian, chỗ nào trái với mục này thì theo mục này):**
   - **Đang hẹn giờ (đếm trên Business Suite, X, Threads lúc 11:50 2/12, khớp báo cáo `docs/sns/bao-cao/2026-12-02-lich-dang.md`):** Instagram @yumebeautyspa_takenotsuka 78 (69 ảnh + 9 Reels, 2→26/12) + 24 story 18:00 · FB 竹ノ塚 (JA, asset 1487454717781366) 40 bài 2→19/12 + 24 story 18:00 · FB YUME SPA (VI, asset 880807215125765) 47 bài 2→26/12 + 24 story 20:00 · FB Tokyo (EN, asset 1493522513847003) 47 bài + 24 story 19:30 · X 63 bài 2→26/12 · Threads 25 bài (2/12 12:00 → 9/12 12:00) + 38 chờ nạp · Google 18 bài Cập nhật 2→19/12 10:00 (chưa đếm lại 2/12).
@@ -150,6 +153,7 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
 node tools/build.mjs
 node tools/build.mjs --check      # phải in "Trang tĩnh khớp với i18n.js và template."
 node tools/menu-pdf.mjs           # cần playwright; máy nhà không có Chromium của Playwright → dùng Chrome (channel "chrome") với playwright-core
+node tools/menu-pdf-chrome.mjs    # máy nhà (2/12): không cần cài gì, điều khiển Chrome có sẵn, ra cùng PDF + PNG
 ```
 Máy nhà giám đốc (Windows): node ở `D:\Asahi-CI\tools\node24\node.exe`, git ở `%LOCALAPPDATA%\PortableGit\cmd\git.exe`, python ở `%LOCALAPPDATA%\Programs\Python\Python311`. Repo website trên máy: `D:\DU_LIEU_GOC\03_CHUNG\GITHUB\yume-spa-website` (`core.autocrlf=false`). Bản sao repo ops trên máy (`D:\DU_LIEU_GOC\03_CHUNG\GITHUB\asahi-vietlife-ai-ops`) **đang hỏng nhánh** – commit qua bản clone mới.
 Soát: `python yume/tools/site_audit.py --facts yume/facts.yaml --site <repo website>` (repo ops; cần PyYAML, `PYTHONUTF8=1`, node trên PATH). Hiện: 0 từ cấm, 10/10 Google, 1 chỗ chờ chủ (địa chỉ).

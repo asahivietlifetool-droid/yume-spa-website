@@ -3,6 +3,22 @@
   "reports": [
     {
       "date": "2026-12-02",
+      "title": "Bảng giá ムダ毛ケア (光 + WAX + vé nhiều lần) và cách ghi giá facial: tra 15+ tiệm quanh 竹ノ塚, ChatGPT YUME-PRICE-01, đã đưa lên web",
+      "path": "/docs/gia/2026-12-02-muda-ke-facial.md",
+      "author": "Claude (box SNS/LINE)",
+      "can_giam_doc": [
+        "Tên máy ánh sáng, đạt chuẩn JEPA chưa; nhân viên làm đã được đào tạo chưa",
+        "Có nhận khách nam làm ムダ毛ケア không",
+        "Có đặt phí hủy lịch không (web chưa có)",
+        "Bảo hiểm trách nhiệm salon"
+      ],
+      "viec_giam_doc": [
+        "Duyệt bảng giá (sửa giá nào thì báo, agent sửa menu-data.js là web, PDF tự theo)",
+        "Cho agent tạo 16 dịch vụ ムダ毛ケア trong Square trước 12/12"
+      ]
+    },
+    {
+      "date": "2026-12-02",
       "title": "Kiểm tra tổng thể trưa 2/12: 6 kênh khớp lịch, task tự động chưa chạy trọn lần nào, bài 05b còn chữ 脱毛, chặn Google lấy tài liệu nội bộ",
       "path": "/docs/sns/bao-cao/2026-12-02-kiem-tra-tong.md",
       "author": "Claude (box SNS/LINE)",

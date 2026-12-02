@@ -17,11 +17,11 @@
   var L = function (o) { return (o && (o[lang] != null ? o[lang] : o.ja)) || ""; };
   var S = ({
     ja: { title: "メニュー・料金", close: "閉じる", coupon: "初回クーポン", cheap: "¥6,000以下", quick: "60分以内", all: "すべて", book: "WEB予約", line: "LINEで相談",
-          pdf: "印刷用メニュー（PDF）", page: "全メニューページ", none: "条件に合うメニューはありません", short: { hand: "ハンド", fixed: "定額", custom: "持ち込み", tips: "長さ出し", foot: "フット", care: "ケア", addon: "オプション", off: "付替オフ", offonly: "オフのみ", facial: "フェイシャル", sets: "セット" } },
+          pdf: "印刷用メニュー（PDF）", page: "全メニューページ", none: "条件に合うメニューはありません", short: { hand: "ハンド", fixed: "定額", custom: "持ち込み", tips: "長さ出し", foot: "フット", care: "ケア", addon: "オプション", off: "付替オフ", offonly: "オフのみ", facial: "フェイシャル", hair: "光ムダ毛", wax: "WAX", hairpass: "回数券", sets: "セット" } },
     vi: { title: "Bảng giá", close: "Đóng", coupon: "Ưu đãi lần đầu", cheap: "Dưới ¥6,000", quick: "Trong 60 phút", all: "Tất cả", book: "Đặt lịch", line: "Nhắn LINE",
-          pdf: "Bảng giá để in (PDF)", page: "Trang bảng giá đầy đủ", none: "Không có dịch vụ hợp điều kiện", short: { hand: "Nail tay", fixed: "Mẫu cố định", custom: "Mẫu riêng", tips: "Nối móng", foot: "Nail chân", care: "Chăm sóc", addon: "Tùy chọn", off: "Tháo khi làm mới", offonly: "Chỉ tháo", facial: "Da mặt", sets: "Combo" } },
+          pdf: "Bảng giá để in (PDF)", page: "Trang bảng giá đầy đủ", none: "Không có dịch vụ hợp điều kiện", short: { hand: "Nail tay", fixed: "Mẫu cố định", custom: "Mẫu riêng", tips: "Nối móng", foot: "Nail chân", care: "Chăm sóc", addon: "Tùy chọn", off: "Tháo khi làm mới", offonly: "Chỉ tháo", facial: "Da mặt", hair: "Lông (ánh sáng)", wax: "Wax", hairpass: "Vé nhiều lần", sets: "Combo" } },
     en: { title: "Menu & prices", close: "Close", coupon: "First visit", cheap: "Under ¥6,000", quick: "60 min or less", all: "All", book: "Book online", line: "LINE",
-          pdf: "Printable menu (PDF)", page: "Full menu page", none: "No services match", short: { hand: "Hand", fixed: "Set designs", custom: "Custom", tips: "Extensions", foot: "Foot", care: "Care", addon: "Add-ons", off: "Removal", offonly: "Removal only", facial: "Facial", sets: "Sets" } }
+          pdf: "Printable menu (PDF)", page: "Full menu page", none: "No services match", short: { hand: "Hand", fixed: "Set designs", custom: "Custom", tips: "Extensions", foot: "Foot", care: "Care", addon: "Add-ons", off: "Removal", offonly: "Removal only", facial: "Facial", hair: "Light hair care", wax: "Waxing", hairpass: "Tickets", sets: "Sets" } }
   })[lang] || null;
   if (!S) return;
 
