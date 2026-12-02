@@ -42,26 +42,32 @@ function t(lang, key) {
   return d[key] != null ? d[key] : (Y.t.ja[key] != null ? Y.t.ja[key] : "");
 }
 
-// Bảng giá trang chủ: các nhóm chính lấy từ menu-data.js (đủ giá ở trang menu/). main.js không vẽ lại khi có data-static.
-// light: chỉ các món có top: true (list theo vùng dài 20 món, trang chủ chỉ hiện món tiêu biểu)
-const HOME_CATS = { hand: 8, fixed: 3, foot: 6, facial: 5, light: 8 };
+// Bảng giá trang chủ (2/12/2026 khuya, giám đốc: "menu vào chủ yếu chỉ hiển thị móng"): 3 khung ngang nhau
+// A ネイル / B フェイシャル / C ムダ毛ケア – giá "¥…〜", 5 món tiêu biểu (groups[].home), dòng gói, nút mở bảng trượt đúng nhóm.
+// main.js không vẽ lại khi có data-static.
 function menuHtml(lang) {
   const u = M.ui[lang];
   const L = (o) => (o && (o[lang] != null ? o[lang] : o.ja)) || "";
-  return M.cats.filter((c) => HOME_CATS[c.id]).map((c) => {
-    const pool = c.items.some((it) => it.top) ? c.items.filter((it) => it.top) : c.items;
-    const items = pool.slice(0, HOME_CATS[c.id]).map((it) => {
-      const p = it.soon ? esc(u.soon) : it.free ? esc(u.free) : it.ask ? `<small>${esc(u.ask)}</small>`
-        : (lang === "ja" ? yen(it.price) + (it.from ? "<small>" + esc(u.from) + "</small>" : "")
-          : (it.from ? "<small>" + esc(u.from) + "</small>" : "") + yen(it.price));
-      return `<li><span class="n">${esc(L(it.n))}${it.d ? `<small class="d2">${esc(L(it.d))}</small>` : ""}</span>` +
+  const byId = Object.fromEntries(M.cats.map((c) => [c.id, c]));
+  const fmt = (n, from) => lang === "ja" ? yen(n) + (from ? "<small>" + esc(u.from) + "</small>" : "") : (from ? "<small>" + esc(u.from) + "</small>" : "") + yen(n);
+  return M.groups.map((g) => {
+    const min = Math.min(...(g.from || g.cats).flatMap((id) => byId[id] ? byId[id].items : []).filter((it) => it.price && !it.soon).map((it) => it.price));
+    const items = (g.home || []).map((ref) => {
+      const [cid, n] = ref.split(":"); const c = byId[cid]; const it = c && c.items[n - 1];
+      if (!it) return "";
+      const p = it.soon ? esc(u.soon) : it.free ? esc(u.free) : it.ask ? `<small>${esc(u.ask)}</small>` : fmt(it.price, it.from);
+      // gói dài nhất của món (12回 / 5回) ghi nhỏ dưới tên để khách thấy lợi ích
+      const cc = c.courses || []; const best = cc.length ? cc[cc.length - 1] : null;
+      const course = best && it[best[0]] ? `<small class="d2">${esc(u[best[0]])} ${yen(it[best[0]])}${it.from ? "〜" : ""}（${esc(u.per)} ${yen(Math.round(it[best[0]] / best[2]))}）</small>` : "";
+      return `<li><span class="n"><b class="code">${c.no}-${n}</b>${c.short ? esc(L(c.short)) + " " : ""}${esc(L(it.n))}${course}</span>` +
         `<span class="p">${p}</span><span class="t">${it.min ? esc(it.min + u.min) : ""}</span></li>`;
     }).join("");
-    const img = c.photos && c.photos.length ? c.photos[0][0] : "";
-    return `<div class="menu-card cat-${c.id}">` +
-      (img ? `<img class="menu-thumb" src="assets/img/menu/${img}-360.webp" width="360" height="450" loading="lazy" decoding="async" alt="${escAttr(L(c.photos[0][1]))}">` : "") +
-      `<h3><i aria-hidden="true"></i>${esc(L(c.t))}</h3>` +
-      ((c.homeNote || c.note) ? `<p class="d">${esc(L(c.homeNote || c.note))}</p>` : "") + `<ul class="price-list">${items}</ul></div>`;
+    return `<div class="svc-group grp-${g.key.toLowerCase()}">` +
+      `<div class="svc-head"><span class="svc-key" aria-hidden="true">${g.key}</span><div class="svc-title"><p class="svc-en">${esc(g.en)}</p><h3>${esc(L(g.t))}</h3></div>` +
+      `<p class="svc-from">${fmt(min, true)}</p></div>` +
+      `<p class="d">${esc(L(g.d))}</p><ul class="price-list">${items}</ul>` +
+      (g.promo ? `<p class="svc-promo">${esc(L(g.promo))}</p>` : "") +
+      `<a class="svc-more" href="menu/#${g.id}">${esc(L(g.t))}${lang === "ja" ? "：" : " · "}${esc(u.all)}</a></div>`;
   }).join("");
 }
 
@@ -95,6 +101,13 @@ function page(lang) {
   // 2. Bảng giá nằm sẵn trong HTML
   html = html.replace('<div class="menu-grid" id="menu-grid"></div>',
     `<div class="menu-grid" id="menu-grid" data-static="1">${menuHtml(lang)}</div>`);
+
+  // 2b. Giá "¥…〜" của 3 thẻ nhóm ở mục Service (tính từ menu-data.js, groups[].from)
+  html = html.replace(/__SVFROM_([a-z-]+)__/g, (_w, gid) => {
+    const g = M.groups.find((x) => x.id === gid); const byId = Object.fromEntries(M.cats.map((c) => [c.id, c]));
+    const min = Math.min(...(g.from || g.cats).flatMap((id) => byId[id] ? byId[id].items : []).filter((it) => it.price && !it.soon).map((it) => it.price));
+    return lang === "ja" ? `${yen(min)}<small>〜</small>` : `<small>${esc(M.ui[lang].from)}</small>${yen(min)}`;
+  });
 
   // 3. Ngôn ngữ của trang, tiêu đề, mô tả
   html = html.replace('<html lang="ja">', `<html lang="${lang}" data-page-lang="${lang}" data-base="${up}">`);
