@@ -1,34 +1,5 @@
-/* Yume Staff – service worker (trang tĩnh yumebeautyspa.com/staff/).
-   Giữ sẵn trang app trong máy → mở từ màn hình chính là hiện ngay, kể cả mạng chậm.
-   Cách làm: hiện bản đã lưu ngay, đồng thời tải bản mới; nếu bản mới khác thì lưu lại và báo app "có bản mới".
-   Không chạm tới lệnh gửi máy chủ (script.google.com) hay menu-data.js: chỉ xử lý trang app, manifest và biểu tượng. */
-const C = 'yume-staff-v1';
-const SHELL = ['./', 'manifest.webmanifest', '../assets/img/icon-180.png', '../assets/img/icon-512.png'];
-const base = new URL('./', self.registration.scope);
-const isShell = u => u.origin === base.origin && (u.pathname === base.pathname || u.pathname === base.pathname + 'index.html' ||
-  SHELL.some(s => new URL(s, base).pathname === u.pathname));
-
-self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-
-self.addEventListener('fetch', e => {
-  const req = e.request, u = new URL(req.url);
-  if (req.method !== 'GET' || !isShell(u)) return; // mọi thứ khác đi thẳng mạng
-  const key = req.mode === 'navigate' || u.pathname === base.pathname || u.pathname.endsWith('/index.html') ? new URL('./', base).href : u.origin + u.pathname;
-  e.respondWith(caches.open(C).then(async c => {
-    const old = await c.match(key), oldCopy = old ? old.clone() : null; // bản sao để so, vì bản gốc trả ngay cho trang
-    const fresh = fetch(key, { cache: 'no-store' }).then(async res => {
-      if (res && res.ok) {
-        const copy = res.clone();
-        if (oldCopy && key === new URL('./', base).href) {
-          const [a, b] = await Promise.all([oldCopy.text(), copy.clone().text()]);
-          if (a !== b) { await c.put(key, copy); (await self.clients.matchAll()).forEach(cl => cl.postMessage('yume-update')); return res; }
-        }
-        await c.put(key, copy);
-      }
-      return res;
-    }).catch(() => old);
-    if (old) { e.waitUntil(fresh); return old; }
-    return fresh;
-  }));
-});
+/* App nhân viên đã chuyển sang https://staff.yumebeautyspa.com – service worker cũ tự gỡ (bản 33). */
+self.addEventListener('install', function () { self.skipWaiting(); });
+self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return /^yume-staff/.test(k); }).map(function (k) { return caches.delete(k); })); })
+  .then(function () { return self.registration.unregister(); }).then(function () { return self.clients.matchAll(); })
+  .then(function (cs) { cs.forEach(function (c) { try { c.navigate(c.url); } catch (x) {} }); })); });
