@@ -1,6 +1,6 @@
-# Task đề xuất: yume-threads-nap-lich (chờ giám đốc duyệt)
+# Task: yume-threads-nap-lich (ĐÃ TẠO 2/12/2026)
 
-Tạo task này bị hệ thống chặn ngày 2/12/2026 (cần giám đốc cho phép tạo task tự động). Khi được duyệt: tạo task theo lịch `40 22 * * *` (22:40 mỗi ngày, giờ máy) với nội dung dưới đây.
+Giám đốc cho phép ngày 2/12/2026; task đã tạo trong app Claude trên máy giám đốc, lịch `40 22 * * *` (22:40 mỗi ngày, giờ máy; app dispatch trễ vài phút, khoảng 22:54). Task chỉ chạy khi app Claude đang mở; app đóng lúc đến giờ thì chạy ở lần mở app kế tiếp. Bản chạy thật nằm ở `%USERPROFILE%\.claude\scheduled-tasks\yume-threads-nap-lich\SKILL.md` (có thêm bước nạp công cụ Chrome bằng ToolSearch); nội dung dưới đây là bản gốc để đối chiếu. Mỗi lần chạy ghi vào `docs/sns/threads/nhat-ky-nap.md`.
 
 Mô tả: Mỗi tối 22:40 nạp thêm bài Threads đã duyệt vào chỗ trống (Threads chỉ cho hẹn tối đa 25 bài), cập nhật lich-threads.json, commit.
 
