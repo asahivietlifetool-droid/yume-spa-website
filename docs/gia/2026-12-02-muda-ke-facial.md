@@ -77,7 +77,7 @@ Vị trí: ngang hoặc thấp hơn trung vị 10–20%, không phá giá như Z
 ## 6. Còn lại
 
 - **Square: XONG 2/12 chiều.** 2 nhóm `07 光ムダ毛ケア`, `08 WAXムダ毛ケア`, 16 dịch vụ đúng giá và thời gian, +10 phút dọn, đặt online bật, gán người làm facial (担当 フェイシャル, tài khoản chủ). Trang đặt lịch đã hiện. Vé nhiều lần bán tại quầy, không đặt online.
-- **LINE OA Manager:** sửa câu trả lời "メニュー・料金" (4 ngôn ngữ) theo tệp JSON.
+- **LINE OA Manager: XONG 2/12 chiều.** Câu "メニュー・料金" 4 ngôn ngữ đã thêm dòng chăm sóc lông ¥1,650〜 (EN/TL viết ngắn "Body hair care" vì giới hạn 500 ký tự).
 - **Giám đốc xác nhận:** tên/đời máy ánh sáng và chuẩn JEPA; nhân viên nào làm, đã đào tạo chưa; bảo hiểm trách nhiệm; có nhận khách nam không; có đặt phí hủy không.
 - **Bài 05b (6/12):** câu "料金は後日お知らせ" giờ đã có giá; vẫn nên đổi chữ 脱毛 → ムダ毛ケア.
 
