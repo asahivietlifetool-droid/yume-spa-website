@@ -27,22 +27,39 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS }) {
       <p class="m-cond">${esc(L(M.opening.cond))}</p>
     </section>`;
 
-  const toc = `<nav class="m-toc" aria-label="${escAttr(u.toc)}">${M.cats.map((c) =>
-    `<a href="#${c.id}"><b>${c.no}</b>${esc(L(c.t))}</a>`).join("")}<a href="#sets"><b>${M.sets.no}</b>${esc(L(M.sets.t))}</a></nav>`;
+  // 3 nhóm lớn (giám đốc 2/12): ネイル / フェイシャル / ムダ毛ケア – nút lớn ở đầu trang, mỗi nhóm có mục lục nhỏ riêng.
+  const byId = Object.fromEntries(M.cats.map((c) => [c.id, c]));
+  const toc = `<nav class="m-groups" aria-label="${escAttr(u.pick)}">${M.groups.map((g) =>
+    `<a href="#${g.id}"><b>${g.key}</b><span class="m-gt">${esc(L(g.t))}</span><small>${esc(L(g.d))}</small></a>`).join("")}` +
+    `<a class="m-gset" href="#sets"><b>+</b><span class="m-gt">${esc(L(M.sets.t))}</span></a></nav>`;
 
-  const cats = M.cats.map((c) => {
+  const catHtml = (c) => {
     const photos = (c.photos || []).map(([img, cap]) =>
       `<figure><img src="${up}assets/img/menu/${img}-360.webp" srcset="${up}assets/img/menu/${img}-360.webp 360w, ${up}assets/img/menu/${img}-720.webp 720w" sizes="(max-width: 640px) 42vw, 170px" width="360" height="450" loading="lazy" decoding="async" alt="${escAttr(L(cap))}"><figcaption>${esc(L(cap))}</figcaption></figure>`).join("");
+    const cols = 2 + (c.time ? 1 : 0) + (c.course ? 1 : 0);
+    // sub: tiêu đề nhóm nhỏ (人気セット, 顔…) hiện trước món; six: giá 6回コース
     const rows = c.items.map((it) =>
+      (it.sub ? `<tr class="m-sub"><th scope="colgroup" colspan="${cols}">${esc(L(it.sub))}</th></tr>` : "") +
       `<tr${it.star ? ' class="is-star"' : ""}><th scope="row">${esc(L(it.n))}${it.star ? ` <span class="m-star">${esc(u.star)}</span>` : ""}${it.d ? `<small>${esc(L(it.d))}</small>` : ""}</th>` +
       (c.time ? `<td class="m-min">${it.min ? esc(it.min + u.min) : "—"}</td>` : "") +
-      `<td class="m-price">${fmtPrice(it)}</td></tr>`).join("");
+      `<td class="m-price">${fmtPrice(it)}</td>` +
+      (c.course ? `<td class="m-six">${it.six ? yen(it.six) : "—"}</td>` : "") + `</tr>`).join("");
     const side = c.photos && c.photos.length <= 2;
-    return `<section class="m-cat${c.compact ? " is-compact" : ""}${side ? " is-side" : ""}" id="${c.id}" aria-labelledby="${c.id}-h">
-      <header class="m-sec-head"><p class="m-en"><b>${c.no}</b> ${esc(c.en)}</p><h2 id="${c.id}-h">${esc(L(c.t))}</h2></header>
+    return `<section class="m-cat${c.compact ? " is-compact" : ""}${side ? " is-side" : ""}${c.course ? " has-six" : ""}" id="${c.id}" aria-labelledby="${c.id}-h">
+      <header class="m-sec-head"><p class="m-en"><b>${c.no}</b> ${esc(c.en)}</p><h3 id="${c.id}-h">${esc(L(c.t))}</h3></header>
       ${photos ? `<div class="m-photos">${photos}</div>` : ""}
-      <div class="m-body"><table class="m-table"><thead><tr><th scope="col"></th>${c.time ? `<th scope="col">${esc(u.time)}</th>` : ""}<th scope="col">${esc(u.price)}</th></tr></thead><tbody>${rows}</tbody></table>
+      <div class="m-body"><table class="m-table"><thead><tr><th scope="col"></th>${c.time ? `<th scope="col">${esc(u.time)}</th>` : ""}<th scope="col">${esc(u.price)}</th>${c.course ? `<th scope="col">${esc(u.six)}</th>` : ""}</tr></thead><tbody>${rows}</tbody></table>
       ${c.note ? `<p class="m-note">${esc(L(c.note))}</p>` : ""}</div>
+    </section>`;
+  };
+  const cats = M.groups.map((g) => {
+    const list = g.cats.map((id) => byId[id]).filter(Boolean);
+    const sub = list.length > 1 ? `<nav class="m-toc" aria-label="${escAttr(L(g.t))}">${list.map((c) =>
+      `<a href="#${c.id}"><b>${c.no}</b>${esc(L(c.t))}</a>`).join("")}</nav>` : "";
+    return `<section class="m-group" id="${g.id}" aria-labelledby="${g.id}-h">
+      <header class="m-group-head"><span class="m-gkey" aria-hidden="true">${g.key}</span><div><p class="m-gen">${esc(g.en)}</p><h2 id="${g.id}-h">${esc(L(g.t))}</h2></div></header>
+      ${sub}
+${list.map(catHtml).join("\n")}
     </section>`;
   }).join("\n");
 
