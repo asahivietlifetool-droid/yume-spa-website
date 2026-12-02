@@ -298,7 +298,7 @@ export const KB = {
    "cat": "hand",
    "n": {
     "ja": "フレンチ",
-    "vi": "French",
+    "vi": "French (đầu móng trắng)",
     "en": "French"
    },
    "min": 75,
@@ -332,7 +332,7 @@ export const KB = {
    "cat": "fixed",
    "n": {
     "ja": "Simple",
-    "vi": "Simple",
+    "vi": "Simple (mẫu đơn giản)",
     "en": "Simple"
    },
    "d": {
@@ -354,7 +354,7 @@ export const KB = {
    "cat": "fixed",
    "n": {
     "ja": "Trend",
-    "vi": "Trend",
+    "vi": "Trend (mẫu theo mùa)",
     "en": "Trend"
    },
    "d": {
@@ -376,7 +376,7 @@ export const KB = {
    "cat": "fixed",
    "n": {
     "ja": "Premium",
-    "vi": "Premium",
+    "vi": "Premium (mẫu cầu kỳ)",
     "en": "Premium"
    },
    "d": {
@@ -534,7 +534,7 @@ export const KB = {
    "cat": "tips",
    "n": {
     "ja": "フレンチ",
-    "vi": "French",
+    "vi": "French (đầu móng trắng)",
     "en": "French"
    },
    "min": 135,
@@ -1557,7 +1557,7 @@ export const KB = {
    "cat": "facial",
    "n": {
     "ja": "ヘッドスパ",
-    "vi": "Head spa",
+    "vi": "Head spa (gội đầu thư giãn)",
     "en": "Head spa"
    },
    "min": null,
@@ -1596,7 +1596,7 @@ export const KB = {
    "cat": "special",
    "n": {
     "ja": "Yume シグネチャーフェイシャル",
-    "vi": "Yume Signature Facial",
+    "vi": "Yume Signature Facial (liệu trình da đầy đủ)",
     "en": "Yume Signature Facial"
    },
    "d": {
@@ -1618,7 +1618,7 @@ export const KB = {
    "cat": "special",
    "n": {
     "ja": "プラチナ・ハイドレーション",
-    "vi": "Platinum Hydration",
+    "vi": "Platinum Hydration (cấp ẩm chuyên sâu)",
     "en": "Platinum Hydration"
    },
    "d": {
@@ -1640,7 +1640,7 @@ export const KB = {
    "cat": "special",
    "n": {
     "ja": "ダイヤモンド・ポアクリア",
-    "vi": "Diamond Pore Clear",
+    "vi": "Diamond Pore Clear (làm sạch lỗ chân lông)",
     "en": "Diamond Pore Clear"
    },
    "d": {
@@ -1662,7 +1662,7 @@ export const KB = {
    "cat": "special",
    "n": {
     "ja": "ロイヤル・ハリツヤケア",
-    "vi": "Royal Firm & Glow",
+    "vi": "Royal Firm & Glow (dưỡng da căng, bóng)",
     "en": "Royal Firm & Glow"
    },
    "d": {
@@ -1706,7 +1706,7 @@ export const KB = {
    "cat": "special",
    "n": {
     "ja": "ブライダル・ビューティーコース",
-    "vi": "Bridal Beauty Course",
+    "vi": "Bridal Beauty Course (gói cô dâu)",
     "en": "Bridal Beauty Course"
    },
    "d": {
@@ -1728,7 +1728,7 @@ export const KB = {
    "cat": "special",
    "n": {
     "ja": "メンズ・プレミアムフェイシャル",
-    "vi": "Men's Premium Facial",
+    "vi": "Men's Premium Facial (da mặt cho nam)",
     "en": "Men's Premium Facial"
    },
    "d": {
@@ -2218,7 +2218,7 @@ export const KB = {
    "cat": "course",
    "n": {
     "ja": "ハイジニーナ・プレミアム（VIO・1年）",
-    "vi": "Hygienic Premium (VIO, 1 năm)",
+    "vi": "Hygienic Premium (gói vùng kín 1 năm)",
     "en": "Hygienic Premium (VIO, 1 year)"
    },
    "d": {
@@ -2285,7 +2285,7 @@ export const KB = {
    "cat": "set",
    "n": {
     "ja": "Hand & Foot Set",
-    "vi": "Hand & Foot Set",
+    "vi": "Hand & Foot Set (combo tay + chân)",
     "en": "Hand & Foot Set"
    },
    "d": {
@@ -2301,7 +2301,7 @@ export const KB = {
    "cat": "set",
    "n": {
     "ja": "Beauty Set",
-    "vi": "Beauty Set",
+    "vi": "Beauty Set (gel tay + da mặt)",
     "en": "Beauty Set"
    },
    "d": {
@@ -2317,7 +2317,7 @@ export const KB = {
    "cat": "set",
    "n": {
     "ja": "Luxury Set",
-    "vi": "Luxury Set",
+    "vi": "Luxury Set (mẫu Trend + mặt nạ dưỡng ẩm)",
     "en": "Luxury Set"
    },
    "d": {
@@ -2333,7 +2333,7 @@ export const KB = {
    "cat": "set",
    "n": {
     "ja": "Yume Special Set",
-    "vi": "Yume Special Set",
+    "vi": "Yume Special Set (tay + chân + da mặt)",
     "en": "Yume Special Set"
    },
    "d": {
