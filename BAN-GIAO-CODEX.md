@@ -74,6 +74,12 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
 - Triệt lông xếp theo vùng (bỏ S/M/L), set phổ biến ở đầu, cột 6回コース (6 lần trả giá 5 lần).
 - Thêm nhóm キッズ (bé gái 7–12 tuổi) và mục コース・1年プラン (1年プラン ghi 店頭でご案内).
 - Mã nhóm mới `light` / `kids` / `course` thay `hair` / `hairpass`, để mã dịch vụ cũ trong app nhân viên tự ẩn, không đổi nghĩa.
+- **Đánh số (giám đốc 2/12: "chia nhóm khoa học, dễ nhìn, đánh số dịch vụ"):**
+  - Nhóm: A ネイル / B フェイシャル / C ムダ毛ケア / D セット.
+  - Mục: A1 ハンド … A9 オフのみ, B1 フェイシャル, C1 光, C2 キッズ, C3 WAX, C4 コース (`cat.no`).
+  - Dịch vụ: `<mục>-<thứ tự>` (A1-1, C1-6…), hiện ở trang menu/, bảng menu trượt và PDF.
+  - Thêm món mới phải thêm vào CUỐI mục để số cũ không đổi.
+  - Khi sửa Square, nên đặt tên category theo cùng mã (A1 ハンドネイル…).
 - Giá:
   - 顔全体 ¥4,400, VIO ¥5,500, 全身 ¥14,300 / ¥17,600.
   - フットワンカラー ¥6,050 (giá lần đầu ¥5,500 giữ).

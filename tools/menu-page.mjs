@@ -31,16 +31,17 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS }) {
   const byId = Object.fromEntries(M.cats.map((c) => [c.id, c]));
   const toc = `<nav class="m-groups" aria-label="${escAttr(u.pick)}">${M.groups.map((g) =>
     `<a href="#${g.id}"><b>${g.key}</b><span class="m-gt">${esc(L(g.t))}</span><small>${esc(L(g.d))}</small></a>`).join("")}` +
-    `<a class="m-gset" href="#sets"><b>+</b><span class="m-gt">${esc(L(M.sets.t))}</span></a></nav>`;
+    `<a class="m-gset" href="#sets"><b>${M.sets.no}</b><span class="m-gt">${esc(L(M.sets.t))}</span></a></nav>`;
 
   const catHtml = (c) => {
     const photos = (c.photos || []).map(([img, cap]) =>
       `<figure><img src="${up}assets/img/menu/${img}-360.webp" srcset="${up}assets/img/menu/${img}-360.webp 360w, ${up}assets/img/menu/${img}-720.webp 720w" sizes="(max-width: 640px) 42vw, 170px" width="360" height="450" loading="lazy" decoding="async" alt="${escAttr(L(cap))}"><figcaption>${esc(L(cap))}</figcaption></figure>`).join("");
     const cols = 2 + (c.time ? 1 : 0) + (c.course ? 1 : 0);
     // sub: tiêu đề nhóm nhỏ (人気セット, 顔…) hiện trước món; six: giá 6回コース
-    const rows = c.items.map((it) =>
+    // mã dịch vụ <mục>-<thứ tự> (A1-1, C1-6…) để khách, nhân viên, LINE gọi đúng món
+    const rows = c.items.map((it, i) =>
       (it.sub ? `<tr class="m-sub"><th scope="colgroup" colspan="${cols}">${esc(L(it.sub))}</th></tr>` : "") +
-      `<tr${it.star ? ' class="is-star"' : ""}><th scope="row">${esc(L(it.n))}${it.star ? ` <span class="m-star">${esc(u.star)}</span>` : ""}${it.d ? `<small>${esc(L(it.d))}</small>` : ""}</th>` +
+      `<tr${it.star ? ' class="is-star"' : ""}><th scope="row"><span class="m-no">${c.no}-${i + 1}</span>${esc(L(it.n))}${it.star ? ` <span class="m-star">${esc(u.star)}</span>` : ""}${it.d ? `<small>${esc(L(it.d))}</small>` : ""}</th>` +
       (c.time ? `<td class="m-min">${it.min ? esc(it.min + u.min) : "—"}</td>` : "") +
       `<td class="m-price">${fmtPrice(it)}</td>` +
       (c.course ? `<td class="m-six">${it.six ? yen(it.six) : "—"}</td>` : "") + `</tr>`).join("");
@@ -66,8 +67,8 @@ ${list.map(catHtml).join("\n")}
   const sets = `<section class="m-cat m-sets" id="sets" aria-labelledby="sets-h">
       <header class="m-sec-head"><p class="m-en"><b>${M.sets.no}</b> ${esc(M.sets.en)}</p><h2 id="sets-h">${esc(L(M.sets.t))}</h2></header>
       <p class="m-lead2">${esc(L(M.sets.note))}</p>
-      <ul class="m-setlist">${M.sets.items.map((it) =>
-        `<li><p class="m-sn">${esc(L(it.n))}</p><p class="m-sd">${esc(L(it.d))}</p><p class="m-sp">${it.ask ? `<span class="m-setp"><b>${esc(u.ask)}</b></span>` : `<span class="m-sum">${esc(u.sum)} ${yen(it.sum)}</span><span class="m-setp">${esc(u.setp)} <b>${yen(it.price)}</b></span>`}</p></li>`).join("")}</ul>
+      <ul class="m-setlist">${M.sets.items.map((it, i) =>
+        `<li><p class="m-sn"><span class="m-no">${M.sets.no}-${i + 1}</span>${esc(L(it.n))}</p><p class="m-sd">${esc(L(it.d))}</p><p class="m-sp">${it.ask ? `<span class="m-setp"><b>${esc(u.ask)}</b></span>` : `<span class="m-sum">${esc(u.sum)} ${yen(it.sum)}</span><span class="m-setp">${esc(u.setp)} <b>${yen(it.price)}</b></span>`}</p></li>`).join("")}</ul>
     </section>`;
 
   const alternates = LANGS.map((l) => `  <link rel="alternate" hreflang="${l.hreflang}" href="${BASE}${l.dir}menu/">`).join("\n");

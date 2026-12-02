@@ -38,10 +38,10 @@
   var pdf = BASE + "assets/menu/yume-spa-menu-" + lang + ".pdf";
 
   // sub: tiêu đề nhóm nhỏ (人気セット, 顔…); six: giá 6回コース
-  function row(it) {
+  function row(it, code) {
     var cheap = it.price != null && it.price <= 6000 ? 1 : 0, quick = it.min != null && it.min <= 60 ? 1 : 0;
     return (it.sub ? '<li class="ms-subh">' + esc(L(it.sub)) + '</li>' : '') + '<li class="ms-item" data-cheap="' + cheap + '" data-quick="' + quick + '">' +
-      '<span class="ms-n">' + (it.star ? '<em class="ms-star">' + esc(U.star) + "</em>" : "") + esc(L(it.n)) +
+      '<span class="ms-n">' + (code ? '<b class="ms-no">' + esc(code) + '</b>' : '') + (it.star ? '<em class="ms-star">' + esc(U.star) + "</em>" : "") + esc(L(it.n)) +
       (it.d ? '<small>' + esc(L(it.d)) + "</small>" : "") + "</span>" +
       (it.min ? '<span class="ms-t">' + it.min + esc(U.min) + "</span>" : '<span class="ms-t"></span>') +
       '<span class="ms-p">' + priceHtml(it) + (it.six ? '<small class="ms-six">' + esc(U.six) + ' ' + yen(it.six) + '</small>' : '') + "</span></li>";
@@ -63,19 +63,19 @@
   var groups = M.groups || [{ id: "g-all", key: "", en: "MENU", t: { ja: "メニュー", vi: "Dịch vụ", en: "Menu" }, cats: M.cats.map(function (c) { return c.id; }) }];
   groups.forEach(function (g) {
     var list = g.cats.map(function (id) { return byId[id]; }).filter(Boolean);
-    chips.push('<button type="button" class="ms-chip" data-go="ms-' + g.id + '">' + esc(L(g.t)) + "</button>");
+    chips.push('<button type="button" class="ms-chip" data-go="ms-' + g.id + '">' + (g.key ? g.key + ' ' : '') + esc(L(g.t)) + "</button>");
     var sub = list.length > 1 ? '<nav class="ms-sub">' + list.map(function (c) {
-      return '<button type="button" class="ms-subchip" data-go="ms-' + c.id + '">' + esc(S.short[c.id] || L(c.t)) + "</button>";
+      return '<button type="button" class="ms-subchip" data-go="ms-' + c.id + '">' + esc((c.no ? c.no + ' ' : '') + (S.short[c.id] || L(c.t))) + "</button>";
     }).join("") + "</nav>" : "";
     body += '<section class="ms-sec ms-grp" id="ms-' + g.id + '"><p class="ms-en">' + (g.key ? g.key + " · " : "") + esc(g.en) + "</p><h3>" + esc(L(g.t)) + "</h3>" + sub +
       list.map(function (c) {
-        return '<div class="ms-cat" id="ms-' + c.id + '">' + (list.length > 1 ? "<h4>" + esc(L(c.t)) + "</h4>" : "") + photos(c) +
-          '<ul class="ms-list">' + c.items.map(row).join("") + "</ul>" + (c.note ? '<p class="ms-note">' + esc(L(c.note)) + "</p>" : "") + "</div>";
+        return '<div class="ms-cat" id="ms-' + c.id + '">' + (list.length > 1 ? "<h4>" + esc((c.no ? c.no + " " : "") + L(c.t)) + "</h4>" : "") + photos(c) +
+          '<ul class="ms-list">' + c.items.map(function (it, i) { return row(it, c.no ? c.no + '-' + (i + 1) : ''); }).join("") + "</ul>" + (c.note ? '<p class="ms-note">' + esc(L(c.note)) + "</p>" : "") + "</div>";
       }).join("") + "</section>";
   });
-  chips.push('<button type="button" class="ms-chip" data-go="ms-sets">' + esc(S.short.sets) + "</button>");
+  chips.push('<button type="button" class="ms-chip" data-go="ms-sets">' + esc((M.sets.no ? M.sets.no + " " : "") + S.short.sets) + "</button>");
   body += '<section class="ms-sec" id="ms-sets"><p class="ms-en">' + esc(M.sets.en) + "</p><h3>" + esc(L(M.sets.t)) + '</h3><ul class="ms-list">' +
-    M.sets.items.map(row).join("") + '</ul><p class="ms-note">' + esc(L(M.sets.note)) + "</p></section>" +
+    M.sets.items.map(function (it, i) { return row(it, M.sets.no ? M.sets.no + "-" + (i + 1) : ""); }).join("") + '</ul><p class="ms-note">' + esc(L(M.sets.note)) + "</p></section>" +
     '<p class="ms-empty" hidden>' + esc(S.none) + "</p>" +
     '<p class="ms-photo-note">' + esc(U.photo) + "</p>" +
     '<p class="ms-links"><a href="' + pdf + '" target="_blank" rel="noopener">' + esc(S.pdf) + '</a> · <a href="' + BASE + 'menu/" data-ms-skip>' + esc(S.page) + "</a></p>";

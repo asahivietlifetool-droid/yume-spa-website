@@ -85,6 +85,9 @@ h1, h2 { margin: 0; font-weight: 500; }
 .m-group-head h2 { font-family: var(--mincho); font-size: 1.5rem; font-weight: 600; letter-spacing: .08em; }
 .lang-vi .m-group-head h2, .lang-en .m-group-head h2 { font-family: var(--display); font-size: 1.7rem; letter-spacing: .02em; }
 .m-group .m-toc { margin-bottom: 1.2rem; }
+/* mã dịch vụ A1-1, C1-6… (giám đốc 2/12: đánh số dịch vụ) */
+.m-no { display: inline-block; min-width: 3.1em; margin-right: .45rem; font-family: var(--body); font-size: .76rem; font-weight: 600; letter-spacing: .02em; color: #8A6A5C; white-space: nowrap; }
+.m-sn .m-no { font-size: .8rem; }
 /* bảng có cột 6回コース; dòng tiêu đề nhóm nhỏ (人気セット, 顔…) */
 .m-six { font-family: var(--display); font-size: 1rem; font-weight: 600; color: var(--ink-soft); width: 6.5rem; }
 .m-table tbody tr.m-sub { border-bottom: 0; }
