@@ -11,6 +11,10 @@ export function item(id) {
   return it;
 }
 export const hasItem = (id) => BY_ID.has(id);
+// Mã dịch vụ trên web/LINE (A1-1, C1-6…, D-2 = combo) → id trong kb-data.js
+const BY_CODE = new Map(KB.items.filter((it) => it.code).map((it) => [it.code, it.id]));
+KB.sets.forEach((s, i) => BY_CODE.set(`D-${i + 1}`, s.id));
+export const idByCode = (code) => BY_CODE.get(String(code).toUpperCase()) || null;
 export const itemsOf = (cat) => KB.items.filter((it) => it.cat === cat);
 export const cat = (id) => KB.cats.find((c) => c.id === id);
 
@@ -87,11 +91,12 @@ export function allowedTimes() {
 export function kbText() {
   const lines = [];
   for (const c of KB.cats) {
-    lines.push(`\n## ${c.t.ja} / ${c.t.en}${c.note ? ` (${c.note.en})` : ""}`);
+    // mã mục (A1, C1…): khách gửi mã dịch vụ <mục>-<thứ tự> (C1-6 = món thứ 6 của C1); mã khớp hẳn được intents.js tra trước khi hỏi AI
+    lines.push(`\n## ${c.no ? c.no + " " : ""}${c.t.ja} / ${c.t.en}${c.note ? ` (${c.note.en})` : ""}`);
     for (const it of itemsOf(c.id)) {
-      const price = it.soon ? "not available yet" : it.free ? "free" : `${yen(it.price)}${it.from ? "+" : ""}`;
+      const price = it.soon ? "not available yet" : it.free ? "free" : it.ask ? "price at salon" : `${yen(it.price)}${it.from ? "+" : ""}`;
       const dur = it.min ? ` ${it.min}min` : "";
-      const desc = it.d ? ` (${it.d.en})` : "";
+      const desc = it.d && !it.ask ? ` (${it.d.en})` : ""; // liệu trình giá tại quán: bỏ mô tả cho gọn lời dặn
       lines.push(`- ${it.n.ja} / ${it.n.en}${desc}: ${price}${dur}`);
     }
   }

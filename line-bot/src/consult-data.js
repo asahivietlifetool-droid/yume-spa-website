@@ -200,7 +200,7 @@ export const CONSULT = {
       ],
       "bubbles": [
         "【フェイシャル（肌）のご相談】\n次の点をお知らせください。\n・お肌のお悩み（乾燥、毛穴 など）\n・肌質（乾燥肌・脂性肌・混合肌・普通肌・わからない）と、敏感肌かどうか\n・化粧品などによるアレルギーや肌トラブルの有無\n・現在のお肌の状態（日焼け・赤み・傷 など）と、最近受けた美容施術の有無\n・ご希望の日時",
-        "※お差し支えない範囲でお知らせください。\n※お肌の状態によっては施術を見合わせ、皮膚科へのご相談をおすすめすることがございます。\n※当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。\nフェイシャル担当スタッフより順番にご返信いたします。"
+        "※お差し支えない範囲でお知らせください。\n※お肌の状態によっては施術を見合わせ、皮膚科へのご相談をおすすめすることがございます。\n※当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。\nフェイシャル担当スタッフより順番にご返信いたします。\n※ご来店時は、スコープ肌チェック＆カウンセリング（無料・約20分）から始めます。肌の状態を画面で一緒に確認し、お手入れ方法をご提案します。"
       ]
     },
     "vi": {
@@ -210,7 +210,7 @@ export const CONSULT = {
       ],
       "bubbles": [
         "[Tư vấn chăm sóc da mặt]\nQuý khách vui lòng cho Yume biết:\n- Mối quan tâm về da (khô, lỗ chân lông...)\n- Loại da (khô, dầu, hỗn hợp, thường, chưa rõ) và da có nhạy cảm không\n- Tiền sử dị ứng hoặc kích ứng với mỹ phẩm\n- Tình trạng da hiện tại (ửng đỏ, cháy nắng, vết thương) và dịch vụ làm đẹp gần đây\n- Ngày giờ mong muốn",
-        "* Quý khách chỉ cần chia sẻ trong phạm vi thuận tiện.\n* Tùy tình trạng da, Yume có thể hoãn dịch vụ và khuyên quý khách đến khám bác sĩ da liễu.\n* Yume cung cấp dịch vụ làm đẹp và thư giãn, không thực hiện hành vi y tế.\nNhân viên phụ trách da mặt sẽ lần lượt phản hồi quý khách."
+        "* Quý khách chỉ cần chia sẻ trong phạm vi thuận tiện.\n* Tùy tình trạng da, Yume có thể hoãn dịch vụ và khuyên quý khách đến khám bác sĩ da liễu.\n* Yume cung cấp dịch vụ làm đẹp và thư giãn, không thực hiện hành vi y tế.\nNhân viên phụ trách da mặt sẽ lần lượt phản hồi quý khách.\n* Khi đến tiệm, Yume soi da trực tiếp và tư vấn miễn phí (khoảng 20 phút): cùng xem da trên màn hình rồi gợi ý cách chăm sóc."
       ]
     },
     "en": {
@@ -220,7 +220,7 @@ export const CONSULT = {
       ],
       "bubbles": [
         "[Facial care advice]\nPlease let us know:\n- Skin concerns (dryness, pores, etc.)\n- Skin type (dry, oily, combination, normal, unsure) and sensitivity\n- Cosmetic allergies or past reactions\n- Current skin condition (sunburn, redness, wounds) and recent beauty procedures\n- Your preferred date and time",
-        "* Please share only what you are comfortable sharing.\n* Depending on your skin condition, we may postpone the service and suggest seeing a dermatologist.\n* We offer beauty and relaxation services only, not medical care.\nOur facial team will reply in the order received."
+        "* Please share only what you are comfortable sharing.\n* Depending on your skin condition, we may postpone the service and suggest seeing a dermatologist.\n* We offer beauty and relaxation services only, not medical care.\nOur facial team will reply in the order received.\n* Every visit starts with a free scope skin check and counselling (about 20 min): we look at your skin together on screen and suggest care."
       ]
     },
     "tl": {
@@ -230,7 +230,7 @@ export const CONSULT = {
       ],
       "bubbles": [
         "[Tungkol sa facial]\nPakisabi po sa amin:\n- Alalahanin sa balat (tuyo, pores, atbp.)\n- Uri ng balat (tuyo, mamantika, halo, normal, di tiyak) at kung sensitibo\n- Allergy o iritasyon sa kosmetiko\n- Kalagayan ng balat (sunburn, pamumula, sugat) at huling beauty procedure\n- Nais na petsa at oras",
-        "* Ibahagi lamang po ang impormasyong komportable kayong ibigay.\n* Kung kailangan, ipagpapaliban po ang serbisyo at ipapayong magpatingin sa dermatologist.\n* Para po sa pagpapaganda at pagpapahinga lamang, hindi medikal na serbisyo.\nSasagot po kami ayon sa pagkakasunod-sunod."
+        "* Ibahagi lamang po ang impormasyong komportable kayong ibigay.\n* Kung kailangan, ipagpapaliban po ang serbisyo at ipapayong magpatingin sa dermatologist.\n* Para po sa pagpapaganda at pagpapahinga lamang, hindi medikal na serbisyo.\nSasagot po kami ayon sa pagkakasunod-sunod.\n* Libre po ang scope skin check at counselling (mga 20 minuto) pagdating sa salon."
       ]
     }
   }

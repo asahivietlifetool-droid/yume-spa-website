@@ -282,3 +282,18 @@ test("U10 Lời dặn AI cố định (cache được) và chứa đủ dữ li�
   assert.match(s, /\[\[UNKNOWN\]\]/);
   assert.match(s, /\[\[HANDOFF\]\]/);
 });
+
+test("U20 Mã dịch vụ trên web (A1-1, C1-6, D-1…) tra đúng món, kể cả chữ thường, gạch dài, chữ toàn khổ", async () => {
+  const { findItems } = await import("../src/intents.js");
+  const { analyze } = await import("../src/text.js");
+  const { idByCode, item } = await import("../src/kb.js");
+  assert.equal(item(idByCode("C1-6")).n.ja, "両ワキ");
+  assert.equal(item(idByCode("A1-1")).n.ja, "クリアジェル");
+  assert.equal(idByCode("D-1"), "set.1");
+  assert.equal(idByCode("Z9-9"), null);
+  for (const [msg, ja] of [["C1-6の料金は？", "両ワキ"], ["c1-6 giá bao nhiêu", "両ワキ"], ["Ｃ１－６", "両ワキ"], ["B2-1 予約したい", "スコープ肌チェック＆カウンセリング"]]) {
+    const ids = findItems(analyze(msg));
+    assert.ok(ids.length && item(ids[0]).n.ja === ja, `${msg} → ${ids}`);
+  }
+  for (const it of KB.items) assert.match(it.code, /^[A-C][1-9]-\d+$/, it.id);
+});

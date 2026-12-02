@@ -30,6 +30,7 @@ export function buildKb(M) {
     c.items.forEach((it, i) => {
       items.push({
         id: `${c.id}.${i + 1}`,
+        code: c.no ? `${c.no}-${i + 1}` : null, // mã dịch vụ trên web (A1-1, C1-6…)
         cat: c.id,
         n: pick(it.n),
         d: pick(it.d),
@@ -38,6 +39,7 @@ export function buildKb(M) {
         from: !!it.from,
         free: !!it.free,
         soon: !!it.soon,
+        ask: !!it.ask, // giá báo tại quán (liệu trình B2, gói C4)
         star: !!it.star,
       });
     });

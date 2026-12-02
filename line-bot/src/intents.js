@@ -1,6 +1,7 @@
 // Bộ định tuyến câu hỏi (không cần AI): nhận ra ý định + dịch vụ khách hỏi, bằng 4 thứ tiếng, chịu viết sai/không dấu/trộn tiếng.
 // Câu nào không nhận ra → intent "unknown" → (giai đoạn B) mới hỏi AI.
 import { analyze, hasAny, matchOne } from "./text.js";
+import { idByCode } from "./kb.js";
 
 const W = {
   // --- Chuyển nhân viên ---
@@ -173,6 +174,10 @@ const has = (a, key) => !!hasAny(a, W[key]);
 export function findItems(a) {
   const out = [];
   const add = (id) => !out.includes(id) && out.push(id);
+  // Mã dịch vụ trên web/LINE (A1-1, C1-6, D-2…): khớp mã là trả đúng món, không đoán theo chữ
+  const codes = [...String(a.raw || "").normalize("NFKC").matchAll(/(?:^|[^A-Za-z0-9])([A-Da-d][1-9]?)\s*[-‐ー－]\s*(\d{1,2})(?!\d)/g)];
+  for (const m of codes) { const id = idByCode(`${m[1]}-${m[2]}`); if (id) add(id); }
+  if (out.length) return out;
   const isFacial = has(a, "facial");
   const isTips = has(a, "tips");
   const isFoot = has(a, "foot") && !has(a, "sets");
