@@ -72,11 +72,12 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
 **Menu bản 2 (2/12/2026 tối, giám đốc: "menu khó nhận biết, chia rõ mặt – triệt lông – móng"; đã duyệt list + giá lần 2–3):**
 - Trang `menu/` và bảng menu trượt chia 3 nhóm lớn **A ネイル / B フェイシャル / C ムダ毛ケア** (`groups` trong menu-data.js), có nút lớn ở đầu trang và mục lục nhỏ trong mỗi nhóm.
 - Triệt lông xếp theo vùng (bỏ S/M/L), set phổ biến ở đầu, cột 6回コース (6 lần trả giá 5 lần).
-- Thêm nhóm キッズ (bé gái 7–12 tuổi) và mục コース・1年プラン (1年プラン ghi 店頭でご案内).
+- Thêm nhóm キッズ (bé gái **dưới 15 tuổi**, 3 vùng 全腕 / 全脚 / 胸・お腹, rẻ hơn người lớn ¥1,500 – giám đốc 2/12 đêm) và mục コース・1年プラン (1年プラン ghi 店頭でご案内).
 - Mã nhóm mới `light` / `kids` / `course` thay `hair` / `hairpass`, để mã dịch vụ cũ trong app nhân viên tự ẩn, không đổi nghĩa.
 - **Đánh số (giám đốc 2/12: "chia nhóm khoa học, dễ nhìn, đánh số dịch vụ"):**
   - Nhóm: A ネイル / B フェイシャル / C ムダ毛ケア / D セット.
-  - Mục: A1 ハンド … A9 オフのみ, B1 フェイシャル, C1 光, C2 キッズ, C3 WAX, C4 コース (`cat.no`).
+  - Mục: A1 ハンド … A9 オフのみ, B1 フェイシャル, B2 スペシャルケア, C1 光, C2 キッズ, C3 コース (`cat.no`).
+  - **WAX tạm dừng (giám đốc 2/12 khuya: chưa chắc làm):** dữ liệu để ở `paused` trong menu-data.js, ẩn khỏi web, bảng trượt, PDF, LINE; trên Square 8 dịch vụ WAX tắt đặt online, category "WAXムダ毛ケア（休止中）". Làm lại thì chuyển từ `paused` về `cats` với mã mục mới ở cuối nhóm C.
   - Dịch vụ: `<mục>-<thứ tự>` (A1-1, C1-6…), hiện ở trang menu/, bảng menu trượt và PDF.
   - Thêm món mới phải thêm vào CUỐI mục để số cũ không đổi.
   - Khi sửa Square, nên đặt tên category theo cùng mã (A1 ハンドネイル…).
@@ -84,7 +85,7 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
   - **Website:**
     - B2 スペシャルケアコース: B2-1 スコープ肌チェック＆カウンセリング miễn phí 20 phút; B2-2…B2-8 liệu trình, giá 店頭でご案内.
     - Mô tả chỉ dùng chữ mỹ phẩm được phép; không viết マッサージ (あはき法), dùng ハンドトリートメント.
-    - C4-3…C4-5: gói lông cao cấp.
+    - C3-1…C3-4: 1年プラン, ハイジニーナ・プレミアム, 全身ラグジュアリー, ブライダル – giá 店頭でご案内.
     - B1 ghi chú mở đầu bằng soi da miễn phí.
     - **Cần thật sự có kính/máy soi da (スコープ) tại quán**, vì web đã hứa bước này.
   - **LINE OA Manager (đã sửa trực tiếp):** câu Menu 4 thứ tiếng theo nhóm A/B/C + mã dịch vụ; câu tư vấn da 4 thứ tiếng thêm dòng soi da miễn phí.
@@ -95,16 +96,28 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
     - Mỗi bản 6 trang A4: 概要書面 2 trang + 契約書面 4 trang. In 100%, không thu nhỏ.
     - Giám đốc phải điền / quyết: tên 代表社員, 本店所在地, làm tròn tiền hoàn, cách hoàn tiền, lần chưa dùng khi hết hạn, mẫu giấy đồng ý phụ huynh.
     - Nên nhờ 行政書士 hoặc 消費生活センター xem trước khi dùng. Xem `docs/hop-dong/README.md`.
-  - **Square: CHƯA LÀM** (cần giám đốc đăng nhập Square trong Chrome). Danh sách thay đổi: `docs/square/square-ban-2.md` / `.json`.
+  - **Square: ĐÃ LÀM 2/12 đêm** (Chrome, giám đốc đã đăng nhập; danh sách gốc `docs/square/square-ban-2.md` / `.json`):
+    - Category đặt tên theo mã (A1 ハンドネイル … C1 光ムダ毛ケア), thêm B2 スペシャルケア（無料肌チェック） và C2 キッズ光ムダ毛ケア（15歳未満）.
+    - C2-1 キッズ 全腕 20 phút ¥2,900 · C2-2 全脚 30 phút ¥4,000 · C2-3 胸・お腹 15 phút ¥1,800; B2-1 スコープ肌チェック＆カウンセリング 20 phút miễn phí. Cả 4 đặt online, +10 phút dọn, 2 người phụ trách như ムダ毛ケア.
+    - 8 dịch vụ WAX tắt đặt online (không xóa).
+    - **Chưa tạo:** B2-2…B2-8 (giá tại quán, không đặt online – chỉ cần khi muốn bán qua Square POS); chưa xem lại trang đặt lịch công khai sau đợt sửa này.
+  - **Đêm 2/12 (giám đốc, sau bản 2):**
+    - Trang chủ: 3 thẻ dịch vụ ngang nhau A ネイル / B フェイシャル / C ムダ毛ケア (giá từ, 5 món tiêu biểu, gói dài nhất), bảng trượt có ô tổng quan; huy hiệu đầu trang ¥4,500〜.
+    - Gói dài hạn có giá trên web: 6回 = 5回分, 12回 = 9回分 (ムダ毛ケア, キッズ), フェイシャル 5回 = 4回分; hiện kèm "1回あたり".
+    - Bản tiếng Việt: tên tiếng Anh giữ nguyên nhưng kèm giải thích ngắn trong ngoặc (French, Simple/Trend/Premium, Head spa, B2-2…B2-8, C3-2, D-1…D-4) cho nhân viên Việt dễ đọc; app nội bộ lấy theo menu-data.js.
+    - Ảnh menu: ảnh thật Pexels cho từng tiêu đề nhỏ của C1 (セット / 顔 / ワキ・VIO / 腕・脚 / 体 / 全身) và B1/B2 (có mặt người), thẻ B/C trang chủ; キッズ chỉ dùng hình vẽ 3 vùng, không ảnh trẻ em. Nguồn + luật dùng: `assets/img/photos/CREDITS.md`.
+    - LINE OA Manager (đã sửa trực tiếp): 4 câu Menu bỏ WAX, ghi trẻ dưới 15 tuổi, gói 6/12 lần; 3 văn mẫu "khách nam" (VI/EN/TL) bỏ chữ wax.
+    - App nội bộ: Phiên bản 39 (yume-staff-app) – **giám đốc dán NoiBo.gs + MenuSeed.gs vào Apps Script rồi triển khai phiên bản mới**.
 - Giá:
   - 顔全体 ¥4,400, VIO ¥5,500, 全身 ¥14,300 / ¥17,600.
   - フットワンカラー ¥6,050 (giá lần đầu ¥5,500 giữ).
 - Lý do, nghiên cứu Nhật / Việt / nước ngoài, so giá khu vực: `docs/gia/2026-12-02-de-xuat-menu-muda-ke-v2.md`.
 - **Còn phải làm:**
-  1. Square (xem trên).
-  2. Mẫu 概要書面・契約書面 theo 特商法 trước khi bán gói > ¥50,000.
-  3. Bot LINE giai đoạn B dựng lại dữ liệu (build-kb đọc menu-data.js).
+  1. Square: B2-2…B2-8 nếu muốn bán qua POS; xem lại trang đặt lịch công khai.
+  2. Giám đốc điền và nhờ người xem giấy 特商法 (`docs/hop-dong/`) trước khi bán gói > ¥50,000.
+  3. Bot LINE giai đoạn B dựng lại dữ liệu theo menu mới (đã nhờ phiên bot làm sau phần quy tắc ngôn ngữ).
   4. Quy trình trẻ em: giấy đồng ý phụ huynh, nhân viên được hướng dẫn mức máy cho trẻ.
+  5. Thay ảnh Pexels bằng ảnh chụp thật tại quán khi có (giữ tên tệp, khổ 4:5).
 - Giờ cửa hàng (location): 10:00–22:00 cả 7 ngày.
 - **Mạng xã hội – HIỆN TRẠNG (kiểm trực tiếp 2/12 trưa; đọc mục này trước, các gạch đầu dòng bên dưới là nhật ký cũ theo thời gian, chỗ nào trái với mục này thì theo mục này):**
   - **Đang hẹn giờ (đếm trên Business Suite, X, Threads lúc 11:50 2/12, khớp báo cáo `docs/sns/bao-cao/2026-12-02-lich-dang.md`):** Instagram @yumebeautyspa_takenotsuka 78 (69 ảnh + 9 Reels, 2→26/12) + 24 story 18:00 · FB 竹ノ塚 (JA) 40 bài 2→19/12 + 24 story 18:00 · FB YUME SPA (VI) 47 bài 2→26/12 + 24 story 20:00 · FB Tokyo (EN) 47 bài + 24 story 19:30 · X 63 bài 2→26/12 · Threads 25 bài (2/12 12:00 → 9/12 12:00) + 38 chờ nạp · Google 18 bài Cập nhật 2→19/12 10:00 (chưa đếm lại 2/12).
