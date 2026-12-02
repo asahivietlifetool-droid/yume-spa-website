@@ -11,6 +11,7 @@ const R = JSON.parse(readFileSync(join(ROOT, "docs/sns/reels/reels.json"), "utf8
 const TECH = [[/フェイシャル|保湿|肌/, "#竹ノ塚エステ"], [/フット/, "#フットネイル"], [/マグネット|フラッシュ/, "#マグネットネイル"],
   [/長さ出し/, "#長さ出し"], [/定額|Simple|Trend/, "#定額ネイル"], [/ワンカラー/, "#ワンカラーネイル"], [/ハンドクリーム/, "#ハンドケア"]];
 const tags = t => {
+  if (/ムダ毛/.test(t)) return ["#竹ノ塚", "#足立区美容", "#ムダ毛ケア", "#新規オープン", "#yumebeautyspa"].join(" "); // 3/12: bài ムダ毛ケア (05b)
   const tech = (TECH.find(([re]) => re.test(t)) || [0, "#ジェルネイル"])[1];
   const season = /オープン|先着|初回|ご予約受付|グランド|あと\d+日/.test(t) ? "#新規オープン" : "#冬ネイル";
   return ["#竹ノ塚ネイル", "#足立区ネイル", tech, season, "#yumebeautyspa"].join(" ");

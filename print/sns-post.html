@@ -150,13 +150,22 @@ const CH = {
   en: { hd: "First-visit prices (tax incl.) · <em>first 50 guests: another ¥500 off</em>", c: [["one", "One colour"], ["magnet", "Magnet · flash"], ["tips", "10 extensions + one colour"]] }
 }[L];
 const PR = ["¥4,500", "¥4,980", "¥9,900"];
-const chips = () => `<div class="chiphd">${CH.hd}</div><div class="chips">` +
+// Bài giới thiệu ムダ毛ケア (05b, 3/12): dải giá ムダ毛ケア thay giá nail lần đầu. Giá = menu-data.js C1-6 / C1-10 / C1-19.
+const HAIR = {
+  ja: { hd: "光のムダ毛ケア（税込）・<em>6回コースは5回分の料金</em>", c: [["hair-underarm", "両ワキ"], ["hair-legs", "VIO"], ["hair-body", "全身<br>（顔・VIOなし）"]] },
+  vi: { hd: "Chăm sóc lông bằng ánh sáng (đã gồm thuế) · <em>gói 6 lần trả giá 5 lần</em>", c: [["hair-underarm", "Nách"], ["hair-legs", "VIO"], ["hair-body", "Toàn thân (trừ mặt, VIO)"]] },
+  en: { hd: "Light-based hair care (tax incl.) · <em>6 visits for the price of 5</em>", c: [["hair-underarm", "Underarms"], ["hair-legs", "VIO"], ["hair-body", "Full body (no face, VIO)"]] }
+}[L];
+const HPR = ["¥1,650", "¥5,500", "¥14,300"];
+const chips = () => id === "05b"
+  ? `<div class="chiphd">${HAIR.hd}</div><div class="chips">` + HAIR.c.map((c, i) => `<div class="chip"><img src="${img(c[0])}" alt=""><div><b>${c[1]}</b><em>${HPR[i]}</em></div></div>`).join("") + `</div>`
+  : `<div class="chiphd">${CH.hd}</div><div class="chips">` +
   CH.c.map((c, i) => `<div class="chip"><img src="${img(c[0])}" alt=""><div><b>${c[1]}</b><em>${PR[i]}</em></div></div>`).join("") + `</div>`;
 if (post.img === "life") {
   s.className = "stage life";
   // Ghép 3 ảnh mẫu (ảnh chính + 2 ảnh phụ).
   const POOL = ["glitter", "french", "magnet", "trend", "premium", "gradient", "one", "mirror", "simple", "foot-art", "custom", "tips"];
-  const SIDE = { "03b": ["care", "clear"], "05b": ["care", "facial"], "13a": ["care", "clear"], "16a": ["foot-art", "one"] };
+  const SIDE = { "03b": ["care", "clear"], "05b": ["hair-underarm", "hair-legs"], "13a": ["care", "clear"], "16a": ["foot-art", "one"] };
   const k = [...id].reduce((a, c) => a + c.charCodeAt(0), 0);
   const rest = POOL.filter(p => p !== post.photo);
   const side = SIDE[id] || [rest[k % rest.length], rest[(k + 5) % rest.length]];
