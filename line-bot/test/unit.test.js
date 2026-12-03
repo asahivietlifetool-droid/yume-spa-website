@@ -54,6 +54,9 @@ function allAnswers() {
         for (const items of itemSets) for (const off of [false, true]) out.push({ lang, name, msgs: fn({ ...base, lang, items, flags: { off } }) });
       } else if (name === "category") {
         for (const c of [...KB.cats.map((c) => c.id), "set"]) out.push({ lang, name, msgs: fn({ ...base, lang, cat: c }) });
+      } else if (name === "note") {
+        // Nút 注意事項 (YUME-LINE-UX-01): toàn văn lưu ý của nhóm da mặt / lông / trẻ em
+        for (const c of ["light", "kids", "facial"]) out.push({ lang, name, msgs: fn({ ...base, lang, noteCat: c }) });
       } else {
         for (const now of [base.now, Date.parse("2026-12-20T14:00:00Z")]) out.push({ lang, name, msgs: fn({ ...base, now, lang, flags: { foot: true, custom: true } }) });
       }
@@ -83,6 +86,11 @@ test("U3 Mọi câu trả lời cố định (4 ngôn ngữ): không emoji/icon,
   for (const { lang, name, msgs } of all) {
     for (const m of msgs) {
       const where = `${name}/${lang}`;
+      if (m.type === "location") {
+        // Tin bản đồ (YUME-LINE-UX-01): giới hạn của LINE – title, address ≤ 100 ký tự
+        assert.ok(m.title.length <= 100 && m.address.length <= 100 && Number.isFinite(m.latitude) && Number.isFinite(m.longitude), where);
+        continue;
+      }
       assert.equal(hasPictograph(m.text), false, `emoji trong ${where}`);
       assert.deepEqual(findForbidden(m.text), [], `từ cấm trong ${where}: ${m.text}`);
       assert.doesNotMatch(m.text, /美白|永久|治療|エステ|クレジット|VISA|au PAY|tụi mình/, where);
@@ -98,12 +106,12 @@ test("U3 Mọi câu trả lời cố định (4 ngôn ngữ): không emoji/icon,
 
 test("U4 Mọi số tiền trong câu trả lời cố định đều có trong dữ liệu giá", () => {
   const prices = allowedPrices();
-  for (const { lang, name, msgs } of allAnswers()) for (const m of msgs) for (const n of extractAmounts(m.text)) assert.ok(prices.has(n), `${name}/${lang}: ¥${n} không có trong menu-data.js`);
+  for (const { lang, name, msgs } of allAnswers()) for (const m of msgs) for (const n of extractAmounts(m.text || "")) assert.ok(prices.has(n), `${name}/${lang}: ¥${n} không có trong menu-data.js`);
 });
 
 test("U5 Tiếng Nhật đúng ngôn ngữ: câu trả lời ja có kana, vi có dấu tiếng Việt", () => {
   for (const { lang, name, msgs } of allAnswers()) {
-    const t = msgs.map((m) => m.text).join("\n");
+    const t = msgs.filter((m) => m.text).map((m) => m.text).join("\n");
     if (lang === "ja") assert.match(t, /[぀-ヿ]/, name);
     if (lang === "vi") assert.match(t, /[ạảãắằặẳẵấầậẩẫẹẻẽếềệểễịỉĩọỏõốồộổỗớờợởỡụủũứừựửữ]/, name);
   }
@@ -173,7 +181,8 @@ test("U9 Rich Menu: 4 ngôn ngữ, cỡ nhỏ 2500×843, 6 ô không chồng nha
       if (a.action.type === "uri") assert.match(a.action.uri, /^https:\/\/yumebeautyspa\.com\/((vi|en)\/)?#(booking|menu-list)$/);
     }
     assert.equal(area, 2500 * 843);
-    assert.match(m.areas[0].action.uri, /#menu-list$/, "ô メニュー・料金 mở bảng menu trượt trang chủ");
+    // YUME-LINE-UX-01 (giám đốc 3/12): ô メニュー・料金 trả lời bảng giá ngay trong LINE, không mở trang web
+    assert.deepEqual([m.areas[0].action.type, m.areas[0].action.data], ["postback", "a=menu"]);
     const png = fs.readFileSync(path.join(HERE, `../richmenu/richmenu-${lang}.png`));
     assert.equal(png.readUInt32BE(16), 2500);
     assert.equal(png.readUInt32BE(20), 843);

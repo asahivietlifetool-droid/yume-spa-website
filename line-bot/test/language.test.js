@@ -154,8 +154,10 @@ test("L8 Mọi câu trả lời cố định × 4 tiếng (mọi nhóm, mọi d�
   const ctxs = [];
   for (const [name, fn] of Object.entries(A)) {
     if (name.startsWith("_") || typeof fn !== "function" || ["category", "service", "lastStart"].includes(name)) continue;
+    if (name === "note") continue;
     ctxs.push([name, {}]);
   }
+  for (const c of ["light", "kids", "facial"]) ctxs.push(["note", { noteCat: c }]);
   for (const c of [...KB.cats.map((c) => c.id), "set"]) ctxs.push(["category", { cat: c }]);
   for (const it of [...KB.items, ...KB.sets]) {
     ctxs.push(["service", { items: [it.id] }]);
@@ -168,6 +170,7 @@ test("L8 Mọi câu trả lời cố định × 4 tiếng (mọi nhóm, mọi d�
     for (const lang of LANGS) {
       const ctx = { lang, now: T, code: "1234", flags: { foot: true, custom: true }, items: [], cat: null, customerResume: "request", privacyUrl: "https://yumebeautyspa.com/privacy/", ...extra };
       for (const m of A[intent](ctx)) {
+        if (m.type !== "text") continue; // tin bản đồ (location) không có chữ
         n++;
         const iss = langIssues(m.text, lang);
         if (iss.length) bad.push(`${intent} ${JSON.stringify(extra)} ${lang}: ${iss.join(",")} :: ${m.text.slice(0, 120)}`);
@@ -211,7 +214,7 @@ test("L10 AI trả lời sai tiếng / trộn tiếng → không gửi, câu d�
   const r = await h.say("L10", "Is there wifi in the salon?");
   assert.equal(ai.calls[0].lang, "en");
   assert.doesNotMatch(r, KANA);
-  assert.match(r, /can't answer that one/);
+  assert.match(r, /didn't quite understand/);
   assert.ok(h.logs.some((l) => l.ai === "rejected" && /lang/.test(l.why)));
 
   const ai2 = mockAI(() => ({ text: "Opo, may libreng Wi-Fi sa salon. Thank you so much for asking, see you soon!", usage: {} }));

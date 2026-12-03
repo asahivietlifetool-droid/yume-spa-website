@@ -15,9 +15,10 @@
         "height": 421
       },
       "action": {
-        "type": "uri",
+        "type": "postback",
         "label": "Bảng giá",
-        "uri": "https://yumebeautyspa.com/vi/#menu-list"
+        "data": "a=menu",
+        "displayText": "Bảng giá"
       }
     },
     {

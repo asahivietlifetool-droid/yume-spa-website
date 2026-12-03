@@ -96,6 +96,7 @@ export class StoreCore {
       "lang", "langSource", "langAt", "topic", "topicSource", "topicAt",
       "mode", "handoffAt", "handoffBy", "handoffNoticeAt", "handoffStatus", "acceptedAt", "acceptedBy", "resumeRequestedAt",
       "ctx", "disclosedAt", "richLang", "lastItems", "lastItemsAt", "lastIntent", "aiConsent", "pendingQ",
+      "unknownAt", // YUME-LINE-UX-01: lần "chưa hiểu" gần nhất (lần 2 liên tiếp trong 10 phút → chuyển nhân viên)
     ];
     for (const k of allowed) if (k in patch) u[k] = patch[k];
     await this.s.put(`u:${userId}`, u);

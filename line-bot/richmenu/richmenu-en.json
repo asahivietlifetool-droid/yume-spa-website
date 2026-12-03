@@ -15,9 +15,10 @@
         "height": 421
       },
       "action": {
-        "type": "uri",
+        "type": "postback",
         "label": "Menu & prices",
-        "uri": "https://yumebeautyspa.com/en/#menu-list"
+        "data": "a=menu",
+        "displayText": "Menu & prices"
       }
     },
     {

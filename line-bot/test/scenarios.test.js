@@ -12,6 +12,10 @@ const JA = /[぀-ヿ]/;
 const VI = /[ăâđêôơưạảãắằặẳẵấầậẩẫẹẻẽếềệểễịỉĩọỏõốồộổỗớờợởỡụủũứừựửữỳýỵỷỹ]/i;
 const BOOK_JA = "https://yumebeautyspa.com/#booking";
 const MAPS = "https://www.google.com/maps?cid=10276560440520517902";
+// Tin trả lời cuối cùng (đủ các tin, kể cả tin bản đồ) và nút trả lời nhanh của tin cuối
+const lastMsgs = (h) => h.replyCalls().at(-1).body.messages;
+const lastQr = (h) => (lastMsgs(h).at(-1).quickReply?.items || []).map((i) => i.action.uri || i.action.data);
+const hasUrl = (t) => /https?:\/\//.test(t || "");
 
 // ---------- A. Giá nail một màu bằng 4 ngôn ngữ ----------
 test("01 Giá nail một màu – tiếng Nhật", async () => {
@@ -138,7 +142,11 @@ test("15 Địa chỉ + Google Maps – tiếng Nhật", async () => {
   const h = harness();
   const r = await h.say("U15", "住所を教えてください");
   assert.match(r, /東京都足立区竹の塚1丁目29-11 アーバンステージ/);
-  assert.ok(r.includes(MAPS));
+  // YUME-LINE-UX-01: bản đồ gửi bằng tin "location" của LINE (mở ngay trong chat), không dán link Google Maps
+  assert.ok(!r.includes(MAPS));
+  const loc = lastMsgs(h).find((m) => m.type === "location");
+  assert.ok(loc && Number.isFinite(loc.latitude) && Number.isFinite(loc.longitude));
+  assert.match(loc.address, /竹の塚1丁目29-11/);
   assert.match(r, /徒歩1分/);
 });
 
@@ -146,7 +154,8 @@ test("16 Địa chỉ – tiếng Tagalog", async () => {
   const h = harness();
   const r = await h.say("U16", "Saan po kayo?");
   assert.match(r, /1-29-11 Takenotsuka/);
-  assert.ok(r.includes(MAPS));
+  assert.ok(!r.includes(MAPS));
+  assert.ok(lastMsgs(h).some((m) => m.type === "location" && /Takenotsuka/.test(m.address)));
   assert.match(r, /minutong lakad/);
 });
 
@@ -186,11 +195,15 @@ test("21 Khách muốn đặt lịch → link WEB予約, không tự xác nhận
   assert.match(r, /空き状況のお調べ/);
 });
 
-test("22 Hỏi còn chỗ không → không tự xác nhận, dẫn tới WEB予約", async () => {
+test("22 Hỏi còn chỗ không → không tự xác nhận; 2 lựa chọn: tự xem trên WEB予約 hoặc nhờ nhân viên xem (yêu cầu, chưa phải đặt lịch)", async () => {
   const h = harness();
   const r = await h.say("U22", "明日の15時は空いていますか？");
-  assert.match(r, /空き状況をお調べできません/);
-  assert.ok(r.includes(BOOK_JA));
+  assert.match(r, /自動応答では空き状況を確認できません/);
+  assert.match(r, /ご予約は確定していません/);
+  assert.doesNotMatch(r, /仮予約/);
+  assert.ok(!hasUrl(r)); // link chỉ nằm ở nút
+  const qr = lastQr(h);
+  assert.ok(qr.includes(BOOK_JA) && qr.includes("a=availreq"), qr.join(" "));
 });
 
 test("23 Đổi / hủy lịch → AI không tự làm, chỉ dẫn gọi điện hoặc nhân viên", async () => {
@@ -326,7 +339,7 @@ test("32 Câu lạ, AI đang tắt (giai đoạn A) → xin lỗi + mời gặp 
   const ai = mockAI(() => ({ text: "x", usage: {} }));
   const h = harness({ ai }); // BOT_MODE=faq
   const r = await h.say("U32", "近くにおすすめのカフェはありますか？");
-  assert.match(r, /自動応答ではお答えできませんでした/);
+  assert.match(r, /自動応答では読み取れませんでした/);
   assert.equal(ai.calls.length, 0);
 });
 
@@ -346,7 +359,7 @@ test("34 AI không biết ([[UNKNOWN]]) → câu dự phòng + nút nhân viên"
   const ai = mockAI(() => ({ text: "[[UNKNOWN]]", usage: {} }));
   const h = harness({ env: { BOT_MODE: "ai" }, ai });
   const r = await h.say("U34", "Is there a kids corner?");
-  assert.match(r, /can't answer that one/);
+  assert.match(r, /didn't quite understand/);
 });
 
 test("35 AI tự bịa giá (¥3,333 – menu bản 2 có giá thật ¥3,000) → bị chặn, gửi câu dự phòng", async () => {
@@ -354,7 +367,7 @@ test("35 AI tự bịa giá (¥3,333 – menu bản 2 có giá thật ¥3,000) �
   const h = harness({ env: { BOT_MODE: "ai" }, ai });
   const r = await h.say("U35", "Is there wifi in the salon?");
   assert.doesNotMatch(r, /¥3,333/);
-  assert.match(r, /can't answer that one/);
+  assert.match(r, /didn't quite understand/);
   assert.ok(h.logs.some((l) => l.ai === "rejected" && /price:3333/.test(l.why)));
 });
 
@@ -362,7 +375,7 @@ test("36 AI quá thời gian → câu dự phòng (không để khách chờ mã
   const ai = mockAI(() => new Promise(() => {}));
   const h = harness({ env: { BOT_MODE: "ai", AI_TIMEOUT_MS: "50" }, ai });
   const r = await h.say("U36", "Is there wifi in the salon?");
-  assert.match(r, /can't answer that one/);
+  assert.match(r, /didn't quite understand/);
   assert.ok(h.logs.some((l) => l.ai === "timeout"));
 });
 
@@ -372,7 +385,7 @@ test("37 AI lỗi (API lỗi) → câu dự phòng", async () => {
   });
   const h = harness({ env: { BOT_MODE: "ai" }, ai });
   const r = await h.say("U37", "Is there wifi in the salon?");
-  assert.match(r, /can't answer that one/);
+  assert.match(r, /didn't quite understand/);
 });
 
 test("38 AI nhận ra khách muốn gặp người ([[HANDOFF]]) → chuyển nhân viên", async () => {
@@ -388,7 +401,7 @@ test("39 Giới hạn chi phí: vượt trần AI/ngày → không gọi AI nữ
   await h.say("U39a", "Is there a kids corner?");
   const r = await h.say("U39b", "Is there wifi in the salon?");
   assert.equal(ai.calls.length, 1);
-  assert.match(r, /can't answer that one/);
+  assert.match(r, /didn't quite understand/);
   assert.ok(h.logs.some((l) => l.ai === "limit_daily"));
 });
 
@@ -610,7 +623,7 @@ test("63 Chạm trần tháng (thử ¥10) → không gọi AI nữa, về FAQ +
   assert.ok(usage.month.usd * 160 <= 10, `đã tiêu ¥${usage.month.usd * 160} > trần ¥10`);
   assert.equal(h.logs.filter((l) => l.alert === "ai_budget_month_reached").length, 1); // cảnh báo một lần
   assert.ok(h.logs.some((l) => l.ai === "limit_budget_month"));
-  assert.match(replies.at(-1), /can't answer that one/); // câu FAQ dự phòng
+  assert.match(replies.at(-1), /didn't quite understand/); // câu FAQ dự phòng
   const qr = h.replyCalls().at(-1).body.messages[0].quickReply.items.map((i) => i.action.data);
   assert.ok(qr.includes("a=handoff")); // có nút gặp nhân viên
   assert.match(await h.say("U63-x", "How much is one colour gel?"), /¥5,500/); // FAQ vẫn chạy bình thường
@@ -703,7 +716,7 @@ test("70 Chưa có PRIVACY_URL → AI không chạy dù đã bật; /admin cản
   const ai = mockAI(OK_AI);
   const h = harness({ env: { BOT_MODE: "ai", AI_CONSENT: "required" }, ai });
   const r = await h.say("U70", "Is there wifi in the salon?");
-  assert.match(r, /can't answer that one/);
+  assert.match(r, /didn't quite understand/);
   assert.equal(ai.calls.length, 0);
   assert.ok(h.logs.some((l) => l.ai === "no_privacy_url"));
   const ok = await h.adminWeb("/admin/login", { method: "POST", form: { token: ADMIN } });
@@ -720,7 +733,7 @@ test("71 replyToken: sự kiện LINE gửi lại hoặc đã cũ hơn 45 giây 
   await h.post([re]);
   assert.equal(ai.calls.length, 0);
   assert.equal(h.logs.filter((l) => l.ai === "stale").length, 2);
-  assert.match(h.repliesFor(old.replyToken)[0].body.messages[0].text, /can't answer that one/); // vẫn thử trả lời câu dự phòng
+  assert.match(h.repliesFor(old.replyToken)[0].body.messages[0].text, /didn't quite understand/); // vẫn thử trả lời câu dự phòng
   assert.equal(readTimeout({ AI_TIMEOUT_MS: "90000" }), 25000); // thời gian chờ AI bị kẹp ≤ 25 giây
 });
 
@@ -751,9 +764,10 @@ test("74 Giá lần đầu: không ghi kiểu giảm giá (通常価格/今だ�
   const h = harness();
   const r = await h.say("U74", "ワンカラーはいくらですか");
   assert.match(r, /初回限定メニューもございます/);
-  assert.match(r, /対象メニューとご利用条件はメニューページ/);
-  assert.ok(r.includes("https://yumebeautyspa.com/#menu-list")); // bảng menu trượt trên trang chủ (giám đốc 1/12), không phải /menu/ (bản in / PDF)
-  assert.ok(!r.includes("yumebeautyspa.com/menu/"));
+  // YUME-LINE-UX-01: không dán link; điều kiện xem bằng nút 「初回限定価格」 (trả lời ngay trong LINE)
+  assert.match(r, /ご利用条件は下の「初回限定価格」/);
+  assert.ok(!hasUrl(r));
+  assert.ok(lastQr(h).includes("a=opening"));
   assert.doesNotMatch(r, /通常価格|今だけ|残りわずか|あと\d+名|→/);
 });
 
@@ -815,8 +829,9 @@ test("77 Menu bản 2 (giám đốc 2/12): không nhắc WAX; trẻ em dưới 1
   // Trẻ em: chữ キッズ, hoặc từ chỉ trẻ em / tuổi dưới 15 + từ về lông, ở cả 4 thứ tiếng
   for (const [u, t, re] of [
     ["U77a", "キッズ脱毛はいくらですか", /15歳未満[\s\S]*¥2,900[\s\S]*¥4,000[\s\S]*¥1,800/],
-    ["U77b", "Bé 10 tuổi triệt lông tay giá bao nhiêu?", /dưới 15 tuổi[\s\S]*¥2,900[\s\S]*¥4,000[\s\S]*¥1,800/],
-    ["U77c", "My daughter is 12, how much for leg hair removal?", /under 15[\s\S]*¥2,900[\s\S]*¥4,000[\s\S]*¥1,800/i],
+    // Hỏi đúng một vùng → trả đúng vùng đó (YUME-LINE-UX-01), không đổ cả bảng
+    ["U77b", "Bé 10 tuổi triệt lông tay giá bao nhiêu?", /dưới 15 tuổi[\s\S]*Cả tay[\s\S]*¥2,900(?![\s\S]*¥1,800)/],
+    ["U77c", "My daughter is 12, how much for leg hair removal?", /under 15[\s\S]*¥4,000(?![\s\S]*¥1,800)/i],
     ["U77d", "Magkano po ang hair removal para sa anak ko na 9 taong gulang?", /¥2,900[\s\S]*¥4,000[\s\S]*¥1,800/],
   ]) assert.match(await h.say(u, t), re, t);
   // 15–17 tuổi → menu người lớn (C1); câu dẫn con theo không phải hỏi menu trẻ em

@@ -1,5 +1,6 @@
 // Điều phối một sự kiện webhook: chống trùng → chống spam → HUMAN_HANDOFF → định tuyến → (AI) → trả lời.
-import { A, QR_LABELS, aiMessage, withDisclosure, isStaffTemplate } from "./answers.js";
+import { A, QR_LABELS, aiMessage, withDisclosure, isStaffTemplate, hasShortNote } from "./answers.js";
+import { KB } from "./kb-data.js";
 import { route } from "./intents.js";
 import { detectLang, clearLang, fromProfileLanguage } from "./lang.js";
 import { askedLanguage } from "./lang-ask.js";
@@ -25,8 +26,12 @@ const BUTTON_TEXTS = new Set([
 const POSTBACK_INTENT = {
   menu: "menu", book: "booking", access: "access", hours: "hours", handoff: "handoff", resume: "resume",
   nail: "consultNail", facial: "consultFacial", consult: "consult", opening: "opening", off: "off", cat: "category",
-  aic: "aiConsent",
+  aic: "aiConsent", note: "note", availreq: "availCheck",
 };
+// Nhóm hợp lệ cho nút postback a=cat&c=… (bảng nhóm trong chat, YUME-LINE-UX-01)
+const CAT_IDS = new Set(KB.cats.map((c) => c.id));
+// Chưa hiểu 2 lần liên tiếp trong khoảng này → tự chuyển nhân viên (chốt với ChatGPT 3/12)
+const MISS_WINDOW = 10 * MIN;
 
 const FOLLOW_UP_WINDOW = 30 * MIN;
 const PENDING_Q_TTL = 10 * MIN;
@@ -134,6 +139,8 @@ export async function handleEvent(ev, deps) {
   const finish = async (result) => {
     // Câu khách hỏi gần nhất (menu, giờ mở cửa…) → /admin chọn sẵn câu mẫu này cho nhân viên
     if (result.intent && isStaffTemplate(result.intent) && result.intent !== user.lastIntent) patch.lastIntent = result.intent;
+    // Khách hỏi câu khác bot trả lời được → đếm "chưa hiểu" lại từ đầu (ChatGPT 3/12: đổi chủ đề không tính là lỗi hiểu)
+    if (user.unknownAt && !("unknownAt" in patch) && result.intent && !["unknown", "unknown_handoff"].includes(result.intent) && !result.skip) patch.unknownAt = null;
     if (Object.keys(patch).length) await store.updateUser({ userId, patch });
     // Đo chất lượng (chỉ đếm, không lưu nội dung): ý định, AI, lỗi gửi
     const keys = ["events", `lang_${lang}`, result.intent ? `i_${result.intent}` : null, result.skip ? `skip_${result.skip}` : null, result.ai ? `ai_${result.ai}` : null, result.reply && result.reply !== "ok" ? "reply_error" : null];
@@ -159,7 +166,14 @@ export async function handleEvent(ev, deps) {
   if (ev.type === "postback") {
     const p = new URLSearchParams(ev.postback?.data || "");
     intent = POSTBACK_INTENT[p.get("a")] || null;
-    if (intent === "category") ctx.cat = p.get("c");
+    if (intent === "category") {
+      ctx.cat = p.get("c");
+      if (ctx.cat !== "set" && !CAT_IDS.has(ctx.cat)) intent = null;
+    }
+    if (intent === "note") {
+      ctx.noteCat = p.get("c");
+      if (!hasShortNote(ctx.noteCat)) intent = null;
+    }
     if (intent === "aiConsent") consentValue = p.get("v") === "1";
     if (!intent) return finish({ skip: "postback_unknown" });
   } else if (text !== null) {
@@ -218,7 +232,7 @@ export async function handleEvent(ev, deps) {
       patch.resumeRequestedAt = t0;
       return finish(await send(A.resumeRequested(ctx), { intent: "resume_request" }));
     }
-    if (intent === "handoff") {
+    if (intent === "handoff" || intent === "availCheck") {
       if (user.handoffNoticeAt && t0 - user.handoffNoticeAt < 10 * MIN) return finish({ intent, skip: "human_mode" });
       patch.handoffNoticeAt = t0;
       return finish(await send(A.handoffActive(ctx), { intent }));
@@ -234,6 +248,11 @@ export async function handleEvent(ev, deps) {
   if (intent === "handoff") {
     Object.assign(patch, HANDOFF_PATCH(t0));
     return finish(await send(A.handoff(ctx), { intent }));
+  }
+  // Hỏi giờ trống → khách bấm "スタッフに確認": chuyển nhân viên (yêu cầu kiểm lịch, chưa phải đặt lịch)
+  if (intent === "availCheck") {
+    Object.assign(patch, HANDOFF_PATCH(t0), { handoffBy: "availability" });
+    return finish(await send(A.availCheck(ctx), { intent }));
   }
   if (intent === "resume") return finish(await send(A.resume(ctx), { intent }));
   if (intent === "aiConsent") {
@@ -277,13 +296,23 @@ export async function handleEvent(ev, deps) {
   // Câu tự do xin tư vấn móng / da mặt ("ネイルの相談をしたい", "tư vấn móng tay"…), không nhạy cảm → như bấm nút
   if (consultTopic) return finish(await consultHandoff({ intent, ctx, patch, send, t0 }));
 
-  if (intent === "unknown") return finish(await askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0, ev }));
-  if (!A[intent]) return finish(await send(A.unknown(ctx), { intent: "unknown_intent" }));
+  // Chưa hiểu: lần 1 hỏi lại; lần 2 liên tiếp trong 10 phút → tự chuyển nhân viên (YUME-LINE-UX-01)
+  const secondMiss = !!user.unknownAt && t0 - user.unknownAt < MISS_WINDOW;
+  const miss = (extra = {}) => {
+    if (secondMiss) {
+      Object.assign(patch, HANDOFF_PATCH(t0), { handoffBy: "unknown" });
+      return send(A.unknownHandoff(ctx), { ...extra, intent: "unknown_handoff" });
+    }
+    patch.unknownAt = t0;
+    return send(A.unknown(ctx), { intent: "unknown", ...extra });
+  };
+  if (intent === "unknown") return finish(await askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0, ev, miss }));
+  if (!A[intent]) return finish(await miss({ intent: "unknown_intent" }));
   return finish(await send(A[intent](ctx), { intent }));
 }
 
 /** Khách xin gặp nhân viên: trạng thái 未対応 (chờ nhân viên bấm 対応開始 ở /admin). */
-const HANDOFF_PATCH = (t0) => ({ mode: "human", handoffAt: t0, handoffBy: "customer", handoffNoticeAt: t0, handoffStatus: "waiting", acceptedAt: null, acceptedBy: null, resumeRequestedAt: null, ctx: [], pendingQ: null });
+const HANDOFF_PATCH = (t0) => ({ mode: "human", handoffAt: t0, handoffBy: "customer", handoffNoticeAt: t0, handoffStatus: "waiting", acceptedAt: null, acceptedBy: null, resumeRequestedAt: null, ctx: [], pendingQ: null, unknownAt: null });
 
 /**
  * Tư vấn móng / da mặt: gửi nguyên văn 2 bong bóng giai đoạn A ("…担当スタッフより順番にご返信いたします"),
@@ -294,21 +323,21 @@ async function consultHandoff({ intent, ctx, patch, send, t0 }) {
   return send(A[intent](ctx), { intent, handoff: "consult" });
 }
 
-async function askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0, ev }) {
+async function askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0, ev, miss }) {
   const { cfg, store, line, ai } = deps;
-  if (botMode !== "ai" || !ai) return send(A.unknown(ctx), { intent: "unknown", ai: "off" });
+  if (botMode !== "ai" || !ai) return miss({ ai: "off" });
   // LINE gửi lại / sự kiện đã cũ: reply token có thể hết hạn → không tốn tiền gọi AI
   const age = ev?.timestamp ? t0 - ev.timestamp : 0;
-  if (ev?.deliveryContext?.isRedelivery || age > STALE_EVENT_MS) return send(A.unknown(ctx), { intent: "unknown", ai: "stale" });
+  if (ev?.deliveryContext?.isRedelivery || age > STALE_EVENT_MS) return miss({ ai: "stale" });
   // Quyền riêng tư: chỉ gọi AI khi khách đã đồng ý với thông báo hiện hành; chưa có trang chính sách thì không gọi
   if (cfg.aiConsent === "required") {
-    if (!cfg.privacyUrl) return send(A.unknown(ctx), { intent: "unknown", ai: "no_privacy_url" });
+    if (!cfg.privacyUrl) return miss({ ai: "no_privacy_url" });
     const c = user.aiConsent;
     if (!c || c.v !== cfg.aiConsentVersion) {
       patch.pendingQ = { t: text, at: t0, lang: ctx.lang };
       return send(A.aiConsentAsk(ctx), { intent: "unknown", ai: "consent_ask" });
     }
-    if (c.declined) return send(A.unknown(ctx), { intent: "unknown", ai: "declined" });
+    if (c.declined) return miss({ ai: "declined" });
   }
   const worstUsd = worstCaseUsd({ ...cfg, aiModel: ai.model || cfg.aiModel });
   const gate = await store.reserveAI({
@@ -318,7 +347,7 @@ async function askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0, 
   if (!gate.allowed) {
     // Chạm trần → về chế độ FAQ: câu cố định + nút gặp nhân viên. Lần đầu chạm trần: ghi cảnh báo cho quản trị.
     if (gate.firstHit) deps.log({ alert: `ai_${gate.reason}_reached`, capJpy: gate.reason === "budget_month" ? cfg.aiMonthlyJpy : cfg.aiDailyJpy });
-    return send(A.unknown(ctx), { intent: "unknown", ai: `limit_${gate.reason}` });
+    return miss({ ai: `limit_${gate.reason}` });
   }
 
   const ttl = cfg.contextTtlMin * MIN;
@@ -331,7 +360,7 @@ async function askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0, 
     const timeout = String(e.message || e).includes("timeout");
     // Hết giờ: yêu cầu có thể vẫn bị tính tiền → ghi chi phí xấu nhất cho chắc. Lỗi API: không tính.
     await store.recordAIUsage({ now: t0, usd: timeout ? worstUsd : 0, reservedUsd: worstUsd });
-    return send(A.unknown(ctx), { intent: "unknown", ai: timeout ? "timeout" : "error" });
+    return miss({ ai: timeout ? "timeout" : "error" });
   }
   const u = res.usage || {};
   const usd = estimateUsd(ai.model || cfg.aiModel, u, ai.cacheTtl || cfg.aiCache);
@@ -345,9 +374,9 @@ async function askAI({ deps, ctx, user, userId, text, botMode, patch, send, t0, 
     Object.assign(patch, HANDOFF_PATCH(t0));
     return send(A.handoff(ctx), { intent: "handoff", ai: "handoff" });
   }
-  if (!raw || raw.includes("[[UNKNOWN]]")) return send(A.unknown(ctx), { intent: "unknown", ai: res.refusal ? "refusal" : res.truncated ? "truncated" : "unknown" });
+  if (!raw || raw.includes("[[UNKNOWN]]")) return miss({ ai: res.refusal ? "refusal" : res.truncated ? "truncated" : "unknown" });
   const v = validateAiReply(raw, ctx.lang);
-  if (!v.ok) return send(A.unknown(ctx), { intent: "unknown", ai: "rejected", why: v.reasons.slice(0, 3).join("|") });
+  if (!v.ok) return miss({ ai: "rejected", why: v.reasons.slice(0, 3).join("|") });
   if (cfg.contextTurns > 0) {
     patch.ctx = [...history, { r: "u", t: text, at: t0 }, { r: "a", t: v.text, at: t0 }].slice(-cfg.contextTurns * 2);
   }

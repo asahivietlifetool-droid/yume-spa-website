@@ -109,6 +109,18 @@ const QR = {
   facial: { label: Object.fromEntries(["ja", "vi", "en", "tl"].map((l) => [l, buttonLabel("skin", l)])), data: "a=facial" },
   offer: { label: { ja: "初回限定価格", vi: "Ưu đãi lần đầu", en: "First-visit offers", tl: "Alok sa unang bisita" }, data: "a=opening" },
   off: { label: { ja: "オフ料金", vi: "Giá tháo gel", en: "Gel removal", tl: "Pagtanggal ng gel" }, data: "a=off" },
+  // YUME-LINE-UX-01 (giám đốc 3/12: "toàn nhảy link web"): trả lời trong chat; link chỉ là nút khách tự chọn
+  note: { label: { ja: "注意事項", vi: "Lưu ý", en: "Notes", tl: "Paalala" }, data: (ctx) => `a=note&c=${ctx.noteCat}` },
+  web: { label: { ja: "全メニュー（Web）", vi: "Bảng giá trên web", en: "Full menu (web)", tl: "Buong menu (web)" }, uri: (ctx) => L(FACTS.menuUrl, ctx.lang) },
+  availWeb: { label: { ja: "WEB予約で空きを見る", vi: "Xem giờ trống online", en: "Free times online", tl: "Bakanteng oras" }, uri: true },
+  availStaff: { label: { ja: "スタッフに確認", vi: "Nhờ nhân viên xem", en: "Ask staff to check", tl: "Ipa-check sa staff" }, data: "a=availreq" },
+  cHand: { label: { ja: "ハンドネイル", vi: "Nail tay", en: "Hand nails", tl: "Hand nails" }, data: "a=cat&c=hand" },
+  cFixed: { label: { ja: "定額デザイン", vi: "Mẫu cố định", en: "Set designs", tl: "Set designs" }, data: "a=cat&c=fixed" },
+  cTips: { label: { ja: "長さ出し", vi: "Nối móng", en: "Extensions", tl: "Extensions" }, data: "a=cat&c=tips" },
+  cFoot: { label: { ja: "フットネイル", vi: "Nail chân", en: "Foot nails", tl: "Foot nails" }, data: "a=cat&c=foot" },
+  cFacial: { label: { ja: "フェイシャル", vi: "Da mặt", en: "Facials", tl: "Facial" }, data: "a=cat&c=facial" },
+  cLight: { label: { ja: "ムダ毛ケア", vi: "Chăm sóc lông", en: "Body hair care", tl: "Hair care" }, data: "a=cat&c=light" },
+  cKids: { label: { ja: "キッズ", vi: "Cho bé", en: "Kids", tl: "Kids" }, data: "a=cat&c=kids" },
 };
 export const QR_LABELS = QR;
 
@@ -118,19 +130,36 @@ function quickReply(ctx, keys) {
     items: keys.map((k) => {
       const q = QR[k];
       const label = L(q.label, ctx.lang);
-      if (q.uri) return { type: "action", action: { type: "uri", label, uri: bookingUrl(ctx) } };
-      return { type: "action", action: { type: "postback", label, data: q.data, displayText: label } };
+      if (q.uri) return { type: "action", action: { type: "uri", label, uri: typeof q.uri === "function" ? q.uri(ctx) : bookingUrl(ctx) } };
+      const data = typeof q.data === "function" ? q.data(ctx) : q.data;
+      return { type: "action", action: { type: "postback", label, data, displayText: label } };
     }),
   };
 }
 
 const DEFAULT_QR = ["menu", "book", "access", "hours", "staff"];
+// Câu menu: nút theo nhóm (trả bảng nhóm trong chat), link web để cuối (LINE cho tối đa 13 nút)
+const MENU_QR = ["cHand", "cFixed", "cTips", "cFoot", "cFacial", "cLight", "cKids", "offer", "off", "book", "staff", "web"];
 
 function msg(ctx, text, keys = DEFAULT_QR) {
   const m = { type: "text", text: text.slice(0, 4900) };
   const qr = quickReply(ctx, keys);
   if (qr) m.quickReply = qr;
   return [m];
+}
+
+/** Chữ + tin "location" (bản đồ trong LINE); nút trả lời nhanh gắn vào tin cuối. */
+function withLocation(ctx, text, keys) {
+  const loc = {
+    type: "location",
+    title: FACTS.name,
+    address: L(FACTS.address, ctx.lang).slice(0, 100),
+    latitude: FACTS.geo.lat,
+    longitude: FACTS.geo.lng,
+  };
+  const qr = quickReply(ctx, keys);
+  if (qr) loc.quickReply = qr;
+  return [{ type: "text", text: text.slice(0, 4900) }, loc];
 }
 
 /** Nhiều bong bóng nguyên văn (giai đoạn A); nút trả lời nhanh gắn vào bong bóng cuối. */
@@ -177,11 +206,12 @@ const T = {
     tl: "Hindi pa po puwedeng i-book online ang sariling design. Pindutin ang \"Kausapin ang staff\", saka ipadala ang larawan ng design.",
   },
   // ChatGPT rà soát 1/12: không ghi kiểu giảm giá (通常価格→, 今だけ, 残りわずか); nói rõ là menu riêng cho lần đầu + dẫn tới điều kiện
+  // YUME-LINE-UX-01: điều kiện xem ngay trong chat (nút 初回限定価格), không dẫn sang web
   opening1: {
-    ja: "初めてご来店のお客様には、初回限定メニューもございます（「{name}」{price}・税込）。対象メニューとご利用条件はメニューページをご確認ください：{url}",
-    vi: "Khách lần đầu có thêm menu dành riêng cho lần đầu (\"{name}\" {price}, đã gồm thuế). Dịch vụ áp dụng và điều kiện xem tại trang bảng giá: {url}",
-    en: "First-time guests also have a first-visit menu (\"{name}\" {price}, tax included). See our menu page for eligible services and conditions: {url}",
-    tl: "May first-visit menu din po para sa unang bisita (\"{name}\" {price}, kasama ang buwis). Tingnan ang menu page para sa mga kondisyon: {url}",
+    ja: "初めてご来店のお客様には、初回限定メニューもございます（「{name}」{price}・税込）。ご利用条件は下の「初回限定価格」からご覧いただけます。",
+    vi: "Khách lần đầu có thêm menu dành riêng cho lần đầu (\"{name}\" {price}, đã gồm thuế). Điều kiện áp dụng: bấm \"Ưu đãi lần đầu\" bên dưới.",
+    en: "First-time guests also have a first-visit menu (\"{name}\" {price}, tax included). Tap \"First-visit offers\" below for the conditions.",
+    tl: "May first-visit menu din po para sa unang bisita (\"{name}\" {price}, kasama ang buwis). Pindutin ang \"Alok sa unang bisita\" sa ibaba para sa mga kondisyon.",
   },
   lastHint: {
     ja: "最終受付の目安：{time}",
@@ -190,6 +220,40 @@ const T = {
     tl: "Pinakahuling simula: mga {time}.",
   },
 };
+
+// Lưu ý ngắn cho da mặt / chăm sóc lông / trẻ em (YUME-LINE-UX-01, chốt với ChatGPT 3/12): chỉ các điều kiện trọng yếu
+// (ai được làm, không phải dịch vụ y tế, kết quả tùy người, chuẩn bị trước). Toàn văn lưu ý của menu-data.js nằm sau nút
+// "注意事項" (postback a=note). Không nhắc giá gói ở đây → điều kiện gói hiện đầy đủ khi khách hỏi gói (nhóm course / special).
+const SHORT_NOTE = {
+  light: {
+    ja: "ムダ毛ケアは現在、女性のお客様のみ承っております。医療行為ではなく、仕上がりには個人差があり、毛が生えなくなることをお約束するものではありません。前日までにご自宅でシェービングをお願いします。",
+    vi: "Hiện tiệm chỉ nhận khách nữ cho dịch vụ chăm sóc lông. Đây không phải hoạt động y tế, kết quả mỗi người một khác, không cam kết lông sẽ không mọc lại. Bạn vui lòng cạo lông ở nhà trước ngày hẹn.",
+    en: "Body hair care is for women only at the moment. It is not a medical service, results vary from person to person, and we can't promise the hair will stop growing. Please shave at home the day before.",
+    tl: "Para sa babae lang po ang hair care sa ngayon. Hindi ito medikal na serbisyo, iba-iba ang resulta sa bawat tao, at hindi namin maipapangako na titigil ang pagtubo ng buhok. Pakiahit po sa bahay isang araw bago ang bisita.",
+  },
+  kids: {
+    ja: "15歳未満（7歳以上）の女の子が対象です。毎回保護者の方の同伴と、初回に保護者の同意書が必要です。医療行為ではなく、仕上がりには個人差があります。",
+    vi: "Dành cho bé gái từ 7 đến dưới 15 tuổi. Mỗi lần cần phụ huynh đi cùng, lần đầu cần giấy đồng ý của phụ huynh. Đây không phải hoạt động y tế, kết quả mỗi người một khác.",
+    en: "For girls aged 7 to 14. A parent or guardian must come every time and sign a consent form on the first visit. It is not a medical service, and results vary.",
+    tl: "Para sa batang babae na 7 hanggang 14 na taong gulang. Kailangang kasama ang magulang o guardian sa bawat bisita at pipirma sa consent form sa unang bisita. Hindi ito medikal na serbisyo, at iba-iba ang resulta.",
+  },
+  facial: {
+    ja: "ご来店時はまず無料のスコープ肌チェックから始めます。表示価格は基本コースの税込料金です（オプションは施術前に内容と料金をご案内し、ご同意をいただいてから行います）。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。",
+    vi: "Khi đến tiệm, bạn được soi da miễn phí trước. Giá trên là giá gói cơ bản đã gồm thuế (tùy chọn thêm sẽ được báo nội dung và giá trước, bạn đồng ý rồi mới làm). Yume Beauty Spa & Nail là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế.",
+    en: "Every visit starts with a free scope skin check. Prices are for the basic course, tax included (any add-ons and their cost are explained first and only done if you agree). Yume Beauty Spa & Nail is a relaxation and beauty salon. We do not provide medical treatment.",
+    tl: "Sa bawat bisita, nagsisimula kami sa libreng scope skin check. Ang presyo ay para sa basic course, kasama ang buwis (ipapaliwanag muna ang dagdag na option at bayad, at gagawin lang kapag pumayag kayo). Ang Yume Beauty Spa & Nail ay salon para sa relaxation at kagandahan. Hindi kami nagbibigay ng medikal na serbisyo.",
+  },
+};
+// Vùng kín: điều kiện tuổi / kỳ kinh là điều kiện được làm hay không → luôn hiện khi câu trả lời có V / I / O / VIO
+const VIO_IDS = new Set(["light.1", "light.2", "light.7", "light.8", "light.9", "light.10", "light.20"]);
+const VIO_NOTE = {
+  ja: "V・I・Oライン、VIOは16歳以上の方が対象です（生理中はお休みです）。",
+  vi: "Vùng kín (V, I, O, VIO) từ 16 tuổi trở lên, không làm trong kỳ kinh.",
+  en: "Bikini areas (V, I, O, VIO) are for ages 16 and over, and not during your period.",
+  tl: "Ang bikini areas (V, I, O, VIO) ay para sa edad 16 pataas, at hindi habang may regla.",
+};
+/** Nhóm có lưu ý ngắn + nút 注意事項 (toàn văn). */
+export const hasShortNote = (c) => !!SHORT_NOTE[c];
 
 const sizesLine = (lang) => {
   const s = ["addon.12", "addon.13", "addon.14", "addon.15", "addon.16"].map((id) => yen(item(id).price));
@@ -263,6 +327,15 @@ const OTHER_LANG_NAME = {
   bisaya: { ja: "ビサヤ語", vi: "tiếng Bisaya", en: "Bisaya", tl: "Bisaya" },
 };
 
+/** Khi nào nhân viên trả lời (trong giờ / trước giờ / sau giờ) – dùng chung cho các câu chuyển nhân viên. */
+function whenText(ctx) {
+  return {
+    open: { ja: "営業時間内にスタッフがメッセージを確認し、順番にご返信いたします。", vi: "Trong giờ mở cửa, nhân viên sẽ xem tin nhắn và trả lời lần lượt.", en: "During opening hours, our staff will read your message and reply in order.", tl: "Sa oras ng salon, babasahin ng staff ang inyong mensahe at sasagot ayon sa pagkakasunod-sunod." },
+    before: { ja: `現在、営業時間前です。メッセージは受け付けました。営業時間（${FACTS.open}〜${FACTS.close}）にスタッフが確認のうえ、順番にご返信いたします。`, vi: `Hiện tiệm chưa đến giờ mở cửa. Tin nhắn đã được nhận; trong giờ mở cửa (${FACTS.open}–${FACTS.close}) nhân viên sẽ xem và trả lời lần lượt.`, en: `We're not open yet. Your message has been received, and our staff will read it and reply in order during opening hours (${FACTS.open}–${FACTS.close}).`, tl: `Hindi pa po bukas ang salon. Natanggap na ang inyong mensahe; sa oras ng salon (${FACTS.open}–${FACTS.close}) babasahin ito ng staff at sasagot ayon sa pagkakasunod-sunod.` },
+    after: { ja: "現在、営業時間外です。メッセージは受け付けました。翌営業日以降、スタッフが確認のうえ、順番にご返信いたします。", vi: "Hiện tiệm đã ngoài giờ làm việc. Tin nhắn đã được nhận; nhân viên sẽ xem vào ngày làm việc tiếp theo và trả lời lần lượt.", en: "We're closed now. Your message has been received, and our staff will read it from the next business day and reply in order.", tl: "Sarado na po kami ngayon. Natanggap na ang inyong mensahe; babasahin ito ng staff sa susunod na araw ng trabaho at sasagot ayon sa pagkakasunod-sunod." },
+  }[timeInfo(ctx).phase];
+}
+
 // ---------- Các câu trả lời ----------
 export const A = {
   greeting(ctx) {
@@ -294,18 +367,19 @@ export const A = {
     );
     const o = KB.opening.items[0];
     const offer = {
-      ja: `初めてご来店のお客様には、初回限定メニューもございます（例：「${o.n.ja}」${yen(o.price)}・税込。ご利用条件はメニューページをご確認ください）。`,
-      vi: `Khách lần đầu có thêm menu dành riêng cho lần đầu (ví dụ "${o.n.vi}" ${yen(o.price)}, đã gồm thuế; điều kiện xem tại trang bảng giá).`,
-      en: `First-time guests also have a first-visit menu (for example "${o.n.en}" ${yen(o.price)}, tax included; see the menu page for conditions).`,
-      tl: `May first-visit menu din para sa unang bisita (halimbawa, "${o.n.en}" ${yen(o.price)}, kasama ang buwis; tingnan ang menu page para sa kondisyon).`,
+      ja: `初めてご来店のお客様には、初回限定メニューもございます（例：「${o.n.ja}」${yen(o.price)}・税込）。`,
+      vi: `Khách lần đầu có thêm menu dành riêng cho lần đầu (ví dụ "${o.n.vi}" ${yen(o.price)}, đã gồm thuế).`,
+      en: `First-time guests also have a first-visit menu (for example "${o.n.en}" ${yen(o.price)}, tax included).`,
+      tl: `May first-visit menu din para sa unang bisita (halimbawa, "${o.n.en}" ${yen(o.price)}, kasama ang buwis).`,
     };
+    // YUME-LINE-UX-01: bảng từng nhóm xem ngay trong chat (nút bên dưới); link menu web chỉ là nút cuối cùng
     const ask = {
-      ja: "知りたいメニュー名をお送りいただければ、料金と時間をお答えいたします。",
-      vi: "Bạn gửi tên dịch vụ muốn hỏi, trợ lý sẽ báo giá và thời gian nhé.",
-      en: "Send the name of a service and we'll tell you the price and time.",
-      tl: "I-send lang ang pangalan ng serbisyo at sasabihin namin ang presyo at oras.",
+      ja: "下のボタンで各メニューの料金と時間をご覧いただけます。メニュー名をお送りいただいてもお答えいたします。",
+      vi: "Bấm nút bên dưới để xem giá và thời gian từng nhóm, hoặc gửi tên dịch vụ, trợ lý sẽ trả lời nhé.",
+      en: "Tap a button below to see prices and times for each group, or send the name of a service.",
+      tl: "Pindutin ang button sa ibaba para makita ang presyo at oras ng bawat grupo, o i-send ang pangalan ng serbisyo.",
     };
-    return msg(ctx, join(L(intro, lang), lines, L(offer, lang), fill(L(T.menuLine, lang), { url: L(FACTS.menuUrl, lang) }), L(ask, lang)), ["offer", "off", "book", "staff"]);
+    return msg(ctx, join(L(intro, lang), lines, L(offer, lang), L(ask, lang)), MENU_QR);
   },
 
   category(ctx) {
@@ -322,8 +396,30 @@ export const A = {
     if (c === "addon") extra.push(L(T.confirm, lang));
     if (c === "off") extra.push(L(T.confirm, lang));
     if (c === "care" || c === "offonly") extra.push(fill(L(T.notOnline, lang), { phone: FACTS.phone }));
-    const book = ["foot", "custom"].includes(c) ? "" : fill(L(T.bookLine, lang), { url: bookingUrl(ctx) });
-    return msg(ctx, join(head, lines, noteOf(c, lang), extra, book), c === "tips" ? ["offer", "off", "book", "staff"] : DEFAULT_QR);
+    // YUME-LINE-UX-01: không tự thêm link đặt lịch (đã có nút WEB予約); lưu ý dài của da mặt / lông → câu ngắn + nút 注意事項
+    if (hasShortNote(c)) {
+      const vio = c === "light" ? L(VIO_NOTE, lang) : "";
+      return msg({ ...ctx, noteCat: c }, join(head, lines, L(SHORT_NOTE[c], lang), vio, extra), ["note", "book", "menu", "staff"]);
+    }
+    return msg(ctx, join(head, lines, noteOf(c, lang), extra), c === "tips" ? ["offer", "off", "book", "staff"] : DEFAULT_QR);
+  },
+
+  /** Toàn văn lưu ý của một nhóm (nút 注意事項). */
+  note(ctx) {
+    const c = ctx.noteCat;
+    const head = { ja: `${catName(c, "ja")}の注意事項`, vi: `Lưu ý – ${catName(c, "vi")}`, en: `Notes – ${catName(c, "en")}`, tl: `Paalala – ${catName(c, "en")}` }[ctx.lang] ?? "";
+    const back = { light: "cLight", kids: "cKids", facial: "cFacial" }[c] || "menu";
+    return msg(ctx, join(head, noteOf(c, ctx.lang)), [back, "book", "staff"]);
+  },
+
+  /** Nam hỏi chăm sóc lông: hiện chỉ nhận khách nữ; nam vẫn làm nail và da mặt được (ai.js cùng nội dung). */
+  lightMen(ctx) {
+    return msg(ctx, L({
+      ja: "光ムダ毛ケアは、現在女性のお客様のみ承っております。男性のお客様には、ネイル（メンズジェルネイル・メンズネイルケアなど）とフェイシャルをご利用いただけます。",
+      vi: "Hiện tiệm chỉ nhận khách nữ cho dịch vụ chăm sóc lông bằng ánh sáng. Khách nam vẫn có thể làm nail (gel nail nam, chăm sóc móng nam...) và chăm sóc da mặt ạ.",
+      en: "Light-based body hair care is for women only at the moment. Men are welcome for nails (men's gel nails, men's nail care and more) and facials.",
+      tl: "Para sa babae lang po ang light-based hair care sa ngayon. Welcome po ang mga lalaki para sa nails (men's gel nails, men's nail care at iba pa) at facial.",
+    }, ctx.lang), ["cHand", "cFacial", "menu", "staff"]);
   },
 
   sets(ctx) {
@@ -336,6 +432,13 @@ export const A = {
   service(ctx) {
     const lang = ctx.lang;
     const its = ctx.items.map(item);
+    // Chăm sóc lông theo vùng (YUME-LINE-UX-01): vùng khách hỏi + gói có vùng đó, lưu ý ngắn, toàn văn sau nút 注意事項
+    const c0 = its[0]?.cat;
+    if ((c0 === "light" || c0 === "kids") && its.every((i) => i.cat === c0)) {
+      const head = lang === "ja" ? `${catName(c0, lang)}（税込）` : `${catName(c0, lang)}${TAX[lang]}:`;
+      const vio = its.some((i) => VIO_IDS.has(i.id)) ? L(VIO_NOTE, lang) : "";
+      return msg({ ...ctx, noteCat: c0 }, join(head, its.map((i) => line(i, lang, true)), L(SHORT_NOTE[c0], lang), vio), ["note", "book", "cLight", "staff"].map((k) => (k === "cLight" && c0 === "kids" ? "cKids" : k)));
+    }
     const parts = [];
     for (const it of its) {
       const name = nameOf(it, lang);
@@ -359,12 +462,13 @@ export const A = {
     }
     const first = its[0];
     const cats = new Set(its.map((i) => i.cat));
-    const note = first.cat !== "set" && noteOf(first.cat, lang);
+    const short = hasShortNote(first.cat);
+    const note = first.cat !== "set" && (short ? L(SHORT_NOTE[first.cat], lang) : noteOf(first.cat, lang));
     if (note) parts.push(note);
     if (cats.has("tips")) parts.push(sizesLine(lang));
     for (const it of its) {
       const o = openingItem(it.id);
-      if (o) parts.push(fill(L(T.opening1, lang), { name: L(o.n, lang === "tl" ? "en" : lang), price: yen(o.price), url: L(FACTS.menuUrl, lang) }));
+      if (o) parts.push(fill(L(T.opening1, lang), { name: L(o.n, lang === "tl" ? "en" : lang), price: yen(o.price) }));
     }
     const isFoot = cats.has("foot");
     const isCustom = cats.has("custom");
@@ -372,9 +476,9 @@ export const A = {
     if (ctx.flags?.off || isCustom || its.some((i) => i.from)) parts.push(L(T.confirm, lang));
     if (isFoot) parts.push(fill(L(T.footOnline, lang), { phone: FACTS.phone }));
     if (isCustom) parts.push(L(T.customOnline, lang));
-    if (!isFoot && !isCustom && !its.every((i) => i.soon)) parts.push(fill(L(T.bookLine, lang), { url: bookingUrl(ctx) }));
-    const qr = its.some((i) => OPENING_FOR[i.id]) ? ["offer", "off", "book", "staff"] : DEFAULT_QR;
-    return msg(ctx, join(parts), qr);
+    // YUME-LINE-UX-01: không tự thêm dòng link đặt lịch – khách muốn đặt thì bấm nút WEB予約
+    const qr = short ? ["note", "book", "menu", "staff"] : its.some((i) => OPENING_FOR[i.id]) ? ["offer", "off", "book", "staff"] : DEFAULT_QR;
+    return msg(short ? { ...ctx, noteCat: first.cat } : ctx, join(parts), qr);
   },
 
   _soonText(it, lang) {
@@ -413,12 +517,12 @@ export const A = {
       }, lang);
     });
     const rule = {
-      ja: `最終受付は最大${FACTS.lastOrder}で、施術時間が長いメニューほど早くなります。実際の空き時間はWEB予約の画面でご確認ください。`,
-      vi: `Tiệm nhận khách cuối muộn nhất ${FACTS.lastOrder}, dịch vụ càng lâu thì giờ nhận cuối càng sớm. Giờ còn trống chính xác bạn xem trên trang đặt lịch online nhé.`,
-      en: `Our last booking is ${FACTS.lastOrder} at the latest, and longer services start earlier. Please check the online booking page for exact free times.`,
-      tl: `Pinakahuli ang ${FACTS.lastOrder}, at mas maaga para sa mahahabang serbisyo. Tingnan po ang online booking page para sa eksaktong bakanteng oras.`,
+      ja: `最終受付は最大${FACTS.lastOrder}で、施術時間が長いメニューほど早くなります。実際の空き時間は、下の「WEB予約」でご確認いただけます。`,
+      vi: `Tiệm nhận khách cuối muộn nhất ${FACTS.lastOrder}, dịch vụ càng lâu thì giờ nhận cuối càng sớm. Giờ còn trống chính xác bạn xem bằng nút "Đặt lịch online" bên dưới nhé.`,
+      en: `Our last booking is ${FACTS.lastOrder} at the latest, and longer services start earlier. For exact free times, tap "Book online" below.`,
+      tl: `Pinakahuli ang ${FACTS.lastOrder}, at mas maaga para sa mahahabang serbisyo. Para sa eksaktong bakanteng oras, pindutin ang "Mag-book online" sa ibaba.`,
     };
-    return msg(ctx, join(lines, L(rule, lang), bookingUrl(ctx)));
+    return msg(ctx, join(lines, L(rule, lang)));
   },
 
   hours(ctx) {
@@ -432,39 +536,40 @@ export const A = {
         `営業時間は${FACTS.open}〜${FACTS.close}です。当面は毎日営業いたします。`,
         `最終受付は${FACTS.lastOrder}です。施術時間の長いメニューは最終受付が早まります（目安：${ex(p)}〈${durText(p.min, "ja")}〉は${lastStart(p.min)}、${ex(t)}〈${durText(t.min, "ja")}〉は${lastStart(t.min)}）。`,
         ti.beforeFirstDay ? `${FACTS.firstDay.ja}よりご来店いただけます（グランドオープンは${FACTS.grandOpen.ja}です）。` : ti.beforeGrandOpen ? `グランドオープンは${FACTS.grandOpen.ja}です。` : "",
-        "実際の空き時間はWEB予約の画面でご確認ください。"
+        "実際の空き時間は、下の「WEB予約」でご確認いただけます。"
       ),
       vi: join(
         `Tiệm mở cửa ${FACTS.open}–${FACTS.close}, tạm thời mở cả 7 ngày.`,
         `Nhận khách cuối lúc ${FACTS.lastOrder}; dịch vụ làm lâu thì giờ nhận cuối sớm hơn (ví dụ: ${ex(p)} ${durText(p.min, "vi")} nhận đến ${lastStart(p.min)}, ${ex(t)} ${durText(t.min, "vi")} nhận đến ${lastStart(t.min)}).`,
         ti.beforeFirstDay ? `Tiệm đón khách từ ${FACTS.firstDay.vi} (khai trương ${FACTS.grandOpen.vi}).` : ti.beforeGrandOpen ? `Tiệm khai trương ngày ${FACTS.grandOpen.vi}.` : "",
-        "Giờ còn trống chính xác, bạn xem trên trang đặt lịch online nhé."
+        "Giờ còn trống chính xác, bạn xem bằng nút \"Đặt lịch online\" bên dưới nhé."
       ),
       en: join(
         `We're open ${FACTS.open}–${FACTS.close}, every day for now.`,
         `Last booking is ${FACTS.lastOrder}; longer services start earlier (for example ${ex(p)}, ${durText(p.min, "en")}, until ${lastStart(p.min)}; ${ex(t)}, ${durText(t.min, "en")}, until ${lastStart(t.min)}).`,
         ti.beforeFirstDay ? `We welcome guests from ${FACTS.firstDay.en} (grand opening ${FACTS.grandOpen.en}).` : ti.beforeGrandOpen ? `Our grand opening is on ${FACTS.grandOpen.en}.` : "",
-        "For exact free times, please check the online booking page."
+        "For exact free times, tap \"Book online\" below."
       ),
       tl: join(
         `Bukas po kami ${FACTS.open}–${FACTS.close}, araw-araw sa ngayon.`,
         `Ang huling booking ay ${FACTS.lastOrder}; mas maaga para sa mahahabang serbisyo (halimbawa, ${ex(p)}, ${durText(p.min, "tl")}, hanggang ${lastStart(p.min)}; ${ex(t)}, ${durText(t.min, "tl")}, hanggang ${lastStart(t.min)}).`,
         ti.beforeFirstDay ? `Tumatanggap kami ng bisita simula ${FACTS.firstDay.tl} (grand opening sa ${FACTS.grandOpen.tl}).` : ti.beforeGrandOpen ? `Ang grand opening ay sa ${FACTS.grandOpen.tl}.` : "",
-        "Para sa eksaktong bakanteng oras, tingnan po ang online booking page."
+        "Para sa eksaktong bakanteng oras, pindutin po ang \"Mag-book online\" sa ibaba."
       ),
     };
-    return msg(ctx, join(L(text, lang), bookingUrl(ctx)));
+    return msg(ctx, L(text, lang));
   },
 
+  // YUME-LINE-UX-01: địa chỉ = chữ + tin "location" của LINE (bản đồ hiện ngay trong chat), không dán link Google Maps
   access(ctx) {
     const lang = ctx.lang;
     const label = { ja: "", vi: "Địa chỉ: ", en: "Address: ", tl: "Address: " }[lang];
     const end = lang === "ja" ? "です。" : ".";
-    return msg(ctx, join(`${label}${L(FACTS.address, lang)}`, `${L(FACTS.station, lang)}${end}`, `${lang === "ja" ? "Googleマップ：" : "Google Maps: "}${FACTS.mapsUrl}`, L(FACTS.trainNote, lang)), ["hours", "book", "menu", "staff"]);
+    return withLocation(ctx, join(`${label}${L(FACTS.address, lang)}`, `${L(FACTS.station, lang)}${end}`, L(FACTS.trainNote, lang)), ["hours", "book", "menu", "staff"]);
   },
 
   parking(ctx) {
-    return msg(ctx, join(L(FACTS.parking, ctx.lang), `${ctx.lang === "ja" ? "Googleマップ：" : "Google Maps: "}${FACTS.mapsUrl}`), ["access", "hours", "book", "staff"]);
+    return withLocation(ctx, L(FACTS.parking, ctx.lang), ["access", "hours", "book", "staff"]);
   },
 
   payment(ctx) {
@@ -502,13 +607,27 @@ export const A = {
     return msg(ctx, join(L(text, lang), extra), ["menu", "access", "hours", "staff"]);
   },
 
+  // YUME-LINE-UX-01 (chốt với ChatGPT 3/12): 2 lựa chọn – tự xem trên WEB予約, hoặc nhờ nhân viên xem. Tách rõ "yêu cầu kiểm"
+  // với "đã đặt": bot không bao giờ nói đã giữ chỗ / 仮予約.
   availability(ctx) {
-    return msg(ctx, join(L({
-      ja: "申し訳ございません。自動応答では空き状況をお調べできません。WEB予約の画面で、空いている日時をそのままお選びいただけます。",
-      vi: "Xin lỗi bạn, trợ lý tự động không xem được lịch trống. Trên trang đặt lịch online, bạn chọn ngay được giờ còn trống:",
-      en: "Sorry, the automated assistant can't check availability. The online booking page shows the free times, and you can pick one directly:",
-      tl: "Pasensya na po, hindi kayang tingnan ng automated assistant ang bakanteng oras. Makikita sa online booking page ang mga bakanteng oras at doon na po kayo pumili:",
-    }, ctx.lang), bookingUrl(ctx)), ["hours", "menu", "staff"]);
+    return msg(ctx, L({
+      ja: "申し訳ございません。自動応答では空き状況を確認できません。\n・ご自身で空き時間を見る場合：下の「WEB予約で空きを見る」\n・スタッフに確認を頼む場合：下の「スタッフに確認」\n※スタッフへのご依頼は空き状況の確認です。この時点ではご予約は確定していません。",
+      vi: "Xin lỗi bạn, trợ lý tự động không xem được lịch trống.\n- Tự xem giờ trống: bấm \"Xem giờ trống online\" bên dưới\n- Nhờ nhân viên xem giúp: bấm \"Nhờ nhân viên xem\" bên dưới\n* Nhờ nhân viên xem lịch chưa phải là đặt lịch; lúc này lịch hẹn chưa được xác nhận.",
+      en: "Sorry, the automated assistant can't check free times.\n- To see free times yourself: tap \"Free times online\" below\n- To ask our staff to check: tap \"Ask staff to check\" below\n* Asking staff to check is not a booking; nothing is confirmed at this stage.",
+      tl: "Pasensya na po, hindi kayang tingnan ng automated assistant ang bakanteng oras.\n- Para kayo mismo ang tumingin: pindutin ang \"Bakanteng oras\" sa ibaba\n- Para ipa-check sa staff: pindutin ang \"Ipa-check sa staff\" sa ibaba\n* Ang pagpapa-check sa staff ay hindi pa booking; wala pang kumpirmado sa ngayon.",
+    }, ctx.lang), ["availWeb", "availStaff", "hours", "menu"]);
+  },
+
+  /** Khách bấm "スタッフに確認" (giờ trống): chuyển nhân viên; nhắc gửi dịch vụ + ngày giờ; nói rõ chưa phải đặt lịch. */
+  availCheck(ctx) {
+    const w = whenText(ctx);
+    const text = {
+      ja: `スタッフが空き状況を確認いたします。ご希望のメニュー・日付・時間をこのトークにお送りください（すでにお送りいただいた内容は、もう一度お送りいただく必要はありません）。${w.ja}\n※空き状況の確認であり、この時点ではご予約は確定していません。\nスタッフ対応中は自動応答を停止いたします。\n受付番号：${ctx.code}`,
+      vi: `Nhân viên sẽ xem lịch trống giúp bạn. Bạn gửi dịch vụ, ngày và giờ mong muốn tại đây nhé (nội dung đã gửi rồi thì không cần gửi lại). ${w.vi}\n* Đây là yêu cầu xem lịch, lịch hẹn chưa được xác nhận.\nTrong lúc nhân viên hỗ trợ, trợ lý tự động sẽ tạm dừng.\nMã hỗ trợ: ${ctx.code}`,
+      en: `Our staff will check free times for you. Please send the service, date and time you'd like here (no need to resend anything you've already sent). ${w.en}\n* This is a request to check, not a booking; nothing is confirmed yet.\nWhile staff are helping you, the automated replies are paused.\nReference number: ${ctx.code}`,
+      tl: `Titingnan po ng staff ang bakanteng oras para sa inyo. I-send po rito ang serbisyo, petsa at oras na gusto ninyo (hindi na kailangang ulitin ang naipadala na). ${w.tl}\n* Ito ay request para mag-check, hindi pa booking; wala pang kumpirmado.\nHabang tinutulungan kayo ng staff, hihinto muna ang automated na sagot.\nReference number: ${ctx.code}`,
+    };
+    return msg(ctx, L(text, ctx.lang), [ctx.customerResume !== "direct" ? "resumeReq" : "resume"]);
   },
 
   cancel(ctx) {
@@ -533,13 +652,13 @@ export const A = {
       en: KB.opening.cond.en.replace("this page", "our website's menu page"),
       tl: condTl,
     };
-    return msg(ctx, join(head, lines, L(cond, lang), fill(L(T.menuLine, lang), { url: L(FACTS.menuUrl, lang) })), ["menu", "book", "staff"]);
+    return msg(ctx, join(head, lines, L(cond, lang)), ["menu", "book", "staff", "web"]);
   },
 
   off(ctx) {
     const lang = ctx.lang;
     const minOnly = Math.min(...itemsOf("offonly").map((i) => i.price));
-    return msg(ctx, join(L(OFF_INTRO, lang), offLines(lang), fill(L(OFF_ONLY, lang), { price: yen(minOnly) }), fill(L(T.notOnline, lang), { phone: FACTS.phone }), L(T.confirm, lang), fill(L(T.bookLine, lang), { url: bookingUrl(ctx) })), ["menu", "offer", "book", "staff"]);
+    return msg(ctx, join(L(OFF_INTRO, lang), offLines(lang), fill(L(OFF_ONLY, lang), { price: yen(minOnly) }), fill(L(T.notOnline, lang), { phone: FACTS.phone }), L(T.confirm, lang)), ["menu", "offer", "book", "staff"]);
   },
 
   // Giám đốc 1/12 ("Ok giao box line"): tư vấn dùng NGUYÊN VĂN câu giai đoạn A (docs/line/tra-loi-tu-dong.json).
@@ -588,13 +707,8 @@ export const A = {
   // ChatGPT rà soát 1/12: không hứa giờ trả lời cụ thể; ngoài giờ nói rõ "đã nhận tin, ngày làm việc tiếp theo".
   handoff(ctx) {
     const lang = ctx.lang;
-    const ti = timeInfo(ctx);
     const req = ctx.customerResume !== "direct";
-    const when = {
-      open: { ja: "営業時間内にスタッフがメッセージを確認し、順番にご返信いたします。", vi: "Trong giờ mở cửa, nhân viên sẽ xem tin nhắn và trả lời lần lượt.", en: "During opening hours, our staff will read your message and reply in order.", tl: "Sa oras ng salon, babasahin ng staff ang inyong mensahe at sasagot ayon sa pagkakasunod-sunod." },
-      before: { ja: `現在、営業時間前です。メッセージは受け付けました。営業時間（${FACTS.open}〜${FACTS.close}）にスタッフが確認のうえ、順番にご返信いたします。`, vi: `Hiện tiệm chưa đến giờ mở cửa. Tin nhắn đã được nhận; trong giờ mở cửa (${FACTS.open}–${FACTS.close}) nhân viên sẽ xem và trả lời lần lượt.`, en: `We're not open yet. Your message has been received, and our staff will read it and reply in order during opening hours (${FACTS.open}–${FACTS.close}).`, tl: `Hindi pa po bukas ang salon. Natanggap na ang inyong mensahe; sa oras ng salon (${FACTS.open}–${FACTS.close}) babasahin ito ng staff at sasagot ayon sa pagkakasunod-sunod.` },
-      after: { ja: "現在、営業時間外です。メッセージは受け付けました。翌営業日以降、スタッフが確認のうえ、順番にご返信いたします。", vi: "Hiện tiệm đã ngoài giờ làm việc. Tin nhắn đã được nhận; nhân viên sẽ xem vào ngày làm việc tiếp theo và trả lời lần lượt.", en: "We're closed now. Your message has been received, and our staff will read it from the next business day and reply in order.", tl: "Sarado na po kami ngayon. Natanggap na ang inyong mensahe; babasahin ito ng staff sa susunod na araw ng trabaho at sasagot ayon sa pagkakasunod-sunod." },
-    }[ti.phase];
+    const when = whenText(ctx);
     const resumeLine = req
       ? { ja: "自動応答の再開をご希望の場合は、下の「自動応答の再開を依頼」を押してください。スタッフが確認のうえ再開いたします。", vi: "Muốn quay lại trả lời tự động, bạn bấm \"Xin bật lại tự động\" bên dưới; nhân viên sẽ xác nhận rồi bật lại.", en: "If you'd like the automated replies back, tap \"Ask to resume bot\" below; our staff will switch them back on.", tl: "Kung gusto ninyong ibalik ang automated na sagot, pindutin ang \"Auto-reply ulit\" sa ibaba; ibabalik ito ng staff." }
       : { ja: "自動応答に戻す場合は、下の「自動応答に戻す」を押してください。", vi: "Muốn quay lại trả lời tự động, bạn bấm \"Bật lại tự động\" bên dưới.", en: "To switch the automated replies back on, tap \"Back to auto-reply\" below.", tl: "Para ibalik ang automated na sagot, pindutin ang \"Balik sa auto-reply\" sa ibaba." };
@@ -709,13 +823,28 @@ export const A = {
     }, ctx.lang));
   },
 
+  // YUME-LINE-UX-01 (chốt với ChatGPT 3/12): chưa hiểu lần 1 → hỏi lại kèm ví dụ; lần 2 liên tiếp trong 10 phút → tự chuyển
+  // nhân viên (unknownHandoff, bot.js). Khách hỏi câu khác trả lời được thì đếm lại từ đầu.
   unknown(ctx) {
     return msg(ctx, L({
-      ja: "申し訳ございません。そのご質問には自動応答ではお答えできませんでした。スタッフがお答えいたしますので、下の「スタッフに相談」を押してください。メニュー・料金、ご予約、アクセス、営業時間は下のボタンからもご覧いただけます。",
-      vi: "Xin lỗi bạn, câu này trợ lý tự động chưa trả lời được. Bạn bấm \"Gặp nhân viên\" bên dưới để nhân viên trả lời nhé. Bảng giá, đặt lịch, địa chỉ và giờ mở cửa bạn cũng xem được bằng các nút bên dưới.",
-      en: "Sorry, the automated assistant can't answer that one. Tap \"Talk to staff\" below and a member of staff will reply. You can also check our menu, booking, directions and hours with the buttons below.",
-      tl: "Pasensya na po, hindi ito masagot ng automated assistant. Pindutin ang \"Kausapin ang staff\" sa ibaba at sasagot ang aming staff. Puwede rin pong tingnan ang menu, booking, lokasyon at oras gamit ang mga button sa ibaba.",
+      ja: "申し訳ございません。ご質問の内容を自動応答では読み取れませんでした。お手数ですが、もう少し詳しくお送りいただくか、下のボタンからお選びください。\n例：「ワンカラーはいくら？」「長さ出しは何分？」「何時まで？」",
+      vi: "Xin lỗi bạn, trợ lý tự động chưa hiểu rõ câu hỏi. Bạn nhắn cụ thể hơn một chút, hoặc chọn nút bên dưới nhé.\nVí dụ: \"Sơn gel một màu bao nhiêu?\", \"Nối móng mất bao lâu?\", \"Mở cửa đến mấy giờ?\"",
+      en: "Sorry, the automated assistant didn't quite understand. Could you tell us a little more, or choose a button below?\nFor example: \"How much is one colour gel?\", \"How long do extensions take?\", \"What time do you close?\"",
+      tl: "Pasensya na po, hindi masyadong naintindihan ng automated assistant. Pakisabi po nang mas detalyado, o pumili ng button sa ibaba.\nHalimbawa: \"Magkano ang one colour gel?\", \"Gaano katagal ang extensions?\", \"Hanggang anong oras kayo bukas?\"",
     }, ctx.lang));
+  },
+
+  /** Chưa hiểu lần 2 liên tiếp: tự chuyển nhân viên; khách không phải gửi lại câu đã hỏi. */
+  unknownHandoff(ctx) {
+    const w = whenText(ctx);
+    const req = ctx.customerResume !== "direct";
+    const text = {
+      ja: `続けてお答えできず、申し訳ございません。スタッフにおつなぎいたします。${w.ja}\nスタッフがこれまでのメッセージを確認いたしますので、同じ内容をもう一度お送りいただく必要はありません。\nスタッフ対応中は自動応答を停止いたします。\n受付番号：${ctx.code}`,
+      vi: `Xin lỗi bạn, trợ lý vẫn chưa trả lời được. Yume sẽ chuyển bạn sang nhân viên. ${w.vi}\nNhân viên sẽ đọc các tin bạn đã gửi, bạn không cần gửi lại.\nTrong lúc nhân viên hỗ trợ, trợ lý tự động sẽ tạm dừng.\nMã hỗ trợ: ${ctx.code}`,
+      en: `Sorry we still couldn't answer. We'll pass you to a member of staff. ${w.en}\nOur staff will read the messages you've already sent, so there's no need to send them again.\nWhile staff are helping you, the automated replies are paused.\nReference number: ${ctx.code}`,
+      tl: `Pasensya na po, hindi pa rin namin masagot. Ipapasa po namin kayo sa staff. ${w.tl}\nBabasahin ng staff ang mga mensaheng naipadala na ninyo, kaya hindi na kailangang ulitin.\nHabang tinutulungan kayo ng staff, hihinto muna ang automated na sagot.\nReference number: ${ctx.code}`,
+    };
+    return msg(ctx, L(text, ctx.lang), [req ? "resumeReq" : "resume"]);
   },
 
   pii(ctx) {
@@ -808,5 +937,16 @@ export function renderTemplate(key, { lang, code, items = [], now, bookingUrl: b
   if (!TEMPLATE_KEYS.has(key)) return null;
   if ((key === "service" || key === "lastStart") && !items.length) return null;
   const ctx = { lang, now: now ?? Date.now(), code, bookingUrl: bu, flags: {}, items, cat: null, customerResume };
-  return A[key](ctx).slice(0, 5).map((m) => m.text);
+  // Tin "location" không chép được bằng chữ → nhân viên gửi tay thì thêm dòng Google Maps vào cuối ô chữ trước đó
+  const out = [];
+  for (const m of A[key](ctx).slice(0, 5)) {
+    if (m.type !== "location") out.push(m.text);
+    else {
+      const line = `${lang === "ja" ? "Googleマップ：" : "Google Maps: "}${FACTS.mapsUrl}`;
+      if (out.length) out[out.length - 1] += `
+${line}`;
+      else out.push(line);
+    }
+  }
+  return out;
 }

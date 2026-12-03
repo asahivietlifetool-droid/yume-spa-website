@@ -1,8 +1,8 @@
 {
-  "_note": "Nhãn 6 ô Rich Menu theo ngôn ngữ. Sửa ở đây rồi chạy: node tools/render-richmenu.mjs (ảnh) và node tools/richmenu.mjs (JSON). Không dùng icon/emoji. Ô uri: \"url\" = khóa trong src/facts.js (menuUrl = bảng menu trượt trang chủ #menu-list, giám đốc 1/12; bookingUrl = khung đặt lịch).",
+  "_note": "Nhãn 6 ô Rich Menu theo ngôn ngữ. Sửa ở đây rồi chạy: node tools/render-richmenu.mjs (ảnh) và node tools/richmenu.mjs (JSON). Không dùng icon/emoji. Ô uri: \"url\" = khóa trong src/facts.js (bookingUrl = khung đặt lịch). Ô メニュー・料金 là postback a=menu: bảng giá trả lời ngay trong LINE, trang web là nút cuối (YUME-LINE-UX-01, giám đốc 3/12).",
   "chatBar": { "ja": "メニュー", "vi": "Menu", "en": "Menu", "tl": "Menu" },
   "cells": [
-    { "key": "menu", "action": "uri", "url": "menuUrl",
+    { "key": "menu", "action": "postback", "data": "a=menu",
       "label": { "ja": "メニュー・料金", "vi": "Bảng giá", "en": "Menu & prices", "tl": "Menu at presyo" },
       "sub": { "ja": "Menu & Prices", "vi": "メニュー・料金", "en": "メニュー・料金", "tl": "メニュー・料金" } },
     { "key": "book", "action": "uri", "url": "bookingUrl",

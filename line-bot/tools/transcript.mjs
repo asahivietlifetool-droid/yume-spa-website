@@ -71,7 +71,9 @@ function render(msgs) {
   return msgs
     .map((m) => {
       const qr = (m.quickReply?.items || []).map((i) => i.action.label).join(" | ");
-      return m.text.split("\n").map((l) => `> ${l}`).join("\n") + (qr ? `\n>\n> *[nút: ${qr}]*` : "");
+      // Tin bản đồ (location) của LINE: không có chữ, hiện tên + địa chỉ trên bản đồ ngay trong chat
+      const body = m.type === "location" ? `*[bản đồ trong LINE: ${m.title} – ${m.address}]*` : m.text;
+      return body.split("\n").map((l) => `> ${l}`).join("\n") + (qr ? `\n>\n> *[nút: ${qr}]*` : "");
     })
     .join("\n>\n");
 }

@@ -74,7 +74,7 @@ Trên máy nhà, trong PowerShell:
 cd D:\DU_LIEU_GOC\03_CHUNG\GITHUB\yume-line-ai\line-bot
 powershell -ExecutionPolicy Bypass -File tools\trien-khai.ps1
 ```
-Script tự: kiểm giá khớp `menu-data.js` + chạy 123 test → cài thư viện → ☐ **mở trình duyệt để giám đốc đăng nhập Cloudflare** → deploy → ☐ **hỏi Channel secret** (dán từ B1) → ☐ **hỏi Channel access token** (dán từ B2) → tự tạo mật khẩu trang `/admin` của chủ và in ra **một lần** (giám đốc lưu vào trình quản lý mật khẩu).
+Script tự: kiểm giá khớp `menu-data.js` + chạy 133 test → cài thư viện → ☐ **mở trình duyệt để giám đốc đăng nhập Cloudflare** → deploy → ☐ **hỏi Channel secret** (dán từ B1) → ☐ **hỏi Channel access token** (dán từ B2) → tự tạo mật khẩu trang `/admin` của chủ và in ra **một lần** (giám đốc lưu vào trình quản lý mật khẩu).
 Kết quả: địa chỉ dạng `https://yume-line-bot.<tên>.workers.dev`.
 ### B4b. Khai nhân viên và kỹ năng (chia khách móng / da mặt theo ngôn ngữ)
 Mỗi nhân viên có mật khẩu riêng vào `/admin` và khai mình phụ trách **chủ đề** nào và **ngôn ngữ** nào. Danh sách nằm trong secret `ADMIN_USERS` trên Cloudflare (không nằm trong GitHub).
@@ -118,7 +118,7 @@ Lúc này bot chạy chế độ **FAQ** (câu trả lời cố định, chưa c
 $env:LINE_CHANNEL_ACCESS_TOKEN = "<dán token B2>"
 node tools/richmenu.mjs --apply
 ```
-Script tạo 4 rich menu **cỡ nhỏ 2500×843, 6 nút 2 hàng** (giám đốc 2/12: menu lớn chiếm nhiều màn hình; ảnh `richmenu/richmenu-<lang>.png`) (ja/vi/en/tl; ô メニュー・料金 mở thẳng bảng menu trượt `#menu-list` của trang chủ đúng ngôn ngữ, như rich menu giai đoạn A), đặt bản tiếng Nhật làm mặc định và in dòng `RICHMENU_IDS = '...'` → dán vào `wrangler.toml`, đổi `RICHMENU_PER_LANGUAGE = "true"` → `npx wrangler deploy`. Đóng cửa sổ PowerShell sau khi xong (xóa token khỏi bộ nhớ).
+Script tạo 4 rich menu **cỡ nhỏ 2500×843, 6 nút 2 hàng** (giám đốc 2/12: menu lớn chiếm nhiều màn hình; ảnh `richmenu/richmenu-<lang>.png`) (ja/vi/en/tl; ô メニュー・料金 trả lời bảng giá ngay trong LINE kèm nút từng nhóm, trang web chỉ là nút cuối – giám đốc 3/12), đặt bản tiếng Nhật làm mặc định và in dòng `RICHMENU_IDS = '...'` → dán vào `wrangler.toml`, đổi `RICHMENU_PER_LANGUAGE = "true"` → `npx wrangler deploy`. Đóng cửa sổ PowerShell sau khi xong (xóa token khỏi bộ nhớ).
 ☐ Rồi vào OA Manager → リッチメニュー → mở "Yume メニュー小（3分割）" (rich menu giai đoạn A đang chạy từ 2/12 16:00) → 編集 → đổi ngày giờ kết thúc về lúc này → 保存 (OA Manager không có nút 終了; LINE khuyên mỗi rich menu chỉ quản lý ở một nơi).
 
 ### B7. Thử thật bằng tài khoản thử (trước khi cho khách dùng)
@@ -165,6 +165,15 @@ Sửa `wrangler.toml`: `AI_PROVIDER = "anthropic"`, `BOT_MODE = "ai"` → `npx w
 Chủ đề: nút tư vấn ghi chắc chắn; câu khách tự gõ (gel, ネイル, 肌, da mặt, skin, kuko…) chỉ ghi khi khách chưa có chủ đề.
 
 Bot **không** tự biết nhân viên đã trả lời trong LINE (LINE không báo cho bot) → trạng thái tiếp quản luôn rõ ràng qua 受付番号 và trang `/admin`. Mặc định không tự bật lại AI theo thời gian (`HANDOFF_AUTO_RESUME_HOURS = "0"`). Muốn khách tự bật lại ngay như trước: `CUSTOMER_RESUME = "direct"`.
+
+### Trả lời ngay trong LINE (giám đốc 3/12: "toàn nhảy link web")
+Chốt với ChatGPT (`docs/chatgpt-ket-qua-YUME-LINE-UX-01.md`): **LINE để hỏi đáp, Square để đặt lịch, nhân viên lo phần bot không chắc.**
+- Bot trả lời thẳng câu khách hỏi; **không tự gắn link** web vào câu trả lời. Link chỉ nằm ở nút khách tự chọn (WEB予約, xem menu trên web là nút cuối). Câu hỏi cách đặt lịch vẫn có link đặt lịch.
+- Hỏi giá một vùng lông (ワキ, VIO, chân…) → chỉ trả vùng đó + điều kiện chính (chỉ nhận nữ, không phải y tế, kết quả tùy người, cạo trước, VIO từ 16 tuổi); đầy đủ ở nút **注意事項 / Lưu ý**. Nam hỏi triệt lông → báo chỉ nhận nữ, mời nail / facial.
+- Địa chỉ, bãi xe → kèm **tin bản đồ của LINE** (mở ngay trong chat), không dán link Google Maps.
+- Hỏi còn chỗ → 2 nút: **WEB予約で空きを見る** (khách tự xem) hoặc **スタッフに確認** (chuyển nhân viên, `/admin` ghi `availability`). Bot nói rõ đây là **yêu cầu xem chỗ, chưa phải đặt lịch**; không dùng chữ 仮予約.
+- Bot chưa hiểu: lần 1 hỏi lại kèm ví dụ + nút; **lần 2 liên tiếp trong 10 phút → tự chuyển nhân viên** (`/admin` ghi `unknown`), khách không phải gửi lại. Hỏi câu khác bot trả lời được thì đếm lại từ đầu.
+- Rich menu giai đoạn A (OA Manager, không có bot) phải sửa tay theo cùng hướng: ô メニュー・料金 và お問い合わせ đổi sang テキスト, viết lại câu trả lời tự động bỏ link – phần này phiên chính làm trên `docs/line/tra-loi-tu-dong.json` của repo web.
 
 ## Khi đổi giá / thông tin
 - Giá: sửa `assets/js/menu-data.js` (nguồn duy nhất) → `node line-bot/tools/build-kb.mjs` → `cd line-bot; npm test` → `npx wrangler deploy`.

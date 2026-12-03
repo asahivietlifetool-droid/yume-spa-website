@@ -9,6 +9,7 @@ Trả lời 日本語 · Tiếng Việt · English · Tagalog; giá chỉ lấy 
 - Hội thoại mẫu 4 ngôn ngữ: [`docs/ket-qua-thu-4-ngon-ngu.md`](docs/ket-qua-thu-4-ngon-ngu.md)
 - Quyền riêng tư (nháp): [`docs/QUYEN-RIENG-TU.md`](docs/QUYEN-RIENG-TU.md)
 - Rà soát ChatGPT 1/12 và việc đã sửa: [`docs/chatgpt-ket-qua-YUME-LINE-AI-01.md`](docs/chatgpt-ket-qua-YUME-LINE-AI-01.md)
+- Trả lời ngay trong LINE, không đẩy khách sang web (giám đốc 3/12, chốt với ChatGPT): [`docs/chatgpt-ket-qua-YUME-LINE-UX-01.md`](docs/chatgpt-ket-qua-YUME-LINE-UX-01.md)
 
 ## Cấu trúc
 | Tệp | Việc |
@@ -25,14 +26,14 @@ Trả lời 日本語 · Tiếng Việt · English · Tagalog; giá chỉ lấy 
 | `src/store.js` | Durable Object (SQLite, gói Free): trạng thái tối thiểu, chống trùng, trần chi tiêu AI theo yên (tháng/ngày) |
 | `src/admin.js` | Trang `/admin` cho PC/điện thoại: hộp "Khách của tôi" / "Tất cả" theo chủ đề + ngôn ngữ, giao khách, nhận/trả khách, dừng khẩn cấp |
 | `richmenu/` | Thiết kế + ảnh PNG 4 ngôn ngữ + JSON Messaging API |
-| `test/` | 123 test (78 kịch bản + 16 kiểm dữ liệu/quy tắc/tham số AI + 13 chia khách theo chủ đề/ngôn ngữ + 16 ngôn ngữ trả lời / câu mẫu /admin), chạy bằng Node 20+, không cần cài gì |
+| `test/` | 133 test (78 kịch bản + 16 kiểm dữ liệu/quy tắc/tham số AI + 13 chia khách theo chủ đề/ngôn ngữ + 16 ngôn ngữ trả lời / câu mẫu /admin + 10 trả lời trong LINE `ux.test.js`), chạy bằng Node 20+, không cần cài gì |
 | `tools/e2e-miniflare.mjs` | 21 kiểm tra trong runtime thật của Cloudflare (workerd), không ra mạng |
 
 ## Lệnh
 ```powershell
 node tools/build-kb.mjs          # sinh lại dữ liệu giá sau khi sửa menu-data.js
 node tools/build-consult.mjs     # sinh lại câu tư vấn / chọn ngôn ngữ sau khi sửa docs/line/tra-loi-tu-dong.json
-npm run check                    # kiểm giá khớp menu-data.js + câu tư vấn khớp JSON + 123 test (không cần npm install)
+npm run check                    # kiểm giá khớp menu-data.js + câu tư vấn khớp JSON + 133 test (không cần npm install)
 npm install                      # một lần: wrangler + Anthropic SDK
 node tools/e2e-miniflare.mjs     # thử trong workerd (LINE/AI giả lập)
 node tools/render-richmenu.mjs   # xuất lại ảnh rich menu (Chrome chạy ẩn)

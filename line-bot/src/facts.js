@@ -47,6 +47,8 @@ export const FACTS = {
     tl: "Wala po kaming sariling paradahan. May bayad na coin parking sa tabi mismo, at puwedeng iparada ang bisikleta sa harap ng salon.",
   },
   mapsUrl: "https://www.google.com/maps?cid=10276560440520517902",
+  // Tọa độ công khai (JSON-LD trang chủ website) – tin "location" của LINE hiện bản đồ ngay trong chat (YUME-LINE-UX-01)
+  geo: { lat: 35.7929113, lng: 139.7912284 },
   site: {
     ja: "https://yumebeautyspa.com/",
     vi: "https://yumebeautyspa.com/vi/",

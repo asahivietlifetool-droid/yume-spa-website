@@ -48,7 +48,8 @@ const W = {
   availStrong: [
     "空いて", "空き", "あいてます", "あいてる", "空いてる",
     "con cho", "con trong", "con slot", "con lich", "trong lich", "con nhan khach",
-    "available", "availability", "free slot", "any slot", "openings", "any space",
+    // "openings" bỏ: khớp gần đúng với "opening hours" (hỏi giờ mở cửa) – dùng cụm "any openings"
+    "available", "availability", "free slot", "any slot", "any openings", "any space",
     "bakante", "may slot", "may bakante", "puno na",
   ],
   day: ["今日", "明日", "今から", "当日", "本日", "あした", "きょう", "hom nay", "ngay mai", "bay gio", "today", "tomorrow", "right now", "tonight", "ngayon", "mamaya"],
@@ -79,7 +80,7 @@ const W = {
   ],
   payment: [
     "支払", "払い", "はらい", "カード", "クレジット", "ペイペイ", "現金", "電子マネー", "決済", "QR",
-    "paypay", "thanh toan", "tien mat", "quet the", "the tin dung", "chuyen khoan", "tra tien",
+    "paypay", "thanh toan", "tien mat", "quet the", "the tin dung", "chuyen khoan", "tra tien", "nhan the", "dung the", "tra bang the", "the ngan hang",
     "payment", "pay", "card", "cash", "credit", "credit card",
     "bayad", "magbayad", "gcash",
   ],
@@ -181,6 +182,73 @@ const W = {
 
 const has = (a, key) => !!hasAny(a, W[key]);
 
+// Vùng chăm sóc lông (C1 người lớn / C2 trẻ em) – YUME-LINE-UX-01: khách hỏi "ワキ" thì trả đúng vùng nách, không cả bảng 20 vùng.
+// Chỉ dùng khi câu đã có từ về lông (light) hoặc キッズ, nên các từ ngắn (tay, chan, mat, back…) không lẫn với nail / da mặt.
+const PART = {
+  armsLegs: ["手足", "両手足", "tay chan", "tay va chan", "arms and legs", "braso at binti"],
+  underarm: ["ワキ", "わき", "脇", "nach", "underarm", "underarms", "armpit", "armpits", "kili kili", "kilikili"],
+  vio: ["VIO", "vung kin", "brazilian", "full bikini"],
+  v: ["Vライン", "bikini line", "vien bikini", "v line"],
+  i: ["Iライン", "i line"],
+  o: ["Oライン", "o line"],
+  face: ["顔", "鼻下", "口周り", "口まわり", "あご", "おでこ", "face", "mat", "mep", "mukha"],
+  forearm: ["ひじ下", "肘下", "forearm", "forearms", "cang tay", "tay duoi"],
+  arms: ["腕", "うで", "arm", "arms", "tay", "braso"],
+  lowerLeg: ["ひざ下", "膝下", "すね", "lower leg", "lower legs", "cang chan", "chan duoi"],
+  legs: ["脚", "足", "あし", "leg", "legs", "chan", "binti"],
+  nape: ["うなじ", "nape", "gay", "batok"],
+  chest: ["胸", "お腹", "おなか", "腹", "chest", "stomach", "belly", "nguc", "bung", "dibdib", "tiyan"],
+  back: ["背中", "back", "lung", "likod"],
+  hip: ["お尻", "おしり", "buttocks", "puwit"],
+  body: ["全身", "full body", "whole body", "toan than", "buong katawan"],
+};
+const part = (a, k) => !!hasAny(a, PART[k]);
+
+/** Trẻ em dưới 15 (C2): chữ キッズ, tuổi < 15, hoặc từ chỉ trẻ em khi không ghi tuổi. */
+function isKids(a) {
+  const age = `${a.kana} ${a.flat}`.match(/(\d{1,2})\s*(?:歳|才|サイ|tuoi|years? old|yrs? old|yo|taong gulang|taon)(?![a-z])/);
+  const young = age ? Number(age[1]) < 15 : null; // 15–17 tuổi dùng menu người lớn (C1, cần giấy đồng ý của phụ huynh)
+  return !!hasAny(a, ["キッズ"]) || !!young || (young === null && has(a, "kids"));
+}
+
+/** Vùng lông khách hỏi → id dịch vụ (vùng lẻ trước, gói có vùng đó sau). Không rõ vùng → [] (trả bảng nhóm). */
+function lightItems(a) {
+  const out = [];
+  const add = (...ids) => ids.forEach((id) => !out.includes(id) && out.push(id));
+  const arms = part(a, "armsLegs") || (part(a, "arms") && part(a, "legs") && !part(a, "forearm") && !part(a, "lowerLeg"));
+  if (isKids(a)) {
+    // Trẻ em chỉ có tay, chân, ngực + bụng (không mặt, nách, vùng kín)
+    if (arms) add("kids.1", "kids.2");
+    else {
+      if (part(a, "arms") || part(a, "forearm")) add("kids.1");
+      if (part(a, "legs") || part(a, "lowerLeg")) add("kids.2");
+    }
+    if (part(a, "chest")) add("kids.3");
+    return out;
+  }
+  if (part(a, "body")) add("light.19", "light.20");
+  if (part(a, "underarm")) add("light.6", "light.1", "light.2");
+  if (part(a, "vio")) add("light.10", "light.2");
+  else {
+    if (part(a, "v")) add("light.7", "light.1");
+    if (part(a, "i")) add("light.8");
+    if (part(a, "o")) add("light.9");
+  }
+  if (part(a, "face")) add("light.4", "light.5");
+  if (arms) add("light.3");
+  else {
+    if (part(a, "forearm")) add("light.11");
+    else if (part(a, "arms")) add("light.12");
+    if (part(a, "lowerLeg")) add("light.13");
+    else if (part(a, "legs")) add("light.14");
+  }
+  if (part(a, "nape")) add("light.15");
+  if (part(a, "chest")) add("light.16");
+  if (part(a, "back")) add("light.17");
+  if (part(a, "hip")) add("light.18");
+  return out.slice(0, 4);
+}
+
 /** Dịch vụ cụ thể khách nhắc tới (có thể nhiều). Trả về mảng id trong kb-data.js. */
 export function findItems(a) {
   const out = [];
@@ -196,6 +264,8 @@ export function findItems(a) {
   const glitter = has(a, "glitter") && !/ラメ追加/.test(a.kana);
   const gradient = has(a, "gradient") && !(glitter && !hasAny(a, ["カラーグラ", "colour gradient", "color gradient", "ombre mau"]));
 
+  // Chăm sóc lông: hỏi vùng cụ thể → đúng vùng đó (trước nhánh facial / foot: "顔脱毛", "足の脱毛")
+  if (has(a, "light") || hasAny(a, ["キッズ"])) return has(a, "course") ? [] : lightItems(a);
   // Soi da (B2-1, miễn phí): "肌診断は無料ですか" / "soi da" / "skin check"
   if (has(a, "scope")) {
     add("special.1");
@@ -285,9 +355,7 @@ export function findCategory(a) {
   // Lông (C1–C3) trước facial: "顔脱毛" có chữ 顔. Trẻ em: chữ キッズ, hoặc từ chỉ trẻ em / tuổi dưới 15 đi cùng từ về lông
   // (không đoán "tôi dẫn con theo được không" là hỏi menu trẻ em).
   const light = has(a, "light");
-  const age = `${a.kana} ${a.flat}`.match(/(\d{1,2})\s*(?:歳|才|サイ|tuoi|years? old|yrs? old|yo|taong gulang|taon)(?![a-z])/);
-  const young = age ? Number(age[1]) < 15 : null; // 15–17 tuổi dùng menu người lớn (C1, cần giấy đồng ý của phụ huynh)
-  if (hasAny(a, ["キッズ"]) || (light && (young || (young === null && has(a, "kids"))))) return "kids";
+  if (hasAny(a, ["キッズ"]) || (light && isKids(a))) return "kids";
   if (has(a, "course")) return "course";
   if (light) return "light";
   if (has(a, "special")) return "special";
@@ -357,6 +425,9 @@ function routeIntent(text) {
   if (has(a, "longevity")) return r("longevity");
   if (has(a, "repair")) return r("repair");
   if (has(a, "nailCondition")) return r("nailCondition");
+
+  // Nam hỏi chăm sóc lông (C): hiện chỉ nhận khách nữ → trả lời thẳng, không lẫn sang nail nam (YUME-LINE-UX-01)
+  if (has(a, "light") && has(a, "mens")) return r("lightMen");
 
   const items = findItems(a);
   const catId = items.length ? null : findCategory(a);
