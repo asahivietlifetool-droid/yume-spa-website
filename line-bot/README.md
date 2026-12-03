@@ -41,6 +41,9 @@ node tools/richmenu.mjs          # sinh JSON rich menu; --apply để tạo trê
 node tools/transcript.mjs        # ghi docs/ket-qua-thu-4-ngon-ngu.md
 node tools/export-faq.mjs        # ghi docs/GIAI-DOAN-A-tra-loi-tu-dong.md
 powershell -ExecutionPolicy Bypass -File tools\trien-khai.ps1   # deploy (giám đốc đăng nhập + dán khóa)
+powershell -ExecutionPolicy Bypass -File tools\dan-khoa-line.ps1        # dán Channel secret + access token, tạo mật khẩu /admin
+powershell -ExecutionPolicy Bypass -File tools\tao-mat-khau-admin.ps1   # chỉ tạo lại mật khẩu /admin (ADMIN_TOKEN)
+powershell -ExecutionPolicy Bypass -File tools\richmenu-ap-dung.ps1     # dán token (ẩn) → tạo 4 rich menu, in RICHMENU_IDS
 ```
 
 Khóa chỉ để trong Cloudflare Secrets (`wrangler secret put`); `.dev.vars` và `node_modules/` không lên git.

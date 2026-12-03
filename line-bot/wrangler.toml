@@ -70,8 +70,10 @@ BOOKING_URL = ""
 # true = bot gửi lời chào khi khách kết bạn (khi đó tắt あいさつメッセージ trong LINE Official Account Manager)
 FOLLOW_GREETING = "false"
 # true = gắn rich menu theo ngôn ngữ khách (cần RICHMENU_IDS do tools/richmenu.mjs --apply in ra)
-RICHMENU_PER_LANGUAGE = "false"
-RICHMENU_IDS = ""
+# 3/12: đã tạo 4 rich menu (ja đặt mặc định) bằng tools/richmenu-ap-dung.ps1. Sửa richmenu/labels.json hoặc ảnh → chạy lại script đó,
+# dán RICHMENU_IDS mới vào đây rồi `npx wrangler deploy` (vars lấy theo tệp này mỗi lần deploy; secrets giữ nguyên).
+RICHMENU_PER_LANGUAGE = "true"
+RICHMENU_IDS = '{"ja":"richmenu-a44cd8a932cc45975c9fca10fc5f5e3f","vi":"richmenu-8c96a7f7b52e113c92323d469d51d3f3","en":"richmenu-c50f79bfd245405d5301372f9597dba5","tl":"richmenu-b57762229cc4e48f2670d67e973f1f82"}'
 LOG_LEVEL = "info"
 
 [[durable_objects.bindings]]

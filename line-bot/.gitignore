@@ -1,4 +1,6 @@
 node_modules/
 .wrangler/
 .dev.vars
+# id rich menu in ra khi chạy tools/richmenu-ap-dung.ps1 (đã chép vào wrangler.toml)
+richmenu/ket-qua-ap-dung.txt
 dist/
