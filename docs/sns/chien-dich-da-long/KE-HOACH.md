@@ -4,6 +4,7 @@ Giám đốc 5/12: đẩy mảng **chăm sóc da mặt (da mụn, lỗ chân lô
 
 Trạng thái: **bản nháp, CHƯA ĐĂNG**. Chờ (1) ChatGPT rà soát (câu hỏi `chatgpt-YUME-SKIN-01.md`), (2) giám đốc duyệt chữ + ảnh, rồi mới hẹn giờ.
 
+Giám đốc duyệt đăng: GO (6/12/2026, giám đốc nhắn "Go" sau khi xem 15 ảnh và kế hoạch; áp dụng cho 22 bài trong `docs/sns/kho-bai/da-long-06-12.json`, KHÔNG gồm ảnh trước/sau trong thư mục Drive).
 ## 1. Mục tiêu và cách đo
 | Chỉ số (6–19/12) | Mục tiêu | Lấy ở đâu |
 |---|---|---|
