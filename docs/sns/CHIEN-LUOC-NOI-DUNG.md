@@ -24,14 +24,14 @@ Khuyến mãi không quá 1/6 số bài. Mỗi bài chỉ một ý chính.
 ### Cân đối ba mảng dịch vụ (giám đốc 2/12: "quán không chỉ có móng mà còn da mặt, triệt lông")
 | Mảng | Tỷ lệ bài mỗi kênh (từ 2/12) | Dạng bài hợp nhất |
 |---|---|---|
-| Nail | 60% | mẫu, bình chọn màu, Reels quá trình, nail công sở / Giáng sinh / năm mới / 成人式 |
-| Facial | 25% | mẹo da mùa đông khô lạnh, so sánh gói 40/60/90 phút, "thư giãn sau giờ làm", combo nail + facial |
-| Triệt lông (ムダ毛ケア) | 15% | giới thiệu nhẹ: buổi tư vấn diễn ra thế nào, chuẩn bị da trước, chăm sóc sau, hỏi đáp |
+| Nail | 60% → **45% từ 13/12** | mẫu, bình chọn màu, Reels quá trình, nail công sở / Giáng sinh / năm mới / 成人式 |
+| Facial | 25% → **30% từ 13/12** | mẹo da mùa đông khô lạnh, so sánh gói 40/60/90 phút, "thư giãn sau giờ làm", combo nail + facial |
+| Triệt lông (ムダ毛ケア) | 15% → **25% từ 13/12** | giới thiệu nhẹ: buổi tư vấn diễn ra thế nào, chuẩn bị da trước, chăm sóc sau, hỏi đáp |
 
 - Triệt lông **có bảng giá từ 2/12/2026** (`assets/js/menu-data.js` mục light / kids / wax / course; list bản 2 từ 2/12 tối, lý do: `docs/gia/2026-12-02-de-xuat-menu-muda-ke-v2.md`): 光 両ワキ ¥1,650, 顔全体 ¥4,400, VIO ¥5,500, 全腕 ¥4,400, 全脚 ¥5,500, 全身 ¥14,300 / ¥17,600, 6回コース = 6 lần trả giá 5 lần, キッズ (bé gái 7–12 tuổi) từ ¥1,100, 1年プラン chỉ ghi 店頭でご案内, WAX VIO ¥5,500, giá lần đầu VIO ¥4,950 (光) / ¥4,400 (WAX). Bài về trẻ em: chỉ ghi điều kiện (phụ huynh đi cùng, bé tự muốn), không dùng ảnh trẻ em. Bài có giá thì: lấy đúng menu-data, ghi 税込, kèm 「仕上がりには個人差があります」 và 「医療行為ではありません」, không so sánh "通常→", không %OFF. Bài và story 3–26/12 soạn trước 2/12 vẫn không có giá (đúng lúc soạn); script kiem-tra.mjs của hai lô đó vẫn chặn giá ムダ毛ケア – lô mới thì sửa luật trong script.
 - Facial: chỉ ghi giá khởi điểm (¥5,500〜…); không ghi giá liệu trình/vé, chỉ nói "回数券・コースは店頭でご案内（任意）".
 - Pháp lý: ở Nhật, làm hỏng nang lông bằng năng lượng (laser…) là hành vi y tế. Giám đốc 3/12/2026: chữ 脱毛 (光脱毛, triệt lông, hair removal) vẫn dùng được như các salon エステ khác; tên chính trong menu vẫn là ムダ毛ケア. Không 永久 / triệt vĩnh viễn, không 脱毛効果, không tên thiết bị, không hứa "không mọc lại" ([Bộ Y tế 厚生労働省](https://www.mhlw.go.jp/)).
-- ChatGPT (YUME-GROWTH-02) khuyên tháng đầu 70/25/5 để khách nhớ Yume là tiệm nail trước; giám đốc muốn cân đối → chốt 60/25/15, xem số liệu sau 2 tuần rồi chỉnh.
+- ChatGPT (YUME-GROWTH-02) khuyên tháng đầu 70/25/5 để khách nhớ Yume là tiệm nail trước; giám đốc muốn cân đối → chốt 60/25/15, xem số liệu sau 2 tuần rồi chỉnh. **Giám đốc 5/12: da + triệt lông dự kiến 50–60% doanh thu → từ 13/12 dùng 45/30/25 (nail/facial/triệt lông); chiến dịch riêng 6–12/12 ở `docs/sns/chien-dich-da-long/`.**
 
 ### Mốc địa phương
 - **光の祭典2026** (足立区): khu chính 元渕江公園 28/11–25/12; đèn ở 竹ノ塚駅東口 và 竹の塚けやき大通り đến 11/1/2027 ([adachikanko.net](https://www.adachikanko.net/5event_2026)). Làm "nail lên hình đẹp dưới đèn mùa đông", không tự nhận là nhà tài trợ, không ghi giờ thắp đèn khi chưa xác nhận.

@@ -89,10 +89,10 @@ Làm thay (hợp lệ, có hiệu quả):
 
 ## 8. Việc cần giám đốc
 1. Duyệt chữ + 15 ảnh (`docs/sns/kho-bai/img/dl-*.png`) → agent máy nhà hẹn giờ.
-2. Xác nhận tiệm có kính/máy soi da hiển thị lên màn hình trước 12/12.
-3. Duyệt quảng cáo trả phí (số tiền, thẻ) nếu muốn chạy.
+2. ~~Kính/máy soi da~~ – giám đốc xác nhận 5/12: tiệm có máy soi da chiếu lên màn hình.
+3. Quảng cáo trả phí – giám đốc đồng ý 5/12 theo mức ở mục 6 (Meta, ¥1,000–1,500/ngày × 7 ngày cho mỗi bài dl-ja-1 và dl-ja-3, tổng ¥14,000–21,000). Trước khi bấm thanh toán: báo con số tổng chính xác + phương thức trả tiền cho giám đốc xác nhận; giám đốc tự nhập thẻ; chỉ chạy sau khi bài đã đăng và qua ChatGPT.
 4. Nếu muốn ghi kinh nghiệm KTV: số năm thật, tiệm cũ ở đâu.
-5. Duyệt tỷ lệ bài mới 45/30/25.
+5. ~~Tỷ lệ bài 45/30/25~~ – giám đốc duyệt 5/12, đã ghi vào `docs/sns/CHIEN-LUOC-NOI-DUNG.md`.
 
 ## 9. Lệnh
 ```
