@@ -24,6 +24,7 @@ Giám đốc cho biết ảnh là của tiệm cùng chủ. Dù vậy vẫn khô
 3. **Quyền chân dung, dữ liệu cá nhân:** khách đồng ý cho tiệm cũ dùng ảnh, không phải cho một tiệm khác ở Nhật. Mặt khách thấy rõ.
 4. Hình "Lần 1–4" ngụ ý lông hết dần theo số buổi = hứa kết quả.
 
+**6/12: giám đốc yêu cầu đăng cả các ảnh này để nói về hiệu quả. Agent không đăng**: ảnh là kết quả trị mụn, sẹo ở tiệm khác, đăng dưới tên Yume là quảng cáo hiệu quả Yume chưa từng làm ra, cho loại dịch vụ Yume không được làm ở Nhật. Thay bằng: soi da miễn phí làm mồi ở mọi bài da và triệt lông (8 bài triệt lông/facial đã thêm câu "lần đầu có tư vấn + kiểm tra da, không tính thêm tiền").
 Thay bằng: ảnh Pexels có giấy phép (đang dùng, ghi イメージ). Sau 12/12: ảnh thật tại Yume (dụng cụ, máy soi da, phòng, tay KTV, khách có **phiếu đồng ý**), không ảnh trước/sau. Nếu KTV có nhiều năm kinh nghiệm ở tiệm cũ, được viết bằng chữ, ví dụ 「ベトナムでのサロン経験○年のスタッフ」 – cần giám đốc xác nhận số năm thật.
 
 ## 3. Gói "chỉ từ" (giá đúng `assets/js/menu-data.js`, đã gồm thuế)
