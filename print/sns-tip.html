@@ -121,7 +121,8 @@
 <script>
 const P = new URLSearchParams(location.search), F = P.get("f") || "the-20-26-12", ID = P.get("id");
 // Ảnh có giấy phép (xem CREDITS.md). Tên ngắn → đường dẫn.
-const MENU = ["clear","one","glitter","magnet","mirror","gradient","french","mens","simple","trend","premium","tips","custom","foot","foot-art","care","facial"];
+const MENU = ["clear","one","glitter","magnet","mirror","gradient","french","mens","simple","trend","premium","tips","custom","foot","foot-art","care","facial",
+  "facial-mask","facial-glow","facial-scope","facial-drop","hair-set","hair-face","hair-underarm","hair-legs","hair-back","hair-body"];
 const PHOTO = k => MENU.includes(k) ? `../assets/img/menu/${k}-720.webp`
   : ({ "gel-one": "../assets/img/photos/gel-one-900.webp", "set-design": "../assets/img/photos/set-design-900.webp", "foot-photo": "../assets/img/photos/foot-900.webp",
        "facial-items": "../assets/img/photos/facial-items-900.webp", "handcare": "../assets/img/photos/handcare-700.webp", "tools": "../assets/img/photos/tools-700.webp",
