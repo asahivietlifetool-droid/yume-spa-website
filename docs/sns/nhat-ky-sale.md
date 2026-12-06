@@ -10,3 +10,6 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Gửi thông tin mở tiệm qua mẫu 情報提供 của たけトピ (trang tin 竹の塚, chuyên mục 開店・閉店); theo dõi @taketopi_info trên X.
 - Nhóm FB "Hội Người Việt Tại ADACHI TOKYO" (vai Trang YUME SPA): đăng bài tuyển mẫu móng ¥2,990 + ảnh mm-vi-1; sau đó trả Facebook về vai Trang 竹ノ塚.
 - X: tìm "竹ノ塚" phần lớn là bài pachinko → không tương tác. Đặt task `yume-sale-moi-ngay` 11:30 mỗi ngày.
+- Giám đốc 7/12 tối: gấp đôi mức tương tác (10 bình luận, 30 thích, 10 theo dõi/ngày) → task đổi thành 2 lượt 11:30 + 19:30; thêm cách thu hút khách/website vào SALE-TU-DONG.md.
+- Thử "bắt người đang tìm tiệm" trên X (竹ノ塚 ネイル, 足立区 ネイル おすすめ): không có ai hỏi trong 7 ngày gần đây → không trả lời gì.
+- Đã dùng hôm nay: 4 bình luận, 4 thích, 5 theo dõi trên IG.
