@@ -27,7 +27,7 @@ Giám đốc giao 1/12 tối: đăng ngay từ hôm nay trên mọi nền tảng
 ## Nhóm Facebook
 | Nhóm | Thành viên | Nội quy về quảng cáo | Trạng thái |
 |---|---|---|---|
-| Hội Người Việt Tại ADACHI TOKYO (groups/3714717078606213) | 6,4K, ~30 bài/ngày | Không ghi cấm; quán địa phương (Phở Việt Quán Takenotsuka) đăng giới thiệu | Đã vào, **đã đăng 1/12** |
+| Hội Người Việt Tại ADACHI TOKYO (groups/3714717078606213) | 6,4K, ~30 bài/ngày | Không ghi cấm; quán địa phương (Phở Việt Quán Takenotsuka) đăng giới thiệu | Đã vào, **đã đăng 1/12, 7/12 (tuyển mẫu móng)** |
 | Cộng đồng người Việt tại Adachi -Tokyo (groups/3214293165268736) | 4,2K | Chưa thấy nội quy | Đã vào – đăng 2/12 |
 | Cộng Đồng Người Việt Tại Soka- Saitama (groups/1406584410072137) | 53K | Không có nội quy ghi | Đã vào – đăng 3/12 |
 | Cộng đồng người việt tại koshigaya (groups/326026382470057) | 46K | Không có nội quy ghi | Đã vào – đăng 4/12 |
