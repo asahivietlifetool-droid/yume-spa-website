@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Yume – ấn phẩm in (tờ rơi, giấy đặt quán, thẻ gửi cửa hàng)</title>
+<!-- Bộ ấn phẩm in 7/12/2026 (giám đốc: "tờ rơi phát ở ga – giấy thông tin để ở quán/ngoài cửa – giấy gửi nhờ cửa hàng
+     đặt và giới thiệu hộ; tinh tế, chuẩn form Nhật; có bản tiếng Việt").
+     Mở: an-pham.html?k=<loại>&lang=ja|vi   (thêm &view=1 để xem trên màn hình, các trang xếp cạnh nhau)
+       k=flyer   チラシ A5 hai mặt – phát ở ga / bỏ thư                (lề tràn 3mm)
+       k=info    店頭案内 A4 – đặt quầy, dán cửa, kẹp bảng A            (in văn phòng được, không lề tràn)
+       k=rack    設置用カード 100×210 hai mặt – gửi cửa hàng bạn       (lề tràn 3mm)
+       k=pop     卓上POP A6 ngang – đặt cạnh xấp thẻ ở cửa hàng bạn    (lề tràn 3mm)
+       k=card    ショップカード 91×55 hai mặt                          (lề tràn 3mm)
+       k=window  店頭ポスター A3 ít chữ – dán cửa kính / kẹp bảng A (in A4 chọn 'Vừa trang')
+       k=letter  設置のお願い A4 – thư mang theo khi đi chào cửa hàng (in văn phòng)
+     Xuất PDF: tools/an-pham-pdf.sh (Chrome headless --print-to-pdf). Nhà in (ラクスル, プリントパック…): nộp PDF có lề tràn,
+     chữ quan trọng nằm cách mép cắt ≥4mm.
+     Giá: lấy từ assets/js/menu-data.js (7/12/2026) – đổi giá thì sửa bảng P bên dưới. Không gạch giá. Ảnh: Unsplash/Pexels
+     (assets/img/photos/CREDITS.md), luôn ghi イメージ. Từ cấm: BAN-GIAO-CODEX.md mục 6. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Shippori+Mincho:wght@500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root { --cream: #FFFCF8; --cream2: #FBF4EC; --blush: #F3E3D5; --gold: #C59D49; --gold2: #987333; --ink: #302923; --ink2: #6B5D52; --line: #E7DCCD; --bleed: 3mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: "Noto Sans JP", "Noto Sans", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body.vi { font-family: "Noto Sans", "Noto Sans JP", sans-serif; }
+  .view { background: #CFCAC4; padding: 10mm; display: flex; flex-wrap: wrap; gap: 10mm; align-items: flex-start; }
+  .view .page { box-shadow: 0 2mm 6mm rgba(0,0,0,.18); }
+  .page { position: relative; overflow: hidden; background: var(--cream); page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .trim { position: absolute; }
+  .view .page.bleed::after { content: ""; position: absolute; inset: var(--bleed); outline: .2mm dashed rgba(200,0,80,.45); pointer-events: none; }
+  .serif { font-family: "Shippori Mincho", "Noto Serif", serif; }
+  .vi .serif { font-family: "Noto Serif", serif; }
+  .en { font-family: "Cormorant Garamond", "Noto Serif", serif; }
+  .gold { color: var(--gold2); }
+  .wm { position: absolute; opacity: .06; pointer-events: none; }
+  .ico svg { stroke: var(--gold2); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .brandrow { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .brandrow img { display: block; }
+  .brandrow .nm { font-family: "Cormorant Garamond", serif; font-weight: 600; line-height: 1; letter-spacing: .02em; }
+  .brandrow .kana { letter-spacing: .32em; color: var(--gold2); padding-left: .32em; }
+  .open { display: inline-flex; align-items: center; border: .25mm solid var(--gold); font-family: "Cormorant Garamond", serif; font-weight: 600; letter-spacing: .14em; white-space: nowrap; }
+  .open i { width: .25mm; background: var(--gold); align-self: stretch; }
+  .qr { background: #fff; border: .25mm solid var(--gold); }
+  .qr img { display: block; width: 100%; }
+  .note { color: var(--ink2); }
+  .price { font-family: "Cormorant Garamond", serif; font-weight: 600; letter-spacing: .01em; }
+  .price small { font-family: "Noto Sans JP", sans-serif; font-weight: 400; }
+  .dots { flex: 1; border-bottom: .25mm dotted #CBB894; margin: 0 1.6mm; transform: translateY(-1mm); }
+  .row { display: flex; align-items: baseline; }
+  .lady { display: inline-block; font-size: .78em; line-height: 1.3; padding: 0 .5em; border: .2mm solid var(--gold); color: var(--gold2); font-weight: 500; letter-spacing: .04em; vertical-align: .1em; white-space: nowrap; }
+  dd small { font-size: .82em; color: var(--ink2); }
+  .tate { writing-mode: vertical-rl; text-orientation: mixed; }
+  .tcu { text-combine-upright: all; }
+
+  /* ===== チラシ A5 ===== */
+  .flyer { width: calc(148mm + 2 * var(--bleed)); height: calc(210mm + 2 * var(--bleed)); }
+  .flyer .trim { left: var(--bleed); top: var(--bleed); width: 148mm; height: 210mm; }
+  .f1 { background: radial-gradient(90% 60% at 50% 30%, #FFFEFB 0%, var(--cream2) 60%, var(--blush) 100%); }
+  .f1 .wm { width: 120mm; right: -38mm; top: 96mm; transform: rotate(12deg); }
+  .f1 .brandrow { position: absolute; left: 0; right: 0; top: 10mm; }
+  .f1 .brandrow img { width: 8.5mm; }
+  .f1 .brandrow .nm { font-size: 7.6mm; margin-top: 1.6mm; }
+  .f1 .brandrow .kana { font-size: 2.3mm; margin-top: 1.4mm; }
+  .f1 .arch { position: absolute; left: 13mm; top: 34mm; width: 86mm; height: 104mm; border-radius: 43mm 43mm 0 0; overflow: hidden; }
+  .f1 .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+  .f1 .archline { position: absolute; left: 10.5mm; top: 31.5mm; width: 91mm; height: 109mm; border: .3mm solid var(--gold); border-radius: 45.5mm 45.5mm 0 0; border-bottom: none; }
+  .f1 .imgnote { position: absolute; left: 15mm; top: 133.5mm; font-size: 2.1mm; color: #fff; text-shadow: 0 0 1mm rgba(0,0,0,.45); }
+  .f1 .catch { position: absolute; right: 22mm; top: 36mm; font-size: 8.4mm; line-height: 1.55; letter-spacing: .2em; font-weight: 500; }
+  .f1 .catch em { font-style: normal; color: var(--gold2); }
+  .f1 .catch2 { position: absolute; right: 12.5mm; top: 40mm; font-size: 3.1mm; letter-spacing: .3em; color: var(--ink2); }
+  .f1 .svc { position: absolute; left: 105mm; top: 104mm; width: 33mm; display: grid; gap: 2.4mm; }
+  .f1 .svc div { display: flex; align-items: center; gap: 1.8mm; font-size: 3mm; letter-spacing: .08em; white-space: nowrap; }
+  .f1 .svc .ico { width: 7.4mm; height: 7.4mm; border-radius: 50%; border: .25mm solid var(--gold); display: grid; place-items: center; background: rgba(255,252,248,.8); flex: none; }
+  .f1 .svc .ico svg { width: 4.6mm; height: 4.6mm; }
+  .f1 .open { position: absolute; left: 0; right: 0; top: 143.5mm; margin: 0 auto; width: max-content; font-size: 4mm; padding: 1.2mm 4mm; gap: 3mm; background: rgba(255,252,248,.75); }
+  .f1 .offer { position: absolute; left: 9mm; right: 9mm; top: 153mm; height: 50mm; background: #fff; border: .25mm solid var(--gold); padding: 3.4mm 5mm 0; }
+  .f1 .offer::before { content: ""; position: absolute; inset: 1mm; border: .15mm solid rgba(197,157,73,.45); pointer-events: none; }
+  .f1 .offer h3 { margin: 0; text-align: center; font-size: 3.7mm; font-weight: 600; letter-spacing: .18em; }
+  .f1 .offer h3 span { font-family: "Cormorant Garamond", serif; font-size: 3.2mm; letter-spacing: .2em; color: var(--gold2); display: block; margin-bottom: .6mm; }
+  .f1 .offer .items { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2.6mm; }
+  .f1 .offer .items div { text-align: center; padding: 0 1mm; }
+  .f1 .offer .items div + div { border-left: .2mm solid var(--line); }
+  .f1 .offer .items b { display: block; font-weight: 500; font-size: 2.75mm; letter-spacing: .02em; line-height: 1.35; min-height: 7.4mm; }
+  .f1 .offer .items .price { font-size: 8mm; line-height: 1.05; color: var(--ink); }
+  .f1 .offer .items .price small { font-size: 2.3mm; margin-left: .4mm; }
+  .f1 .offer .plus { margin-top: 2mm; text-align: center; font-size: 2.75mm; line-height: 1.55; letter-spacing: .02em; }
+  .f1 .offer .plus b { color: var(--gold2); font-weight: 700; }
+  .f1 .access { position: absolute; left: 0; right: 0; bottom: 2.4mm; text-align: center; font-size: 2.6mm; letter-spacing: .04em; color: var(--ink); }
+  .f1 .access b { font-family: "Cormorant Garamond", serif; font-size: 3.8mm; font-weight: 600; }
+
+  .f2 { background: var(--cream); }
+  .f2 .wm { width: 90mm; left: -30mm; top: -18mm; transform: rotate(-14deg); }
+  .f2 .hd { position: absolute; left: 12mm; right: 12mm; top: 10mm; display: flex; align-items: flex-end; justify-content: space-between; border-bottom: .3mm solid var(--gold); padding-bottom: 2mm; }
+  .f2 .hd .en { font-size: 8mm; font-weight: 600; letter-spacing: .12em; line-height: 1; }
+  .f2 .hd span { font-size: 2.8mm; letter-spacing: .12em; color: var(--ink2); }
+  .f2 .cats { position: absolute; left: 12mm; right: 12mm; top: 26mm; display: grid; gap: 4.6mm; }
+  .f2 .cat { display: grid; grid-template-columns: 17mm 1fr; gap: 4mm; }
+  .f2 .cat .ph { width: 17mm; height: 17mm; border-radius: 50%; overflow: hidden; border: .25mm solid var(--gold); padding: .8mm; background: #fff; }
+  .f2 .cat .ph img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+  .f2 .cat .ph.ico { display: grid; place-items: center; background: var(--cream2); }
+  .f2 .cat .ph.ico svg { width: 9mm; height: 9mm; }
+  .f2 .cat h4 { margin: 0 0 1mm; display: flex; align-items: baseline; gap: 2.4mm; font-size: 4mm; font-weight: 600; letter-spacing: .14em; }
+  .f2 .cat h4 small { font-family: "Cormorant Garamond", serif; font-size: 3mm; letter-spacing: .2em; color: var(--gold2); font-weight: 600; }
+  .f2 .cat .row { font-size: 2.95mm; line-height: 1.5; }
+  .f2 .cat .row .price { font-size: 4mm; }
+  .f2 .cat .row .price small { font-size: 2.2mm; }
+  .f2 .cat .row .t { font-size: 2.3mm; color: var(--ink2); margin-left: 1.2mm; }
+  .f2 .cat p { margin: .8mm 0 0; font-size: 2.4mm; line-height: 1.5; color: var(--ink2); }
+  .f2 .first { margin-top: .8mm; display: inline-block; font-size: 2.45mm; padding: .3mm 1.6mm; background: var(--cream2); border: .2mm solid rgba(197,157,73,.6); }
+  .f2 .info { position: absolute; left: 12mm; right: 12mm; top: 137mm; display: grid; grid-template-columns: 1fr 44mm; gap: 5mm; border-top: .25mm solid var(--line); padding-top: 4mm; }
+  .f2 .info dl { margin: 0; display: grid; grid-template-columns: 15mm 1fr; row-gap: 1.3mm; font-size: 2.8mm; line-height: 1.45; }
+  .f2 .info dt { color: var(--gold2); font-weight: 500; letter-spacing: .06em; }
+  .f2 .info dd { margin: 0; }
+  .f2 .info dd b { font-family: "Cormorant Garamond", serif; font-size: 4.6mm; font-weight: 600; letter-spacing: .04em; }
+  .f2 .qrs { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; text-align: center; font-size: 2.3mm; letter-spacing: .02em; line-height: 1.35; }
+  .f2 .qrs .qr { padding: 1mm; margin-bottom: 1.2mm; }
+  .f2 .qrs b { display: block; font-size: 2.5mm; color: var(--gold2); }
+  .f2 .legal { position: absolute; left: 12mm; right: 12mm; bottom: 6mm; font-size: 2.3mm; line-height: 1.55; color: var(--ink2); border-top: .2mm solid var(--line); padding-top: 2mm; }
+
+  /* Bản tiếng Việt: chữ Latin không viết dọc → câu chính nằm ngang ở cột phải */
+  .vi .f1 .catch { writing-mode: horizontal-tb; right: 8mm; top: 40mm; width: 36mm; font-size: 5.3mm; white-space: nowrap; line-height: 1.35; letter-spacing: .01em; font-style: italic; font-weight: 500; }
+  .vi .f1 .catch2 { writing-mode: horizontal-tb; right: 8mm; top: 66mm; width: 36mm; font-size: 2.7mm; letter-spacing: .04em; line-height: 1.5; border-top: .25mm solid var(--gold); padding-top: 2mm; }
+  .vi .f1 .svc { top: 96mm; }
+  .vi .f2 .info dl, .vi .info4 .bottom dl { grid-template-columns: 19mm 1fr; }
+  .vi .r2 .info dl { grid-template-columns: 15mm 1fr; }
+  .vi .c2 .l dl { grid-template-columns: 9mm 1fr; }
+  .vi h4 { letter-spacing: .04em !important; }
+  .vi .info4 .lead { left: 16mm; right: 16mm; letter-spacing: .02em; font-size: 3.3mm; }
+  .vi .info4 .slogan, .vi .c1 .slogan { letter-spacing: .04em; font-style: italic; }
+  .vi .take { letter-spacing: .06em !important; }
+
+  /* ===== 店頭案内 A4 ===== */
+  .info4 { width: 210mm; height: 297mm; background: #fff; }
+  .info4 .frame { position: absolute; inset: 7mm; border: .35mm solid var(--gold); background: radial-gradient(80% 50% at 50% 0%, #FFFEFB 0%, var(--cream) 70%); }
+  .info4 .frame::before { content: ""; position: absolute; inset: 1.4mm; border: .15mm solid rgba(197,157,73,.5); pointer-events: none; }
+  .info4 .wm { width: 120mm; right: -30mm; bottom: -20mm; transform: rotate(10deg); }
+  .info4 .brandrow { position: absolute; left: 0; right: 0; top: 16mm; }
+  .info4 .brandrow img { width: 11mm; }
+  .info4 .brandrow .nm { font-size: 10.4mm; margin-top: 2mm; }
+  .info4 .brandrow .kana { font-size: 3mm; margin-top: 1.8mm; }
+  .info4 .slogan { position: absolute; left: 0; right: 0; top: 47mm; text-align: center; font-size: 5mm; letter-spacing: .3em; color: var(--gold2); }
+  .info4 .open { position: absolute; left: 0; right: 0; top: 57mm; margin: 0 auto; width: max-content; font-size: 5mm; padding: 1.4mm 5mm; gap: 4mm; }
+  .info4 .lead { position: absolute; left: 0; right: 0; top: 69mm; text-align: center; font-size: 3.5mm; letter-spacing: .12em; }
+  .info4 .flow { position: absolute; left: 20mm; right: 20mm; top: 78mm; bottom: 21mm; display: flex; flex-direction: column; justify-content: space-between; gap: 4mm; }
+  .info4 .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12mm; row-gap: 6mm; }
+  .info4 h4 { margin: 0 0 1.8mm; display: flex; align-items: baseline; justify-content: space-between; font-size: 4.4mm; font-weight: 600; letter-spacing: .16em; border-bottom: .3mm solid var(--gold); padding-bottom: 1.2mm; }
+  .info4 h4 small { font-family: "Cormorant Garamond", serif; font-size: 3.4mm; letter-spacing: .22em; color: var(--gold2); }
+  .info4 .row { font-size: 3.2mm; line-height: 1.7; }
+  .info4 .row .t { font-size: 2.5mm; color: var(--ink2); margin-left: 1.2mm; }
+  .info4 .row .price { font-size: 4.4mm; }
+  .info4 .row .price small { font-size: 2.4mm; }
+  .info4 .sm { margin: 1mm 0 0; font-size: 2.45mm; line-height: 1.6; color: var(--ink2); }
+  .info4 .first { position: relative; background: #fff; border: .3mm solid var(--gold); padding: 4mm 6mm 3.4mm; }
+  .info4 .first h4 { border: none; justify-content: center; gap: 3mm; padding: 0; margin-bottom: 2.6mm; }
+  .info4 .first .items { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; }
+  .info4 .first .items div + div { border-left: .2mm solid var(--line); }
+  .info4 .first .items b { display: block; font-weight: 500; font-size: 2.9mm; line-height: 1.35; min-height: 7.8mm; padding: 0 1mm; }
+  .info4 .first .items .price { font-size: 8mm; line-height: 1.1; }
+  .info4 .first .items .price small { font-size: 2.4mm; }
+  .info4 .first p { margin: 2.4mm 0 0; font-size: 2.6mm; line-height: 1.6; color: var(--ink2); text-align: center; }
+  .info4 .first p b { color: var(--ink); }
+  .info4 .bottom { display: grid; grid-template-columns: 1fr 26mm 26mm; gap: 6mm; align-items: start; }
+  .info4 .bottom dl { margin: 0; display: grid; grid-template-columns: 18mm 1fr; row-gap: 1.4mm; font-size: 3.1mm; line-height: 1.45; }
+  .info4 .bottom dt { color: var(--gold2); font-weight: 500; letter-spacing: .06em; }
+  .info4 .bottom dd { margin: 0; }
+  .info4 .bottom dd b { font-family: "Cormorant Garamond", serif; font-size: 5mm; font-weight: 600; }
+  .info4 .bottom .q { text-align: center; font-size: 2.5mm; line-height: 1.35; }
+  .info4 .bottom .q .qr { padding: 1mm; margin-bottom: 1.4mm; }
+  .info4 .bottom .q b { display: block; color: var(--gold2); font-size: 2.7mm; }
+  .info4 .legal { position: absolute; left: 20mm; right: 20mm; bottom: 13mm; text-align: center; font-size: 2.3mm; line-height: 1.6; color: var(--ink2); }
+
+  /* ===== 設置用カード 100×210 ===== */
+  .rack { width: calc(100mm + 2 * var(--bleed)); height: calc(210mm + 2 * var(--bleed)); }
+  .rack .trim { left: var(--bleed); top: var(--bleed); width: 100mm; height: 210mm; }
+  .r1 { background: radial-gradient(100% 60% at 50% 25%, #FFFEFB 0%, var(--cream2) 62%, var(--blush) 100%); }
+  .r1 .wm { width: 90mm; left: -30mm; bottom: 10mm; transform: rotate(-12deg); }
+  .r1 .brandrow { position: absolute; left: 0; right: 0; top: 11mm; }
+  .r1 .brandrow img { width: 8mm; }
+  .r1 .brandrow .nm { font-size: 6.4mm; margin-top: 1.6mm; }
+  .r1 .brandrow .kana { font-size: 2.1mm; margin-top: 1.2mm; }
+  .r1 .arch { position: absolute; left: 14mm; top: 36mm; width: 72mm; height: 86mm; border-radius: 36mm 36mm 0 0; overflow: hidden; }
+  .r1 .arch img { width: 100%; height: 100%; object-fit: cover; }
+  .r1 .archline { position: absolute; left: 12mm; top: 34mm; width: 76mm; height: 90mm; border: .3mm solid var(--gold); border-bottom: none; border-radius: 38mm 38mm 0 0; }
+  .r1 .imgnote { position: absolute; left: 16mm; top: 117.5mm; font-size: 2mm; color: #fff; text-shadow: 0 0 1mm rgba(0,0,0,.45); }
+  .r1 .catch { position: absolute; left: 0; right: 0; top: 130mm; text-align: center; font-size: 6.2mm; letter-spacing: .2em; font-weight: 500; }
+  .r1 .catch em { font-style: normal; color: var(--gold2); }
+  .r1 .svc { position: absolute; left: 0; right: 0; top: 142mm; text-align: center; font-size: 3mm; letter-spacing: .16em; }
+  .r1 .svc i { color: var(--gold); font-style: normal; margin: 0 1.4mm; }
+  .r1 .open { position: absolute; left: 0; right: 0; top: 151mm; margin: 0 auto; width: max-content; font-size: 3.6mm; padding: 1mm 3.4mm; gap: 2.6mm; }
+  .r1 .access { position: absolute; left: 10mm; right: 10mm; top: 163mm; text-align: center; border-top: .2mm solid var(--line); border-bottom: .2mm solid var(--line); padding: 2.6mm 0; font-size: 3.1mm; letter-spacing: .1em; line-height: 1.6; }
+  .r1 .access b { font-weight: 600; }
+  .r1 .by { position: absolute; left: 8mm; right: 8mm; top: 182mm; text-align: center; font-size: 2.55mm; line-height: 1.6; color: var(--ink2); }
+  .r1 .by .blank { display: inline-block; width: 38mm; border-bottom: .25mm solid var(--ink2); margin: 0 1mm; transform: translateY(-.6mm); }
+  .r2 { background: var(--cream); }
+  .r2 .hd { position: absolute; left: 9mm; right: 9mm; top: 10mm; text-align: center; border-bottom: .3mm solid var(--gold); padding-bottom: 2mm; }
+  .r2 .hd .en { font-size: 6.4mm; font-weight: 600; letter-spacing: .16em; line-height: 1; }
+  .r2 .hd span { display: block; font-size: 2.5mm; letter-spacing: .14em; color: var(--ink2); margin-top: 1.2mm; }
+  .r2 .list { position: absolute; left: 9mm; right: 9mm; top: 29mm; }
+  .r2 h4 { margin: 3mm 0 .8mm; display: flex; align-items: baseline; gap: 2mm; font-size: 3.3mm; font-weight: 600; letter-spacing: .14em; }
+  .r2 h4 small { font-family: "Cormorant Garamond", serif; font-size: 2.7mm; letter-spacing: .2em; color: var(--gold2); }
+  .r2 .row { font-size: 2.75mm; line-height: 1.6; }
+  .r2 .row .price { font-size: 3.7mm; }
+  .r2 .row .price small { font-size: 2mm; }
+  .r2 .sm { margin: .4mm 0 0; font-size: 2.15mm; line-height: 1.5; color: var(--ink2); }
+  .r2 .first { position: absolute; left: 9mm; right: 9mm; top: 108mm; background: #fff; border: .25mm solid var(--gold); padding: 2.6mm 3.4mm; }
+  .r2 .first h4 { margin: 0 0 1.2mm; justify-content: center; }
+  .r2 .first .row { font-size: 2.7mm; }
+  .r2 .first p { margin: 1.2mm 0 0; font-size: 2.3mm; line-height: 1.5; color: var(--ink2); }
+  .r2 .info { position: absolute; left: 9mm; right: 9mm; top: 155mm; display: grid; grid-template-columns: 1fr 22mm; gap: 3mm; }
+  .r2 .info dl { margin: 0; display: grid; grid-template-columns: 11mm 1fr; row-gap: 1mm; font-size: 2.45mm; line-height: 1.45; }
+  .r2 .info dt { color: var(--gold2); font-weight: 500; }
+  .r2 .info dd { margin: 0; }
+  .r2 .info dd b { font-family: "Cormorant Garamond", serif; font-size: 3.8mm; font-weight: 600; }
+  .r2 .info .q { text-align: center; font-size: 2mm; line-height: 1.3; }
+  .r2 .info .q .qr { padding: .8mm; margin-bottom: 1mm; }
+  .r2 .info .q b { display: block; color: var(--gold2); font-size: 2.2mm; }
+  .r2 .legal { position: absolute; left: 9mm; right: 9mm; bottom: 5mm; font-size: 2.1mm; line-height: 1.5; color: var(--ink2); border-top: .2mm solid var(--line); padding-top: 1.6mm; }
+
+  /* ===== 卓上POP A6 ngang ===== */
+  .pop { width: calc(148mm + 2 * var(--bleed)); height: calc(105mm + 2 * var(--bleed)); background: radial-gradient(90% 90% at 50% 40%, #FFFEFB 0%, var(--cream2) 60%, var(--blush) 100%); }
+  .pop .trim { left: var(--bleed); top: var(--bleed); width: 148mm; height: 105mm; }
+  .pop .wm { width: 70mm; opacity: .07; }
+  .pop .wm.l { left: -18mm; top: 8mm; transform: rotate(-12deg); }
+  .pop .wm.r { right: -18mm; top: 30mm; transform: rotate(12deg); }
+  .pop .frame { position: absolute; inset: 6mm; border: .3mm solid var(--gold); }
+  .pop .take { position: absolute; left: 0; right: 0; top: 14mm; text-align: center; font-size: 7.4mm; letter-spacing: .24em; font-weight: 500; }
+  .pop .take small { display: block; font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 4mm; letter-spacing: .1em; color: var(--gold2); margin-top: 1.6mm; }
+  .pop .rule { position: absolute; left: 64mm; right: 64mm; top: 37mm; height: .3mm; background: var(--gold); }
+  .pop .brandrow { position: absolute; left: 0; right: 0; top: 43mm; }
+  .pop .brandrow img { width: 8mm; }
+  .pop .brandrow .nm { font-size: 7mm; margin-top: 1.4mm; }
+  .pop .svc { position: absolute; left: 0; right: 0; top: 66mm; text-align: center; font-size: 3.4mm; letter-spacing: .16em; }
+  .pop .svc i { color: var(--gold); font-style: normal; margin: 0 1.6mm; }
+  .pop .access { position: absolute; left: 0; right: 0; top: 74mm; text-align: center; font-size: 3.1mm; letter-spacing: .1em; color: var(--ink2); }
+  .pop .web { position: absolute; left: 0; right: 0; top: 82mm; text-align: center; font-size: 4.4mm; font-weight: 600; letter-spacing: .08em; color: var(--gold2); }
+  .pop .open { position: absolute; left: 0; right: 0; top: 82mm; margin: 0 auto; width: max-content; font-size: 3.4mm; padding: .8mm 3mm; gap: 2.4mm; background: rgba(255,252,248,.7); }
+
+  /* ===== ショップカード 91×55 ===== */
+  .card { width: calc(91mm + 2 * var(--bleed)); height: calc(55mm + 2 * var(--bleed)); }
+  .card .trim { left: var(--bleed); top: var(--bleed); width: 91mm; height: 55mm; }
+  .c1 { background: radial-gradient(90% 100% at 50% 40%, #FFFEFB 0%, var(--cream2) 60%, var(--blush) 100%); }
+  .c1 .wm { width: 46mm; right: -12mm; top: 4mm; transform: rotate(12deg); opacity: .07; }
+  .c1 .brandrow { position: absolute; left: 0; right: 0; top: 9.5mm; }
+  .c1 .brandrow img { width: 8mm; }
+  .c1 .brandrow .nm { font-size: 5.6mm; margin-top: 1.6mm; }
+  .c1 .brandrow .kana { font-size: 1.8mm; margin-top: 1.2mm; }
+  .c1 .slogan { position: absolute; left: 0; right: 0; top: 34mm; text-align: center; font-size: 2.6mm; letter-spacing: .28em; color: var(--gold2); }
+  .c1 .svc { position: absolute; left: 0; right: 0; top: 42mm; text-align: center; font-size: 2.2mm; letter-spacing: .14em; }
+  .c1 .svc i { color: var(--gold); font-style: normal; margin: 0 1mm; }
+  .c2 { background: var(--cream); }
+  .c2 .l { position: absolute; left: 6mm; top: 6mm; right: 30mm; }
+  .c2 .l .nm { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 4mm; line-height: 1; }
+  .c2 .l .kana { font-size: 1.7mm; letter-spacing: .2em; color: var(--gold2); margin-top: 1mm; }
+  .c2 .l dl { margin: 3mm 0 0; display: grid; grid-template-columns: 8mm 1fr; row-gap: .9mm; font-size: 2.45mm; line-height: 1.4; }
+  .c2 .l dt { color: var(--gold2); font-weight: 500; }
+  .c2 .l dd { margin: 0; }
+  .c2 .l dd b { font-family: "Cormorant Garamond", serif; font-size: 3.7mm; font-weight: 600; line-height: 1.1; }
+  .c2 .r { position: absolute; right: 6mm; top: 6mm; width: 20mm; text-align: center; font-size: 1.7mm; line-height: 1.3; }
+  .c2 .r .qr { padding: .6mm; margin-bottom: .8mm; }
+  .c2 .r b { display: block; color: var(--gold2); font-size: 1.9mm; }
+  .c2 .stripe { position: absolute; left: 0; right: 0; bottom: 0; height: calc(4.6mm + var(--bleed)); background: var(--gold); color: #fff; font-size: 1.95mm; letter-spacing: .14em; display: flex; align-items: flex-start; justify-content: center; padding-top: 1.2mm; }
+
+  /* ===== Bản dán cửa kính / bảng A – A3 (in A4 thì chọn "Vừa trang") ===== */
+  .win { width: 297mm; height: 420mm; background: radial-gradient(90% 60% at 50% 30%, #FFFEFB 0%, var(--cream2) 60%, var(--blush) 100%); }
+  .win .frame { position: absolute; inset: 9mm; border: .5mm solid var(--gold); }
+  .win .frame::before { content: ""; position: absolute; inset: 2mm; border: .2mm solid rgba(197,157,73,.5); }
+  .win .wm { width: 150mm; opacity: .06; } .win .wm.l { left: -50mm; top: 150mm; transform: rotate(-12deg); } .win .wm.r { right: -50mm; top: 40mm; transform: rotate(12deg); }
+  .win .brandrow { position: absolute; left: 0; right: 0; top: 24mm; }
+  .win .brandrow img { width: 17mm; } .win .brandrow .nm { font-size: 15mm; margin-top: 3mm; } .win .brandrow .kana { font-size: 4.2mm; margin-top: 2.6mm; }
+  .win .slogan { position: absolute; left: 0; right: 0; top: 67mm; text-align: center; font-size: 7.4mm; letter-spacing: .3em; color: var(--gold2); }
+  .vi .win .slogan { letter-spacing: .04em; font-style: italic; }
+  .win .arch { position: absolute; left: 83.5mm; top: 84mm; width: 130mm; height: 140mm; border-radius: 65mm 65mm 0 0; overflow: hidden; }
+  .win .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+  .win .archline { position: absolute; left: 79.5mm; top: 80mm; width: 138mm; height: 148mm; border: .4mm solid var(--gold); border-bottom: none; border-radius: 69mm 69mm 0 0; }
+  .win .imgnote { position: absolute; left: 87mm; top: 218mm; font-size: 3mm; color: #fff; text-shadow: 0 0 1mm rgba(0,0,0,.5); }
+  .win .sub { position: absolute; left: 0; right: 0; top: 235mm; text-align: center; font-size: 8mm; font-weight: 600; letter-spacing: .2em; }
+  .win .open { position: absolute; left: 0; right: 0; top: 251mm; margin: 0 auto; width: max-content; font-size: 7mm; padding: 2mm 7mm; gap: 5mm; background: rgba(255,252,248,.8); }
+  .win .offer { position: absolute; left: 24mm; right: 24mm; top: 270mm; background: #fff; border: .5mm solid var(--gold); padding: 6mm 8mm 5mm; text-align: center; }
+  .win .offer h3 { margin: 0; font-size: 7.4mm; font-weight: 600; letter-spacing: .16em; }
+  .vi .win .offer h3 { letter-spacing: .03em; }
+  .win .offer h3 span { display: block; font-family: "Cormorant Garamond", serif; font-size: 5mm; letter-spacing: .24em; color: var(--gold2); margin-bottom: 1mm; }
+  .win .offer .items { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 5mm; }
+  .win .offer .items div + div { border-left: .3mm solid var(--line); }
+  .win .offer .items b { display: block; font-weight: 500; font-size: 5.4mm; min-height: 9mm; }
+  .win .offer .items .price { font-size: 17mm; line-height: 1.05; }
+  .win .offer .items .price small { font-size: 4mm; }
+  .win .offer p { margin: 3mm 0 0; font-size: 3.8mm; color: var(--ink2); }
+  .win .bot { position: absolute; left: 24mm; right: 24mm; top: 350mm; display: flex; justify-content: space-between; align-items: center; }
+  .win .acc { font-size: 7mm; letter-spacing: .08em; line-height: 1.7; font-weight: 500; }
+  .vi .win .acc { font-size: 6mm; letter-spacing: .02em; }
+  .win .acc .tel { font-family: "Cormorant Garamond", serif; font-size: 10mm; font-weight: 600; letter-spacing: .04em; }
+  .win .q { text-align: center; font-size: 4mm; width: 46mm; } .win .q .qr { padding: 1.6mm; margin-bottom: 2mm; } .win .q b { display: block; color: var(--gold2); font-size: 4.4mm; }
+
+  /* ===== 設置のお願い A4 ===== */
+  .letter { width: 210mm; height: 297mm; background: #fff; }
+  .letter .in { position: absolute; left: 22mm; right: 22mm; top: 14mm; bottom: 12mm; font-size: 3.4mm; line-height: 1.72; }
+  .letter .in p { margin: 0 0 2.6mm; }
+  .letter .date { text-align: right; }
+  .letter .to { font-size: 4mm; margin-top: 2mm !important; }
+  .letter .to .blank { display: inline-block; width: 70mm; border-bottom: .25mm solid var(--ink); margin-right: 2mm; }
+  .letter .from { text-align: right; line-height: 1.6; }
+  .letter .from b { font-family: "Cormorant Garamond", serif; font-size: 4.6mm; font-weight: 600; }
+  .letter h1 { margin: 3mm 0 4mm; text-align: center; font-size: 6mm; font-weight: 600; letter-spacing: .3em; }
+  .vi .letter h1 { letter-spacing: .06em; }
+  .letter .ki { text-align: center; margin: 3mm 0 2mm !important; letter-spacing: .4em; }
+  .letter ol { margin: 0 0 2mm; padding-left: 6mm; }
+  .letter ol li { margin-bottom: 1.2mm; }
+  .letter ol li b { font-weight: 600; }
+  .letter .ijo { text-align: right; }
+  .letter .box { margin-top: 3mm; border: .3mm solid var(--gold); background: var(--cream); padding: 3mm 5mm; display: grid; grid-template-columns: 1fr 22mm; gap: 5mm; align-items: center; font-size: 3.1mm; line-height: 1.65; }
+  .letter .box .qr { padding: 1mm; }
+  .letter .box .qr + small { display: block; text-align: center; font-size: 2.3mm; color: var(--gold2); margin-top: .6mm; }
+  .letter .slip { position: absolute; left: 0; right: 0; bottom: 0; border-top: .3mm dashed var(--ink2); padding-top: 4mm; font-size: 3.2mm; line-height: 1.9; }
+  .letter .slip .cut { position: absolute; top: -2.2mm; left: 50%; transform: translateX(-50%); background: #fff; padding: 0 3mm; font-size: 2.4mm; color: var(--ink2); letter-spacing: .2em; line-height: 1.6; }
+  .letter .slip h5 { margin: 0 0 1.6mm; font-size: 3.4mm; font-weight: 600; letter-spacing: .1em; }
+  .letter .slip .ck { display: flex; flex-wrap: wrap; gap: 2mm 9mm; font-size: 3.4mm; }
+  .letter .slip .ln { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 2mm; margin-top: 3.4mm; align-items: end; }
+  .letter .slip .ln i { border-bottom: .25mm solid var(--ink); height: 6.5mm; }
+  .row .t { font-size: .8em; color: var(--ink2); margin-left: 1.2mm; }
+  .letter .head { display: flex; align-items: center; gap: 3mm; border-bottom: .3mm solid var(--gold); padding-bottom: 3mm; margin-bottom: 4mm; }
+  .letter .head img { width: 9mm; }
+  .letter .head .nm { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 6mm; line-height: 1; }
+  .letter .head .kana { font-size: 2.3mm; letter-spacing: .28em; color: var(--gold2); margin-top: 1mm; }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search);
+const K = q.get("k") || "flyer", L = q.get("lang") === "vi" ? "vi" : "ja", VIEW = q.get("view") === "1";
+document.documentElement.lang = L;
+document.body.classList.add(L);
+if (VIEW) document.body.classList.add("view");
+
+// Giá (税込) – nguồn assets/js/menu-data.js, 7/12/2026
+const P = { clear: 4400, one: 5500, simple: 6600, foot: 6050, care: 3300, fac1: 5500, fac2: 7700, fac3: 8800, fac4: 11000,
+  waki: 1650, face1: 2200, wakiV: 3300, vio: 5500, legs: 3300, fullbody: 17600,
+  op_one: 4500, op_mag: 4980, op_simple: 5500, op_trend: 6600, op_ext: 9900, op_foot: 5500, op_vio: 4950 };
+const Y = n => "¥" + n.toLocaleString("en-US");
+const PR = (n, from) => `<span class="price">${Y(n)}${from ? "<small>〜</small>" : ""}</span>`;
+const PRV = (n, from) => `<span class="price">${from ? "<small>từ </small>" : ""}${Y(n)}</span>`;
+const pr = L === "ja" ? PR : PRV;
+const row = (name, n, from, t) => `<div class="row"><span>${name}${t ? `<span class="t">${t}</span>` : ""}</span><span class="dots"></span>${pr(n, from)}</div>`;
+
+const ICON = {
+  nail: '<svg viewBox="0 0 64 64"><rect x="26" y="5" width="12" height="17" rx="2"/><path d="M23 22h18v5H23z"/><rect x="15" y="27" width="34" height="31" rx="9"/><path d="M22 37c2-3 5-4 8-4"/></svg>',
+  face: '<svg viewBox="0 0 64 64"><path d="M32 7c-11 0-18 8-18 20 0 13 8 26 18 26s18-13 18-26C50 15 43 7 32 7z"/><path d="M14 25c6 1 14-3 18-10 4 7 12 11 18 10"/><path d="M22 33c2 2 5 2 7 0M35 33c2 2 5 2 7 0"/><path d="M28 44c2 2 6 2 8 0"/><path d="M54 10v6M51 13h6M8 44v4M6 46h4"/></svg>',
+  hair: '<svg viewBox="0 0 64 64"><path d="M25 5c-1 13 0 24 2 33 1 5 0 10-4 15-2 3 0 5 3 5h13c2 0 3-2 1-4-3-3-4-7-3-12 2-11 3-24 2-37"/><path d="M48 18v6M45 21h6M47 34v4M45 36h4"/></svg>',
+  hand: '<svg viewBox="0 0 64 64"><path d="M22 59V38l-5-8c-2-3 2-6 4-3l5 6V16c0-3 5-3 5 0v14-17c0-3 5-3 5 0v17-15c0-3 5-3 5 0v16-11c0-3 5-3 5 0v20c0 12-6 19-14 19h-6"/><path d="M50 6c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z"/></svg>'
+};
+const IMG = "../assets/img/photos/";
+const LOGO = "../assets/img/icon-gold.svg";
+const QRW = s => `qr-web-${s}${L === "vi" ? "-vi" : ""}.svg`;
+const BRAND = (kana = true) => `<div class="brandrow"><img src="${LOGO}" alt=""><div class="nm">Yume Beauty Spa &amp; Nail</div>${kana ? `<div class="kana">${L === "ja" ? "ユメ ビューティースパ＆ネイル" : "NAIL · SPA · TAKENOTSUKA"}</div>` : ""}</div>`;
+const OPEN = `<div class="open">2026.12.12 PRE-OPEN<i></i>12.19 GRAND OPEN</div>`;
+const WM = cls => `<img class="wm ${cls || ""}" src="${LOGO}" alt="">`;
+
+const T = {
+  ja: {
+    catch: "<em>夢</em>のような、<br>　ひとときを。", catch1: "<em>夢</em>のような、ひとときを。", catch2: "竹ノ塚駅 東口 徒歩<span class=\"tcu\">1</span>分",
+    svc: ["ネイル", "フェイシャル", "光脱毛", "ハンドケア"], svcLine: "ネイル<i>・</i>フェイシャル<i>・</i>光脱毛",
+    offerEn: "GRAND OPENING", offerT: "オープン記念・ご新規様限定価格",
+    offer: [["ハンド ジェル<br>ワンカラー・ラメグラ", P.op_one], ["フット ジェル<br>ワンカラー", P.op_foot], ["光脱毛 VIO<br><span class=\"lady\">女性限定</span>", P.op_vio]],
+    tax: "税込",
+    plus: "<b>先着50名様</b>（12/12以降のご来店順）は、さらに<b>¥500引き</b><br>ご新規様は付け替え時のソフトジェルオフ無料 ・ お一人様1回限り",
+    access: "ご予約　TEL <b>070-2813-6693</b>　／　LINE @534zwthb　／　WEB yumebeautyspa.com",
+    menuEn: "MENU", menuJa: "メニューと料金（税込）",
+    cats: [
+      { en: "NAIL", t: "ネイル", img: "gel-one-480.webp", rows: [["ハンド ワンカラー", P.one, 0, "60分"], ["定額デザイン Simple", P.simple, 0, "75分"], ["フット ワンカラー", P.foot, 0, "60分"]],
+        first: "ご新規様限定 ハンド ワンカラー ¥4,500 ／ 定額 Simple ¥5,500" },
+      { en: "FACIAL", t: "フェイシャル", img: "facial-items-480.webp", rows: [["ベーシック保湿フェイシャル", P.fac1, 1, "40分"], ["毛穴クレンジングコース", P.fac3, 1, "60分"]],
+        note: "施術前にスコープで、お肌の状態を一緒に確認します（無料）。オプションは事前にご案内し、ご同意をいただいてから行います。" },
+      { en: "HAIR REMOVAL", t: "光脱毛（ムダ毛ケア）", lady: "女性限定", icon: "hair", rows: [["両ワキ", P.waki, 0, "15分"], ["お顔 1部位", P.face1, 0], ["VIO", P.vio, 0, "40分"]],
+        first: "ご新規様限定 VIO ¥4,950", note: "女性のお客様限定の美容ケアです。医療脱毛ではありません。仕上がりには個人差があります。" }
+    ],
+    dl: [["住所", "東京都足立区竹の塚1丁目29-11<br>アーバンステージ"], ["営業時間", "10:00〜22:00<br><small>最終受付 20:30（メニューにより異なります）</small>"], ["定休日", "不定休（当面は毎日営業）"], ["ご予約", "WEB（24時間）・LINE・お電話"], ["TEL", "<b>070-2813-6693</b>"], ["言語", "日本語・ベトナム語"]],
+    qw: ["WEB予約", "メニュー・地図"], ql: ["LINE", "ご予約・ご相談"],
+    legal: "表示価格はすべて税込です。ご新規様限定価格は、ご新規様お一人様1回限り、オープン記念期間中のご案内です（終了日・先着枠の残りはWEBでお知らせします）。先着50名様の500円引き以外の割引との併用はできません。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行いません。※写真はイメージです",
+    // info A4
+    slogan: "夢のような、ひとときを。", lead: "竹ノ塚駅 東口から徒歩1分のネイル・フェイシャル・光脱毛サロン",
+    i_nail: { en: "HAND NAIL", t: "ハンド ジェル", rows: [["クリアジェル", P.clear, 0, "45分"], ["ワンカラー・ラメグラデーション", P.one, 0, "60分"], ["定額デザイン Simple", P.simple, 0, "75分"], ["ハンドネイルケアセット", P.care, 0]] },
+    i_foot: { en: "FOOT", t: "フット ジェル", rows: [["フット ワンカラー", P.foot, 0, "60分"], ["フットケア（ジェルなし）", 4400, 0, "45分"]] },
+    i_fac: { en: "FACIAL", t: "フェイシャル", rows: [["ベーシック保湿", P.fac1, 1, "40分"], ["うるおいマスク", P.fac2, 1, "60分"], ["毛穴クレンジング", P.fac3, 1, "60分"], ["プレミアム", P.fac4, 1, "90分"]],
+      sm: "施術前にスコープでお肌の状態を一緒に確認します（無料）。オプションは事前にご案内し、ご同意をいただいてから行います。" },
+    i_hair: { en: "HAIR REMOVAL", t: "光脱毛 <span class=\"lady\">女性限定</span>", rows: [["両ワキ", P.waki, 0, "15分"], ["お顔 1部位", P.face1, 0], ["両ワキ＋Vライン", P.wakiV, 0, "25分"], ["VIO", P.vio, 0, "40分"], ["全身（顔・VIOあり）", P.fullbody, 0, "120分"]],
+      sm: "女性のお客様限定の美容ケアです。医療脱毛ではありません。仕上がりには個人差があります。" },
+    firstT: "オープン記念・ご新規様限定価格", firstEn: "GRAND OPENING",
+    firstItems: [["ハンド ワンカラー<br>ラメグラ", P.op_one], ["マグネット<br>フラッシュ", P.op_mag], ["フット<br>ワンカラー", P.op_foot], ["光脱毛 VIO<br><span class=\"lady\">女性限定</span>", P.op_vio]],
+    firstP: "<b>先着50名様（12/12以降のご来店順）は、さらに¥500引き。</b>ご新規様は付け替え時のソフトジェルオフ無料。<br>ご新規様お一人様1回限り・税込。オープン記念期間中のご案内です。終了日・先着枠の残りはWEBでお知らせします。",
+    legal4: "表示価格はすべて税込です。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行いません。",
+    // window (dán kính / bảng A)
+    w_sub: "NAIL ・ FACIAL ・ HAIR REMOVAL", w_svc: "ネイル　フェイシャル　光脱毛", w_access: "竹ノ塚駅 東口 徒歩1分　10:00〜22:00",
+    w_items: [["ハンド ワンカラー", P.op_one], ["フット ワンカラー", P.op_foot], ["光脱毛 VIO <span class=\"lady\">女性限定</span>", P.op_vio]],
+    w_qr: ["WEB予約・メニュー", "24時間受付"], w_note: "ご新規様お一人様1回限り・税込・オープン記念期間中。条件はWEBをご覧ください。",
+    // rack
+    r_svc: "ネイル<i>・</i>フェイシャル<i>・</i>光脱毛", r_access: "<b>竹ノ塚駅 東口から徒歩1分</b><br>10:00〜22:00（最終受付 20:30）",
+    r_by: "こちらのカードは、<span class=\"blank\"></span>様の<br>ご厚意により設置させていただいております。<br>ご来店の際は「こちらのカードを見た」とお伝えください。",
+    // pop
+    take: "ご自由にお取りください", takeEn: "Please take one", p_access: "竹ノ塚駅 東口から徒歩1分　・　10:00〜22:00",
+    // card
+    c_svc: "ネイル<i>・</i>フェイシャル<i>・</i>光脱毛<i>・</i>ハンドケア", c_stripe: "WEB予約 24時間受付　yumebeautyspa.com",
+    c_dl: [["住所", "足立区竹の塚1-29-11<br>アーバンステージ"], ["営業", "10:00〜22:00（最終受付20:30）"], ["TEL", "<b>070-2813-6693</b>"], ["LINE", "<b>@534zwthb</b>"]],
+  },
+  vi: {
+    catch1: "Khoảnh khắc <em>như một giấc mơ</em>", catch2: "Ga Takenotsuka (竹ノ塚)<br>cửa Đông · đi bộ 1 phút",
+    svc: ["Làm móng", "Chăm sóc da mặt", "Triệt lông", "Dưỡng tay"], svcLine: "Làm móng<i>·</i>Da mặt<i>·</i>Triệt lông",
+    offerEn: "GRAND OPENING", offerT: "Ưu đãi khai trương dành cho khách mới",
+    offer: [["Sơn gel tay một màu<br>hoặc ombre nhũ", P.op_one], ["Sơn gel chân<br>một màu", P.op_foot], ["Triệt lông VIO<br><span class=\"lady\">chỉ dành cho nữ</span>", P.op_vio]],
+    tax: "gồm thuế",
+    plus: "<b>50 khách đầu tiên</b> (theo thứ tự đến tiệm từ 12/12) <b>giảm thêm ¥500</b><br>Khách mới làm bộ mới được tháo gel mềm miễn phí · mỗi người 1 lần",
+    access: "Đặt lịch　ĐT <b>070-2813-6693</b>　/　LINE @534zwthb　/　yumebeautyspa.com/vi",
+    menuEn: "MENU", menuJa: "Bảng giá (đã gồm thuế)",
+    cats: [
+      { en: "NAIL", t: "Làm móng", img: "gel-one-480.webp", rows: [["Sơn gel tay một màu", P.one, 0, "60 phút"], ["Mẫu cố định Simple", P.simple, 0, "75 phút"], ["Sơn gel chân một màu", P.foot, 0, "60 phút"]],
+        first: "Khách mới: gel tay một màu ¥4,500 · Simple ¥5,500" },
+      { en: "FACIAL", t: "Chăm sóc da mặt", img: "facial-items-480.webp", rows: [["Facial dưỡng ẩm cơ bản", P.fac1, 1, "40 phút"], ["Facial làm sạch lỗ chân lông", P.fac3, 1, "60 phút"]],
+        note: "Soi da miễn phí trước khi làm để cùng xem tình trạng da. Dịch vụ thêm luôn báo giá và hỏi ý bạn trước." },
+      { en: "HAIR REMOVAL", t: "Triệt lông ánh sáng", icon: "hair", rows: [["Hai nách", P.waki, 0, "15 phút"], ["Triệt lông mặt – 1 vùng", P.face1, 0], ["VIO (bikini toàn vùng)", P.vio, 0, "40 phút"]],
+        first: "Khách mới: VIO ¥4,950", note: "Triệt lông chỉ dành cho nữ. Không phải dịch vụ y tế; kết quả có thể khác nhau tùy mỗi người." }
+    ],
+    dl: [["Địa chỉ", "東京都足立区竹の塚1丁目29-11<br>アーバンステージ"], ["Giờ mở", "10:00–22:00<br><small>nhận khách cuối 20:30 (tùy dịch vụ)</small>"], ["Ngày nghỉ", "Hiện mở cửa mỗi ngày"], ["Đặt lịch", "Online 24/24 · LINE · điện thoại"], ["Điện thoại", "<b>070-2813-6693</b>"], ["Ngôn ngữ", "Tiếng Việt · tiếng Nhật"]],
+    qw: ["Đặt lịch online", "Bảng giá · bản đồ"], ql: ["LINE", "Nhắn tin đặt lịch"],
+    legal: "Giá đã gồm thuế. Giá khách mới: mỗi người 1 lần, trong thời gian khai trương (ngày kết thúc và số suất còn lại báo trên website). Ngoài ưu đãi ¥500 cho 50 khách đầu, không áp dụng cùng ưu đãi khác. Yume là salon chăm sóc sắc đẹp và thư giãn, không thực hiện thủ thuật y tế. Ảnh minh họa.",
+    slogan: "Khoảnh khắc như một giấc mơ", lead: "Tiệm nail · da mặt · triệt lông, cửa Đông ga Takenotsuka đi bộ 1 phút · Nhân viên nói tiếng Việt",
+    i_nail: { en: "HAND NAIL", t: "Gel tay", rows: [["Sơn gel trong suốt", P.clear, 0, "45 phút"], ["Gel một màu · ombre nhũ", P.one, 0, "60 phút"], ["Mẫu cố định Simple", P.simple, 0, "75 phút"], ["Gói chăm sóc móng tay", P.care, 0]] },
+    i_foot: { en: "FOOT", t: "Gel chân", rows: [["Gel chân một màu", P.foot, 0, "60 phút"], ["Chăm sóc móng chân (không gel)", 4400, 0, "45 phút"]] },
+    i_fac: { en: "FACIAL", t: "Chăm sóc da mặt", rows: [["Dưỡng ẩm cơ bản", P.fac1, 1, "40 phút"], ["Mặt nạ dưỡng ẩm", P.fac2, 1, "60 phút"], ["Làm sạch lỗ chân lông", P.fac3, 1, "60 phút"], ["Facial cao cấp", P.fac4, 1, "90 phút"]],
+      sm: "Soi da miễn phí trước khi làm. Dịch vụ thêm luôn báo giá và hỏi ý bạn trước." },
+    i_hair: { en: "HAIR REMOVAL", t: "Triệt lông <span class=\"lady\">chỉ nữ</span>", rows: [["Hai nách", P.waki, 0, "15 phút"], ["Mặt – 1 vùng", P.face1, 0], ["Nách + viền bikini", P.wakiV, 0, "25 phút"], ["VIO", P.vio, 0, "40 phút"], ["Toàn thân (có mặt, VIO)", P.fullbody, 0, "120 phút"]],
+      sm: "Chỉ dành cho nữ. Chăm sóc làm đẹp giúp lông thưa và mờ đi, không phải dịch vụ y tế. Kết quả có thể khác nhau tùy mỗi người." },
+    firstT: "Ưu đãi khai trương dành cho khách mới", firstEn: "GRAND OPENING",
+    firstItems: [["Gel tay một màu<br>ombre nhũ", P.op_one], ["Mắt mèo<br>flash", P.op_mag], ["Gel chân<br>một màu", P.op_foot], ["Triệt lông VIO<br><span class=\"lady\">chỉ nữ</span>", P.op_vio]],
+    firstP: "<b>50 khách đầu tiên (theo thứ tự đến tiệm từ 12/12) giảm thêm ¥500.</b> Khách mới làm bộ mới được tháo gel mềm miễn phí.<br>Mỗi người 1 lần, đã gồm thuế, trong thời gian khai trương; ngày kết thúc và số suất còn lại báo trên website.",
+    legal4: "Giá đã gồm thuế. Yume là salon chăm sóc sắc đẹp và thư giãn, không thực hiện thủ thuật y tế.",
+    w_sub: "NAIL · FACIAL · HAIR REMOVAL", w_svc: "Làm móng　Da mặt　Triệt lông", w_access: "Cửa Đông ga Takenotsuka · 1 phút · 10:00–22:00",
+    w_items: [["Gel tay một màu", P.op_one], ["Gel chân một màu", P.op_foot], ["Triệt lông VIO <span class=\"lady\">chỉ nữ</span>", P.op_vio]],
+    w_qr: ["Đặt lịch online", "24/24 · tiếng Việt"], w_note: "Giá khách mới, mỗi người 1 lần, đã gồm thuế, trong thời gian khai trương. Chi tiết trên website.",
+    r_svc: "Làm móng<i>·</i>Da mặt<i>·</i>Triệt lông", r_access: "<b>Cửa Đông ga Takenotsuka · đi bộ 1 phút</b><br>10:00–22:00 (nhận khách cuối 20:30)",
+    r_by: "Thẻ giới thiệu này được đặt tại đây với sự hỗ trợ của<br><span class=\"blank\"></span><br>Khi đến Yume, bạn cho tiệm biết đã nhận thẻ ở đây nhé!",
+    take: "Mời bạn nhận thẻ giới thiệu", takeEn: "Please take one", p_access: "Cửa Đông ga Takenotsuka (竹ノ塚) · 1 phút · 10:00–22:00",
+    c_svc: "Làm móng<i>·</i>Da mặt<i>·</i>Triệt lông<i>·</i>Dưỡng tay", c_stripe: "ĐẶT LỊCH ONLINE 24/24　yumebeautyspa.com/vi",
+    c_dl: [["Đ/c", "竹の塚1-29-11<br>アーバンステージ"], ["Giờ", "10:00–22:00 (khách cuối 20:30)"], ["ĐT", "<b>070-2813-6693</b>"], ["LINE", "<b>@534zwthb</b>"]],
+  }
+}[L];
+
+const pages = [];
+const SIZES = { flyer: "154mm 216mm", info: "210mm 297mm", rack: "106mm 216mm", pop: "154mm 111mm", card: "97mm 61mm", letter: "210mm 297mm", window: "297mm 420mm" };
+
+if (K === "flyer") {
+  pages.push(`<section class="page bleed flyer f1">${WM()}<div class="trim">
+    ${BRAND()}
+    <div class="archline"></div><div class="arch"><img src="${IMG}gel-one-900.webp" alt=""></div>
+    <div class="imgnote">${L === "ja" ? "※写真はイメージです" : "Ảnh minh họa"}</div>
+    ${L === "ja"
+      ? `<div class="catch serif tate">${T.catch}</div><div class="catch2 tate">${T.catch2}</div>`
+      : `<div class="catch serif">Khoảnh khắc<br><em>như một<br>giấc mơ</em></div><div class="catch2">${T.catch2}<br>Nhân viên nói tiếng Việt</div>`}
+    <div class="svc">${["nail", "face", "hair", "hand"].map((k, i) => `<div><span class="ico">${ICON[k]}</span>${T.svc[i]}</div>`).join("")}</div>
+    ${OPEN}
+    <div class="offer"><h3 class="serif"><span>${T.offerEn}</span>${T.offerT}</h3>
+      <div class="items">${T.offer.map(([n, p]) => `<div><b>${n}</b><span class="price">${Y(p)}<small>${T.tax}</small></span></div>`).join("")}</div>
+      <div class="plus">${T.plus}</div></div>
+    <div class="access">${T.access}</div>
+  </div></section>`);
+  pages.push(`<section class="page bleed flyer f2">${WM()}<div class="trim">
+    <div class="hd"><span class="en">${T.menuEn}</span><span>${T.menuJa}</span></div>
+    <div class="cats">${T.cats.map(c => `<div class="cat">
+      ${c.img ? `<div class="ph"><img src="${IMG}${c.img}" alt=""></div>` : `<div class="ph ico">${ICON[c.icon]}</div>`}
+      <div><h4 class="serif">${c.t}${c.lady ? ` <span class="lady">${c.lady}</span>` : ""}<small>${c.en}</small></h4>${c.rows.map(r => row(...r)).join("")}
+      ${c.first ? `<span class="first">${c.first}</span>` : ""}${c.note ? `<p>${c.note}</p>` : ""}</div></div>`).join("")}</div>
+    <div class="info"><dl>${T.dl.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
+      <div class="qrs"><div><div class="qr"><img src="${QRW("flyer")}" alt=""></div><b>${T.qw[0]}</b>${T.qw[1]}</div>
+        <div><div class="qr"><img src="qr-line.svg" alt=""></div><b>${T.ql[0]}</b>${T.ql[1]}</div></div></div>
+    <div class="legal">${T.legal}</div>
+  </div></section>`);
+}
+
+if (K === "info") {
+  const blk = b => `<div><h4 class="serif">${b.t}<small>${b.en}</small></h4>${b.rows.map(r => row(...r)).join("")}${b.sm ? `<p class="sm">${b.sm}</p>` : ""}</div>`;
+  pages.push(`<section class="page info4"><div class="frame">${WM()}</div>
+    ${BRAND()}
+    <div class="slogan serif">${T.slogan}</div>
+    ${OPEN}
+    <div class="lead">${T.lead}</div>
+    <div class="flow"><div class="cols">${blk(T.i_nail)}${blk(T.i_fac)}${blk(T.i_foot)}${blk(T.i_hair)}</div>
+    <div class="first"><h4 class="serif"><small>${T.firstEn}</small>${T.firstT}</h4>
+      <div class="items">${T.firstItems.map(([n, p]) => `<div><b>${n}</b><span class="price">${Y(p)}<small>${T.tax || ""}</small></span></div>`).join("")}</div>
+      <p>${T.firstP}</p></div>
+    <div class="bottom"><dl>${T.dl.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
+      <div class="q"><div class="qr"><img src="${QRW("store")}" alt=""></div><b>${T.qw[0]}</b>${T.qw[1]}</div>
+      <div class="q"><div class="qr"><img src="qr-line.svg" alt=""></div><b>${T.ql[0]}</b>${T.ql[1]}</div></div></div>
+    <div class="legal">${T.legal4}</div>
+  </section>`);
+}
+
+if (K === "rack") {
+  pages.push(`<section class="page bleed rack r1">${WM()}<div class="trim">
+    ${BRAND()}
+    <div class="archline"></div><div class="arch"><img src="${IMG}set-design-900.webp" alt=""></div>
+    <div class="imgnote">${L === "ja" ? "※写真はイメージです" : "Ảnh minh họa"}</div>
+    <div class="catch serif" ${L === "vi" ? 'style="font-size:5.2mm;letter-spacing:.04em"' : ""}>${T.catch1}</div>
+    <div class="svc">${T.r_svc}</div>
+    ${OPEN}
+    <div class="access">${T.r_access}</div>
+    <div class="by">${T.r_by}</div>
+  </div></section>`);
+  pages.push(`<section class="page bleed rack r2"><div class="trim">
+    <div class="hd"><span class="en">${T.menuEn}</span><span>${T.menuJa}</span></div>
+    <div class="list">${T.cats.map(c => `<h4 class="serif">${c.t}${c.lady ? ` <span class="lady">${c.lady}</span>` : ""}<small>${c.en}</small></h4>${c.rows.map(r => row(...r)).join("")}`).join("")}</div>
+    <div class="first"><h4 class="serif">${T.offerT}</h4>
+      ${T.firstItems.map(([n, p]) => row(n.replace("<br>", " "), p, 0)).join("")}
+      <p>${T.plus.replace(/<\/?b>/g, "").replace("<br>", "。")}</p></div>
+    <div class="info"><dl>${T.dl.filter((_, i) => i !== 2).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
+      <div class="q"><div class="qr"><img src="${QRW("partner")}" alt=""></div><b>${T.qw[0]}</b>${T.qw[1]}</div></div>
+    <div class="legal">${T.legal}</div>
+  </div></section>`);
+}
+
+if (K === "pop") {
+  pages.push(`<section class="page bleed pop">${WM("l")}${WM("r")}<div class="trim">
+    <div class="frame"></div>
+    <div class="take serif">${T.take}<small>${T.takeEn}</small></div>
+    <div class="rule"></div>
+    ${BRAND(false)}
+    <div class="svc">${T.r_svc}</div>
+    <div class="access">${T.p_access}</div>
+    <div class="web en">yumebeautyspa.com</div>
+  </div></section>`);
+}
+
+if (K === "card") {
+  pages.push(`<section class="page bleed card c1">${WM()}<div class="trim">
+    ${BRAND()}
+    <div class="slogan serif">${T.slogan}</div>
+    <div class="svc">${T.c_svc}</div>
+  </div></section>`);
+  pages.push(`<section class="page bleed card c2"><div class="trim">
+    <div class="l"><div class="nm">Yume Beauty Spa &amp; Nail</div><div class="kana">${L === "ja" ? "竹ノ塚駅 東口 徒歩1分" : "Ga Takenotsuka · cửa Đông · 1 phút"}</div>
+      <dl>${T.c_dl.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl></div>
+    <div class="r"><div class="qr"><img src="${QRW("shopcard")}" alt=""></div><b>${T.qw[0]}</b>${T.qw[1]}</div>
+  </div><div class="stripe">${T.c_stripe}</div></section>`);
+}
+
+if (K === "letter") {
+  const LJ = `
+    <div class="head"><img src="${LOGO}" alt=""><div><div class="nm">Yume Beauty Spa &amp; Nail</div><div class="kana">ユメ ビューティースパ＆ネイル</div></div></div>
+    <p class="date">2026年　　月　　日</p>
+    <p class="to"><span class="blank"></span>御中</p>
+    <p class="from"><b>Yume Beauty Spa &amp; Nail</b><br>東京都足立区竹の塚1丁目29-11 アーバンステージ<br>TEL 070-2813-6693　担当：＿＿＿＿＿＿</p>
+    <h1 class="serif">ショップカード設置のお願い</h1>
+    <p>拝啓　師走の候、貴店におかれましてはますますご清栄のこととお慶び申し上げます。</p>
+    <p>このたび、竹ノ塚駅東口から徒歩1分の場所に、ネイル・フェイシャル・光脱毛の美容サロン「Yume Beauty Spa &amp; Nail」をオープンする運びとなりました。12月12日にプレオープン、12月19日にグランドオープンを予定しており、地域の皆様に長く親しんでいただけるサロンを目指しております。</p>
+    <p>つきましては、誠に恐縮ではございますが、貴店のレジ横や待合スペースなどに、当店のショップカードを設置させていただけないでしょうか。ご多用のところ恐れ入りますが、ご検討いただけましたら幸いです。何卒よろしくお願い申し上げます。</p>
+    <p style="text-align:right">敬具</p>
+    <p class="ki serif">記</p>
+    <ol>
+      <li><b>設置物</b>　ショップカード（100×210mm）20〜30枚程度、専用カードスタンド1個</li>
+      <li><b>費用</b>　設置にかかる費用は一切ございません。カードの補充・入れ替えは当店スタッフが行います</li>
+      <li><b>相互設置</b>　ご希望に応じて、貴店のショップカードやチラシも当店の受付に設置させていただき、ご来店のお客様にご紹介いたします</li>
+      <li><b>回収</b>　設置がご不要となりましたら、お電話またはLINEにてご連絡ください。速やかに回収いたします</li>
+    </ol>
+    <p class="ijo">以上</p>
+    <div class="box"><div>当店について：ネイル（ハンド・フット）、フェイシャル、光脱毛（女性のお客様限定）、ハンドケア。<br>10:00〜22:00（最終受付 20:30）・日本語・ベトナム語対応<br>LINE @534zwthb　・　yumebeautyspa.com</div>
+      <div><div class="qr"><img src="${QRW("partner")}" alt=""></div><small>WEBサイト</small></div></div>
+    <div class="slip"><span class="cut">キリトリ</span><h5>ご回答欄（お手数ですが、ご記入のうえスタッフにお渡しください。後日のご回答でも結構です）</h5>
+      <div class="ck"><span>□ 設置可能</span><span>□ 相互設置を希望</span><span>□ 今回は見送り</span><span>□ 責任者確認後に回答</span></div>
+      <div class="ln"><span>貴店名</span><i></i><span>ご担当者</span><i></i></div>
+      <div class="ln"><span>ご連絡先</span><i></i><span>補充のご希望時期</span><i></i></div></div>`;
+  const LV = `
+    <div class="head"><img src="${LOGO}" alt=""><div><div class="nm">Yume Beauty Spa &amp; Nail</div><div class="kana">NAIL · SPA · TAKENOTSUKA</div></div></div>
+    <p class="date">Ngày　　tháng　　năm 2026</p>
+    <p class="to">Kính gửi: <span class="blank"></span></p>
+    <p class="from"><b>Yume Beauty Spa &amp; Nail</b><br>東京都足立区竹の塚1丁目29-11 アーバンステージ<br>Điện thoại 070-2813-6693　Người liên hệ: ＿＿＿＿＿＿</p>
+    <h1 class="serif">Thư đề nghị đặt thẻ giới thiệu tiệm</h1>
+    <p>Kính chào quý cửa hàng,</p>
+    <p>Yume Beauty Spa &amp; Nail là salon làm móng, chăm sóc da mặt và triệt lông mới mở ở cửa Đông ga Takenotsuka (竹ノ塚), đi bộ 1 phút. Tiệm nhận khách từ 12/12 và khai trương ngày 19/12/2026. Nhân viên của tiệm nói được tiếng Việt và tiếng Nhật.</p>
+    <p>Chúng tôi xin phép được đặt một ít thẻ giới thiệu tiệm ở quầy thu ngân hoặc chỗ khách chờ của quý cửa hàng, để bà con người Việt quanh đây biết thêm một chỗ làm đẹp gần nhà.</p>
+    <ol>
+      <li><b>Đặt gì:</b> khoảng 20–30 thẻ (100×210mm) và 1 kệ nhỏ đựng thẻ</li>
+      <li><b>Chi phí:</b> hoàn toàn không tốn gì. Nhân viên Yume sẽ ghé bổ sung thẻ</li>
+      <li><b>Giới thiệu qua lại:</b> nếu quý cửa hàng muốn, Yume cũng xin đặt thẻ hoặc tờ rơi của quý cửa hàng ở quầy lễ tân để giới thiệu cho khách</li>
+      <li><b>Thu lại:</b> khi không cần nữa, chỉ cần gọi điện hoặc nhắn LINE, tiệm sẽ đến lấy ngay</li>
+    </ol>
+    <p>Rất mong được quý cửa hàng giúp đỡ. Xin chân thành cảm ơn.</p>
+    <p style="text-align:right">Trân trọng,<br>Yume Beauty Spa &amp; Nail</p>
+    <div class="box"><div>Dịch vụ: làm móng tay, móng chân, chăm sóc da mặt, triệt lông ánh sáng (chỉ dành cho nữ), dưỡng tay.<br>10:00–22:00 (nhận khách cuối 20:30) · Tiếng Việt, tiếng Nhật<br>LINE @534zwthb · yumebeautyspa.com/vi</div>
+      <div><div class="qr"><img src="${QRW("partner")}" alt=""></div><small>Website</small></div></div>
+    <div class="slip"><span class="cut">CẮT THEO ĐƯỜNG NÀY</span><h5>Phần trả lời (xin điền và đưa lại cho nhân viên Yume, trả lời sau cũng được)</h5>
+      <div class="ck"><span>□ Đồng ý đặt thẻ</span><span>□ Muốn giới thiệu qua lại</span><span>□ Lần này chưa được</span><span>□ Hỏi chủ tiệm rồi báo lại</span></div>
+      <div class="ln"><span>Tên cửa hàng</span><i></i><span>Người phụ trách</span><i></i></div>
+      <div class="ln"><span>Liên lạc</span><i></i><span>Thời gian muốn bổ sung thẻ</span><i></i></div></div>`;
+  pages.push(`<section class="page letter"><div class="in">${L === "ja" ? LJ : LV}</div></section>`);
+}
+
+if (K === "window") {
+  pages.push(`<section class="page win">${WM("l")}${WM("r")}<div class="frame"></div>
+    ${BRAND()}
+    <div class="slogan serif">${T.slogan}</div>
+    <div class="archline"></div><div class="arch"><img src="${IMG}gel-one-900.webp" alt=""></div>
+    <div class="imgnote">${L === "ja" ? "※写真はイメージです" : "Ảnh minh họa"}</div>
+    <div class="sub en">${T.w_sub}</div>
+    ${OPEN}
+    <div class="offer"><h3 class="serif"><span>${T.firstEn}</span>${T.firstT}</h3>
+      <div class="items">${T.w_items.map(([n, p]) => `<div><b>${n}</b><span class="price">${Y(p)}<small>${T.tax}</small></span></div>`).join("")}</div>
+      <p>${T.w_note}</p></div>
+    <div class="bot"><div class="acc">${T.w_access}<br><span class="tel">TEL 070-2813-6693</span></div>
+      <div class="q"><div class="qr"><img src="${QRW("store")}" alt=""></div><b>${T.w_qr[0]}</b>${T.w_qr[1]}</div></div>
+  </section>`);
+}
+
+document.head.insertAdjacentHTML("beforeend", `<style>@page { size: ${SIZES[K]}; margin: 0; }</style>`);
+document.body.insertAdjacentHTML("beforeend", pages.join(""));
+</script>
+</body>
+</html>

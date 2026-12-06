@@ -1,0 +1,65 @@
+# Bộ ấn phẩm in – tờ rơi, giấy đặt quán, thẻ gửi cửa hàng (7/12/2026)
+
+Giám đốc 7/12: "Tờ rơi phát ở ga – loại giấy thông tin để ở quán hoặc ngoài cửa quán – giấy để đi nhờ các cửa hàng đặt tại đó và giới thiệu hộ… tinh tế đẹp chuẩn form Nhật để đi chào mời, có cả bản tiếng Việt."
+
+Nguồn thiết kế: `print/an-pham.html` (một tệp, đổi `?k=` và `&lang=ja|vi`). Xuất PDF + ảnh xem trước: `bash tools/an-pham-pdf.sh` → `print/an-pham/`.
+Rà soát: ChatGPT mã **YUME-PRINT-01** (trò chuyện tạm thời 7/12) – kết quả ghi ở mục cuối.
+
+## Danh sách
+| Mã | Ấn phẩm | Khổ | Dùng ở đâu | Tệp in (JA / VI) | QR web (đo khách) |
+|---|---|---|---|---|---|
+| flyer | チラシ hai mặt | A5 148×210 (+3mm tràn lề) | Phát ở ga, bỏ hòm thư, kẹp trong túi khách | `flyer-ja.pdf` / `flyer-vi.pdf` | `utm_source=flyer` |
+| info | 店頭案内 (bảng giá + ưu đãi, nhiều chữ) | A4 dọc, viền trắng (in máy văn phòng được) | Quầy lễ tân, để khách cầm đọc | `info-ja.pdf` / `info-vi.pdf` | `utm_source=store` |
+| window | 店頭ポスター ít chữ, chữ to | A3 dọc (in A4: chọn "Vừa trang") | Dán cửa kính, kẹp bảng chữ A trước cửa | `window-ja.pdf` / `window-vi.pdf` | `utm_source=store` |
+| rack | 設置用カード hai mặt | 100×210 (+3mm) | Gửi nhờ cửa hàng khác ngành đặt ở quầy; mặt trước có ô ghi tên cửa hàng đã giúp | `rack-ja.pdf` / `rack-vi.pdf` | `utm_source=partner` |
+| pop | 卓上POP "ご自由にお取りください" | A6 ngang 148×105 (+3mm) | Đặt cạnh xấp thẻ ở cửa hàng bạn (gấp đôi tờ A5 hoặc dán lên bìa cứng) | `pop-ja.pdf` / `pop-vi.pdf` | – |
+| card | ショップカード hai mặt | 91×55 (+3mm) | Đưa khách sau khi làm, để ở quầy, đưa khi đi chào | `card-ja.pdf` / `card-vi.pdf` | `utm_source=shopcard` |
+| letter | 設置のお願い (thư nhờ đặt thẻ) + phiếu trả lời cắt rời | A4 | Mang theo khi đi chào cửa hàng; để lại 1 bản | `letter-ja.pdf` / `letter-vi.pdf` | `utm_source=partner` |
+
+Bản VI dùng cho tiệm/quán của người Việt (Adachi, Soka, Kawaguchi…) và để phát cho khách Việt; bản JA cho cửa hàng/khách Nhật. Khách Philippines/Trung Quốc: tạm dùng bản JA (trên thẻ có QR web, web có tiếng Anh).
+
+## Thiết kế
+- Tông kem – vàng đồng như ảnh bìa đang dùng (`--gold #C59D49`, chữ `#302923`), logo bướm, chữ Cormorant Garamond + Shippori Mincho (JA) / Noto Serif (VI).
+- "Form Nhật": khung ảnh vòm (アーチ), câu 「夢のような、ひとときを。」 viết dọc (縦書き) ở bản JA, nhiều khoảng trắng, đường kẻ mảnh vàng, giá căn phải có dấu chấm dẫn (リーダー).
+- Ảnh: Unsplash/Pexels đã có giấy phép (`assets/img/photos/CREDITS.md`), luôn ghi 「※写真はイメージです / Ảnh minh họa」. Có ảnh thật tại quán thì thay.
+- Giá: `assets/js/menu-data.js` ngày 7/12 (bảng `P` trong `an-pham.html`). Không gạch giá. Giá lần đầu luôn kèm điều kiện (khách mới, 1 lần, thời gian khai trương, ngày kết thúc báo trên web).
+- Câu bắt buộc: 「当店はリラクゼーションと美容を目的としたサロンです。医療行為は行いません。」; 光脱毛 kèm "女性のお客様のみ・医療行為ではなく・個人差".
+
+## Trước khi in (giám đốc)
+1. **Số tầng/phòng** ở アーバンステージ: địa chỉ hiện thiếu tầng – khách đi bộ sẽ khó tìm. Báo số tầng để thêm vào mọi ấn phẩm.
+2. **Cách thanh toán** (tiền mặt, PayPay, thẻ qua Airペイ?): chưa in vì chưa chắc; báo để thêm.
+3. **Quét thử QR** bằng điện thoại trên bản in thử (mỗi loại 1 tờ).
+4. **Phát tờ rơi ở ga:** trong khuôn viên ga (東武) phải được ga cho phép; trên vỉa hè trước ga thường cần 道路使用許可 của 竹の塚警察署 (hỏi trước). Bỏ hòm thư: không bỏ vào nhà có dán 「チラシお断り」.
+5. **Ưu đãi khai trương** chưa có ngày kết thúc: in số lượng vừa phải (ví dụ 500–1,000 tờ A5) để không phải bỏ khi đổi giá.
+
+## Gợi ý in (tham khảo)
+- In online (ラクスル, プリントパック…): nộp PDF có lề tràn (`flyer`, `rack`, `card`, `pop`). Giấy gợi ý: A5 コート90–110kg hai mặt màu; thẻ 100×210 マットコート180kg; ショップカード マット220kg trở lên.
+- `info` và `letter`: in máy văn phòng A4, giấy thường hoặc giấy dày; chọn "Thực tế (100%)", bật "Đồ họa nền".
+- Canva: bản chỉnh được trong Canva (xem mục dưới) để giám đốc sửa chữ nhỏ hoặc đặt in qua Canva Print.
+
+## Đi chào cửa hàng (quy trình gợi ý)
+1. Chọn cửa hàng khác ngành gần ga (quán cà phê, tiệm bánh, phòng gym, tiệm giặt, tiệm tạp hóa Việt…), không chọn tiệm nail/mi/esthe.
+2. Mang: thư 設置のお願い (2 bản), 20–30 thẻ 100×210, 1 kệ nhỏ + POP, vài ショップカード, và đề nghị đặt thẻ của họ ở quầy Yume.
+3. Ghi tên cửa hàng vào ô trên thẻ trước khi để lại (biết khách đến từ đâu); ghi vào `docs/sns/SALE-TU-DONG.md` bảng truyền thông/cửa hàng bạn (chỉ tên cửa hàng).
+4. Không trả tiền, không hứa hoa hồng cho việc giới thiệu (nếu sau này muốn có thưởng giới thiệu: xem 消費者庁 FAQ Q31 về ステマ trước).
+
+## Rà soát ChatGPT YUME-PRINT-01 (7/12, trò chuyện tạm thời)
+Kết luận chung **CONDITIONAL GO** – thiết kế 9/10, chữ Nhật 8.5, pháp lý 8, chuyển đổi khách 7.5; "giữ khoảng 90% thiết kế". Theo từng loại: A5 JA/VI, A4 quầy, thẻ 100×210, danh thiếp, thư = CONDITIONAL GO; POP = GO; **A4 dán kính/bảng A = NO-GO vì nhiều chữ** → đã làm bản riêng `window` (A3, ít chữ, chữ to).
+
+Đã sửa theo góp ý:
+- Điều kiện ¥500 viết đủ ngay cạnh khung giá: 「先着50名様（12/12以降のご来店順）は、さらに¥500引き」 (đúng `menu-data.js`); tháo gel: 「ご新規様は付け替え時のソフトジェルオフ無料」.
+- 「初回限定価格」→「オープン記念・ご新規様限定価格」; HAIR CARE → **HAIR REMOVAL**; thẻ 「女性限定」 cạnh giá 光脱毛 VIO; câu 「女性のお客様限定の美容ケアです。医療脱毛ではありません。仕上がりには個人差があります。」.
+- Năm 2026 trên dải ngày (2026.12.12 PRE-OPEN); 「最終受付 20:30（メニューにより異なります）」; 定休日 「不定休（当面は毎日営業）」; 「お顔 1部位」; câu soi da 「施術前にスコープで、お肌の状態を一緒に確認します（無料）」 + câu オプション.
+- Mặt trước A5 có dòng đặt lịch TEL/LINE/WEB; mặt sau thêm dòng 「ご予約 WEB（24時間）・LINE・お電話」; chữ điều kiện to hơn.
+- Thẻ đối tác: 「こちらのカードは、＿＿様のご厚意により設置させていただいております。ご来店の際は「こちらのカードを見た」とお伝えください。」 – chỉ điền tên khi cửa hàng đồng ý. Mặt sau bớt chữ.
+- POP bỏ ngày khai trương (dùng lâu dài); danh thiếp chữ liên hệ to hơn.
+- Thư: theo bản ChatGPT đề xuất (敬具 trước 記, 「専用カードスタンド」「当店スタッフが行います」「速やかに回収いたします」); phiếu trả lời 「設置可能／相互設置を希望／今回は見送り／責任者確認後に回答」, thêm "後日のご回答でも結構です", ô viết rộng hơn.
+- Bản Việt: "Ưu đãi khai trương dành cho khách mới", "Sơn gel…", "Triệt lông mặt – 1 vùng", "không phải dịch vụ y tế", "kết quả có thể khác nhau tùy mỗi người", "Triệt lông chỉ dành cho nữ", câu trên thẻ đối tác và tiêu đề thư theo góp ý.
+
+## Bản Canva (7/12)
+Hai bản tờ rơi A5 mặt trước làm bằng Canva AI theo cùng nội dung, để giám đốc tự sửa chữ hoặc đặt in qua Canva Print:
+- JA: https://canva.link/3tut3gy5c2pyzr5 (đã sửa 「スバ」→「スパ＆」, 「PRE-OPEN | GRAND OPEN」, ngoặc toàn góc).
+- VI: https://canva.link/mojljbk3i18w9ox (đã sửa ký hiệu "₳500"→"¥500", câu tháo gel).
+- Lưu ý: chỉ có mặt trước, chưa có câu 「医療行為は行いません」 và bảng giá đầy đủ – khi in hai mặt, dùng mặt sau từ `flyer-ja.pdf` / `flyer-vi.pdf`. Tài khoản Canva của bản này khác tài khoản Canva đang đăng nhập trên Chrome; mở bằng link trên, nếu báo không có quyền thì dùng tài khoản đã kết nối Claude.
+
+Chưa làm (cần giám đốc): bản đồ nhỏ + số tầng + ảnh mặt tiền thật; cách thanh toán; chọn 予約優先制 hay 完全予約制; ngày kết thúc ưu đãi khai trương. Giấy gợi ý của ChatGPT: A5 マットコート135kg, A4 135–180kg, thẻ 100×210 180–220kg, POP/danh thiếp 220kg, thư 上質紙90–110kg. PDF xuất từ Chrome là RGB – nhà in Nhật nhận và tự đổi CMYK (màu có thể hơi khác: in thử 1 tờ trước).
