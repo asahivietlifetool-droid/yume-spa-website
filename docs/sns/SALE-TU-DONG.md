@@ -2,6 +2,17 @@
 
 Giám đốc 7/12: "Tự nghiên cứu chiến thuật marketing và đem khách hàng về, tự đặt tự chạy. Giờ bạn là nhân viên sale." Task chạy: `yume-sale-moi-ngay` (2 lượt/ngày: 11:30 và 19:30; giám đốc 7/12 tối: gấp đôi mức tương tác). Nhật ký: `docs/sns/nhat-ky-sale.md`.
 
+## Tệp khách chính (giám đốc 7/12) – mọi việc phải phủ đủ
+| Tệp | Ngôn ngữ | Kênh chính | Ghi chú |
+|---|---|---|---|
+| Người Nhật | JA | IG + Threads @yumebeautyspa_takenotsuka, FB 竹ノ塚, X, Google Maps, trang tin địa phương | Hàng xóm quanh ga, vùng P0/P1 |
+| Người Việt | VI | FB "YUME SPA" + nhóm người Việt (Adachi, Soka, Koshigaya, Kawaguchi) | Đã có nhóm trong KE-HOACH-1-TUAN.md |
+| Người Philippines | EN (+ vài câu Tagalog lịch sự, ví dụ "Salamat po") | FB "Yume Beauty Spa & Nail Tokyo" + nhóm FB người Philippines ở Tokyo/Adachi/Saitama, IG thẻ #pinoyinjapan #filipinainjapan | 竹ノ塚 có cộng đồng Philippines lớn. Tìm nhóm, xem nội quy, xin vào bằng vai Trang EN |
+| Người Trung Quốc | 简体中文 (+ 繁體 khi khách Đài/HK) | IG thẻ #东京美甲 #日本美甲 #足立区 #竹之塚, nhóm FB người Hoa ở Tokyo (cho phép quảng cáo), Google Maps (trả lời đánh giá bằng tiếng Trung) | 小红书/WeChat là kênh chính của họ nhưng cần tài khoản – giám đốc tạo. Website chưa có trang tiếng Trung |
+| Khách du lịch | EN | Google Maps (ảnh, giờ, giá, trả lời tiếng Anh), IG thẻ #tokyonails #japanesenails #nailsalontokyo, trang EN của website | 竹ノ塚 là khu dân cư, du khách ít – ưu tiên thấp hơn 4 tệp trên |
+
+Trả lời khách bằng đúng ngôn ngữ họ viết (JA/VI/EN/中文). Chữ tiếng Trung tự soạn phải ngắn, rõ, không quảng cáo quá đà; giá và ưu đãi giống bản JA.
+
 ## Thứ tự ưu tiên mỗi ngày
 1. **Trả lời khách trước** (ra tiền nhanh nhất): hộp thư Meta Business Suite (FB 竹ノ塚 + IG, FB EN, FB VI YUME SPA), X (thông báo + tin nhắn), Threads (hoạt động), Google (đánh giá, câu hỏi). Trả lời trong ngày, giọng nhân viên tiệm, theo skill `viet-tu-nhien`.
 2. **Tương tác địa phương trên Instagram** (tài khoản yumebeautyspa_takenotsuka).
@@ -14,8 +25,10 @@ Giám đốc 7/12: "Tự nghiên cứu chiến thuật marketing và đem khách
 
 ## Cách thêm để khách biết tiệm và vào website (agent tự làm)
 Hằng ngày (trong 2 lượt):
-- **Bắt người đang tìm tiệm:** tìm trên X, Threads, Instagram, nhóm FB người Việt các câu như 「竹ノ塚 ネイル」「西新井 ネイル」「足立区 ネイル おすすめ」「草加 ネイル」「竹ノ塚 脱毛」「竹ノ塚 フェイシャル」, "tìm tiệm nail Adachi/Saitama/Soka", "nail Takenotsuka". Ai đang hỏi tìm tiệm trong 7 ngày → trả lời 1 lần, ngắn, giới thiệu tiệm + link website (UTM). Không trả lời bài không hỏi.
+- **Xoay vòng tệp khách:** mỗi lượt dành ít nhất 1 bình luận/tương tác cho tệp Philippines hoặc Trung Quốc (thẻ, nhóm ở bảng trên), không chỉ người Nhật.
+- **Bắt người đang tìm tiệm:** thêm câu tìm "nail salon Takenotsuka", "nail salon Adachi", "Pinoy nail Tokyo", 「竹之塚 美甲」「足立区 美甲」「东京 美甲 推荐」. Tìm trên X, Threads, Instagram, nhóm FB người Việt các câu như 「竹ノ塚 ネイル」「西新井 ネイル」「足立区 ネイル おすすめ」「草加 ネイル」「竹ノ塚 脱毛」「竹ノ塚 フェイシャル」, "tìm tiệm nail Adachi/Saitama/Soka", "nail Takenotsuka". Ai đang hỏi tìm tiệm trong 7 ngày → trả lời 1 lần, ngắn, giới thiệu tiệm + link website (UTM). Không trả lời bài không hỏi.
 - **Tiệm hàng xóm:** sau khi đã bình luận 1 lần, nhắn 1 tiệm/quán khác ngành gần ga (quán ăn, cà phê, tiệm bánh, phòng gym) đề nghị chia sẻ story qua lại / để thẻ của nhau ở quầy. Tối đa 1 tin/ngày, không hứa tiền.
+- **Nhóm Philippines/người Hoa (mới 7/12):** mỗi lượt sáng xin vào tối đa 2 nhóm trong bảng `KE-HOACH-1-TUAN.md` bằng vai Trang EN (trả lời câu hỏi vào nhóm bằng thông tin thật của tiệm, không đồng ý điều khoản trả phí), đọc nội quy rồi ghi lại; chỉ đăng khi nội quy cho phép.
 - **Nhóm FB:** xoay vòng các nhóm trong `KE-HOACH-1-TUAN.md`, mỗi nhóm cách nhau ≥7 ngày; xem nội quy trước với nhóm Nhật "Chưa xem" (足立区いいねっ!!, 女性で繋がる…) rồi ghi lại.
 Mỗi tuần (lượt sáng thứ Tư):
 - **Website:** thêm 1 bài 美容コラム 3 thứ tiếng vào `src/news.json` nhắm tìm kiếm địa phương (ví dụ: 竹ノ塚でジェルネイル初めての方へ / 西新井・草加から竹ノ塚へのアクセス / 冬のハンドケア / 光のムダ毛ケアの流れ), giá dùng mã từ menu-data.js, theo từ cấm trong BAN-GIAO; `node tools/build.mjs` + `--check`; commit, push; rồi vào Search Console (authuser=7) yêu cầu lập chỉ mục trang mới.
@@ -29,6 +42,8 @@ Mỗi tuần (lượt sáng thứ Tư):
 - minimo (ứng dụng tìm mẫu nail/mi lớn nhất Nhật): đăng tuyển mẫu móng – hợp nhất với đợt ¥2,990.
 - Yahoo!プレイス, Bing Places: hồ sơ tiệm miễn phí (cần ID Yahoo/Microsoft của quán).
 - Pinterest (tài khoản doanh nghiệp): ghim mẫu móng dẫn về website.
+- 小红书 (Xiaohongshu/RED): kênh số 1 của người Trung Quốc ở Nhật để tìm tiệm làm đẹp – rất nên có.
+- TripAdvisor / Klook / KKday: cho khách du lịch (Klook/KKday thu hoa hồng – giám đốc quyết).
 - TikTok: video tay làm móng khi có video thật.
 - LINE公式: tin nhắn hàng loạt chỉ gửi khi giám đốc đồng ý (gói miễn phí có giới hạn số tin/tháng).
 Khi giám đốc tạo xong và đăng nhập sẵn trên Chrome, agent đưa vào việc hằng ngày.

@@ -13,3 +13,4 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Giám đốc 7/12 tối: gấp đôi mức tương tác (10 bình luận, 30 thích, 10 theo dõi/ngày) → task đổi thành 2 lượt 11:30 + 19:30; thêm cách thu hút khách/website vào SALE-TU-DONG.md.
 - Thử "bắt người đang tìm tiệm" trên X (竹ノ塚 ネイル, 足立区 ネイル おすすめ): không có ai hỏi trong 7 ngày gần đây → không trả lời gì.
 - Đã dùng hôm nay: 4 bình luận, 4 thích, 5 theo dõi trên IG.
+- Giám đốc 7/12: tệp khách chính Nhật – Việt – Philippines – Trung Quốc + khách du lịch → thêm bảng tệp khách vào SALE-TU-DONG.md; tìm được 4 nhóm FB Philippines + 5 nhóm người Hoa, ghi vào KE-HOACH-1-TUAN.md (chưa xin vào).
