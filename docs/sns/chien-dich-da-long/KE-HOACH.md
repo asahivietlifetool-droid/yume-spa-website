@@ -2,7 +2,7 @@
 
 Giám đốc 5/12: đẩy mảng **chăm sóc da mặt (da mụn, lỗ chân lông), triệt lông, facial thư giãn**; dùng các gói rẻ với câu "chỉ từ"; mồi khách bằng **soi da miễn phí**; câu chữ tự nhiên, không vướng luật; tăng tương tác; mảng da + triệt lông dự kiến chiếm **50–60% doanh thu**.
 
-Trạng thái: **bản nháp, CHƯA ĐĂNG**. Chờ (1) ChatGPT rà soát (câu hỏi `chatgpt-YUME-SKIN-01.md`), (2) giám đốc duyệt chữ + ảnh, rồi mới hẹn giờ.
+Trạng thái: **ĐÃ HẸN GIỜ cả 22 bài (đêm 6→7/12/2026, agent qua Meta Business Suite + x.com)**. Bắt đầu chậm 1 ngày vì duyệt xong lúc 23:52 ngày 6/12 → lịch dời: 7–12/12 và bài 11/12 cũ dời sang 13/12. ChatGPT YUME-SKIN-01 chưa gửi (không chặn việc đăng; có thể gửi để rà soát vòng sau).
 
 Giám đốc duyệt đăng: GO (6/12/2026, giám đốc nhắn "Go" sau khi xem 15 ảnh và kế hoạch; áp dụng cho 22 bài trong `docs/sns/kho-bai/da-long-06-12.json`, KHÔNG gồm ảnh trước/sau trong thư mục Drive).
 ## 1. Mục tiêu và cách đo
@@ -58,16 +58,18 @@ Câu bắt buộc: facial → 「当店はリラクゼーションと美容を�
 
 Soi da miễn phí hợp lệ khi: miễn phí thật, không ép mua, ghi 「その日に決めなくて大丈夫」; gói > ¥50,000 chỉ bán bằng giấy 特商法 (`docs/hop-dong/`). **Tiệm phải có máy/kính soi da thật trước 12/12.**
 
-## 5. Lịch đăng 6–12/12 (22 bài, ảnh `docs/sns/kho-bai/img/dl-*.png`, chữ `docs/sns/kho-bai/da-long-06-12.json`)
-| Ngày | JA (IG + FB 竹ノ塚) 15:00 | X 21:00 | FB EN 19:00 | FB VI 21:30 |
+## 5. Lịch đăng thật 7–13/12 (đã hẹn giờ; 22 bài, ảnh `docs/sns/kho-bai/img/dl-*.png`, chữ `docs/sns/kho-bai/da-long-06-12.json` – tên tệp giữ nguyên)
+| Ngày | JA (IG + FB 竹ノ塚) 15:00 | X 21:00 | FB EN 19:00 | FB VI 18:00 |
 |---|---|---|---|---|
-| 6/12 | Soi da miễn phí (dl-ja-1) | soi da | soi da (dl-en-1) | soi da (dl-vi-1) |
-| 7/12 | Triệt lông từ ¥1,650 (dl-ja-3) | giá triệt lông | – | – |
-| 8/12 | Mẹo: 3 điều nên bỏ khi da hay nổi mụn (dl-ja-2) | mẹo | giá triệt lông (dl-en-3) | giá triệt lông (dl-vi-3) |
-| 9/12 | Facial sau giờ làm (dl-ja-5) | facial | – | – |
-| 10/12 | Vì sao bắt đầu triệt lông mùa đông (dl-ja-4) | mùa đông | facial (dl-en-5) | facial (dl-vi-5) |
-| 11/12 | Hỏi đáp triệt lông (dl-ja-6) | hỏi đáp | – | – |
+| 7/12 | Soi da miễn phí (dl-ja-1) | soi da | soi da (dl-en-1) | soi da (dl-vi-1) |
+| 8/12 | Triệt lông từ ¥1,650 (dl-ja-3) | giá triệt lông | – | – |
+| 9/12 | Mẹo: 3 điều nên bỏ khi da hay nổi mụn (dl-ja-2) | mẹo | giá triệt lông (dl-en-3) | giá triệt lông (dl-vi-3) |
+| 10/12 | Facial sau giờ làm (dl-ja-5) | facial | – | – |
+| 11/12 | Vì sao bắt đầu triệt lông mùa đông (dl-ja-4) | mùa đông | facial (dl-en-5) | facial (dl-vi-5) |
 | 12/12 | Bình chọn "bạn lo nhất điều gì" (dl-ja-7) | bình chọn | hỏi đáp (dl-en-6) | hỏi đáp (dl-vi-6) |
+| 13/12 | Hỏi đáp triệt lông (dl-ja-6) | hỏi đáp | – | – |
+
+FB VI đổi từ 21:30 sang **18:00** vì Trang YUME SPA đã có bài hẹn sẵn 12:00 / 19:30 / 20:00 / 21:30 mỗi ngày. Sửa khi hẹn: ja-1211 bỏ 「オープン前から」 (đăng sau ngày mở) → 「これまでに」; x-1210 thêm 「仕上がりには個人差があります」. Mọi bài: đã bấm "Để sau" ở hộp quảng bá, KHÔNG chạy quảng cáo.
 
 15:00 nằm giữa hai khung IG cũ (12:00, 17:00) → cách ≥2 giờ. Người hẹn giờ phải xem lịch đã có trên Business Suite / X trước, tránh trùng giờ. Google: dùng ja-1206 và ja-1207 làm bài "Cập nhật". Story 18:00 các ngày này: đăng lại thẻ của ngày + nhãn dán bình chọn.
 

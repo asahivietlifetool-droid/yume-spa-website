@@ -1,3 +1,5 @@
+> **7/12/2026: KHÔNG CẦN ĐĂNG TAY NỮA – agent đã hẹn giờ đủ 22 bài** (lịch thật ở mục 5 `KE-HOACH.md`: dời +1 ngày, bài 11/12 sang 13/12, FB VI 18:00). Đăng tay lại sẽ bị trùng.
+
 # Đăng từ điện thoại – chiến dịch da mặt + triệt lông 6–12/12
 
 Cách nhanh nhất: app **Meta Business Suite** → Tạo bài → chọn Trang/IG → thêm ảnh → dán chữ → Lên lịch đúng giờ dưới đây. X: app X → soạn → biểu tượng lịch.
