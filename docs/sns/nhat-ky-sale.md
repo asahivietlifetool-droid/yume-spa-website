@@ -15,3 +15,4 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Đã dùng hôm nay: 4 bình luận, 4 thích, 5 theo dõi trên IG.
 - Giám đốc 7/12: tệp khách chính Nhật – Việt – Philippines – Trung Quốc + khách du lịch → thêm bảng tệp khách vào SALE-TU-DONG.md; tìm được 4 nhóm FB Philippines + 5 nhóm người Hoa, ghi vào KE-HOACH-1-TUAN.md (chưa xin vào).
 - Giám đốc 7/12: không cần trang tiếng Trung trên website → bỏ đề xuất; khách Trung dùng bản JA/EN, trả lời tin nhắn bằng tiếng Trung.
+- Giám đốc 7/12: task tự tìm khách tiềm năng + quảng cáo miễn phí trước (story mỗi tối, nhóm FB 2 bài/ngày khác tệp, bài Threads/X theo dịp, Google, trang tin); quảng cáo trả phí chỉ đề xuất từ 21/12. Danh sách khách tiềm năng để trên máy, ngoài repo.

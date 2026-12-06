@@ -17,11 +17,28 @@ Trả lời khách bằng đúng ngôn ngữ họ viết (JA/VI/EN/中文). Ch�
 1. **Trả lời khách trước** (ra tiền nhanh nhất): hộp thư Meta Business Suite (FB 竹ノ塚 + IG, FB EN, FB VI YUME SPA), X (thông báo + tin nhắn), Threads (hoạt động), Google (đánh giá, câu hỏi). Trả lời trong ngày, giọng nhân viên tiệm, theo skill `viet-tu-nhien`.
 2. **Tương tác địa phương trên Instagram** (tài khoản yumebeautyspa_takenotsuka).
 3. **X**: thích/trả lời vài bài địa phương 竹ノ塚・足立区.
-4. **Nhóm Facebook**: tối đa 1 bài/ngày theo bảng và quy tắc ở `KE-HOACH-1-TUAN.md`.
+4. **Nhóm Facebook**: tối đa 2 bài/ngày (sáng + tối, khác tệp khách) theo bảng và quy tắc ở `KE-HOACH-1-TUAN.md`.
 5. **Google Maps** (hồ sơ Google, authuser=7, id 7607297472946490837): trả lời mọi đánh giá mới (cảm ơn cụ thể, không hứa giảm giá, không nhắc thông tin riêng của khách); xem Hỏi & Đáp; bài "Cập nhật" bị từ chối thì sửa và đăng lại; sau 19/12 (hết lịch hẹn sẵn) đăng 2 bài/tuần (ưu đãi thật, ảnh thật nếu có, nút "Đặt lịch"/"Gọi ngay"); thêm ảnh thật mới mà nhân viên gửi.
 6. **Threads**: trả lời bình luận; thích/trả lời 2–3 bài địa phương 竹ノ塚・足立区 (giới hạn như Instagram).
 7. **Liên hệ truyền thông địa phương**: theo dõi trả lời của các tài khoản đã nhắn (bảng dưới); mỗi tuần nhắn tối đa 1 trang tin địa phương mới.
 8. Ghi nhật ký, commit, push.
+
+## Tìm khách tiềm năng + quảng cáo miễn phí trước (giám đốc 7/12)
+Giám đốc 7/12: "cho các tác vụ tự tìm kiếm khách tiềm năng và chạy quảng cáo theo cách free trước". Quảng cáo trả phí (Meta, Google Ads, Hot Pepper…) **chưa chạy**: sau 2 tuần có số liệu, agent chỉ soạn đề xuất (ngân sách, kênh, lý do) để giám đốc quyết và tự nhập thẻ.
+
+**Tìm khách tiềm năng (mỗi lượt):**
+- Nguồn: (a) người hỏi tìm tiệm/giới thiệu tiệm (câu tìm ở mục dưới); (b) người mới chuyển đến 足立区/草加/川口 hỏi chuyện sinh hoạt trong nhóm FB Việt/Philippines/người Hoa; (c) người nói sắp có dịp cần làm đẹp (cưới, 成人式 11/1/2027, Tết, Giáng sinh, tiệc cuối năm, du lịch) trong bài công khai ở vùng P0/P1; (d) người bình luận hỏi về nail/da/lông dưới bài của trang tin địa phương.
+- Cách tiếp cận: trả lời công khai 1 lần, ngắn, có ích trước (trả lời đúng câu họ hỏi), sau đó mới giới thiệu tiệm + LINE @534zwthb hoặc link website có UTM. Nhắn riêng chỉ khi chính họ hỏi công khai và nền tảng cho phép: tối đa 3 tin nhắn riêng/ngày. **Không nhắn riêng người chưa hỏi gì**, không gắn thẻ người lạ, không bình luận vào tài khoản trẻ vị thành niên.
+- Theo dõi lại: họ trả lời mà chưa đặt → tối đa 1 lần nhắc sau ≥3 ngày, rồi thôi.
+- Danh sách khách tiềm năng để **trên máy, ngoài repo**: `%USERPROFILE%\YumeSale\khach-tiem-nang.csv` (cột: ngày, nền tảng, link bài, tệp khách, nhu cầu, đã làm gì, trạng thái). Không ghi số điện thoại/email. Repo chỉ ghi số lượng trong nhật ký.
+
+**Quảng cáo miễn phí (agent tự làm bằng tài khoản sẵn có):**
+- **Story mỗi ngày** (lượt tối, qua Meta Business Suite): 1 story IG + FB 竹ノ塚 dùng lại ảnh đã duyệt trong `docs/sns/kho-bai/` hoặc chia sẻ bài mới nhất; Trang EN/VI 1 story mỗi 2 ngày. Không cần chữ mới.
+- **Nhóm FB 2 bài/ngày**: lượt sáng 1 nhóm, lượt tối 1 nhóm của **tệp khác** (Nhật / Việt / Philippines / người Hoa xoay vòng), mỗi nhóm cách ≥7 ngày, đúng nội quy.
+- **Bài miễn phí theo dịp** (khi không có bài hẹn sẵn hôm đó trên kênh): Threads/X 1 bài ngắn/ngày từ ưu đãi thật đang chạy (tuyển mẫu ¥2,990 đến 16/12; nhận khách 12/12; khai trương 19/12; sau đó 年末年始ネイル, 成人式, Tết – chỉ giá trong menu-data.js), thẻ địa phương + thẻ của tệp khách. Viết theo skill `viet-tu-nhien`, đúng từ cấm trong BAN-GIAO; không gạch giá; ảnh chỉ lấy từ kho-bai hoặc ảnh thật nhân viên gửi.
+- **Google Maps**: bài "Ưu đãi"/"Cập nhật" miễn phí (theo lịch ở mục ưu tiên 5); hỏi đáp tự đặt câu hỏi thường gặp (giờ, giá từ, tiếng Việt/Anh/Trung) nếu Google còn cho.
+- **Trang tin/lịch sự kiện địa phương** có mẫu gửi miễn phí: mỗi tuần 1 nơi mới (mục việc tuần).
+- **Hợp tác miễn phí**: tiệm hàng xóm chia sẻ story qua lại (mục dưới).
 
 ## Cách thêm để khách biết tiệm và vào website (agent tự làm)
 Hằng ngày (trong 2 lượt):
