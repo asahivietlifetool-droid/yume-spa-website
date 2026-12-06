@@ -8,7 +8,7 @@ Giám đốc 7/12: "Tự nghiên cứu chiến thuật marketing và đem khách
 | Người Nhật | JA | IG + Threads @yumebeautyspa_takenotsuka, FB 竹ノ塚, X, Google Maps, trang tin địa phương | Hàng xóm quanh ga, vùng P0/P1 |
 | Người Việt | VI | FB "YUME SPA" + nhóm người Việt (Adachi, Soka, Koshigaya, Kawaguchi) | Đã có nhóm trong KE-HOACH-1-TUAN.md |
 | Người Philippines | EN (+ vài câu Tagalog lịch sự, ví dụ "Salamat po") | FB "Yume Beauty Spa & Nail Tokyo" + nhóm FB người Philippines ở Tokyo/Adachi/Saitama, IG thẻ #pinoyinjapan #filipinainjapan | 竹ノ塚 có cộng đồng Philippines lớn. Tìm nhóm, xem nội quy, xin vào bằng vai Trang EN |
-| Người Trung Quốc | 简体中文 (+ 繁體 khi khách Đài/HK) | IG thẻ #东京美甲 #日本美甲 #足立区 #竹之塚, nhóm FB người Hoa ở Tokyo (cho phép quảng cáo), Google Maps (trả lời đánh giá bằng tiếng Trung) | 小红书/WeChat là kênh chính của họ nhưng cần tài khoản – giám đốc tạo. Website chưa có trang tiếng Trung |
+| Người Trung Quốc | 简体中文 (+ 繁體 khi khách Đài/HK) | IG thẻ #东京美甲 #日本美甲 #足立区 #竹之塚, nhóm FB người Hoa ở Tokyo (cho phép quảng cáo), Google Maps (trả lời đánh giá bằng tiếng Trung) | 小红书/WeChat là kênh chính của họ nhưng cần tài khoản – giám đốc tạo. Giám đốc 7/12: không làm trang tiếng Trung trên website – khách Trung xem bản JA/EN |
 | Khách du lịch | EN | Google Maps (ảnh, giờ, giá, trả lời tiếng Anh), IG thẻ #tokyonails #japanesenails #nailsalontokyo, trang EN của website | 竹ノ塚 là khu dân cư, du khách ít – ưu tiên thấp hơn 4 tệp trên |
 
 Trả lời khách bằng đúng ngôn ngữ họ viết (JA/VI/EN/中文). Chữ tiếng Trung tự soạn phải ngắn, rõ, không quảng cáo quá đà; giá và ưu đãi giống bản JA.
