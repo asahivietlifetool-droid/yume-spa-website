@@ -20,3 +20,6 @@ done; done
 "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=15000 --run-all-compositor-stages-before-draw \
   --print-to-pdf="$ROOT/$OUT/00-PHIEU-DAT-IN.pdf" "file:///$ROOT/print/huong-dan-in.html" 2>/dev/null
 echo "00-PHIEU-DAT-IN"
+# Gộp tất cả thành 1 PDF gửi nhà in (cần pdf-lib; đặt NODE_PATH tới node_modules có pdf-lib)
+NODE="${NODE:-node}"
+if command -v "$NODE" >/dev/null 2>&1; then (cd "$ROOT" && "$NODE" tools/an-pham-gom.cjs) || echo "Không gộp được PDF (thiếu pdf-lib?)"; fi

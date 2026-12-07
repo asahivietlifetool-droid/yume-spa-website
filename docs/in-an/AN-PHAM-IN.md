@@ -5,7 +5,7 @@ Giám đốc 7/12: "Tờ rơi phát ở ga – loại giấy thông tin để �
 Nguồn thiết kế: `print/an-pham.html` (một tệp, đổi `?k=` và `&lang=ja|vi`). Xuất PDF + ảnh xem trước: `bash tools/an-pham-pdf.sh` → `print/an-pham/`.
 Rà soát: ChatGPT mã **YUME-PRINT-01** và **YUME-PRINT-02** (trò chuyện tạm thời 7/12) – kết quả ghi ở cuối. Bản file hiện tại: **YUME-PRINT-03**.
 
-**Gửi nhà in:** `print/an-pham/00-PHIEU-DAT-IN.pdf` (phiếu đặt in tiếng Việt: loại, khổ, giấy, số lượng, yêu cầu kỹ thuật, ô báo giá, ảnh xem trước) kèm 14 file PDF trong `print/an-pham/`. Nguồn phiếu: `print/huong-dan-in.html`.
+**Gửi nhà in:** một file gộp `print/an-pham/YUME-BO-AN-PHAM-IN.pdf` (26 trang: phiếu đặt in + toàn bộ ấn phẩm JA/VI, mỗi trang đúng khổ có lề tràn; tạo bằng `tools/an-pham-gom.cjs`, chạy tự động cuối `an-pham-pdf.sh` khi có pdf-lib). Riêng phiếu: `print/an-pham/00-PHIEU-DAT-IN.pdf` (phiếu đặt in tiếng Việt: loại, khổ, giấy, số lượng, yêu cầu kỹ thuật, ô báo giá, ảnh xem trước) kèm 14 file PDF trong `print/an-pham/`. Nguồn phiếu: `print/huong-dan-in.html`.
 
 ## Danh sách
 | Mã | Ấn phẩm | Khổ | Dùng ở đâu | Tệp in (JA / VI) | QR web (đo khách) |
