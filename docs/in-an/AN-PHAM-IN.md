@@ -3,7 +3,9 @@
 Giám đốc 7/12: "Tờ rơi phát ở ga – loại giấy thông tin để ở quán hoặc ngoài cửa quán – giấy để đi nhờ các cửa hàng đặt tại đó và giới thiệu hộ… tinh tế đẹp chuẩn form Nhật để đi chào mời, có cả bản tiếng Việt."
 
 Nguồn thiết kế: `print/an-pham.html` (một tệp, đổi `?k=` và `&lang=ja|vi`). Xuất PDF + ảnh xem trước: `bash tools/an-pham-pdf.sh` → `print/an-pham/`.
-Rà soát: ChatGPT mã **YUME-PRINT-01** (trò chuyện tạm thời 7/12) – kết quả ghi ở mục cuối.
+Rà soát: ChatGPT mã **YUME-PRINT-01** và **YUME-PRINT-02** (trò chuyện tạm thời 7/12) – kết quả ghi ở cuối. Bản file hiện tại: **YUME-PRINT-03**.
+
+**Gửi nhà in:** `print/an-pham/00-PHIEU-DAT-IN.pdf` (phiếu đặt in tiếng Việt: loại, khổ, giấy, số lượng, yêu cầu kỹ thuật, ô báo giá, ảnh xem trước) kèm 14 file PDF trong `print/an-pham/`. Nguồn phiếu: `print/huong-dan-in.html`.
 
 ## Danh sách
 | Mã | Ấn phẩm | Khổ | Dùng ở đâu | Tệp in (JA / VI) | QR web (đo khách) |
@@ -31,7 +33,10 @@ Bản VI dùng cho tiệm/quán của người Việt (Adachi, Soka, Kawaguchi�
 Còn lại:
 1. **Quét thử QR** bằng điện thoại trên bản in thử (mỗi loại 1 tờ).
 2. **Phát tờ rơi ở ga:** trong khuôn viên ga (東武) phải được ga cho phép; trên vỉa hè trước ga thường cần 道路使用許可 của 竹の塚警察署. Bỏ hòm thư: không bỏ vào nhà có dán 「チラシお断り」.
-3. Sau 25/1/2027 tờ rơi hết hạn: in số lượng vừa đủ phát trong 7 tuần (ví dụ 500–1,000 tờ A5). POP và danh thiếp không ghi ưu đãi nên dùng lâu dài.
+3. Sau 25/1/2027 tờ rơi hết hạn: in số lượng vừa đủ phát trong 7 tuần. POP và danh thiếp không ghi ưu đãi nên dùng lâu dài.
+4. Xác nhận PayPay, thẻ và Airペイ đã kích hoạt thật trước khi in dòng お支払い; cách đếm 50 khách đầu (theo thứ tự đến tiệm từ 12/12) và gỡ/ghi rõ khi hết suất.
+
+Số lượng đề xuất (phiếu đặt in, JA/VI): tờ rơi A5 1,000/300 · thẻ 100×210 300/100 · danh thiếp 500/200 · POP 10/5 · poster A3 2/1 · bảng A4 5/3 · thư 30/10 → 1,847/619 tờ.
 
 ## Gợi ý in (tham khảo)
 - In online (ラクスル, プリントパック…): nộp PDF có lề tràn (`flyer`, `rack`, `card`, `pop`). Giấy gợi ý: A5 コート90–110kg hai mặt màu; thẻ 100×210 マットコート180kg; ショップカード マット220kg trở lên.
@@ -64,3 +69,23 @@ Hai bản tờ rơi A5 mặt trước làm bằng Canva AI theo cùng nội dung
 - Lưu ý: chỉ có mặt trước, chưa có câu 「医療行為は行いません」 và bảng giá đầy đủ – khi in hai mặt, dùng mặt sau từ `flyer-ja.pdf` / `flyer-vi.pdf`. Tài khoản Canva của bản này khác tài khoản Canva đang đăng nhập trên Chrome; mở bằng link trên, nếu báo không có quyền thì dùng tài khoản đã kết nối Claude.
 
 Chưa làm (cần giám đốc): bản đồ nhỏ + ảnh mặt tiền thật; chọn 予約優先制 hay 完全予約制. Giấy gợi ý của ChatGPT: A5 マットコート135kg, A4 135–180kg, thẻ 100×210 180–220kg, POP/danh thiếp 220kg, thư 上質紙90–110kg. PDF xuất từ Chrome là RGB – nhà in Nhật nhận và tự đổi CMYK (màu có thể hơi khác: in thử 1 tờ trước).
+
+## Bản 7/12 tối – giám đốc + rà soát YUME-PRINT-02
+Giám đốc 7/12: mặt trước ghi giá kiểu "chỉ từ"; mặt sau ghi rõ chỉ là một phần menu; **đánh mạnh soi da miễn phí**; khai trương chính 19/12 ghi to, 12/12 ghi nhỏ ở góc; làm phiếu cho nhà in Việt Nam đọc hiểu.
+
+Đã làm:
+- Dải ngày: **2026.12.19 SAT | GRAND OPEN**; góc trên phải chữ nhỏ 「12.12（土）よりプレオープン」 / "Nhận khách từ 12/12".
+- Dấu tròn vàng 「FREE SKIN CHECK 肌スコープチェック 無料 – フェイシャルの施術前に」 / "Soi da MIỄN PHÍ – khi làm facial" trên tờ rơi, thẻ 100×210, poster A3; nhãn vàng ở mục フェイシャル mặt sau và bảng A4.
+- Mặt sau: 「メニューと料金（一部抜粋・税込）」 + ô 「掲載は一部のメニューです…全メニューは店頭とWEBでご覧いただけます。」 (VI: "Đây chỉ là một phần menu…").
+- Poster A3 làm lại khổ có lề tràn 303×426.
+
+ChatGPT YUME-PRINT-02: **CONDITIONAL GO**, giữ nguyên concept (thiết kế 9/10, sẵn sàng in 8/10). Đã sửa theo góp ý:
+- Chỉ **gel tay** có "〜 / chỉ từ" (có mẫu ¥5,500/¥6,600); **gel chân ¥5,500 và VIO ¥4,950 bỏ "〜"** vì giá cố định.
+- Tên: 「ハンドジェル ワンカラー・対象デザイン」, 「フット ワンカラー」; VI "Sơn gel tay một màu · mẫu áp dụng ưu đãi", "VIO (vùng kín)".
+- Soi da: 「フェイシャルの施術前に、専用スコープでお肌の状態を一緒に確認します（医療的な診断ではありません）」 / "không phải chẩn đoán y khoa". Không dùng 診断・治療・治す.
+- Tờ rơi VI: "chỉ từ" cùng dòng với giá; "gồm thuế" chuyển xuống dòng điều kiện; dòng hạn 25/1/2027 không còn sát khung.
+- Poster A3: điều kiện viết đủ và to hơn (khách mới, 1 lần, đã gồm thuế, đến 25/1/2027, 50 khách đầu −¥500).
+- Phiếu đặt in: mã bản YUME-PRINT-03, người nhận hàng, ô báo giá (tiền in/thuế/vận chuyển/ngày giao), giấy A5 157gsm (≈マットコート135kg), 4/4 và 4/0 màu, CMYK theo ICC nhà in, vàng in CMYK không ép kim, QR vector giữ khoảng trắng, PDF không có dấu cắt, chỉ in hàng loạt khi tiệm ký duyệt bản thử; thẻ 100×210 giảm còn 300/100.
+- QR: ChatGPT đọc được mọi mã trừ WEB trên A5 JA (ảnh xem trước nhỏ) → bắt buộc quét bằng điện thoại trên bản in thử.
+
+Bản Canva: hai lần chỉnh sửa chưa lưu đã hết hạn nên mất; file in chuẩn là PDF trong `print/an-pham/`.

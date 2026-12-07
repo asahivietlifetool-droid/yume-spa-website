@@ -12,7 +12,7 @@
        k=rack    設置用カード 100×210 hai mặt – gửi cửa hàng bạn       (lề tràn 3mm)
        k=pop     卓上POP A6 ngang – đặt cạnh xấp thẻ ở cửa hàng bạn    (lề tràn 3mm)
        k=card    ショップカード 91×55 hai mặt                          (lề tràn 3mm)
-       k=window  店頭ポスター A3 ít chữ – dán cửa kính / kẹp bảng A (in A4 chọn 'Vừa trang')
+       k=window  店頭ポスター A3 ít chữ – dán cửa kính / kẹp bảng A   (lề tràn 3mm)
        k=letter  設置のお願い A4 – thư mang theo khi đi chào cửa hàng (in văn phòng)
      Xuất PDF: tools/an-pham-pdf.sh (Chrome headless --print-to-pdf). Nhà in (ラクスル, プリントパック…): nộp PDF có lề tràn,
      chữ quan trọng nằm cách mép cắt ≥4mm.
@@ -90,6 +90,36 @@
   .f1 .offer .items .price small { font-size: 2.3mm; margin-left: .4mm; }
   .f1 .offer .plus { margin-top: 2mm; text-align: center; font-size: 2.75mm; line-height: 1.55; letter-spacing: .02em; }
   .f1 .offer .plus b { color: var(--gold2); font-weight: 700; }
+  .vi .f1 .offer .plus { margin-top: 1.2mm; line-height: 1.45; } .vi .f1 .offer .items b { min-height: 7mm; }
+  /* Ngày nhận khách trước (12/12): chữ nhỏ ở góc */
+  .pre { position: absolute; top: 5mm; right: 6mm; font-size: 2.3mm; letter-spacing: .08em; color: var(--gold2); border-bottom: .2mm solid var(--gold); padding-bottom: .4mm; white-space: nowrap; }
+  .info4 .pre { top: 12mm; right: 13mm; font-size: 2.8mm; }
+  .win .pre { top: 15mm; right: 16mm; font-size: 4.4mm; }
+  .r1 .pre { top: 4.5mm; right: 5mm; font-size: 2.1mm; }
+  /* "chỉ từ": giá khởi điểm */
+  .kara { font-size: .62em; margin-left: .2mm; }
+  .tu { display: inline-block; margin-right: .8mm !important; vertical-align: .25em; font-family: "Noto Sans", sans-serif; font-weight: 600; font-size: 2.7mm; letter-spacing: .06em; color: var(--gold2); line-height: 1.2; }
+  .f1 .offer .items .price small.tu { font-size: 2.9mm; margin: 0 0 .3mm; font-weight: 600; color: var(--gold2); }
+  .win .offer .items .price small.tu { font-size: 5mm; margin: 0 0 .6mm; font-weight: 600; color: var(--gold2); }
+  /* Con dấu soi da miễn phí */
+  .scope { position: absolute; width: 29mm; height: 29mm; border-radius: 50%; background: var(--gold); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; box-shadow: 0 .6mm 2mm rgba(80,60,20,.25); line-height: 1.15; }
+  .scope::before { content: ""; position: absolute; inset: 1mm; border-radius: 50%; border: .2mm solid rgba(255,255,255,.75); }
+  .scope .en { font-family: "Cormorant Garamond", serif; font-weight: 600; font-size: 1.9mm; letter-spacing: .08em; }
+  .scope b { font-weight: 600; font-size: 3.2mm; letter-spacing: .04em; margin-top: .6mm; }
+  .scope .big { font-weight: 700; font-size: 5.4mm; letter-spacing: .1em; margin-top: .4mm; }
+  .scope small { font-size: 1.75mm; letter-spacing: 0; margin-top: .5mm; opacity: .95; }
+  .vi .scope b { font-size: 3.1mm; letter-spacing: 0; } .vi .scope .big { font-size: 4.1mm; letter-spacing: .02em; }
+  .f1 .scope { left: 3mm; top: 35mm; transform: rotate(-8deg); }
+  .r1 .scope { left: 2mm; top: 33mm; width: 25mm; height: 25mm; transform: rotate(-8deg); }
+  .r1 .scope b { font-size: 2.9mm; } .r1 .scope .big { font-size: 4.8mm; } .vi .r1 .scope .big { font-size: 3.6mm; } .r1 .scope .en { font-size: 1.6mm; } .r1 .scope small { font-size: 1.55mm; }
+  .win .scope { left: 28mm; top: 92mm; width: 52mm; height: 52mm; transform: rotate(-8deg); }
+  .win .scope .en { font-size: 3.6mm; } .win .scope b { font-size: 6mm; } .win .scope .big { font-size: 10mm; } .win .scope small { font-size: 3.2mm; }
+  .vi .win .scope b { font-size: 5.6mm; } .vi .win .scope .big { font-size: 7.6mm; }
+  .free { display: inline-block; margin-top: .9mm; background: var(--gold); color: #fff; font-weight: 600; font-size: 2.7mm; letter-spacing: .06em; padding: .5mm 2.2mm; border-radius: 1mm; }
+  .info4 .free { font-size: 3mm; margin-top: 1.4mm; }
+  .r2 .free { font-size: 2.3mm; padding: .3mm 1.6mm; margin: .6mm 0 0; }
+  .more { margin: 0; font-size: 2.4mm; line-height: 1.5; color: var(--ink); background: var(--cream2); border-left: .6mm solid var(--gold); padding: 1.4mm 2.4mm; }
+  .r2 .more { font-size: 2.15mm; margin-top: 2mm; padding: 1mm 1.8mm; }
   .f1 .access { position: absolute; left: 0; right: 0; bottom: 2.4mm; text-align: center; font-size: 2.6mm; letter-spacing: .04em; color: var(--ink); }
   .f1 .access b { font-family: "Cormorant Garamond", serif; font-size: 3.8mm; font-weight: 600; }
 
@@ -98,7 +128,7 @@
   .f2 .hd { position: absolute; left: 12mm; right: 12mm; top: 10mm; display: flex; align-items: flex-end; justify-content: space-between; border-bottom: .3mm solid var(--gold); padding-bottom: 2mm; }
   .f2 .hd .en { font-size: 8mm; font-weight: 600; letter-spacing: .12em; line-height: 1; }
   .f2 .hd span { font-size: 2.8mm; letter-spacing: .12em; color: var(--ink2); }
-  .f2 .cats { position: absolute; left: 12mm; right: 12mm; top: 26mm; display: grid; gap: 4.6mm; }
+  .f2 .cats { position: absolute; left: 12mm; right: 12mm; top: 25mm; display: grid; gap: 3mm; }
   .f2 .cat { display: grid; grid-template-columns: 17mm 1fr; gap: 4mm; }
   .f2 .cat .ph { width: 17mm; height: 17mm; border-radius: 50%; overflow: hidden; border: .25mm solid var(--gold); padding: .8mm; background: #fff; }
   .f2 .cat .ph img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
@@ -106,13 +136,13 @@
   .f2 .cat .ph.ico svg { width: 9mm; height: 9mm; }
   .f2 .cat h4 { margin: 0 0 1mm; display: flex; align-items: baseline; gap: 2.4mm; font-size: 4mm; font-weight: 600; letter-spacing: .14em; }
   .f2 .cat h4 small { font-family: "Cormorant Garamond", serif; font-size: 3mm; letter-spacing: .2em; color: var(--gold2); font-weight: 600; }
-  .f2 .cat .row { font-size: 2.95mm; line-height: 1.5; }
+  .f2 .cat .row { font-size: 2.95mm; line-height: 1.42; }
   .f2 .cat .row .price { font-size: 4mm; }
   .f2 .cat .row .price small { font-size: 2.2mm; }
   .f2 .cat .row .t { font-size: 2.3mm; color: var(--ink2); margin-left: 1.2mm; }
   .f2 .cat p { margin: .8mm 0 0; font-size: 2.4mm; line-height: 1.5; color: var(--ink2); }
   .f2 .first { margin-top: .8mm; display: inline-block; font-size: 2.45mm; padding: .3mm 1.6mm; background: var(--cream2); border: .2mm solid rgba(197,157,73,.6); }
-  .f2 .info { position: absolute; left: 12mm; right: 12mm; top: 137mm; display: grid; grid-template-columns: 1fr 44mm; gap: 5mm; border-top: .25mm solid var(--line); padding-top: 4mm; }
+  .f2 .info { position: absolute; left: 12mm; right: 12mm; top: 141mm; display: grid; grid-template-columns: 1fr 44mm; gap: 5mm; border-top: .25mm solid var(--line); padding-top: 4mm; }
   .f2 .info dl { margin: 0; display: grid; grid-template-columns: 15mm 1fr; row-gap: 1.3mm; font-size: 2.8mm; line-height: 1.45; }
   .f2 .info dt { color: var(--gold2); font-weight: 500; letter-spacing: .06em; }
   .f2 .info dd { margin: 0; }
@@ -146,11 +176,11 @@
   .info4 .slogan { position: absolute; left: 0; right: 0; top: 47mm; text-align: center; font-size: 5mm; letter-spacing: .3em; color: var(--gold2); }
   .info4 .open { position: absolute; left: 0; right: 0; top: 57mm; margin: 0 auto; width: max-content; font-size: 5mm; padding: 1.4mm 5mm; gap: 4mm; }
   .info4 .lead { position: absolute; left: 0; right: 0; top: 69mm; text-align: center; font-size: 3.5mm; letter-spacing: .12em; }
-  .info4 .flow { position: absolute; left: 20mm; right: 20mm; top: 78mm; bottom: 21mm; display: flex; flex-direction: column; justify-content: space-between; gap: 4mm; }
-  .info4 .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12mm; row-gap: 6mm; }
+  .info4 .flow { position: absolute; left: 20mm; right: 20mm; top: 77mm; bottom: 20mm; display: flex; flex-direction: column; justify-content: space-between; gap: 4mm; }
+  .info4 .cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12mm; row-gap: 4.4mm; }
   .info4 h4 { margin: 0 0 1.8mm; display: flex; align-items: baseline; justify-content: space-between; font-size: 4.4mm; font-weight: 600; letter-spacing: .16em; border-bottom: .3mm solid var(--gold); padding-bottom: 1.2mm; }
   .info4 h4 small { font-family: "Cormorant Garamond", serif; font-size: 3.4mm; letter-spacing: .22em; color: var(--gold2); }
-  .info4 .row { font-size: 3.2mm; line-height: 1.7; }
+  .info4 .row { font-size: 3.2mm; line-height: 1.55; }
   .info4 .row .t { font-size: 2.5mm; color: var(--ink2); margin-left: 1.2mm; }
   .info4 .row .price { font-size: 4.4mm; }
   .info4 .row .price small { font-size: 2.4mm; }
@@ -165,7 +195,7 @@
   .info4 .first p { margin: 2.4mm 0 0; font-size: 2.6mm; line-height: 1.6; color: var(--ink2); text-align: center; }
   .info4 .first p b { color: var(--ink); }
   .info4 .bottom { display: grid; grid-template-columns: 1fr 26mm 26mm; gap: 6mm; align-items: start; }
-  .info4 .bottom dl { margin: 0; display: grid; grid-template-columns: 18mm 1fr; row-gap: 1.4mm; font-size: 3.1mm; line-height: 1.45; }
+  .info4 .bottom dl { margin: 0; display: grid; grid-template-columns: 18mm 1fr; row-gap: 1mm; font-size: 3mm; line-height: 1.4; }
   .info4 .bottom dt { color: var(--gold2); font-weight: 500; letter-spacing: .06em; }
   .info4 .bottom dd { margin: 0; }
   .info4 .bottom dd b { font-family: "Cormorant Garamond", serif; font-size: 5mm; font-weight: 600; }
@@ -201,9 +231,9 @@
   .r2 .hd .en { font-size: 6.4mm; font-weight: 600; letter-spacing: .16em; line-height: 1; }
   .r2 .hd span { display: block; font-size: 2.5mm; letter-spacing: .14em; color: var(--ink2); margin-top: 1.2mm; }
   .r2 .list { position: absolute; left: 9mm; right: 9mm; top: 29mm; }
-  .r2 h4 { margin: 3mm 0 .8mm; display: flex; align-items: baseline; gap: 2mm; font-size: 3.3mm; font-weight: 600; letter-spacing: .14em; }
+  .r2 h4 { margin: 2.2mm 0 .6mm; display: flex; align-items: baseline; gap: 2mm; font-size: 3.3mm; font-weight: 600; letter-spacing: .14em; }
   .r2 h4 small { font-family: "Cormorant Garamond", serif; font-size: 2.7mm; letter-spacing: .2em; color: var(--gold2); }
-  .r2 .row { font-size: 2.75mm; line-height: 1.6; }
+  .r2 .row { font-size: 2.75mm; line-height: 1.42; }
   .r2 .row .price { font-size: 3.7mm; }
   .r2 .row .price small { font-size: 2mm; }
   .r2 .sm { margin: .4mm 0 0; font-size: 2.15mm; line-height: 1.5; color: var(--ink2); }
@@ -219,6 +249,9 @@
   .r2 .info .q { text-align: center; font-size: 2mm; line-height: 1.3; }
   .r2 .info .q .qr { padding: .8mm; margin-bottom: 1mm; }
   .r2 .info .q b { display: block; color: var(--gold2); font-size: 2.2mm; }
+  .r2 .flow { position: absolute; left: 9mm; right: 9mm; top: 27mm; bottom: 17mm; display: flex; flex-direction: column; justify-content: space-between; gap: 2.4mm; }
+  .r2 .flow > .list, .r2 .flow > .first, .r2 .flow > .info { position: static; }
+  .r2 .flow h4:first-child { margin-top: 0; }
   .r2 .legal { position: absolute; left: 9mm; right: 9mm; bottom: 5mm; font-size: 2.1mm; line-height: 1.5; color: var(--ink2); border-top: .2mm solid var(--line); padding-top: 1.6mm; }
 
   /* ===== 卓上POP A6 ngang ===== */
@@ -266,7 +299,8 @@
   .c2 .stripe { position: absolute; left: 0; right: 0; bottom: 0; height: calc(4.6mm + var(--bleed)); background: var(--gold); color: #fff; font-size: 1.95mm; letter-spacing: .14em; display: flex; align-items: flex-start; justify-content: center; padding-top: 1.2mm; }
 
   /* ===== Bản dán cửa kính / bảng A – A3 (in A4 thì chọn "Vừa trang") ===== */
-  .win { width: 297mm; height: 420mm; background: radial-gradient(90% 60% at 50% 30%, #FFFEFB 0%, var(--cream2) 60%, var(--blush) 100%); }
+  .winbox { width: calc(297mm + 2 * var(--bleed)); height: calc(420mm + 2 * var(--bleed)); background: radial-gradient(90% 60% at 50% 30%, #FFFEFB 0%, var(--cream2) 60%, var(--blush) 100%); }
+  .win { position: absolute; left: var(--bleed); top: var(--bleed); width: 297mm; height: 420mm; overflow: hidden; background: radial-gradient(90% 60% at 50% 30%, #FFFEFB 0%, var(--cream2) 60%, var(--blush) 100%); }
   .win .frame { position: absolute; inset: 9mm; border: .5mm solid var(--gold); }
   .win .frame::before { content: ""; position: absolute; inset: 2mm; border: .2mm solid rgba(197,157,73,.5); }
   .win .wm { width: 150mm; opacity: .06; } .win .wm.l { left: -50mm; top: 150mm; transform: rotate(-12deg); } .win .wm.r { right: -50mm; top: 40mm; transform: rotate(12deg); }
@@ -289,7 +323,7 @@
   .win .offer .items b { display: block; font-weight: 500; font-size: 5.4mm; min-height: 9mm; }
   .win .offer .items .price { font-size: 17mm; line-height: 1.05; }
   .win .offer .items .price small { font-size: 4mm; }
-  .win .offer p { margin: 3mm 0 0; font-size: 3.8mm; color: var(--ink2); }
+  .win .offer p { margin: 3.4mm 0 0; font-size: 4.6mm; line-height: 1.55; color: var(--ink); }
   .win .bot { position: absolute; left: 24mm; right: 24mm; top: 350mm; display: flex; justify-content: space-between; align-items: center; }
   .win .acc { font-size: 7mm; letter-spacing: .08em; line-height: 1.7; font-weight: 500; }
   .vi .win .acc { font-size: 6mm; letter-spacing: .02em; }
@@ -356,7 +390,11 @@ const IMG = "../assets/img/photos/";
 const LOGO = "../assets/img/icon-gold.svg";
 const QRW = s => `qr-web-${s}${L === "vi" ? "-vi" : ""}.svg`;
 const BRAND = (kana = true) => `<div class="brandrow"><img src="${LOGO}" alt=""><div class="nm">Yume Beauty Spa &amp; Nail</div>${kana ? `<div class="kana">${L === "ja" ? "ユメ ビューティースパ＆ネイル" : "NAIL · SPA · TAKENOTSUKA"}</div>` : ""}</div>`;
-const OPEN = `<div class="open">2026.12.12 PRE-OPEN<i></i>12.19 GRAND OPEN</div>`;
+const OPEN = `<div class="open">2026.12.19 SAT<i></i>GRAND OPEN</div><div class="pre">${L === "ja" ? "12.12（土）よりプレオープン" : "Nhận khách từ 12/12"}</div>`;
+const FROM = (p, f) => !f ? Y(p) : L === "ja" ? `${Y(p)}<span class="kara">〜</span>` : `<small class="tu">chỉ từ</small>${Y(p)}`;
+const SCOPE = () => L === "ja"
+  ? `<div class="scope"><span class="en">FREE SKIN CHECK</span><b>肌スコープ<br>チェック</b><span class="big">無料</span><small>フェイシャルの施術前に</small></div>`
+  : `<div class="scope"><span class="en">FREE SKIN CHECK</span><b>Soi da</b><span class="big">MIỄN PHÍ</span><small>khi làm facial</small></div>`;
 const WM = cls => `<img class="wm ${cls || ""}" src="${LOGO}" alt="">`;
 
 const T = {
@@ -364,19 +402,20 @@ const T = {
     catch: "<em>夢</em>のような、<br>　ひとときを。", catch1: "<em>夢</em>のような、ひとときを。", catch2: "竹ノ塚駅 東口 徒歩<span class=\"tcu\">1</span>分",
     svc: ["ネイル", "フェイシャル", "光脱毛", "ハンドケア"], svcLine: "ネイル<i>・</i>フェイシャル<i>・</i>光脱毛",
     offerEn: "GRAND OPENING", offerT: "オープン記念・ご新規様限定価格",
-    offer: [["ハンド ジェル<br>ワンカラー・ラメグラ", P.op_one], ["フット ジェル<br>ワンカラー", P.op_foot], ["光脱毛 VIO<br><span class=\"lady\">女性限定</span>", P.op_vio]],
+    offer: [["ハンドジェル<br>ワンカラー・対象デザイン", P.op_one, 1], ["フット<br>ワンカラー", P.op_foot], ["光脱毛 VIO<br><span class=\"lady\">女性限定</span>", P.op_vio]],
     tax: "税込",
     plus: "<b>先着50名様</b>（12/12以降のご来店順）は、さらに<b>¥500引き</b><br>ご新規様は付け替え時のソフトジェルオフ無料 ・ お一人様1回限り<br><b>2027年1月25日（月）まで</b>",
     access: "ご予約　TEL <b>070-2813-6693</b>　／　LINE @534zwthb　／　WEB yumebeautyspa.com",
-    menuEn: "MENU", menuJa: "メニューと料金（税込）",
+    menuEn: "MENU", menuJa: "メニューと料金（一部抜粋・税込）",
     cats: [
       { en: "NAIL", t: "ネイル", img: "gel-one-480.webp", rows: [["ハンド ワンカラー", P.one, 0, "60分"], ["定額デザイン Simple", P.simple, 0, "75分"], ["フット ワンカラー", P.foot, 0, "60分"]],
         first: "ご新規様限定 ハンド ワンカラー ¥4,500 ／ 定額 Simple ¥5,500" },
       { en: "FACIAL", t: "フェイシャル", img: "facial-items-480.webp", rows: [["ベーシック保湿フェイシャル", P.fac1, 1, "40分"], ["毛穴クレンジングコース", P.fac3, 1, "60分"]],
-        note: "施術前にスコープで、お肌の状態を一緒に確認します（無料）。オプションは事前にご案内し、ご同意をいただいてから行います。" },
+        free: "肌スコープチェック 無料", note: "フェイシャルの施術前に、専用スコープでお肌の状態を一緒に確認します（医療的な診断ではありません）。オプションは事前にご案内し、ご同意をいただいてから行います。" },
       { en: "HAIR REMOVAL", t: "光脱毛（ムダ毛ケア）", lady: "女性限定", icon: "hair", rows: [["両ワキ", P.waki, 0, "15分"], ["お顔 1部位", P.face1, 0], ["VIO", P.vio, 0, "40分"]],
         first: "ご新規様限定 VIO ¥4,950", note: "女性のお客様限定の美容ケアです。医療脱毛ではありません。仕上がりには個人差があります。" }
     ],
+    more: "掲載は一部のメニューです。ネイルデザイン・フェイシャルのコース・ほかの部位の光脱毛など、全メニューは店頭とWEBでご覧いただけます。",
     dl: [["住所", "東京都足立区竹の塚1丁目29-11<br>アーバンステージ 1階（路面店）"], ["営業時間", "10:00〜22:00<br><small>最終受付 20:30（メニューにより異なります）</small>"], ["定休日", "不定休（当面は毎日営業）"], ["ご予約", "WEB（24時間）・LINE・お電話"], ["お支払い", "現金・クレジットカード・PayPay・Airペイ"], ["TEL", "<b>070-2813-6693</b>"]],
     qw: ["WEB予約", "メニュー・地図"], ql: ["LINE", "ご予約・ご相談"],
     legal: "表示価格はすべて税込です。ご新規様限定価格は、ご新規様お一人様1回限り、オープン記念期間（2027年1月25日まで）のご案内です（先着枠の残りはWEBでお知らせします）。先着50名様の500円引き以外の割引との併用はできません。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行いません。※写真はイメージです",
@@ -385,17 +424,18 @@ const T = {
     i_nail: { en: "HAND NAIL", t: "ハンド ジェル", rows: [["クリアジェル", P.clear, 0, "45分"], ["ワンカラー・ラメグラデーション", P.one, 0, "60分"], ["定額デザイン Simple", P.simple, 0, "75分"], ["ハンドネイルケアセット", P.care, 0]] },
     i_foot: { en: "FOOT", t: "フット ジェル", rows: [["フット ワンカラー", P.foot, 0, "60分"], ["フットケア（ジェルなし）", 4400, 0, "45分"]] },
     i_fac: { en: "FACIAL", t: "フェイシャル", rows: [["ベーシック保湿", P.fac1, 1, "40分"], ["うるおいマスク", P.fac2, 1, "60分"], ["毛穴クレンジング", P.fac3, 1, "60分"], ["プレミアム", P.fac4, 1, "90分"]],
-      sm: "施術前にスコープでお肌の状態を一緒に確認します（無料）。オプションは事前にご案内し、ご同意をいただいてから行います。" },
+      free: "肌スコープチェック 無料", sm: "フェイシャルの施術前に、専用スコープでお肌の状態を一緒に確認します（医療的な診断ではありません）。オプションは事前にご案内し、ご同意をいただいてから行います。" },
     i_hair: { en: "HAIR REMOVAL", t: "光脱毛 <span class=\"lady\">女性限定</span>", rows: [["両ワキ", P.waki, 0, "15分"], ["お顔 1部位", P.face1, 0], ["両ワキ＋Vライン", P.wakiV, 0, "25分"], ["VIO", P.vio, 0, "40分"], ["全身（顔・VIOあり）", P.fullbody, 0, "120分"]],
       sm: "女性のお客様限定の美容ケアです。医療脱毛ではありません。仕上がりには個人差があります。" },
     firstT: "オープン記念・ご新規様限定価格", firstEn: "GRAND OPENING",
     firstItems: [["ハンド ワンカラー<br>ラメグラ", P.op_one], ["マグネット<br>フラッシュ", P.op_mag], ["フット<br>ワンカラー", P.op_foot], ["光脱毛 VIO<br><span class=\"lady\">女性限定</span>", P.op_vio]],
     firstP: "<b>先着50名様（12/12以降のご来店順）は、さらに¥500引き。</b>ご新規様は付け替え時のソフトジェルオフ無料。<br>ご新規様お一人様1回限り・税込。2027年1月25日（月）までのオープン記念価格です。先着枠の残りはWEBでお知らせします。",
+    legalR: "表示価格は税込です。ご新規様限定価格はお一人様1回限り・2027年1月25日まで。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行いません。※写真はイメージです",
     legal4: "表示価格はすべて税込です。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行いません。",
     // window (dán kính / bảng A)
     w_sub: "NAIL ・ FACIAL ・ HAIR REMOVAL", w_svc: "ネイル　フェイシャル　光脱毛", w_access: "竹ノ塚駅 東口 徒歩1分　10:00〜22:00",
-    w_items: [["ハンド ワンカラー", P.op_one], ["フット ワンカラー", P.op_foot], ["光脱毛 VIO <span class=\"lady\">女性限定</span>", P.op_vio]],
-    w_qr: ["WEB予約・メニュー", "24時間受付"], w_note: "ご新規様お一人様1回限り・税込・2027年1月25日まで。条件はWEBをご覧ください。",
+    w_items: [["ハンドジェル", P.op_one, 1], ["フット ワンカラー", P.op_foot], ["光脱毛 VIO <span class=\"lady\">女性限定</span>", P.op_vio]],
+    w_qr: ["WEB予約・メニュー", "24時間受付"], w_note: "オープン記念・ご新規様限定価格（お一人様1回限り・税込）　2027年1月25日まで<br>先着50名様（12/12以降のご来店順）は、さらに¥500引き",
     // rack
     r_svc: "ネイル<i>・</i>フェイシャル<i>・</i>光脱毛", r_access: "<b>竹ノ塚駅 東口から徒歩1分</b><br>10:00〜22:00（最終受付 20:30）",
     r_by: "こちらのカードは、<span class=\"blank\"></span>様の<br>ご厚意により設置させていただいております。<br>ご来店の際は「こちらのカードを見た」とお伝えください。",
@@ -409,19 +449,20 @@ const T = {
     catch1: "Khoảnh khắc <em>như một giấc mơ</em>", catch2: "Ga Takenotsuka (竹ノ塚)<br>cửa Đông · đi bộ 1 phút",
     svc: ["Làm móng", "Chăm sóc da mặt", "Triệt lông", "Dưỡng tay"], svcLine: "Làm móng<i>·</i>Da mặt<i>·</i>Triệt lông",
     offerEn: "GRAND OPENING", offerT: "Ưu đãi khai trương dành cho khách mới",
-    offer: [["Sơn gel tay một màu<br>hoặc ombre nhũ", P.op_one], ["Sơn gel chân<br>một màu", P.op_foot], ["Triệt lông VIO<br><span class=\"lady\">chỉ dành cho nữ</span>", P.op_vio]],
-    tax: "gồm thuế",
-    plus: "<b>50 khách đầu tiên</b> (theo thứ tự đến tiệm từ 12/12) <b>giảm thêm ¥500</b><br>Khách mới làm bộ mới được tháo gel mềm miễn phí · mỗi người 1 lần<br><b>Áp dụng đến hết 25/1/2027</b>",
+    offer: [["Sơn gel tay một màu<br>· mẫu áp dụng ưu đãi", P.op_one, 1], ["Sơn gel chân<br>một màu", P.op_foot], ["Triệt lông VIO<br><span class=\"lady\">chỉ dành cho nữ</span>", P.op_vio]],
+    tax: "gồm thuế", taxO: "",
+    plus: "<b>50 khách đầu tiên</b> (theo thứ tự đến tiệm từ 12/12) <b>giảm thêm ¥500</b><br>Khách mới làm bộ mới được tháo gel mềm miễn phí · mỗi người 1 lần<br><b>Giá đã gồm thuế · áp dụng đến hết 25/1/2027</b>",
     access: "Đặt lịch　ĐT <b>070-2813-6693</b>　/　LINE @534zwthb　/　yumebeautyspa.com/vi",
-    menuEn: "MENU", menuJa: "Bảng giá (đã gồm thuế)",
+    menuEn: "MENU", menuJa: "Một phần bảng giá (đã gồm thuế)",
     cats: [
       { en: "NAIL", t: "Làm móng", img: "gel-one-480.webp", rows: [["Sơn gel tay một màu", P.one, 0, "60 phút"], ["Mẫu cố định Simple", P.simple, 0, "75 phút"], ["Sơn gel chân một màu", P.foot, 0, "60 phút"]],
         first: "Khách mới: gel tay một màu ¥4,500 · Simple ¥5,500" },
       { en: "FACIAL", t: "Chăm sóc da mặt", img: "facial-items-480.webp", rows: [["Facial dưỡng ẩm cơ bản", P.fac1, 1, "40 phút"], ["Facial làm sạch lỗ chân lông", P.fac3, 1, "60 phút"]],
-        note: "Soi da miễn phí trước khi làm để cùng xem tình trạng da. Dịch vụ thêm luôn báo giá và hỏi ý bạn trước." },
-      { en: "HAIR REMOVAL", t: "Triệt lông ánh sáng", icon: "hair", rows: [["Hai nách", P.waki, 0, "15 phút"], ["Triệt lông mặt – 1 vùng", P.face1, 0], ["VIO (bikini toàn vùng)", P.vio, 0, "40 phút"]],
+        free: "Soi da bằng máy MIỄN PHÍ", note: "Trước khi làm facial, tiệm soi da bằng máy chuyên dụng để cùng bạn xem tình trạng da (không phải chẩn đoán y khoa). Dịch vụ thêm luôn báo giá và hỏi ý bạn trước." },
+      { en: "HAIR REMOVAL", t: "Triệt lông ánh sáng", icon: "hair", rows: [["Hai nách", P.waki, 0, "15 phút"], ["Triệt lông mặt – 1 vùng", P.face1, 0], ["VIO (vùng kín)", P.vio, 0, "40 phút"]],
         first: "Khách mới: VIO ¥4,950", note: "Triệt lông chỉ dành cho nữ. Không phải dịch vụ y tế; kết quả có thể khác nhau tùy mỗi người." }
     ],
+    more: "Đây chỉ là một phần menu. Các mẫu móng, gói facial và những vùng triệt lông khác: xem đầy đủ tại tiệm hoặc trên website.",
     dl: [["Địa chỉ", "東京都足立区竹の塚1丁目29-11<br>アーバンステージ 1階 (tầng 1, mặt tiền)"], ["Giờ mở", "10:00–22:00<br><small>nhận khách cuối 20:30 (tùy dịch vụ)</small>"], ["Ngày nghỉ", "Hiện mở cửa mỗi ngày"], ["Đặt lịch", "Online 24/24 · LINE · điện thoại"], ["Thanh toán", "Tiền mặt · thẻ · PayPay · Airペイ"], ["Điện thoại", "<b>070-2813-6693</b>"]],
     qw: ["Đặt lịch online", "Bảng giá · bản đồ"], ql: ["LINE", "Nhắn tin đặt lịch"],
     legal: "Giá đã gồm thuế. Giá khách mới: mỗi người 1 lần, trong thời gian khai trương đến hết 25/1/2027 (số suất còn lại báo trên website). Ngoài ưu đãi ¥500 cho 50 khách đầu, không áp dụng cùng ưu đãi khác. Yume là salon chăm sóc sắc đẹp và thư giãn, không thực hiện thủ thuật y tế. Ảnh minh họa.",
@@ -429,16 +470,17 @@ const T = {
     i_nail: { en: "HAND NAIL", t: "Gel tay", rows: [["Sơn gel trong suốt", P.clear, 0, "45 phút"], ["Gel một màu · ombre nhũ", P.one, 0, "60 phút"], ["Mẫu cố định Simple", P.simple, 0, "75 phút"], ["Gói chăm sóc móng tay", P.care, 0]] },
     i_foot: { en: "FOOT", t: "Gel chân", rows: [["Gel chân một màu", P.foot, 0, "60 phút"], ["Chăm sóc móng chân (không gel)", 4400, 0, "45 phút"]] },
     i_fac: { en: "FACIAL", t: "Chăm sóc da mặt", rows: [["Dưỡng ẩm cơ bản", P.fac1, 1, "40 phút"], ["Mặt nạ dưỡng ẩm", P.fac2, 1, "60 phút"], ["Làm sạch lỗ chân lông", P.fac3, 1, "60 phút"], ["Facial cao cấp", P.fac4, 1, "90 phút"]],
-      sm: "Soi da miễn phí trước khi làm. Dịch vụ thêm luôn báo giá và hỏi ý bạn trước." },
+      free: "Soi da bằng máy MIỄN PHÍ", sm: "Soi da trước khi làm facial, không phải chẩn đoán y khoa. Dịch vụ thêm luôn báo giá và hỏi ý bạn trước." },
     i_hair: { en: "HAIR REMOVAL", t: "Triệt lông <span class=\"lady\">chỉ nữ</span>", rows: [["Hai nách", P.waki, 0, "15 phút"], ["Mặt – 1 vùng", P.face1, 0], ["Nách + viền bikini", P.wakiV, 0, "25 phút"], ["VIO", P.vio, 0, "40 phút"], ["Toàn thân (có mặt, VIO)", P.fullbody, 0, "120 phút"]],
       sm: "Chỉ dành cho nữ. Chăm sóc làm đẹp giúp lông thưa và mờ đi, không phải dịch vụ y tế. Kết quả có thể khác nhau tùy mỗi người." },
     firstT: "Ưu đãi khai trương dành cho khách mới", firstEn: "GRAND OPENING",
     firstItems: [["Gel tay một màu<br>ombre nhũ", P.op_one], ["Mắt mèo<br>flash", P.op_mag], ["Gel chân<br>một màu", P.op_foot], ["Triệt lông VIO<br><span class=\"lady\">chỉ nữ</span>", P.op_vio]],
     firstP: "<b>50 khách đầu tiên (theo thứ tự đến tiệm từ 12/12) giảm thêm ¥500.</b> Khách mới làm bộ mới được tháo gel mềm miễn phí.<br>Mỗi người 1 lần, đã gồm thuế, áp dụng đến hết 25/1/2027; số suất còn lại báo trên website.",
+    legalR: "Giá đã gồm thuế. Giá khách mới: mỗi người 1 lần, đến hết 25/1/2027. Yume là salon chăm sóc sắc đẹp và thư giãn, không thực hiện thủ thuật y tế. Ảnh minh họa.",
     legal4: "Giá đã gồm thuế. Yume là salon chăm sóc sắc đẹp và thư giãn, không thực hiện thủ thuật y tế.",
     w_sub: "NAIL · FACIAL · HAIR REMOVAL", w_svc: "Làm móng　Da mặt　Triệt lông", w_access: "Cửa Đông ga Takenotsuka · 1 phút · 10:00–22:00",
-    w_items: [["Gel tay một màu", P.op_one], ["Gel chân một màu", P.op_foot], ["Triệt lông VIO <span class=\"lady\">chỉ nữ</span>", P.op_vio]],
-    w_qr: ["Đặt lịch online", "24/24"], w_note: "Giá khách mới, mỗi người 1 lần, đã gồm thuế, đến hết 25/1/2027. Chi tiết trên website.",
+    w_items: [["Sơn gel tay", P.op_one, 1], ["Sơn gel chân một màu", P.op_foot], ["Triệt lông VIO <span class=\"lady\">chỉ nữ</span>", P.op_vio]],
+    w_qr: ["Đặt lịch online", "24/24"], w_note: "Ưu đãi khai trương cho khách mới (mỗi người 1 lần, đã gồm thuế) · đến hết 25/1/2027<br>50 khách đầu tiên (theo thứ tự đến tiệm từ 12/12) giảm thêm ¥500",
     r_svc: "Làm móng<i>·</i>Da mặt<i>·</i>Triệt lông", r_access: "<b>Cửa Đông ga Takenotsuka · đi bộ 1 phút</b><br>10:00–22:00 (nhận khách cuối 20:30)",
     r_by: "Thẻ giới thiệu này được đặt tại đây với sự hỗ trợ của<br><span class=\"blank\"></span><br>Khi đến Yume, bạn cho tiệm biết đã nhận thẻ ở đây nhé!",
     take: "Mời bạn nhận thẻ giới thiệu", takeEn: "Please take one", p_access: "Cửa Đông ga Takenotsuka (竹ノ塚) · 1 phút · 10:00–22:00",
@@ -448,7 +490,7 @@ const T = {
 }[L];
 
 const pages = [];
-const SIZES = { flyer: "154mm 216mm", info: "210mm 297mm", rack: "106mm 216mm", pop: "154mm 111mm", card: "97mm 61mm", letter: "210mm 297mm", window: "297mm 420mm" };
+const SIZES = { flyer: "154mm 216mm", info: "210mm 297mm", rack: "106mm 216mm", pop: "154mm 111mm", card: "97mm 61mm", letter: "210mm 297mm", window: "303mm 426mm" };
 
 if (K === "flyer") {
   pages.push(`<section class="page bleed flyer f1">${WM()}<div class="trim">
@@ -458,10 +500,11 @@ if (K === "flyer") {
     ${L === "ja"
       ? `<div class="catch serif tate">${T.catch}</div><div class="catch2 tate">${T.catch2}</div>`
       : `<div class="catch serif">Khoảnh khắc<br><em>như một<br>giấc mơ</em></div><div class="catch2">${T.catch2}</div>`}
+    ${SCOPE()}
     <div class="svc">${["nail", "face", "hair", "hand"].map((k, i) => `<div><span class="ico">${ICON[k]}</span>${T.svc[i]}</div>`).join("")}</div>
     ${OPEN}
     <div class="offer"><h3 class="serif"><span>${T.offerEn}</span>${T.offerT}</h3>
-      <div class="items">${T.offer.map(([n, p]) => `<div><b>${n}</b><span class="price">${Y(p)}<small>${T.tax}</small></span></div>`).join("")}</div>
+      <div class="items">${T.offer.map(([n, p, f]) => `<div><b>${n}</b><span class="price">${FROM(p, f)}<small>${T.taxO ?? T.tax}</small></span></div>`).join("")}</div>
       <div class="plus">${T.plus}</div></div>
     <div class="access">${T.access}</div>
   </div></section>`);
@@ -470,7 +513,8 @@ if (K === "flyer") {
     <div class="cats">${T.cats.map(c => `<div class="cat">
       ${c.img ? `<div class="ph"><img src="${IMG}${c.img}" alt=""></div>` : `<div class="ph ico">${ICON[c.icon]}</div>`}
       <div><h4 class="serif">${c.t}${c.lady ? ` <span class="lady">${c.lady}</span>` : ""}<small>${c.en}</small></h4>${c.rows.map(r => row(...r)).join("")}
-      ${c.first ? `<span class="first">${c.first}</span>` : ""}${c.note ? `<p>${c.note}</p>` : ""}</div></div>`).join("")}</div>
+      ${c.first ? `<span class="first">${c.first}</span>` : ""}${c.free ? `<span class="free">${c.free}</span>` : ""}${c.note ? `<p>${c.note}</p>` : ""}</div></div>`).join("")}
+      <p class="more">${T.more}</p></div>
     <div class="info"><dl>${T.dl.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
       <div class="qrs"><div><div class="qr"><img src="${QRW("flyer")}" alt=""></div><b>${T.qw[0]}</b>${T.qw[1]}</div>
         <div><div class="qr"><img src="qr-line.svg" alt=""></div><b>${T.ql[0]}</b>${T.ql[1]}</div></div></div>
@@ -479,7 +523,7 @@ if (K === "flyer") {
 }
 
 if (K === "info") {
-  const blk = b => `<div><h4 class="serif">${b.t}<small>${b.en}</small></h4>${b.rows.map(r => row(...r)).join("")}${b.sm ? `<p class="sm">${b.sm}</p>` : ""}</div>`;
+  const blk = b => `<div><h4 class="serif">${b.t}<small>${b.en}</small></h4>${b.rows.map(r => row(...r)).join("")}${b.free ? `<span class="free">${b.free}</span>` : ""}${b.sm ? `<p class="sm">${b.sm}</p>` : ""}</div>`;
   pages.push(`<section class="page info4"><div class="frame">${WM()}</div>
     ${BRAND()}
     <div class="slogan serif">${T.slogan}</div>
@@ -500,6 +544,7 @@ if (K === "rack") {
   pages.push(`<section class="page bleed rack r1">${WM()}<div class="trim">
     ${BRAND()}
     <div class="archline"></div><div class="arch"><img src="${IMG}set-design-900.webp" alt=""></div>
+    ${SCOPE()}
     <div class="imgnote">${L === "ja" ? "※写真はイメージです" : "Ảnh minh họa"}</div>
     <div class="catch serif" ${L === "vi" ? 'style="font-size:5.2mm;letter-spacing:.04em"' : ""}>${T.catch1}</div>
     <div class="svc">${T.r_svc}</div>
@@ -509,13 +554,14 @@ if (K === "rack") {
   </div></section>`);
   pages.push(`<section class="page bleed rack r2"><div class="trim">
     <div class="hd"><span class="en">${T.menuEn}</span><span>${T.menuJa}</span></div>
-    <div class="list">${T.cats.map(c => `<h4 class="serif">${c.t}${c.lady ? ` <span class="lady">${c.lady}</span>` : ""}<small>${c.en}</small></h4>${c.rows.map(r => row(...r)).join("")}`).join("")}</div>
+    <div class="flow"><div class="list">${T.cats.map(c => `<h4 class="serif">${c.t}${c.lady ? ` <span class="lady">${c.lady}</span>` : ""}<small>${c.en}</small></h4>${c.rows.map(r => row(...r)).join("")}${c.free ? `<span class="free">${c.free}</span>` : ""}`).join("")}
+      <p class="more">${T.more}</p></div>
     <div class="first"><h4 class="serif">${T.offerT}</h4>
       ${T.firstItems.map(([n, p]) => row(n.replace("<br>", " "), p, 0)).join("")}
       <p>${T.plus.replace(/<\/?b>/g, "").replace("<br>", "。")}</p></div>
-    <div class="info"><dl>${T.dl.filter((_, i) => i !== 2).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
-      <div class="q"><div class="qr"><img src="${QRW("partner")}" alt=""></div><b>${T.qw[0]}</b>${T.qw[1]}</div></div>
-    <div class="legal">${T.legal}</div>
+    <div class="info"><dl>${T.dl.filter((_, i) => i !== 2 && i !== 3).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>
+      <div class="q"><div class="qr"><img src="${QRW("partner")}" alt=""></div><b>${T.qw[0]}</b>${T.qw[1]}</div></div></div>
+    <div class="legal">${T.legalR}</div>
   </div></section>`);
 }
 
@@ -596,7 +642,8 @@ if (K === "letter") {
 }
 
 if (K === "window") {
-  pages.push(`<section class="page win">${WM("l")}${WM("r")}<div class="frame"></div>
+  pages.push(`<section class="page bleed winbox"><div class="win">${WM("l")}${WM("r")}<div class="frame"></div>
+    ${SCOPE()}
     ${BRAND()}
     <div class="slogan serif">${T.slogan}</div>
     <div class="archline"></div><div class="arch"><img src="${IMG}gel-one-900.webp" alt=""></div>
@@ -604,11 +651,11 @@ if (K === "window") {
     <div class="sub en">${T.w_sub}</div>
     ${OPEN}
     <div class="offer"><h3 class="serif"><span>${T.firstEn}</span>${T.firstT}</h3>
-      <div class="items">${T.w_items.map(([n, p]) => `<div><b>${n}</b><span class="price">${Y(p)}<small>${T.tax}</small></span></div>`).join("")}</div>
+      <div class="items">${T.w_items.map(([n, p, f]) => `<div><b>${n}</b><span class="price">${FROM(p, f)}<small>${T.taxO ?? T.tax}</small></span></div>`).join("")}</div>
       <p>${T.w_note}</p></div>
     <div class="bot"><div class="acc">${T.w_access}<br><span class="tel">TEL 070-2813-6693</span></div>
       <div class="q"><div class="qr"><img src="${QRW("store")}" alt=""></div><b>${T.w_qr[0]}</b>${T.w_qr[1]}</div></div>
-  </section>`);
+  </div></section>`);
 }
 
 document.head.insertAdjacentHTML("beforeend", `<style>@page { size: ${SIZES[K]}; margin: 0; }</style>`);

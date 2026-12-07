@@ -6,8 +6,8 @@ CHROME="${CHROME:-/c/Program Files/Google/Chrome/Application/chrome.exe}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd -W 2>/dev/null || pwd)"
 OUT="print/an-pham"; mkdir -p "$OUT"
 KS="${*:-flyer info window rack pop card letter}"
-declare -A W=( [window]=1200 [flyer]=1300 [info]=900 [rack]=950 [pop]=700 [card]=850 [letter]=900 )
-declare -A H=( [window]=1650 [flyer]=950 [info]=1250 [rack]=950 [pop]=520 [card]=330 [letter]=1250 )
+declare -A W=( [window]=1220 [flyer]=1300 [info]=900 [rack]=950 [pop]=700 [card]=850 [letter]=900 )
+declare -A H=( [window]=1680 [flyer]=950 [info]=1250 [rack]=950 [pop]=520 [card]=330 [letter]=1250 )
 for k in $KS; do for l in ja vi; do
   url="file:///$ROOT/print/an-pham.html?k=$k&lang=$l"
   "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=15000 --run-all-compositor-stages-before-draw \
@@ -16,3 +16,7 @@ for k in $KS; do for l in ja vi; do
     --window-size=${W[$k]},${H[$k]} --screenshot="$ROOT/$OUT/xem-$k-$l.png" "$url&view=1" 2>/dev/null
   echo "$k-$l"
 done; done
+# Phiếu đặt in gửi nhà in (tiếng Việt, có ảnh xem trước ở trên)
+"$CHROME" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=15000 --run-all-compositor-stages-before-draw \
+  --print-to-pdf="$ROOT/$OUT/00-PHIEU-DAT-IN.pdf" "file:///$ROOT/print/huong-dan-in.html" 2>/dev/null
+echo "00-PHIEU-DAT-IN"
