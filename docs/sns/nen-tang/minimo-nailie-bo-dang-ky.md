@@ -85,7 +85,10 @@ Chép dòng sau vào phần mô tả của mỗi menu lần đầu:
 ```
 ご新規様のみ・お一人様1回限り・税込。2027年1月25日（月）まで。ご新規様のソフトジェル付替オフは無料です。
 ```
-Về "先着50名様 −¥500": thêm câu đó vào mô tả **chỉ khi** tiệm áp dụng được cho khách đến từ nền tảng (xem mục 8, câu 1).
+Giám đốc 8/12: **khách đặt qua minimo/Nailie không được giảm thêm ¥500 (先着50名様)**. Câu này đã thêm vào điều kiện trên web; mô tả menu trên nền tảng cũng ghi:
+```
+先着50名様の500円引きは、minimo・Nailieからのご予約には適用されません。
+```
 
 ### 4b. Menu thường (khách quay lại, khách muốn dịch vụ khác)
 
@@ -142,10 +145,15 @@ Nailie xếp hạng theo ảnh mẫu, nên mỗi mẫu "定額デザイン" nên
 - App nội bộ (repo yume-staff-app) cần thêm hai lựa chọn này nếu chưa có.
 - Sau 10 khách mỗi nền tảng: so tiền thực nhận, tỉ lệ khách quay lại, phí. Agent làm báo cáo.
 
-## 8. Còn cần giám đốc trả lời
+## 8. Cách đăng ký (đã kiểm 8/12)
 
-1. **Khách từ nền tảng có được "先着50名様 −¥500" không?**
-   - minimo trừ được tại quầy.
-   - Nailie thu tiền trong app nên muốn trừ phải đặt giá thấp hơn trên Nailie (không nên).
-   - Đề xuất: minimo áp dụng như khách thường. Nailie áp dụng bằng cách tiệm trả lại ¥500 tiền mặt tại quầy, hoặc không áp dụng và ghi rõ "Nailie予約は対象外".
-2. Thợ nào đăng ký trước (1–2 thợ nail, 1 thợ facial/triệt lông)?
+- **Tài khoản thợ chỉ tạo được trong app điện thoại**, không có trang đăng ký trên web.
+  - minimo: tải app "minimo" → mở app → マイページ → 【掲載者として新規登録】 → liên kết bằng email (dùng Gmail của tiệm hoặc của thợ) hoặc SNS → điền hồ sơ, menu → chờ minimo duyệt. Không cần giấy tờ.
+  - Nailie: tải app "ネイリービューティー" → chọn đăng ký làm thợ (ネイリスト) → điền hồ sơ, menu, tài khoản ngân hàng → chờ duyệt.
+- **Quản lý chung trên máy tính:**
+  - minimo サロンツール: miễn phí hoàn toàn. Khi một thợ đã được duyệt, xin mở サロンツール ngay trong app; sau đó tạo mã tham gia trên máy tính, các thợ khác nhập mã trong app. Form "お問い合わせ" trên web chỉ để hỏi, không bắt buộc.
+  - Nailie サロンマネージャー: đăng ký qua form trên web. Đang có ưu đãi "6ヶ月間無料お試し", nghĩa là sau 6 tháng **có thể mất phí** (trang không ghi giá). Cần hỏi giá trước, giám đốc duyệt mới dùng. Lợi ích: khách đã từng đến qua Nailie đặt bất kỳ thợ nào của tiệm cũng tính là khách quay lại (phí 0%).
+
+## 9. Còn cần giám đốc trả lời
+
+1. Thợ nào đăng ký trước (1–2 thợ nail, 1 thợ facial/triệt lông)?

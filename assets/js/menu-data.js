@@ -318,9 +318,9 @@ window.YUME_MENU = {
     en: "GRAND OPENING",
     t: { ja: "オープン記念 初回限定クーポン", vi: "Ưu đãi khai trương cho lần đầu", en: "Grand opening offers for first visits" },
     cond: {
-      ja: "ご新規様のみ・お一人様1回限り・税込。ご新規様のソフトジェル付替オフは無料です。さらに先着50名様（12月12日以降のご来店順）は、初回限定価格を含むすべてのメニューから500円引きいたします。この2つ以外の割引との併用はいたしかねます。期間は2027年1月25日（月）までのオープン記念期間です（先着枠の残数はこのページにてお知らせいたします）。",
-      vi: "Chỉ cho khách lần đầu, mỗi người 1 lần, giá đã gồm thuế. Khách mới được tháo gel mềm miễn phí khi làm bộ mới. Thêm nữa, 50 khách đầu tiên (tính theo thứ tự đến tiệm từ 12/12) được giảm thêm ¥500 cho mọi dịch vụ, kể cả giá lần đầu. Không áp dụng cùng ưu đãi nào khác ngoài hai ưu đãi này. Áp dụng trong thời gian khai trương đến hết 25/1/2027 (số suất còn lại sẽ báo trên trang này).",
-      en: "First visits only, once per person, tax included. Soft gel removal is free for first-time guests getting a new set. On top of that, our first 50 guests (in order of visit from 12 December) get a further ¥500 off any service, including first-visit prices. No other offers can be combined with these two. Valid during our opening period until 25 January 2027 (remaining places will be posted on this page)."
+      ja: "ご新規様のみ・お一人様1回限り・税込。ご新規様のソフトジェル付替オフは無料です。さらに先着50名様（12月12日以降のご来店順）は、初回限定価格を含むすべてのメニューから500円引きいたします。この2つ以外の割引との併用はいたしかねます。先着50名様の500円引きは、minimo（ミニモ）・Nailie（ネイリー）からのご予約には適用されません。期間は2027年1月25日（月）までのオープン記念期間です（先着枠の残数はこのページにてお知らせいたします）。",
+      vi: "Chỉ cho khách lần đầu, mỗi người 1 lần, giá đã gồm thuế. Khách mới được tháo gel mềm miễn phí khi làm bộ mới. Thêm nữa, 50 khách đầu tiên (tính theo thứ tự đến tiệm từ 12/12) được giảm thêm ¥500 cho mọi dịch vụ, kể cả giá lần đầu. Không áp dụng cùng ưu đãi nào khác ngoài hai ưu đãi này. Giảm ¥500 cho 50 khách đầu không áp dụng cho lịch đặt qua minimo hay Nailie. Áp dụng trong thời gian khai trương đến hết 25/1/2027 (số suất còn lại sẽ báo trên trang này).",
+      en: "First visits only, once per person, tax included. Soft gel removal is free for first-time guests getting a new set. On top of that, our first 50 guests (in order of visit from 12 December) get a further ¥500 off any service, including first-visit prices. No other offers can be combined with these two. The ¥500 first-50 discount does not apply to bookings made through minimo or Nailie. Valid during our opening period until 25 January 2027 (remaining places will be posted on this page)."
     },
     items: [
       { n: { ja: "ワンカラー・ラメグラ", vi: "Gel một màu · ombre nhũ", en: "One colour · glitter gradient" }, price: 4500 },
