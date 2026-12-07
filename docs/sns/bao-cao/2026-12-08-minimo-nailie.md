@@ -67,3 +67,6 @@ Khách đến từ Nailie phải tiếp tục đặt qua Nailie, nên mỗi lầ
 2. Ưu đãi khai trương ¥4,500 có áp dụng cho khách đặt qua minimo không (câu hỏi số 3 trong báo cáo 2/12).
 3. Thợ nào đứng tên tài khoản. Tài khoản là của cá nhân thợ (ảnh, tên, số điện thoại xác minh), nên **thợ hoặc giám đốc tự tạo**; agent không nhập mật khẩu hay mã xác minh.
 4. Nailie: hoãn đến khi có ảnh mẫu thật? (đề xuất: hoãn).
+
+## 6. Quyết định (8/12)
+Giám đốc: "Tôi đang cần khách biết và tới quán nên sẽ là cả 2 đi." → làm **cả minimo và Nailie** ngay, không hoãn Nailie. Bộ đăng ký (ai làm gì, nội dung giới thiệu, menu đúng giá, ảnh, chống trùng lịch): `docs/sns/nen-tang/minimo-nailie-bo-dang-ky.md`.
