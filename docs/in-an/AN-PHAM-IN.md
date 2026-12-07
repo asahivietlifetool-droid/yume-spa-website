@@ -5,18 +5,19 @@ Giám đốc 7/12: "Tờ rơi phát ở ga – loại giấy thông tin để �
 Nguồn thiết kế: `print/an-pham.html` (một tệp, đổi `?k=` và `&lang=ja|vi`). Xuất PDF + ảnh xem trước: `bash tools/an-pham-pdf.sh` → `print/an-pham/`.
 Rà soát: ChatGPT mã **YUME-PRINT-01** và **YUME-PRINT-02** (trò chuyện tạm thời 7/12) – kết quả ghi ở cuối. Bản file hiện tại: **YUME-PRINT-04** (kèm rà soát ChatGPT YUME-PRINT-04).
 
-**Gửi nhà in:** một file gộp `print/an-pham/YUME-BO-AN-PHAM-IN.pdf` (26 trang: phiếu đặt in + toàn bộ ấn phẩm JA/VI, mỗi trang đúng khổ có lề tràn; tạo bằng `tools/an-pham-gom.cjs`, chạy tự động cuối `an-pham-pdf.sh` khi có pdf-lib). Riêng phiếu: `print/an-pham/00-PHIEU-DAT-IN.pdf` (phiếu đặt in tiếng Việt: loại, khổ, giấy, số lượng, yêu cầu kỹ thuật, ô báo giá, ảnh xem trước) kèm 14 file PDF trong `print/an-pham/`. Nguồn phiếu: `print/huong-dan-in.html`.
+**Gửi nhà in (giám đốc 7/12: chia thư mục, không gộp 1 file):** thư mục `print/an-pham/`, mỗi loại một thư mục con:
+`00-Phieu-dat-in/` (phiếu đặt in tiếng Việt: loại, khổ, giấy, số lượng, yêu cầu kỹ thuật, ô báo giá, ảnh xem trước), `01-To-roi-A5/`, `02-The-gioi-thieu-100x210/`, `03-Danh-thiep-91x55/`, `04-POP-dat-canh-the-148x105/`, `05-Poster-A3/`, `06-Bang-thong-tin-A4/`, `07-Thu-nho-dat-the-A4/`. Trong mỗi thư mục: `<tên thư mục>-JA.pdf`, `<tên thư mục>-VI.pdf`, `xem-truoc-JA.png`, `xem-truoc-VI.png`. Script nén cả thư mục thành `print/YUME-AN-PHAM-IN.zip` (không đưa vào git) để gửi. Nguồn phiếu: `print/huong-dan-in.html`.
 
 ## Danh sách
-| Mã | Ấn phẩm | Khổ | Dùng ở đâu | Tệp in (JA / VI) | QR web (đo khách) |
+| Mã | Ấn phẩm | Khổ | Dùng ở đâu | Thư mục (trong `print/an-pham/`) | QR web (đo khách) |
 |---|---|---|---|---|---|
-| flyer | チラシ hai mặt | A5 148×210 (+3mm tràn lề) | Phát ở ga, bỏ hòm thư, kẹp trong túi khách | `flyer-ja.pdf` / `flyer-vi.pdf` | `utm_source=flyer` |
-| info | 店頭案内 (bảng giá + ưu đãi, nhiều chữ) | A4 dọc, viền trắng (in máy văn phòng được) | Quầy lễ tân, để khách cầm đọc | `info-ja.pdf` / `info-vi.pdf` | `utm_source=store` |
-| window | 店頭ポスター ít chữ, chữ to | A3 dọc (in A4: chọn "Vừa trang") | Dán cửa kính, kẹp bảng chữ A trước cửa | `window-ja.pdf` / `window-vi.pdf` | `utm_source=store` |
-| rack | 設置用カード hai mặt | 100×210 (+3mm) | Gửi nhờ cửa hàng khác ngành đặt ở quầy; mặt trước có ô ghi tên cửa hàng đã giúp | `rack-ja.pdf` / `rack-vi.pdf` | `utm_source=partner` |
-| pop | 卓上POP "ご自由にお取りください" | A6 ngang 148×105 (+3mm) | Đặt cạnh xấp thẻ ở cửa hàng bạn (gấp đôi tờ A5 hoặc dán lên bìa cứng) | `pop-ja.pdf` / `pop-vi.pdf` | – |
-| card | ショップカード hai mặt | 91×55 (+3mm) | Đưa khách sau khi làm, để ở quầy, đưa khi đi chào | `card-ja.pdf` / `card-vi.pdf` | `utm_source=shopcard` |
-| letter | 設置のお願い (thư nhờ đặt thẻ) + phiếu trả lời cắt rời | A4 | Mang theo khi đi chào cửa hàng; để lại 1 bản | `letter-ja.pdf` / `letter-vi.pdf` | `utm_source=partner` |
+| flyer | チラシ hai mặt | A5 148×210 (+3mm tràn lề) | Phát ở ga, bỏ hòm thư, kẹp trong túi khách | `01-To-roi-A5/` | `utm_source=flyer` |
+| info | 店頭案内 (bảng giá + ưu đãi, nhiều chữ) | A4 dọc, viền trắng (in máy văn phòng được) | Quầy lễ tân, để khách cầm đọc | `06-Bang-thong-tin-A4/` | `utm_source=store` |
+| window | 店頭ポスター ít chữ, chữ to | A3 dọc (in A4: chọn "Vừa trang") | Dán cửa kính, kẹp bảng chữ A trước cửa | `05-Poster-A3/` | `utm_source=store` |
+| rack | 設置用カード hai mặt | 100×210 (+3mm) | Gửi nhờ cửa hàng khác ngành đặt ở quầy; mặt trước có ô ghi tên cửa hàng đã giúp | `02-The-gioi-thieu-100x210/` | `utm_source=partner` |
+| pop | 卓上POP "ご自由にお取りください" | A6 ngang 148×105 (+3mm) | Đặt cạnh xấp thẻ ở cửa hàng bạn (gấp đôi tờ A5 hoặc dán lên bìa cứng) | `04-POP-dat-canh-the-148x105/` | – |
+| card | ショップカード hai mặt | 91×55 (+3mm) | Đưa khách sau khi làm, để ở quầy, đưa khi đi chào | `03-Danh-thiep-91x55/` | `utm_source=shopcard` |
+| letter | 設置のお願い (thư nhờ đặt thẻ) + phiếu trả lời cắt rời | A4 | Mang theo khi đi chào cửa hàng; để lại 1 bản | `07-Thu-nho-dat-the-A4/` | `utm_source=partner` |
 
 Bản VI dùng cho tiệm/quán của người Việt (Adachi, Soka, Kawaguchi…) và để phát cho khách Việt; bản JA cho cửa hàng/khách Nhật. Khách Philippines/Trung Quốc: tạm dùng bản JA (trên thẻ có QR web, web có tiếng Anh).
 
@@ -66,7 +67,7 @@ Kết luận chung **CONDITIONAL GO** – thiết kế 9/10, chữ Nhật 8.5, p
 Hai bản tờ rơi A5 mặt trước làm bằng Canva AI theo cùng nội dung, để giám đốc tự sửa chữ hoặc đặt in qua Canva Print:
 - JA: https://canva.link/3tut3gy5c2pyzr5 (đã sửa 「スバ」→「スパ＆」, 「PRE-OPEN | GRAND OPEN」, ngoặc toàn góc).
 - VI: https://canva.link/mojljbk3i18w9ox (đã sửa ký hiệu "₳500"→"¥500", câu tháo gel, bỏ dòng ngôn ngữ). Cả hai bản đã thêm hạn 25/1/2027.
-- Lưu ý: chỉ có mặt trước, chưa có câu 「医療行為は行いません」 và bảng giá đầy đủ – khi in hai mặt, dùng mặt sau từ `flyer-ja.pdf` / `flyer-vi.pdf`. Tài khoản Canva của bản này khác tài khoản Canva đang đăng nhập trên Chrome; mở bằng link trên, nếu báo không có quyền thì dùng tài khoản đã kết nối Claude.
+- Lưu ý: chỉ có mặt trước, chưa có câu 「医療行為は行いません」 và bảng giá đầy đủ – khi in hai mặt, dùng mặt sau từ `01-To-roi-A5/01-To-roi-A5-JA.pdf` / `-VI.pdf`. Tài khoản Canva của bản này khác tài khoản Canva đang đăng nhập trên Chrome; mở bằng link trên, nếu báo không có quyền thì dùng tài khoản đã kết nối Claude.
 
 Chưa làm (cần giám đốc): bản đồ nhỏ + ảnh mặt tiền thật; chọn 予約優先制 hay 完全予約制. Giấy gợi ý của ChatGPT: A5 マットコート135kg, A4 135–180kg, thẻ 100×210 180–220kg, POP/danh thiếp 220kg, thư 上質紙90–110kg. PDF xuất từ Chrome là RGB – nhà in Nhật nhận và tự đổi CMYK (màu có thể hơi khác: in thử 1 tờ trước).
 
