@@ -26,11 +26,12 @@ Bản VI dùng cho tiệm/quán của người Việt (Adachi, Soka, Kawaguchi�
 - Câu bắt buộc: 「当店はリラクゼーションと美容を目的としたサロンです。医療行為は行いません。」; 光脱毛 kèm "女性のお客様のみ・医療行為ではなく・個人差".
 
 ## Trước khi in (giám đốc)
-1. **Số tầng/phòng** ở アーバンステージ: địa chỉ hiện thiếu tầng – khách đi bộ sẽ khó tìm. Báo số tầng để thêm vào mọi ấn phẩm.
-2. **Cách thanh toán** (tiền mặt, PayPay, thẻ qua Airペイ?): chưa in vì chưa chắc; báo để thêm.
-3. **Quét thử QR** bằng điện thoại trên bản in thử (mỗi loại 1 tờ).
-4. **Phát tờ rơi ở ga:** trong khuôn viên ga (東武) phải được ga cho phép; trên vỉa hè trước ga thường cần 道路使用許可 của 竹の塚警察署 (hỏi trước). Bỏ hòm thư: không bỏ vào nhà có dán 「チラシお断り」.
-5. **Ưu đãi khai trương** chưa có ngày kết thúc: in số lượng vừa phải (ví dụ 500–1,000 tờ A5) để không phải bỏ khi đổi giá.
+Đã xác nhận 7/12: **tầng 1, mặt tiền đường** (đã thêm 「アーバンステージ 1階（路面店）」 vào ấn phẩm và website); **thanh toán: tiền mặt, thẻ, PayPay, Airペイ**; **ưu đãi khai trương đến hết 25/1/2027** (đã ghi trên ấn phẩm, website và menu); giám đốc sẽ tự xin phép trước khi phát ở ga. Ấn phẩm in **không ghi ngôn ngữ phục vụ** (giám đốc 7/12: không cần, để khách nào đọc cũng thấy tiệm bình thường).
+
+Còn lại:
+1. **Quét thử QR** bằng điện thoại trên bản in thử (mỗi loại 1 tờ).
+2. **Phát tờ rơi ở ga:** trong khuôn viên ga (東武) phải được ga cho phép; trên vỉa hè trước ga thường cần 道路使用許可 của 竹の塚警察署. Bỏ hòm thư: không bỏ vào nhà có dán 「チラシお断り」.
+3. Sau 25/1/2027 tờ rơi hết hạn: in số lượng vừa đủ phát trong 7 tuần (ví dụ 500–1,000 tờ A5). POP và danh thiếp không ghi ưu đãi nên dùng lâu dài.
 
 ## Gợi ý in (tham khảo)
 - In online (ラクスル, プリントパック…): nộp PDF có lề tràn (`flyer`, `rack`, `card`, `pop`). Giấy gợi ý: A5 コート90–110kg hai mặt màu; thẻ 100×210 マットコート180kg; ショップカード マット220kg trở lên.
@@ -59,7 +60,7 @@ Kết luận chung **CONDITIONAL GO** – thiết kế 9/10, chữ Nhật 8.5, p
 ## Bản Canva (7/12)
 Hai bản tờ rơi A5 mặt trước làm bằng Canva AI theo cùng nội dung, để giám đốc tự sửa chữ hoặc đặt in qua Canva Print:
 - JA: https://canva.link/3tut3gy5c2pyzr5 (đã sửa 「スバ」→「スパ＆」, 「PRE-OPEN | GRAND OPEN」, ngoặc toàn góc).
-- VI: https://canva.link/mojljbk3i18w9ox (đã sửa ký hiệu "₳500"→"¥500", câu tháo gel).
+- VI: https://canva.link/mojljbk3i18w9ox (đã sửa ký hiệu "₳500"→"¥500", câu tháo gel, bỏ dòng ngôn ngữ). Cả hai bản đã thêm hạn 25/1/2027.
 - Lưu ý: chỉ có mặt trước, chưa có câu 「医療行為は行いません」 và bảng giá đầy đủ – khi in hai mặt, dùng mặt sau từ `flyer-ja.pdf` / `flyer-vi.pdf`. Tài khoản Canva của bản này khác tài khoản Canva đang đăng nhập trên Chrome; mở bằng link trên, nếu báo không có quyền thì dùng tài khoản đã kết nối Claude.
 
-Chưa làm (cần giám đốc): bản đồ nhỏ + số tầng + ảnh mặt tiền thật; cách thanh toán; chọn 予約優先制 hay 完全予約制; ngày kết thúc ưu đãi khai trương. Giấy gợi ý của ChatGPT: A5 マットコート135kg, A4 135–180kg, thẻ 100×210 180–220kg, POP/danh thiếp 220kg, thư 上質紙90–110kg. PDF xuất từ Chrome là RGB – nhà in Nhật nhận và tự đổi CMYK (màu có thể hơi khác: in thử 1 tờ trước).
+Chưa làm (cần giám đốc): bản đồ nhỏ + ảnh mặt tiền thật; chọn 予約優先制 hay 完全予約制. Giấy gợi ý của ChatGPT: A5 マットコート135kg, A4 135–180kg, thẻ 100×210 180–220kg, POP/danh thiếp 220kg, thư 上質紙90–110kg. PDF xuất từ Chrome là RGB – nhà in Nhật nhận và tự đổi CMYK (màu có thể hơi khác: in thử 1 tờ trước).
