@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chép vào minimo, Nailie</title>
+<meta name="claude:search" content="Trang chép nhanh cho điện thoại: từng ô nội dung tiếng Nhật (giới thiệu tiệm, giới thiệu thợ, menu, giá, điều kiện ưu đãi) kèm nút Chép để dán vào app minimo và Nailie. Lọc theo nền tảng, đánh dấu ô đã chép. Giống một bảng copy-paste hay checklist thiết lập hồ sơ salon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: gọn, rõ, như phiếu làm việc ở quầy tiệm
+   IDEA: tập phiếu menu của tiệm, mỗi phiếu một ô để chép
+   PICTURE: chính danh sách phiếu có nút Chép là hình chính
+   COLOUR and TYPE: nền trắng, mực tím than, nhấn vàng đồng của thương hiệu; Noto Sans JP
+   LAYOUT: một cột, thanh lọc dính trên cùng, phiếu xếp dọc */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16121a);--ink:light-dark(#2a2130,#efe8f2);--mut:light-dark(#6d6274,#b3a8b9);--card:light-dark(#faf6f1,#211b27);--line:light-dark(#e6ddd2,#382f40);--gold:light-dark(#9a7330,#d7b06a);--ok:light-dark(#2f7a4b,#7fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+header{padding:20px max(4vw,16px) 8px;max-width:760px;margin:auto}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+header p{margin:0;color:var(--mut);font-size:15px}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(4vw,16px)}
+.bar .in{max-width:760px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button:first-child{border-radius:22px 0 0 22px}.seg button:last-child{border-radius:0 22px 22px 0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.prog{margin-left:auto;font-size:14px;color:var(--mut)}
+main{max-width:760px;margin:auto;padding:8px max(4vw,16px) 60px}
+h2{font-size:20px;margin:28px 0 10px}
+.who{display:grid;grid-template-columns:minmax(0,1fr) 7em;gap:10px;margin-bottom:6px}
+label{font-size:14px;color:var(--mut);display:block}
+input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+.card.done{opacity:.62}
+.top{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.top b{font-size:17px}.tag{font-size:13px;color:var(--gold);white-space:nowrap}
+.row{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.row .t{flex:1;white-space:pre-wrap;font-size:15px}
+.row .k{font-size:13px;color:var(--mut);width:4.5em;flex:none;padding-top:2px}
+.cp{flex:none;font:inherit;font-size:14px;min-height:44px;min-width:64px;border:1px solid var(--gold);color:var(--gold);background:transparent;border-radius:22px;cursor:pointer}
+.cp.ok{border-color:var(--ok);color:var(--ok)}
+.price{white-space:nowrap}
+.note{font-size:14px;color:var(--mut);margin:6px 0 0}
+.hide{display:none}
+@media(prefers-reduced-motion:no-preference){.cp{transition:color .2s,border-color .2s}}
+</style>
+</head>
+<body>
+<header>
+<h1>Chép vào minimo, Nailie</h1>
+<p>Mở trang này trên điện thoại, bấm <b>Chép</b> rồi dán vào ô tương ứng trong app. Giá lấy đúng từ bảng giá trên web (đã gồm thuế). Không gạch giá, ô 通常価格 để trống.</p>
+</header>
+<div class="bar"><div class="in">
+<div class="seg" role="group" aria-label="Nền tảng"><button id="p-minimo" aria-pressed="true">minimo</button><button id="p-nailie" aria-pressed="false">Nailie</button></div>
+<span class="prog" id="prog"></span>
+</div></div>
+<main>
+<section>
+<h2>Thông tin thợ</h2>
+<div class="who"><div><label for="nm">Tên hiển thị (JA)</label><input id="nm" placeholder="例：ユイ"></div><div><label for="yr">Số năm làm</label><input id="yr" inputmode="numeric" placeholder="3"></div></div>
+<p class="note">Tên và số năm được điền thẳng vào lời giới thiệu bên dưới. Chỉ lưu trên máy này.</p>
+</section>
+<section><h2>Tiệm</h2><div id="shop"></div></section>
+<section><h2>Giới thiệu</h2><div id="intro"></div></section>
+<section><h2>Menu khách lần đầu (新規)</h2><p class="note">Hạn đến 25/1/2027. Chọn loại menu 新規・ご新規様限定.</p><div id="first"></div></section>
+<section><h2>Menu thường</h2><div id="reg"></div></section>
+</main>
+<script>
+{
+const COND="ご新規様のみ・お一人様1回限り・税込。2027年1月25日（月）まで。ご新規様のソフトジェル付替オフは無料です。\n先着50名様の500円引きは、minimo・Nailieからのご予約には適用されません。";
+const NAILB="甘皮ケア・爪の形整えを含みます。";
+const HAIR="ムダ毛を目立ちにくくする美容ケアです（医療行為ではありません）。仕上がりには個人差があります。女性のお客様のみ。前日までにご自宅でシェービングをお願いします。妊娠中・授乳中の方はお受けできません。";
+const FACE="施術前に専用スコープで無料のお肌チェックを行います（医療的な診断ではありません）。オプション追加をご希望の場合は、施術前に内容と料金をご案内し、ご同意をいただいてから施術します。";
+const SAMP="店内のサンプルからお選びいただけます。カラー変更は無料、規定外のパーツは別料金です。";
+const shop=[
+ ["s1","Tên tiệm","Yume Beauty Spa & Nail"],
+ ["s2","Địa chỉ","〒121-0813 東京都足立区竹の塚1-29-11 アーバンステージ1階"],
+ ["s3","Ga gần nhất","竹ノ塚駅"],
+ ["s4","Tuyến","東武スカイツリーライン（東武伊勢崎線）"],
+ ["s5","Đường đi","竹ノ塚駅東口から徒歩1分"],
+ ["s6","Giờ","10:00〜22:00（最終受付20:30）"],
+ ["s7","Điện thoại","070-2813-6693"],
+ ["s8","Thanh toán (minimo)","現金・クレジットカード・PayPay・Airペイ","m"]
+];
+const intro=[
+ ["i1","Giới thiệu tiệm","竹ノ塚駅東口から徒歩1分、通り沿い1階の新しいサロンです（2026年12月19日グランドオープン）。\nネイル・フェイシャル・光のムダ毛ケアをひとつのお店でご利用いただけます。\nフェイシャルの前には、専用スコープで無料のお肌チェックを行います（医療的な診断ではありません）。\n落ち着いた店内で、ていねいなカウンセリングを大切にしています。\n当店はリラクゼーションと美容を目的としたサロンです。医療行為は行いません。"],
+ ["i2","Giới thiệu thợ nail","はじめまして、Yume Beauty Spa & Nailの{N}です。ネイリスト歴{Y}年です。\nワンカラーやマグネットなどのシンプルなデザインから、韓国風・季節のデザインまでご相談ください。\n甘皮ケアと爪の形を整えるところから、ていねいに仕上げます。\n初めての方もお気軽にどうぞ。デザイン画像のお持ち込みも歓迎です。"],
+ ["i3","Giới thiệu thợ facial/triệt lông","Yume Beauty Spa & Nailの{N}です。\nフェイシャルの前に、専用スコープでお肌の状態を一緒に確認します（医療的な診断ではありません）。\n光のムダ毛ケアは女性のお客様のみ承っています。ムダ毛を目立ちにくくする美容ケアで、仕上がりには個人差があります。","m"]
+];
+// [id, tên, giá, phút, mô tả, nơi dùng: b=cả hai, m=chỉ minimo]
+const first=[
+ ["f1","【初回限定】ハンド ワンカラー・ラメグラ",4500,60,"ワンカラーまたはラメグラデーションからお選びいただけます。"+NAILB,"b"],
+ ["f2","【初回限定】ハンド マグネット・フラッシュ",4980,70,"マグネットまたはフラッシュからお選びいただけます。"+NAILB,"b"],
+ ["f3","【初回限定】定額デザイン Simple",5500,75,SAMP+NAILB,"b"],
+ ["f4","【初回限定】定額デザイン Trend",6600,90,SAMP+NAILB,"b"],
+ ["f5","【初回限定】長さ出し10本＋ワンカラー",9900,0,"10本の長さ出しとワンカラーのセットです。"+NAILB,"b"],
+ ["f6","【初回限定】フット ワンカラー",5500,60,"フットのワンカラーです。","b"],
+ ["f7","【初回限定】光ムダ毛ケア VIO（女性のみ・16歳以上）",4950,40,HAIR+"VIOは16歳以上、生理中はお休みです。","m"]
+];
+const reg=[
+ ["r1","ハンド クリアジェル",4400,45,NAILB,"b"],
+ ["r2","ハンド ワンカラー",5500,60,NAILB,"b"],
+ ["r3","ハンド ラメグラデーション",5500,60,NAILB,"b"],
+ ["r4","ハンド マグネット・フラッシュ",6050,70,NAILB,"b"],
+ ["r5","ハンド ミラー・オーロラ",6600,70,NAILB,"b"],
+ ["r6","ハンド カラーグラデーション",6600,75,NAILB,"b"],
+ ["r7","ハンド フレンチ",7150,75,NAILB,"b"],
+ ["r8","定額デザイン Simple（アート2本程度）",6600,75,"オフィス・上品なデザイン。"+SAMP,"b"],
+ ["r9","定額デザイン Trend（アート4〜6本程度）",7700,90,"韓国ネイル・季節限定デザイン。"+SAMP,"b"],
+ ["r10","定額デザイン Premium（アート6〜10本程度）",9900,120,"ブライダル・ワンホンなど。"+SAMP,"b"],
+ ["r11","フット ワンカラー",6050,60,"フットのワンカラーです。","b"],
+ ["r12","フット 定額デザイン",8800,90,SAMP,"b"],
+ ["r13","Hand & Foot Set（ハンド＋フット ワンカラー）",11000,0,"ハンドとフットのワンカラーのセットです。","b"],
+ ["r14","ベーシック保湿フェイシャル",5500,40,"クレンジングと保湿パックの基本のケア。"+FACE,"m"],
+ ["r15","うるおいマスクコース",7700,60,"保湿マスクで、肌にうるおいを与えます。"+FACE,"m"],
+ ["r16","毛穴クレンジングコース",8800,60,"毛穴まわりの汚れをやさしく落とし、肌を整えます。"+FACE,"m"],
+ ["r17","光ムダ毛ケア 両ワキ（女性のみ）",1650,15,HAIR,"m"],
+ ["r18","光ムダ毛ケア 両ワキ＋Vライン（女性のみ）",3300,25,HAIR,"m"],
+ ["r19","光ムダ毛ケア VIO（女性のみ・16歳以上）",5500,40,HAIR+"VIOは16歳以上、生理中はお休みです。","m"],
+ ["r20","光ムダ毛ケア 全身（顔・VIOなし／女性のみ）",14300,90,HAIR,"m"]
+];
+const st=(()=>{try{return JSON.parse(localStorage.getItem("yume-chep")||"{}")}catch(e){return{}}})();
+const save=()=>{try{localStorage.setItem("yume-chep",JSON.stringify(st))}catch(e){}};
+let plat=st.plat||"minimo";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const yen=n=>"¥"+n.toLocaleString("ja-JP");
+const who=t=>t.replace("{N}",st.nm||"【名前】").replace("{Y}",st.yr||"【◯】");
+const row=(k,id,txt)=>`<div class="row"><span class="k">${k}</span><span class="t">${esc(txt)}</span><button class="cp" data-id="${id}" data-t="${esc(txt)}">Chép</button></div>`;
+const okFor=w=>!(w==="m"&&plat==="nailie");
+function card(id,title,inner,w,tag){return `<div class="card${st["d_"+id]?" done":""}${okFor(w)?"":" hide"}" id="c-${id}"><div class="top"><b>${esc(title)}</b>${tag?`<span class="tag">${tag}</span>`:""}</div>${inner}</div>`}
+function menu(m,first){const [id,n,p,mi,d,w]=m;const desc=first?d+"\n"+COND:d;
+ return card(id,n,row("Tên",id+"n",n)+row("Giá",id+"p",String(p))+(mi?row("Phút",id+"m",String(mi)):`<p class="note">Thời gian: hỏi thợ.</p>`)+row("Mô tả",id+"d",desc),w,`<span class="price">${yen(p)}</span>${w==="m"?" · chỉ minimo":""}`)}
+function render(){
+ document.getElementById("shop").innerHTML=shop.map(([id,k,v,w])=>card(id,k,row("",id,v),w)).join("");
+ document.getElementById("intro").innerHTML=intro.map(([id,k,v,w])=>card(id,k,row("",id,who(v)),w,w==="m"?"chỉ minimo":"")).join("");
+ document.getElementById("first").innerHTML=first.map(m=>menu(m,1)).join("");
+ document.getElementById("reg").innerHTML=reg.map(m=>menu(m,0)).join("");
+ for(const b of ["minimo","nailie"])document.getElementById("p-"+b).setAttribute("aria-pressed",plat===b);
+ const vis=[...document.querySelectorAll(".card:not(.hide)")];
+ document.getElementById("prog").textContent=`Đã chép ${vis.filter(c=>c.classList.contains("done")).length}/${vis.length} mục`;
+}
+document.addEventListener("click",async e=>{
+ const b=e.target.closest(".cp");
+ if(b){try{await navigator.clipboard.writeText(b.dataset.t);b.textContent="Đã chép";b.classList.add("ok")}catch(err){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Đã chọn"}
+  const c=b.closest(".card");st["d_"+c.id.slice(2)]=1;save();c.classList.add("done");
+  const vis=[...document.querySelectorAll(".card:not(.hide)")];document.getElementById("prog").textContent=`Đã chép ${vis.filter(x=>x.classList.contains("done")).length}/${vis.length} mục`;return}
+ const p=e.target.closest(".seg button");if(p){plat=p.id.slice(2);st.plat=plat;save();render()}
+});
+const nm=document.getElementById("nm"),yr=document.getElementById("yr");nm.value=st.nm||"";yr.value=st.yr||"";
+nm.addEventListener("input",()=>{st.nm=nm.value.trim();save();render()});
+yr.addEventListener("input",()=>{st.yr=yr.value.trim();save();render()});
+render();
+}
+</script>
+</body>
+</html>
