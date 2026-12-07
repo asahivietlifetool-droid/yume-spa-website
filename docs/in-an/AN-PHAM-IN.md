@@ -3,7 +3,7 @@
 Giám đốc 7/12: "Tờ rơi phát ở ga – loại giấy thông tin để ở quán hoặc ngoài cửa quán – giấy để đi nhờ các cửa hàng đặt tại đó và giới thiệu hộ… tinh tế đẹp chuẩn form Nhật để đi chào mời, có cả bản tiếng Việt."
 
 Nguồn thiết kế: `print/an-pham.html` (một tệp, đổi `?k=` và `&lang=ja|vi`). Xuất PDF + ảnh xem trước: `bash tools/an-pham-pdf.sh` → `print/an-pham/`.
-Rà soát: ChatGPT mã **YUME-PRINT-01** và **YUME-PRINT-02** (trò chuyện tạm thời 7/12) – kết quả ghi ở cuối. Bản file hiện tại: **YUME-PRINT-03**.
+Rà soát: ChatGPT mã **YUME-PRINT-01** và **YUME-PRINT-02** (trò chuyện tạm thời 7/12) – kết quả ghi ở cuối. Bản file hiện tại: **YUME-PRINT-04** (kèm rà soát ChatGPT YUME-PRINT-04).
 
 **Gửi nhà in:** một file gộp `print/an-pham/YUME-BO-AN-PHAM-IN.pdf` (26 trang: phiếu đặt in + toàn bộ ấn phẩm JA/VI, mỗi trang đúng khổ có lề tràn; tạo bằng `tools/an-pham-gom.cjs`, chạy tự động cuối `an-pham-pdf.sh` khi có pdf-lib). Riêng phiếu: `print/an-pham/00-PHIEU-DAT-IN.pdf` (phiếu đặt in tiếng Việt: loại, khổ, giấy, số lượng, yêu cầu kỹ thuật, ô báo giá, ảnh xem trước) kèm 14 file PDF trong `print/an-pham/`. Nguồn phiếu: `print/huong-dan-in.html`.
 
@@ -89,3 +89,13 @@ ChatGPT YUME-PRINT-02: **CONDITIONAL GO**, giữ nguyên concept (thiết kế 9
 - QR: ChatGPT đọc được mọi mã trừ WEB trên A5 JA (ảnh xem trước nhỏ) → bắt buộc quét bằng điện thoại trên bản in thử.
 
 Bản Canva: hai lần chỉnh sửa chưa lưu đã hết hạn nên mất; file in chuẩn là PDF trong `print/an-pham/`.
+
+## Bản 7/12 tối (2) – tiếng Anh nhỏ trên bản Nhật + QR LINE mọi tờ (YUME-PRINT-04)
+Giám đốc 7/12: "Bản tiếng Nhật nên có thêm chữ tiếng Anh nhỏ cùng với tiếng Nhật chính. Và nên có cả QR của Line đầy đủ các tờ."
+
+Đã làm:
+- Bản JA: chữ tiếng Anh nhỏ (helper `E()` trong `an-pham.html`) ở dịch vụ, hộp ưu đãi, tên món, nhãn thông tin (Address/Hours/Payment), nhãn QR, câu pháp lý. Bản VI giữ nguyên (không thêm tiếng Anh).
+- QR LINE thêm vào thẻ 100×210 (mặt sau), danh thiếp, POP, poster A3, thư (cả JA và VI); tờ rơi mặt sau và bảng A4 đã có sẵn. Danh thiếp: 2 mã xếp dọc, mỗi mã ~17mm.
+- 定休日 gộp vào giờ mở cửa ở bản JA (「10:00〜22:00（当面は毎日営業）」) cho đỡ chật.
+
+ChatGPT YUME-PRINT-04: CONDITIONAL GO (8.5/10); POP = GO; danh thiếp NO-GO vì QR WEB 13mm không đọc được → đã phóng lên ~17mm. Đã sửa theo góp ý: Nails / Light Hair Removal / Gel manicure / One-colour gel pedicure / Set nail design / Magnetic · flash glitter / VIO light hair removal · women only / GRAND OPENING OFFER / Menu highlights / Free cosmetic skin check + "Before facials. Not a medical diagnosis." / "Women only. Non-medical hair removal; results vary." / "first 50 guests from 12 Dec: extra ¥500 off" / "Free soft gel removal with a new set" / 24/7 online booking / Chat & book. Không đổi: お顔1部位, 全身（顔・VIOあり） (giữ đúng menu-data.js); ưu đãi A5 (một phần) và A4 (đủ 4 món) không mâu thuẫn – cùng bảng giá khai trương.
