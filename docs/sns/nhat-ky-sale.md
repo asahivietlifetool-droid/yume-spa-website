@@ -20,3 +20,8 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Giám đốc 7/12 tối: ấn phẩm in ghi giá "chỉ từ", ghi rõ chỉ là một phần menu, đánh mạnh soi da miễn phí, 19/12 ghi to còn 12/12 ghi nhỏ ở góc → làm bản YUME-PRINT-03 (đã qua ChatGPT YUME-PRINT-02: CONDITIONAL GO, đã sửa) và phiếu đặt in tiếng Việt `print/an-pham/00-Phieu-dat-in/00-Phieu-dat-in.pdf`.
 - Giám đốc 8/12: làm cả minimo và Nailie ("cần khách biết và tới quán"). Đã soạn bộ đăng ký `docs/sns/nen-tang/minimo-nailie-bo-dang-ky.md`; chờ thợ tạo tài khoản trong app, giám đốc nhập ngân hàng Nailie.
 - 8/12: giám đốc báo đã đăng ký xong 2 tài khoản (minimo + Nailie) bằng Gmail quán. Tiếp: điền hồ sơ, menu theo `docs/sns/nen-tang/minimo-nailie-bo-dang-ky.md`, ảnh thật, chờ duyệt; agent kiểm trang công khai khi được duyệt.
+
+## 8/12/2026 tối
+- Giám đốc gửi 12 ảnh móng thật (Drive "Ảnh móng làm quảng cáo của quán") để làm tư liệu đăng bài. Đã cắt 4:5, bỏ phần mặt → `docs/sns/kho-bai/anh-that/`. Dựng 27 thẻ "12.19 GRAND OPEN" + đếm ngược (ja/vi/en) → `docs/sns/kho-bai/img/at-*.png` (`render-anh-that.mjs`).
+- Lịch đăng tự động 9–17/12, 15:00 mỗi ngày, IG + FB 3 Trang + Threads + X: `docs/sns/kho-bai/anh-that-0917.json`; task `yume-anh-that-15h`.
+- Kiểm 8/12: lượt sale tối 7/12 hỏng ngay khi chạy (không làm gì); nhật ký nạp Threads không có mục nào sau 2/12 dù bài 9/12 trở đi còn "cho" → cần xem task `yume-threads-nap-lich`.

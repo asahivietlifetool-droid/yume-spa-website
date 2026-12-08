@@ -34,6 +34,7 @@ Giám đốc 7/12: "cho các tác vụ tự tìm kiếm khách tiềm năng và 
 
 **Quảng cáo miễn phí (agent tự làm bằng tài khoản sẵn có):**
 - **Story mỗi ngày** (lượt tối, qua Meta Business Suite): 1 story IG + FB 竹ノ塚 dùng lại ảnh đã duyệt trong `docs/sns/kho-bai/` hoặc chia sẻ bài mới nhất; Trang EN/VI 1 story mỗi 2 ngày. Không cần chữ mới.
+- **Ảnh móng thật của quán** (giám đốc gửi 8/12): `docs/sns/kho-bai/anh-that/n01–n12.jpg` (4:5, đã bỏ phần mặt) – ưu tiên hơn ảnh minh họa cho story, nhóm FB, Google Maps; ảnh thật thì không ghi 「※写真はイメージです」. Thẻ có chữ "12.19 GRAND OPEN" + đếm ngược: `docs/sns/kho-bai/img/at-*.png`. Bài đăng 15:00 mỗi ngày 9–17/12 do task `yume-anh-that-15h` lo (`anh-that-0917.json`) – lượt sale không đăng lại các bài đó.
 - **Nhóm FB 2 bài/ngày**: lượt sáng 1 nhóm, lượt tối 1 nhóm của **tệp khác** (Nhật / Việt / Philippines / người Hoa xoay vòng), mỗi nhóm cách ≥7 ngày, đúng nội quy.
 - **Bài miễn phí theo dịp** (khi không có bài hẹn sẵn hôm đó trên kênh): Threads/X 1 bài ngắn/ngày từ ưu đãi thật đang chạy (tuyển mẫu ¥2,990 đến 16/12; nhận khách 12/12; khai trương 19/12; sau đó 年末年始ネイル, 成人式, Tết – chỉ giá trong menu-data.js), thẻ địa phương + thẻ của tệp khách. Viết theo skill `viet-tu-nhien`, đúng từ cấm trong BAN-GIAO; không gạch giá; ảnh chỉ lấy từ kho-bai hoặc ảnh thật nhân viên gửi.
 - **Google Maps**: bài "Ưu đãi"/"Cập nhật" miễn phí (theo lịch ở mục ưu tiên 5); hỏi đáp tự đặt câu hỏi thường gặp (giờ, giá từ, tiếng Việt/Anh/Trung) nếu Google còn cho.
