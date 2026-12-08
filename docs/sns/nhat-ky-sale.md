@@ -34,3 +34,8 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - X: tìm 竹ノ塚 + ネイル/フェイシャル/エステ/美容 (mới nhất) – không ai hỏi tìm tiệm. Thông báo X: không có khách.
 - Threads – QUAN TRỌNG: 4 bài bị gỡ (7/12 21:36, 8/12 17:05, 19:33, 21:34 giờ Nhật), lý do "We don't allow people to take actions at high volume that might bother others" (spam). Bài bị gỡ là bài hẹn giờ trong lich-threads.json (vd. bài A/B フレンチ・マグネット, có 2 link web + LINE). Lịch Threads đang 2–4 bài/ngày, bài nào cũng 2 link. Đã đổi kênh Threads trong anh-that-0917.json thành bo-qua để task 15h không đăng thêm. Đề xuất giám đốc: giảm Threads còn ≤1 bài/ngày, bỏ link trong bài (để link ở hồ sơ), xóa bớt bài đang hẹn; có thể bấm "Request review" (còn 179 ngày) trong Threads → Settings → Account status.
 - Đã dùng hôm nay (8/12): 4 bình luận, 4 thích, 5 theo dõi trên IG.
+
+## 9/12/2026 khuya
+- Giám đốc duyệt sửa Threads ("ok làm thế đi"): xóa bản hẹn 08a cũ (có link); lịch còn 1 bài/ngày 9–26/12, bỏ link trong bài (ghi "ご予約はプロフィールのリンクから。LINE @534zwthb"), 21 bài khác → bo-qua; đã hẹn lại 18 bài trên Threads (kiểm trong Drafts: 18 bài, 0 link). Gửi Request review 4 bài bị gỡ – cả 4 đang "In review".
+- Bài r3 (không link) cũng bị gỡ → nguyên nhân chính là đăng nhiều bài/ngày. Quy tắc mới ghi vào SALE-TU-DONG.md và threads/HEN-GIO-THREADS.md: Threads ≤1 bài/ngày, không link; lượt sale không đăng thêm Threads đến 26/12.
+- Ghi nhận: Threads mới có 1 người theo dõi, 30 ngày 56 lượt xem → kênh nhỏ, ưu tiên IG/FB/Google.
