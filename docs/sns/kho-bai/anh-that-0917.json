@@ -1,5 +1,6 @@
 {
  "_ghichu": "Bài ảnh móng thật 9–17/12/2026, 1 bài/ngày lúc 15:00, mọi kênh: IG + FB 竹ノ塚 (ja), FB YUME SPA (vi), FB EN (en), Threads (ja), X (x). Ảnh gốc giám đốc gửi 8/12 (Drive 'Ảnh móng làm quảng cáo của quán'), đã cắt 4:5, bỏ phần mặt: docs/sns/kho-bai/anh-that/nNN.jpg. Ảnh đầu mỗi bài là thẻ có chữ '12.19 GRAND OPEN' + đếm ngược: docs/sns/kho-bai/img/at-<ngày>-<ja|vi|en>.png (dựng: node docs/sns/kho-bai/render-anh-that.mjs). 'them' = ảnh thêm (băng chuyền IG/FB; Threads/X chỉ ảnh đầu). {LINK} thay theo kênh ở 'links'. Ảnh thật nên KHÔNG ghi ※写真はイメージです. Giá theo assets/js/menu-data.js. Người đăng: task yume-anh-that-15h; đăng xong đổi trang_thai từng kênh thành 'da-dang'.",
+ "_ghichu_threads": "9/12/2026: Threads gỡ 4 bài 7–8/12 vì spam (đăng số lượng lớn, bài có 2 link). Lịch Threads riêng đã có 2–4 bài/ngày nên task 15h KHÔNG đăng thêm lên Threads (bo-qua).",
  "links": {
   "ig": "プロフィールのリンクから",
   "fb-ja": "https://yumebeautyspa.com/?utm_source=facebook&utm_medium=social&utm_campaign=anh-that",
@@ -15,7 +16,7 @@
    "x": "クリスマスネイルも当店ネイリストにおまかせください。竹ノ塚 Yumeは12/19グランドオープン、12/12からご来店OK。 {LINK} #竹ノ塚ネイル",
    "vi": "Giáng sinh tới nơi rồi, móng đã sẵn sàng chưa các nàng?\nBộ đỏ – xanh lá đính nơ với nhũ này là thợ của Yume làm nè.\nYume khai trương 19/12 ở 竹ノ塚, nhưng từ 12/12 là tiệm đã nhận khách rồi.\nMẫu vẽ nhiều thì tính theo gói thiết kế giá cố định (Simple / Trend / Premium), thợ tư vấn trước khi làm.\nCửa Đông ga Takenotsuka, đi bộ 1 phút. Mở 10:00–22:00 (nhận khách cuối 20:30).\nLINE: @534zwthb\nĐặt lịch: {LINK}\n#NailTakenotsuka #NailAdachi #NailTokyo #YumeBeautySpa",
    "en": "Christmas nails by our own nailists: red and green with glitter and a little bow.\nYume Beauty Spa & Nail has its grand opening on 19 December, and you can visit from 12 December.\nDesigns with more art follow our flat-rate design courses (Simple / Trend / Premium). We go through it with you before we start.\n1 min from Takenotsuka Station, East Exit. Open 10:00–22:00, last booking 20:30.\nBook: {LINK}\nLINE: @534zwthb\n#TakenotsukaNails #TokyoNails #ChristmasNails",
-   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "cho", "x": "cho"}
+   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "bo-qua", "x": "cho"}
   },
   {
    "id": "at-10", "ngay": "2026-12-10", "gio": "15:00", "anh": "n12", "them": [],
@@ -23,7 +24,7 @@
    "x": "アイスブルーに星のアート。冬の手元に透明感を。竹ノ塚 Yumeは12/19グランドオープン、12/12からご来店OK。 {LINK} #竹ノ塚ネイル",
    "vi": "Xanh băng ombre, thêm ngôi sao với đá nhỏ – mẫu mùa đông thợ Yume vừa làm.\nCòn 9 ngày nữa là khai trương (19/12), còn từ 12/12 là các nàng ghé được rồi.\nKhách lần đầu có giá ưu đãi cho gói thiết kế: Simple ¥5,500, Trend ¥6,600 (đã gồm thuế).\nCửa Đông ga Takenotsuka, đi bộ 1 phút.\nLINE: @534zwthb\nĐặt lịch: {LINK}\n#NailTakenotsuka #NailAdachi #NailTokyo #YumeBeautySpa",
    "en": "Icy blue gradient with little stars and stones, a winter set by our nailists.\n9 days until our grand opening on 19 December. Visits start 12 December.\nFirst-time guests get opening prices on flat-rate designs: Simple ¥5,500, Trend ¥6,600 (tax incl.).\n1 min from Takenotsuka Station, East Exit.\nBook: {LINK}\nLINE: @534zwthb\n#TakenotsukaNails #TokyoNails #WinterNails",
-   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "cho", "x": "cho"}
+   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "bo-qua", "x": "cho"}
   },
   {
    "id": "at-11", "ngay": "2026-12-11", "gio": "15:00", "anh": "n04", "them": ["n06"],
@@ -31,7 +32,7 @@
    "x": "肌になじむヌーディーカラー。ワンカラーはご新規様¥4,500（税込）。明日12/12からご来店OK、12/19グランドオープン。 {LINK} #竹ノ塚ネイル",
    "vi": "Đi làm mà vẫn muốn có bộ móng xinh? Màu nude hồng nhẹ như này là hợp nhất.\nGel một màu cho khách lần đầu: ¥4,500 (đã gồm thuế, mỗi người 1 lần). Ảnh là mẫu thợ Yume làm.\nMai (12/12) Yume bắt đầu nhận khách rồi! 50 khách đầu (theo thứ tự đến tiệm từ 12/12) được giảm thêm ¥500 mọi dịch vụ.\nKhai trương chính thức 19/12.\nMở tới 22:00, tan làm ghé vẫn kịp.\nLINE: @534zwthb\nĐặt lịch: {LINK}\n#NailTakenotsuka #NailAdachi #NailTokyo #YumeBeautySpa",
    "en": "Soft nude nails that work for the office, too.\nOne colour for first-time guests: ¥4,500 (tax incl., once per person). Photos show work by our nailists.\nWe start welcoming guests tomorrow, 12 December. The first 50 guests (in order of visit from 12 Dec) get an extra ¥500 off any menu. Grand opening: 19 December.\nOpen until 22:00, so you can come after work.\nBook: {LINK}\nLINE: @534zwthb\n#TakenotsukaNails #TokyoNails #AdachiTokyo",
-   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "cho", "x": "cho"}
+   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "bo-qua", "x": "cho"}
   },
   {
    "id": "at-12", "ngay": "2026-12-12", "gio": "15:00", "anh": "n10", "them": [],
@@ -39,7 +40,7 @@
    "x": "本日12/12からご来店受付スタート！写真は当店ネイリストのミラーネイル。グランドオープンは12/19（土）です。 {LINK} #竹ノ塚ネイル",
    "vi": "Hôm nay 12/12 Yume chính thức nhận khách!\nBộ tráng gương bạc này lên đèn là lấp lánh liền, thợ Yume làm đó. Tráng gương / aurora: ¥6,600 (đã gồm thuế).\nGiảm ¥500 cho 50 khách đầu cũng bắt đầu tính từ hôm nay.\nKhai trương 19/12, đúng 1 tuần nữa.\nCửa Đông ga Takenotsuka, đi bộ 1 phút.\nLINE: @534zwthb\nĐặt lịch: {LINK}\n#NailTakenotsuka #NailAdachi #NailTokyo #YumeBeautySpa",
    "en": "From today, 12 December, we're welcoming guests.\nThis silver mirror set by our nailists changes with every bit of light. Mirror / aurora: ¥6,600 (tax incl.).\nThe ¥500 off for the first 50 guests starts today.\nGrand opening is one week away: 19 December.\n1 min from Takenotsuka Station, East Exit.\nBook: {LINK}\nLINE: @534zwthb\n#TakenotsukaNails #TokyoNails #ChromeNails",
-   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "cho", "x": "cho"}
+   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "bo-qua", "x": "cho"}
   },
   {
    "id": "at-13", "ngay": "2026-12-13", "gio": "15:00", "anh": "n11", "them": ["n09"],
@@ -47,7 +48,7 @@
    "x": "ほんのりピンクに少しのラメ。韓国風のやわらかいデザインです。画像のお持ち込みも歓迎。12/19グランドオープン、ご来店受付中。 {LINK} #竹ノ塚ネイル",
    "vi": "Hồng thạch nhẹ nhàng, điểm chút nơ với nhũ – kiểu nail Hàn mà các nàng hay lưu ảnh đó.\nCó ảnh mẫu ưng thì gửi qua LINE, thợ Yume tư vấn làm gần giống nhất.\nCòn 6 ngày nữa khai trương (19/12), tiệm đang nhận khách rồi nha.\nCửa Đông ga Takenotsuka 1 phút, mở 10:00–22:00.\nLINE: @534zwthb\nĐặt lịch: {LINK}\n#NailTakenotsuka #NailHan #NailTokyo #YumeBeautySpa",
    "en": "Soft pink gradient with a touch of glitter and a tiny bow: Korean-style nails by our team.\nBring a photo of a design you like and we'll suggest something close.\n6 days until our grand opening on 19 December, and we're already welcoming guests.\n1 min from Takenotsuka Station, East Exit. Open 10:00–22:00.\nBook: {LINK}\nLINE: @534zwthb\n#TakenotsukaNails #KoreanNails #TokyoNails",
-   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "cho", "x": "cho"}
+   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "bo-qua", "x": "cho"}
   },
   {
    "id": "at-14", "ngay": "2026-12-14", "gio": "15:00", "anh": "n08", "them": [],
@@ -55,7 +56,7 @@
    "x": "深いブルーにラメを重ねて、冬の夜空のような指先に。竹ノ塚 Yumeは12/19グランドオープン、22時まで営業。 {LINK} #竹ノ塚ネイル",
    "vi": "Xanh navy chuyển màu, rắc nhũ – nhìn như bầu trời đêm mùa đông. Mẫu thợ Yume làm nè.\nMàu trầm mà vẫn nổi, đi tiệc cuối năm cũng hợp.\nCòn 5 ngày nữa khai trương (19/12). Tiệm mở tới 22:00, nhận khách cuối 20:30.\nLINE: @534zwthb\nĐặt lịch: {LINK}\n#NailTakenotsuka #NailAdachi #NailTokyo #YumeBeautySpa",
    "en": "Deep blue gradient layered with glitter, like a winter night sky. Done by our nailists.\nA darker colour can still feel festive, depending on where the glitter goes.\n5 days to our grand opening on 19 December. We're open until 22:00 (last booking 20:30).\nBook: {LINK}\nLINE: @534zwthb\n#TakenotsukaNails #TokyoNails #BlueNails",
-   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "cho", "x": "cho"}
+   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "bo-qua", "x": "cho"}
   },
   {
    "id": "at-15", "ngay": "2026-12-15", "gio": "15:00", "anh": "n02", "them": ["n07"],
@@ -63,7 +64,7 @@
    "x": "忘年会にはミルキーカラー×ラメ。ご新規様ラメグラデーション¥4,500（税込）。12/19グランドオープンまであと4日。 {LINK} #竹ノ塚ネイル",
    "vi": "Tiệc tất niên, Giáng sinh tới rồi – thử màu trắng sữa phối nhũ xem sao các nàng?\nSang mà vẫn nhẹ nhàng, đi làm cũng không bị quá. Mẫu thợ Yume làm.\nKhách lần đầu: gel một màu hoặc ombre nhũ ¥4,500 (đã gồm thuế).\nCòn 4 ngày nữa khai trương 19/12.\nLINE: @534zwthb\nĐặt lịch: {LINK}\n#NailTakenotsuka #NailAdachi #NailTokyo #YumeBeautySpa",
    "en": "Year-end parties coming up? Milky white with glitter is an easy choice.\nIt looks polished but stays subtle enough for work. Done by our nailists.\nFirst-time guests: one colour or glitter gradient ¥4,500 (tax incl.).\n4 days until our grand opening on 19 December.\nBook: {LINK}\nLINE: @534zwthb\n#TakenotsukaNails #TokyoNails #GlitterNails",
-   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "cho", "x": "cho"}
+   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "bo-qua", "x": "cho"}
   },
   {
    "id": "at-16", "ngay": "2026-12-16", "gio": "15:00", "anh": "n05", "them": [],
@@ -71,7 +72,7 @@
    "x": "ヌーディーなベースにアートを数本。ご新規様は定額デザインSimple¥5,500（税込）。12/19グランドオープンまであと3日。 {LINK} #竹ノ塚ネイル",
    "vi": "Nền nude, điểm đá với vẽ vài ngón – đơn giản mà tay nhìn gọn gàng hẳn. Mẫu thợ Yume làm.\nGói Simple (vẽ khoảng 2 ngón) cho khách lần đầu: ¥5,500 (đã gồm thuế).\nCòn 3 ngày nữa khai trương 19/12.\nLINE: @534zwthb\nĐặt lịch: {LINK}\n#NailTakenotsuka #NailAdachi #NailTokyo #YumeBeautySpa",
    "en": "Nude base with a few stones and accents: simple, and your hands look neat. Done by our nailists.\nSimple flat-rate design (art on about 2 nails), first visit: ¥5,500 (tax incl.).\n3 days to our grand opening on 19 December.\nBook: {LINK}\nLINE: @534zwthb\n#TakenotsukaNails #TokyoNails #MinimalNails",
-   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "cho", "x": "cho"}
+   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "bo-qua", "x": "cho"}
   },
   {
    "id": "at-17", "ngay": "2026-12-17", "gio": "15:00", "anh": "n03", "them": ["n01", "n12", "n10", "n08"],
@@ -79,7 +80,7 @@
    "x": "12/19（土）グランドオープンまであと2日！ご新規様ワンカラー¥4,500、先着50名様はさらに500円引き（税込）。 {LINK} #竹ノ塚ネイル",
    "vi": "Còn 2 ngày nữa thôi là Yume khai trương (thứ Bảy 19/12)!\nGom lại mấy mẫu thợ tiệm đã làm: Giáng sinh, xanh băng, tráng gương, nude đơn giản… các nàng ưng mẫu nào?\nƯu đãi khai trương cho khách lần đầu (đã gồm thuế):\n• Gel một màu / ombre nhũ ¥4,500\n• Gói thiết kế Simple ¥5,500 / Trend ¥6,600\n50 khách đầu giảm thêm ¥500 mọi dịch vụ (theo thứ tự đến tiệm từ 12/12).\nCửa Đông ga Takenotsuka 1 phút, mở 10:00–22:00.\nLINE: @534zwthb\nĐặt lịch: {LINK}\n#NailTakenotsuka #NailAdachi #NailTokyo #YumeBeautySpa",
    "en": "Just 2 days until our grand opening on Saturday, 19 December!\nHere's a round-up of designs by our nailists: Christmas, icy blue, mirror, simple nude. Which one is your favourite?\nOpening prices for first-time guests (tax incl.):\n• One colour / glitter gradient ¥4,500\n• Flat-rate design Simple ¥5,500 / Trend ¥6,600\nThe first 50 guests (in order of visit from 12 Dec) get an extra ¥500 off any menu.\n1 min from Takenotsuka Station, East Exit. Open 10:00–22:00.\nBook: {LINK}\nLINE: @534zwthb\n#TakenotsukaNails #TokyoNails #GrandOpening",
-   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "cho", "x": "cho"}
+   "trang_thai": {"ig": "cho", "fb-ja": "cho", "fb-vi": "cho", "fb-en": "cho", "threads": "bo-qua", "x": "cho"}
   }
  ]
 }
