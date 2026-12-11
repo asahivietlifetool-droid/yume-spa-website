@@ -1,0 +1,167 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Menu C</title>
+<style>/* Menu đặt bàn Yume – bản in A4. Màu: ngà, mực nâu đen, vàng đồng. */
+@font-face { font-family: "Cormorant"; font-weight: 400; src: url(fonts/cormorant-garamond-latin-400-normal.woff2), url(fonts/cormorant-garamond-latin-ext-400-normal.woff2), url(fonts/cormorant-garamond-vietnamese-400-normal.woff2); }
+@font-face { font-family: "Cormorant"; font-weight: 500; src: url(fonts/cormorant-garamond-latin-500-normal.woff2); }
+@font-face { font-family: "Cormorant"; font-weight: 600; src: url(fonts/cormorant-garamond-latin-600-normal.woff2); }
+@font-face { font-family: "Cormorant"; font-style: italic; src: url(fonts/cormorant-garamond-latin-400-italic.woff2); }
+@font-face { font-family: "NotoSerifVI"; font-weight: 400; src: url(fonts/noto-serif-latin-400-normal.woff2); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "NotoSerifVI"; font-weight: 400; src: url(fonts/noto-serif-latin-ext-400-normal.woff2); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "NotoSerifVI"; font-weight: 400; src: url(fonts/noto-serif-vietnamese-400-normal.woff2); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "NotoSerifVI"; font-weight: 600; src: url(fonts/noto-serif-latin-600-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "NotoSerifVI"; font-weight: 600; src: url(fonts/noto-serif-vietnamese-600-normal.woff2); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "NotoSerifVI"; font-weight: 600; src: url(fonts/noto-serif-latin-ext-600-normal.woff2); unicode-range: U+0100-024F, U+1E00-1EFF; }
+
+:root { --ink: #2a2420; --mute: #857a6f; --gold: #a9834c; --gold2: #c9a96e; --line: #e4d8c6; --paper: #fbf7f0; --blush: #f4ebe3; }
+@page { size: A4; margin: 13mm 14mm 16mm; background: var(--paper);
+  @bottom-left { font: 7pt "Noto Serif CJK JP", serif; color: #a39684; }
+  @bottom-right { font: 8pt "Cormorant", serif; color: var(--gold); } }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font: 9.2pt/1.5 "NotoSerifVI", "Noto Serif CJK JP", serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body.ed-ja { font-family: "Noto Serif CJK JP", "NotoSerifVI", serif; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figure { margin: 0; }
+.lead-hidden { display: none; }
+
+/* Bìa */
+.cover { height: 268mm; break-after: page; padding: 4mm 0; }
+.cover .frame { height: 100%; border: .6pt solid var(--gold2); outline: .3pt solid var(--line); outline-offset: -2.2mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12mm; gap: 2.6mm; }
+.cover .logo { width: 24mm; height: auto; }
+.cover .name { font: 500 21pt "Cormorant", serif; letter-spacing: .08em; margin: 2mm 0 0; }
+.cover .tagline { font: 10pt "Noto Serif CJK JP", serif; color: var(--mute); letter-spacing: .3em; margin: 0; }
+.cover .big { font: 400 54pt/1 "Cormorant", serif; letter-spacing: .35em; color: var(--gold); margin: 8mm 0 0 .35em; }
+.cover .cv { font-size: 12pt; letter-spacing: .2em; margin: 0 0 6mm; }
+.cover .cphotos { display: grid; grid-template-columns: repeat(3, 44mm); gap: 4mm; margin: 2mm 0 6mm; }
+.cover .cphotos figure { aspect-ratio: 4/5; border: 1.8mm solid #fff; box-shadow: 0 .6mm 2mm rgba(80,60,30,.18); }
+.cover .segs { font-size: 11pt; letter-spacing: .15em; color: var(--ink); margin: 0; }
+.cover .small { font-size: 7.5pt; color: var(--mute); margin-top: 6mm; }
+
+/* Mảng */
+.seg { break-before: page; }
+.cover + .seg { break-before: auto; }
+.opener { margin-bottom: 6mm; }
+.opener .ot { display: flex; align-items: center; gap: 6mm; border-bottom: .6pt solid var(--gold2); padding-bottom: 4mm; }
+.opener .key { font: 400 58pt/0.9 "Cormorant", serif; color: var(--gold); width: 18mm; text-align: center; }
+.opener .oen { font: 600 10pt "Cormorant", serif; letter-spacing: .45em; color: var(--gold); }
+.opener h2 { font-size: 22pt; font-weight: 400; letter-spacing: .12em; margin: .5mm 0 1mm; }
+.opener .od { margin: 0; color: var(--mute); font-size: 9pt; }
+.opener .trio { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 3.5mm; margin-top: 5mm; align-items: end; }
+.opener .trio figure { aspect-ratio: 4/5; overflow: hidden; }
+.opener .trio figure:nth-child(2) { aspect-ratio: 4/4.4; }
+.opener .imgnote { font-size: 6.8pt; color: var(--mute); text-align: right; margin: 1mm 0 0; }
+.opener .promo { background: var(--blush); border-left: 1mm solid var(--gold2); padding: 2.6mm 4mm; margin: 3mm 0 0; font-size: 9pt; }
+.opener.small .ot { border-bottom: .6pt solid var(--gold2); }
+
+/* Nhóm dịch vụ */
+.cat { margin: 0 0 7mm; break-inside: avoid; }
+.cat.long { break-inside: auto; }
+.cat header { display: grid; grid-template-columns: auto 1fr; column-gap: 3mm; align-items: baseline; border-bottom: .4pt solid var(--line); padding-bottom: 1.4mm; margin-bottom: 2.6mm; break-after: avoid; }
+.cat .no { font: 600 11pt "Cormorant", serif; color: var(--gold); }
+.cat .en { font: 600 8pt "Cormorant", serif; letter-spacing: .35em; color: var(--gold); }
+.cat h3 { grid-column: 1 / -1; font-size: 14pt; font-weight: 400; letter-spacing: .08em; margin: .4mm 0 0; }
+.cat h3 em { font: italic 400 10.5pt "Cormorant", serif; color: var(--mute); margin-left: 3mm; letter-spacing: .02em; }
+.ed-vi .cat h3 em { font: 400 9pt "Noto Serif CJK JP", serif; font-style: normal; }
+.strip { display: grid; gap: 2.6mm; margin: 0 0 3mm; break-inside: avoid; }
+.strip.n2 { grid-template-columns: repeat(2, 1fr); } .strip.n3 { grid-template-columns: repeat(3, 1fr); } .strip.n4 { grid-template-columns: repeat(4, 1fr); }
+.strip figure img { aspect-ratio: 4/3.4; height: auto; }
+.strip figcaption, .side figcaption { font-size: 7pt; color: var(--mute); text-align: center; margin-top: .8mm; letter-spacing: .05em; }
+.cat .body { display: block; }
+.cat.has-side .body { display: grid; grid-template-columns: 38mm 1fr; gap: 5mm; align-items: start; }
+.side img { aspect-ratio: 4/5; height: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+tr { break-inside: avoid; }
+th { font: 600 7.5pt "Cormorant", serif; letter-spacing: .2em; color: var(--gold); text-align: right; padding: 0 0 1mm; }
+.ed-ja th, .ed-vi th { font: 400 7pt "Noto Serif CJK JP", "NotoSerifVI", serif; letter-spacing: .1em; }
+td { padding: 1.9mm 0; border-bottom: .3pt dotted #d9cbb6; vertical-align: top; }
+td.n { padding-right: 3mm; }
+.nm { font-size: 10.4pt; }
+.sn { display: block; font: italic 9pt/1.25 "Cormorant", serif; color: var(--mute); }
+.ed-vi .sn { font: 7.6pt/1.3 "Noto Serif CJK JP", serif; }
+.d { font-size: 7.6pt; color: var(--mute); margin-top: .5mm; line-height: 1.45; }
+td.t { width: 13mm; text-align: right; font: 9.5pt "Cormorant", serif; color: var(--mute); white-space: nowrap; }
+td.p { width: 22mm; text-align: right; font: 600 12pt "Cormorant", serif; white-space: nowrap; }
+td.p small { font-size: 8pt; font-weight: 400; color: var(--mute); }
+table.wide td.p { width: 19mm; font-size: 11pt; }
+table.wide td.p.c, table.wide th.c { color: var(--gold); font-weight: 500; }
+.star { display: inline-block; font: 600 6.5pt/1.6 "Noto Serif CJK JP", sans-serif; color: #fff; background: var(--gold); padding: 0 1.6mm; margin-left: 2mm; vertical-align: 1pt; letter-spacing: .1em; }
+.tag { font: 8pt "Noto Serif CJK JP", "NotoSerifVI", serif; color: var(--mute); border: .4pt solid var(--line); padding: .4mm 1.6mm; }
+.tag.gold { color: var(--gold); border-color: var(--gold2); }
+tr.sub td { border-bottom: .5pt solid var(--gold2); padding: 3.4mm 0 1.6mm; }
+tr.sub td > * { vertical-align: middle; }
+tr.sub img { display: inline-block; width: 15mm; height: 18.75mm; margin-right: 3mm; }
+tr.sub span { font-size: 11pt; letter-spacing: .1em; color: var(--ink); }
+tr.sub em { font: italic 9pt "Cormorant", serif; color: var(--mute); margin-left: 2.5mm; }
+.ed-vi tr.sub em { font: 8pt "Noto Serif CJK JP", serif; font-style: normal; }
+.note { font-size: 7pt; line-height: 1.55; color: var(--mute); margin: 2.4mm 0 0; text-align: justify; }
+
+ul.compact { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 9mm; }
+ul.compact li { display: flex; align-items: baseline; gap: 1.5mm; padding: 1.2mm 0; break-inside: avoid; font-size: 9pt; }
+ul.compact .cn i { display: block; font: italic 8pt "Cormorant", serif; color: var(--mute); }
+.ed-vi ul.compact .cn i { font: 7pt "Noto Serif CJK JP", serif; }
+ul.compact .dots { flex: 1; border-bottom: .5pt dotted #cdbda5; transform: translateY(-1mm); }
+ul.compact b { font: 600 11pt "Cormorant", serif; white-space: nowrap; }
+ul.compact.big { columns: 1; max-width: 140mm; margin: 6mm auto; }
+ul.compact.big li { font-size: 12pt; padding: 2.4mm 0; }
+ul.compact.big b { font-size: 16pt; color: var(--gold); }
+
+/* Combo */
+.sets { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin: 2mm 0 10mm; }
+.set { border: .5pt solid var(--gold2); padding: 6mm 6mm 5mm; text-align: center; background: #fff8; }
+.set h4 { font: 500 17pt "Cormorant", serif; letter-spacing: .06em; margin: 0; }
+.set p { font-size: 9pt; color: var(--mute); margin: 2mm 0 3mm; }
+.set .sp { font: 600 16pt "Cormorant", serif; color: var(--gold); }
+.set .sum { display: block; font: 400 8pt "Noto Serif CJK JP", serif; color: var(--mute); }
+
+/* Thông tin cuối */
+.info { display: flex; justify-content: space-between; align-items: center; border-top: .6pt solid var(--gold2); padding-top: 4mm; margin-top: 6mm; font-size: 8pt; color: var(--mute); break-inside: avoid; }
+.info p { margin: .4mm 0; }
+.info .brand { font: 500 13pt "Cormorant", serif; color: var(--ink); letter-spacing: .06em; }
+.qrs { display: flex; gap: 5mm; }
+.qrs figure { width: 22mm; text-align: center; }
+.qrs img { width: 22mm; height: 22mm; object-fit: contain; background: #fff; padding: 1mm; }
+.qrs figcaption { font: 600 7pt "Cormorant", serif; letter-spacing: .3em; color: var(--gold); margin-top: .6mm; }
+
+/* Tờ ưu đãi khai trương */
+.opening .ob { border: .6pt solid var(--gold2); outline: .3pt solid var(--line); outline-offset: -2.2mm; padding: 14mm 14mm 10mm; text-align: center; }
+.opening .oen { font: 600 12pt "Cormorant", serif; letter-spacing: .5em; color: var(--gold); }
+.opening h2 { font-size: 22pt; font-weight: 400; letter-spacing: .1em; margin: 3mm 0 1mm; }
+.opening .until { color: var(--mute); margin: 0; }
+.opening .note { text-align: left; font-size: 8pt; }
+
+/* Sửa 1: trang mở đầu mỗi mảng là một trang ảnh lớn */
+.opener:not(.small) { height: 266mm; display: flex; flex-direction: column; break-after: page; margin: 0; }
+.opener:not(.small) .ot { padding-bottom: 5mm; }
+.opener:not(.small) .key { font-size: 80pt; width: 24mm; }
+.opener:not(.small) h2 { font-size: 28pt; }
+.opener:not(.small) .trio { flex: 1; min-height: 0; grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 1fr; gap: 4mm; margin-top: 6mm; }
+.opener:not(.small) .trio figure { aspect-ratio: auto; height: 100%; }
+.opener:not(.small) .trio figure:first-child { grid-row: 1 / 3; }
+.opener:not(.small) .trio figure:nth-child(2) { aspect-ratio: auto; }
+.opener:not(.small) .promo { margin-top: 4mm; }
+/* Sửa 2: ảnh trong mục thấp lại cho gọn trang */
+.strip figure img { aspect-ratio: auto; height: 33mm; }
+.strip.n2 figure img { height: 40mm; }
+.cat.has-side .body { grid-template-columns: 30mm 1fr; }
+.cat { margin-bottom: 6mm; }
+.strip.n2 figure img { height: 34mm; }
+.cat.long header, .cat.long .strip { break-after: avoid; }
+td { padding: 1.55mm 0; }
+.cat { margin-bottom: 5mm; }
+
+@page { @bottom-left { content: "Yume Beauty Spa & Nail　表示価格はすべて税込です・写真はすべてイメージです"; } @bottom-right { content: counter(page); } }</style></head>
+<body class="ed-ja"><article class="seg" data-seg="C"><div class="opener">
+  <div class="ot"><span class="key">C</span><div><span class="oen">HAIR CARE</span><h2>ムダ毛ケア</h2><p class="od">光（部位別・全身）・キッズ・コース</p></div></div>
+  <div class="trio"><figure><img src="../../assets/img/menu/hair-set-720.webp" alt=""></figure><figure><img src="../../assets/img/menu/hair-legs-720.webp" alt=""></figure><figure><img src="../../assets/img/menu/hair-back-720.webp" alt=""></figure></div>
+  <p class="imgnote">写真はイメージです</p><p class="promo">通うほどおトク：6回コースは5回分、12回コースは9回分の料金（1回あたり最大25%おトク）。例）両ワキ 12回コース ¥14,850（1回あたり約¥1,238）</p>
+</div><section class="cat long">
+  <header><span class="no">C1</span><span class="en">LIGHT HAIR CARE</span><h3>光ムダ毛ケア<em>Light-based hair care</em></h3></header>
+  <div class="body"><div class="list"><table class="wide"><tr class="th"><th></th><th class="t">目安</th><th class="p">料金</th><th class="p c">6回コース</th><th class="p c">12回コース</th></tr><tr class="sub"><td colspan="5"><img src="../../assets/img/menu/hair-set-360.webp" alt=""><span>人気セット</span><em>Popular sets</em></td></tr><tr><td class="n"><div class="nm">両ワキ＋Vライン<span class="star">★</span></div><span class="sn">Underarms + bikini line</span><div class="d">単品合計 ¥3,850</div></td><td class="t">25分</td><td class="p">¥3,300</td><td class="p c">¥16,500</td><td class="p c">¥29,700</td></tr><tr><td class="n"><div class="nm">両ワキ＋VIO</div><span class="sn">Underarms + VIO</span><div class="d">単品合計 ¥7,150</div></td><td class="t">50分</td><td class="p">¥6,600</td><td class="p c">¥33,000</td><td class="p c">¥59,400</td></tr><tr><td class="n"><div class="nm">両手足（全腕＋全脚）</div><span class="sn">Full arms + full legs</span><div class="d">単品合計 ¥9,900</div></td><td class="t">60分</td><td class="p">¥8,800</td><td class="p c">¥44,000</td><td class="p c">¥79,200</td></tr><tr class="sub"><td colspan="5"><img src="../../assets/img/menu/hair-face-360.webp" alt=""><span>顔（眉・目のまわりを除く）</span><em>Face (not eyebrows or around the eyes)</em></td></tr><tr><td class="n"><div class="nm">顔1か所</div><span class="sn">Face, one area</span><div class="d">鼻下・あご・ほほ・おでこから1か所</div></td><td class="t">15分</td><td class="p">¥2,200</td><td class="p c">¥11,000</td><td class="p c">¥19,800</td></tr><tr><td class="n"><div class="nm">顔全体<span class="star">★</span></div><span class="sn">Full face</span></td><td class="t">30分</td><td class="p">¥4,400</td><td class="p c">¥22,000</td><td class="p c">¥39,600</td></tr><tr class="sub"><td colspan="5"><img src="../../assets/img/menu/hair-underarm-360.webp" alt=""><span>ワキ・VIO</span><em>Underarms &amp; bikini area</em></td></tr><tr><td class="n"><div class="nm">両ワキ<span class="star">★</span></div><span class="sn">Both underarms</span></td><td class="t">15分</td><td class="p">¥1,650</td><td class="p c">¥8,250</td><td class="p c">¥14,850</td></tr><tr><td class="n"><div class="nm">Vライン</div><span class="sn">Bikini line (V)</span></td><td class="t">15分</td><td class="p">¥2,200</td><td class="p c">¥11,000</td><td class="p c">¥19,800</td></tr><tr><td class="n"><div class="nm">Iライン</div><span class="sn">I line</span></td><td class="t">15分</td><td class="p">¥2,200</td><td class="p c">¥11,000</td><td class="p c">¥19,800</td></tr><tr><td class="n"><div class="nm">Oライン</div><span class="sn">O line</span></td><td class="t">15分</td><td class="p">¥2,200</td><td class="p c">¥11,000</td><td class="p c">¥19,800</td></tr><tr><td class="n"><div class="nm">VIO<span class="star">★</span></div><span class="sn">VIO (full bikini area)</span></td><td class="t">40分</td><td class="p">¥5,500</td><td class="p c">¥27,500</td><td class="p c">¥49,500</td></tr><tr class="sub"><td colspan="5"><img src="../../assets/img/menu/hair-legs-360.webp" alt=""><span>腕・脚</span><em>Arms &amp; legs</em></td></tr><tr><td class="n"><div class="nm">ひじ下</div><span class="sn">Forearms</span><div class="d">手の甲・指を含む</div></td><td class="t">20分</td><td class="p">¥2,750</td><td class="p c">¥13,750</td><td class="p c">¥24,750</td></tr><tr><td class="n"><div class="nm">全腕<span class="star">★</span></div><span class="sn">Full arms</span><div class="d">ひじ上〜指先</div></td><td class="t">25分</td><td class="p">¥4,400</td><td class="p c">¥22,000</td><td class="p c">¥39,600</td></tr><tr><td class="n"><div class="nm">ひざ下</div><span class="sn">Lower legs</span><div class="d">足の甲・指を含む</div></td><td class="t">20分</td><td class="p">¥3,300</td><td class="p c">¥16,500</td><td class="p c">¥29,700</td></tr><tr><td class="n"><div class="nm">全脚<span class="star">★</span></div><span class="sn">Full legs</span><div class="d">太もも〜指先</div></td><td class="t">35分</td><td class="p">¥5,500</td><td class="p c">¥27,500</td><td class="p c">¥49,500</td></tr><tr class="sub"><td colspan="5"><img src="../../assets/img/menu/hair-back-360.webp" alt=""><span>体</span><em>Body</em></td></tr><tr><td class="n"><div class="nm">うなじ</div><span class="sn">Nape</span></td><td class="t">15分</td><td class="p">¥2,200</td><td class="p c">¥11,000</td><td class="p c">¥19,800</td></tr><tr><td class="n"><div class="nm">胸・お腹</div><span class="sn">Chest + stomach</span></td><td class="t">20分</td><td class="p">¥3,300</td><td class="p c">¥16,500</td><td class="p c">¥29,700</td></tr><tr><td class="n"><div class="nm">背中（上・下）</div><span class="sn">Full back</span></td><td class="t">25分</td><td class="p">¥4,400</td><td class="p c">¥22,000</td><td class="p c">¥39,600</td></tr><tr><td class="n"><div class="nm">お尻</div><span class="sn">Buttocks</span></td><td class="t">15分</td><td class="p">¥3,300</td><td class="p c">¥16,500</td><td class="p c">¥29,700</td></tr><tr class="sub"><td colspan="5"><img src="../../assets/img/menu/hair-body-360.webp" alt=""><span>全身</span><em>Full body</em></td></tr><tr><td class="n"><div class="nm">全身（顔・VIOなし）<span class="star">★</span></div><span class="sn">Full body (without face and VIO)</span></td><td class="t">90分</td><td class="p">¥14,300</td><td class="p c">¥71,500</td><td class="p c">¥128,700</td></tr><tr><td class="n"><div class="nm">全身（顔・VIOあり）<span class="star">★</span></div><span class="sn">Full body (with face and VIO)</span></td><td class="t">120分</td><td class="p">¥17,600</td><td class="p c">¥88,000</td><td class="p c">¥158,400</td></tr></table></div></div><p class="note">医療行為ではなく、ムダ毛を目立ちにくくする（除毛・減毛）ための美容ケアです。仕上がりには個人差があり、毛が生えなくなることをお約束するものではありません。部位はすべて左右セット、時間は施術の目安です（初回はカウンセリングと肌チェックで約15分多くいただきます）。6回コースは6回を5回分の料金で購入日から12か月有効、12回コースは12回を9回分の料金で購入日から24か月有効です（くわしくは「C3 ムダ毛ケア コース・1年プラン」をご覧ください）。前日までにご自宅でシェービングをお願いします（手の届きにくい背中・うなじは無料でお手伝いします）。眉・目のまわりは施術できません。妊娠中・授乳中の方はお受けできません。日焼け直後の方、肌に炎症のある方、光に反応しやすいお薬を服用中の方は事前にご相談ください。生理中のVIOはお休みです。V・I・Oライン、VIOは16歳以上です。18歳未満の方は保護者の同意書が必要です。ムダ毛ケアは現在、女性のお客様のみ承っております。施術後に赤みやかゆみが続く場合はご連絡ください。</p>
+</section><section class="cat has-side">
+  <header><span class="no">C2</span><span class="en">KIDS HAIR CARE</span><h3>キッズ光ムダ毛ケア（15歳未満）<em>Kids' light-based hair care (under 15)</em></h3></header>
+  <div class="body"><figure class="side"><img src="../../assets/img/menu/kids-map-720.webp" alt=""><figcaption>選べる3部位（イラスト）</figcaption></figure><div class="list"><table class="wide"><tr class="th"><th></th><th class="t">目安</th><th class="p">料金</th><th class="p c">6回コース</th><th class="p c">12回コース</th></tr><tr><td class="n"><div class="nm">全腕</div><span class="sn">Full arms</span><div class="d">ひじ上〜指先（大人 ¥4,400）</div></td><td class="t">20分</td><td class="p">¥2,900</td><td class="p c">¥14,500</td><td class="p c">¥26,100</td></tr><tr><td class="n"><div class="nm">全脚</div><span class="sn">Full legs</span><div class="d">太もも〜指先（大人 ¥5,500）</div></td><td class="t">30分</td><td class="p">¥4,000</td><td class="p c">¥20,000</td><td class="p c">¥36,000</td></tr><tr><td class="n"><div class="nm">胸・お腹</div><span class="sn">Chest + stomach</span><div class="d">大人 ¥3,300</div></td><td class="t">15分</td><td class="p">¥1,800</td><td class="p c">¥9,000</td><td class="p c">¥16,200</td></tr></table></div></div><p class="note">15歳未満（7歳以上）の女の子が対象です。腕・脚・胸（お腹）の3部位からお選びいただけます（組み合わせも可能です）。料金は大人の同じ部位より¥1,500低く設定しています。毎回保護者の方の同伴と、初回に保護者の同意書が必要です（コースのご契約は保護者の方となります）。お子さまご本人が希望している場合のみ、弱めの設定で痛みを確認しながら行い、初回は小さな範囲で肌の反応を確認します。顔・ワキ・VIOは行いません。日焼け・ニキビ・肌荒れの部分は避けます。成長とともに毛が濃くなったり増えたりすることがあり、回数が多く必要になる場合があります。医療行為ではなく、仕上がりには個人差があります。15〜17歳の方は大人のメニュー（C1）をご利用いただけます（保護者の同意書が必要です）。</p>
+</section><section class="cat long">
+  <header><span class="no">C3</span><span class="en">COURSES &amp; 1-YEAR PLAN</span><h3>ムダ毛ケア コース・1年プラン<em>Hair care courses &amp; 1-year plan</em></h3></header>
+  <div class="body"><div class="list"><table class=""><tr class="th"><th></th><th class="p">料金</th></tr><tr><td class="n"><div class="nm">1年プラン</div><span class="sn">1-year plan</span><div class="d">1年間、同じ部位を続けて通っていただく特別プラン。回数・料金・お支払い方法は店頭で書面にてご案内します</div></td><td class="p"><span class="tag">店頭でご案内</span></td></tr><tr><td class="n"><div class="nm">ハイジニーナ・プレミアム（VIO・1年）</div><span class="sn">Hygienic Premium (VIO, 1 year)</span><div class="d">VIOを1年間続けて通っていただく特別プラン（16歳以上）</div></td><td class="p"><span class="tag">店頭でご案内</span></td></tr><tr><td class="n"><div class="nm">全身ラグジュアリープラン（顔・VIO込み・1年）</div><span class="sn">Full-body Luxury Plan (with face and VIO, 1 year)</span><div class="d">全身・顔・VIOを1年間続けて通っていただく最上位プラン</div></td><td class="p"><span class="tag">店頭でご案内</span></td></tr><tr><td class="n"><div class="nm">ブライダル・ムダ毛ケア</div><span class="sn">Bridal hair care</span><div class="d">挙式・前撮りの日程に合わせて、背中・うなじ・腕などを計画的にお手入れ</div></td><td class="p"><span class="tag">店頭でご案内</span></td></tr></table></div></div><p class="note">光ムダ毛ケア・キッズは各部位の表の料金で、6回コース（6回を5回分の料金・12か月有効）と12回コース（12回を9回分の料金・24か月有効）をご用意しています。フェイシャルの5回コース（5回を4回分の料金・6か月有効）はフェイシャルの表をご覧ください。コース・プランは購入日から有効期限内、ご本人様のみご利用いただけます。妊娠や体調などでご来店が難しくなった場合は、期限の延長をご相談ください。未使用分は「1回あたりの料金×残り回数」でご返金します。総額5万円を超えるコース・プランは、特定商取引法にもとづく書面をお渡しし、8日間のクーリング・オフと中途解約に対応します。ご購入はカウンセリングのあと、内容・総額・有効期限・返金条件を書面でご確認いただいてからとなります（ご購入は任意で、1回ずつのお支払いも可能です）。</p>
+</section></article><div class="tailinfo"><div class="info"><div><p class="brand">Yume Beauty Spa &amp; Nail</p><p>〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ</p><p>営業時間 10:00–22:00（最終受付 20:30）</p><p>お支払い：現金・PayPay</p><p>yumebeautyspa.com ・ LINE @534zwthb</p></div>
+  <div class="qrs"><figure><img src="../qr-web-poster.svg" alt=""><figcaption>WEB</figcaption></figure><figure><img src="../qr-line.svg" alt=""><figcaption>LINE</figcaption></figure></div></div></div><p class="lead-hidden">表示価格はすべて税込・オープン時の予定価格です。施術時間は目安です。</p></body></html>

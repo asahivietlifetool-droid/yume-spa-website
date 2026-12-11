@@ -1,0 +1,149 @@
+/* Menu đặt bàn Yume – bản in A4. Màu: ngà, mực nâu đen, vàng đồng. */
+@font-face { font-family: "Cormorant"; font-weight: 400; src: url(fonts/cormorant-garamond-latin-400-normal.woff2), url(fonts/cormorant-garamond-latin-ext-400-normal.woff2), url(fonts/cormorant-garamond-vietnamese-400-normal.woff2); }
+@font-face { font-family: "Cormorant"; font-weight: 500; src: url(fonts/cormorant-garamond-latin-500-normal.woff2); }
+@font-face { font-family: "Cormorant"; font-weight: 600; src: url(fonts/cormorant-garamond-latin-600-normal.woff2); }
+@font-face { font-family: "Cormorant"; font-style: italic; src: url(fonts/cormorant-garamond-latin-400-italic.woff2); }
+@font-face { font-family: "NotoSerifVI"; font-weight: 400; src: url(fonts/noto-serif-latin-400-normal.woff2); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "NotoSerifVI"; font-weight: 400; src: url(fonts/noto-serif-latin-ext-400-normal.woff2); unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "NotoSerifVI"; font-weight: 400; src: url(fonts/noto-serif-vietnamese-400-normal.woff2); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "NotoSerifVI"; font-weight: 600; src: url(fonts/noto-serif-latin-600-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: "NotoSerifVI"; font-weight: 600; src: url(fonts/noto-serif-vietnamese-600-normal.woff2); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+@font-face { font-family: "NotoSerifVI"; font-weight: 600; src: url(fonts/noto-serif-latin-ext-600-normal.woff2); unicode-range: U+0100-024F, U+1E00-1EFF; }
+
+:root { --ink: #2a2420; --mute: #857a6f; --gold: #a9834c; --gold2: #c9a96e; --line: #e4d8c6; --paper: #fbf7f0; --blush: #f4ebe3; }
+@page { size: A4; margin: 13mm 14mm 16mm; background: var(--paper);
+  @bottom-left { font: 7pt "Noto Serif CJK JP", serif; color: #a39684; }
+  @bottom-right { font: 8pt "Cormorant", serif; color: var(--gold); } }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font: 9.2pt/1.5 "NotoSerifVI", "Noto Serif CJK JP", serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body.ed-ja { font-family: "Noto Serif CJK JP", "NotoSerifVI", serif; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+figure { margin: 0; }
+.lead-hidden { display: none; }
+
+/* Bìa */
+.cover { height: 268mm; break-after: page; padding: 4mm 0; }
+.cover .frame { height: 100%; border: .6pt solid var(--gold2); outline: .3pt solid var(--line); outline-offset: -2.2mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12mm; gap: 2.6mm; }
+.cover .logo { width: 24mm; height: auto; }
+.cover .name { font: 500 21pt "Cormorant", serif; letter-spacing: .08em; margin: 2mm 0 0; }
+.cover .tagline { font: 10pt "Noto Serif CJK JP", serif; color: var(--mute); letter-spacing: .3em; margin: 0; }
+.cover .big { font: 400 54pt/1 "Cormorant", serif; letter-spacing: .35em; color: var(--gold); margin: 8mm 0 0 .35em; }
+.cover .cv { font-size: 12pt; letter-spacing: .2em; margin: 0 0 6mm; }
+.cover .cphotos { display: grid; grid-template-columns: repeat(3, 44mm); gap: 4mm; margin: 2mm 0 6mm; }
+.cover .cphotos figure { aspect-ratio: 4/5; border: 1.8mm solid #fff; box-shadow: 0 .6mm 2mm rgba(80,60,30,.18); }
+.cover .segs { font-size: 11pt; letter-spacing: .15em; color: var(--ink); margin: 0; }
+.cover .small { font-size: 7.5pt; color: var(--mute); margin-top: 6mm; }
+
+/* Mảng */
+.seg { break-before: page; }
+.cover + .seg { break-before: auto; }
+.opener { margin-bottom: 6mm; }
+.opener .ot { display: flex; align-items: center; gap: 6mm; border-bottom: .6pt solid var(--gold2); padding-bottom: 4mm; }
+.opener .key { font: 400 58pt/0.9 "Cormorant", serif; color: var(--gold); width: 18mm; text-align: center; }
+.opener .oen { font: 600 10pt "Cormorant", serif; letter-spacing: .45em; color: var(--gold); }
+.opener h2 { font-size: 22pt; font-weight: 400; letter-spacing: .12em; margin: .5mm 0 1mm; }
+.opener .od { margin: 0; color: var(--mute); font-size: 9pt; }
+.opener .trio { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 3.5mm; margin-top: 5mm; align-items: end; }
+.opener .trio figure { aspect-ratio: 4/5; overflow: hidden; }
+.opener .trio figure:nth-child(2) { aspect-ratio: 4/4.4; }
+.opener .imgnote { font-size: 6.8pt; color: var(--mute); text-align: right; margin: 1mm 0 0; }
+.opener .promo { background: var(--blush); border-left: 1mm solid var(--gold2); padding: 2.6mm 4mm; margin: 3mm 0 0; font-size: 9pt; }
+.opener.small .ot { border-bottom: .6pt solid var(--gold2); }
+
+/* Nhóm dịch vụ */
+.cat { margin: 0 0 7mm; break-inside: avoid; }
+.cat.long { break-inside: auto; }
+.cat header { display: grid; grid-template-columns: auto 1fr; column-gap: 3mm; align-items: baseline; border-bottom: .4pt solid var(--line); padding-bottom: 1.4mm; margin-bottom: 2.6mm; break-after: avoid; }
+.cat .no { font: 600 11pt "Cormorant", serif; color: var(--gold); }
+.cat .en { font: 600 8pt "Cormorant", serif; letter-spacing: .35em; color: var(--gold); }
+.cat h3 { grid-column: 1 / -1; font-size: 14pt; font-weight: 400; letter-spacing: .08em; margin: .4mm 0 0; }
+.cat h3 em { font: italic 400 10.5pt "Cormorant", serif; color: var(--mute); margin-left: 3mm; letter-spacing: .02em; }
+.ed-vi .cat h3 em { font: 400 9pt "Noto Serif CJK JP", serif; font-style: normal; }
+.strip { display: grid; gap: 2.6mm; margin: 0 0 3mm; break-inside: avoid; }
+.strip.n2 { grid-template-columns: repeat(2, 1fr); } .strip.n3 { grid-template-columns: repeat(3, 1fr); } .strip.n4 { grid-template-columns: repeat(4, 1fr); }
+.strip figure img { aspect-ratio: 4/3.4; height: auto; }
+.strip figcaption, .side figcaption { font-size: 7pt; color: var(--mute); text-align: center; margin-top: .8mm; letter-spacing: .05em; }
+.cat .body { display: block; }
+.cat.has-side .body { display: grid; grid-template-columns: 38mm 1fr; gap: 5mm; align-items: start; }
+.side img { aspect-ratio: 4/5; height: auto; }
+
+table { width: 100%; border-collapse: collapse; }
+tr { break-inside: avoid; }
+th { font: 600 7.5pt "Cormorant", serif; letter-spacing: .2em; color: var(--gold); text-align: right; padding: 0 0 1mm; }
+.ed-ja th, .ed-vi th { font: 400 7pt "Noto Serif CJK JP", "NotoSerifVI", serif; letter-spacing: .1em; }
+td { padding: 1.9mm 0; border-bottom: .3pt dotted #d9cbb6; vertical-align: top; }
+td.n { padding-right: 3mm; }
+.nm { font-size: 10.4pt; }
+.sn { display: block; font: italic 9pt/1.25 "Cormorant", serif; color: var(--mute); }
+.ed-vi .sn { font: 7.6pt/1.3 "Noto Serif CJK JP", serif; }
+.d { font-size: 7.6pt; color: var(--mute); margin-top: .5mm; line-height: 1.45; }
+td.t { width: 13mm; text-align: right; font: 9.5pt "Cormorant", serif; color: var(--mute); white-space: nowrap; }
+td.p { width: 22mm; text-align: right; font: 600 12pt "Cormorant", serif; white-space: nowrap; }
+td.p small { font-size: 8pt; font-weight: 400; color: var(--mute); }
+table.wide td.p { width: 19mm; font-size: 11pt; }
+table.wide td.p.c, table.wide th.c { color: var(--gold); font-weight: 500; }
+.star { display: inline-block; font: 600 6.5pt/1.6 "Noto Serif CJK JP", sans-serif; color: #fff; background: var(--gold); padding: 0 1.6mm; margin-left: 2mm; vertical-align: 1pt; letter-spacing: .1em; }
+.tag { font: 8pt "Noto Serif CJK JP", "NotoSerifVI", serif; color: var(--mute); border: .4pt solid var(--line); padding: .4mm 1.6mm; }
+.tag.gold { color: var(--gold); border-color: var(--gold2); }
+tr.sub td { border-bottom: .5pt solid var(--gold2); padding: 3.4mm 0 1.6mm; }
+tr.sub td > * { vertical-align: middle; }
+tr.sub img { display: inline-block; width: 15mm; height: 18.75mm; margin-right: 3mm; }
+tr.sub span { font-size: 11pt; letter-spacing: .1em; color: var(--ink); }
+tr.sub em { font: italic 9pt "Cormorant", serif; color: var(--mute); margin-left: 2.5mm; }
+.ed-vi tr.sub em { font: 8pt "Noto Serif CJK JP", serif; font-style: normal; }
+.note { font-size: 7pt; line-height: 1.55; color: var(--mute); margin: 2.4mm 0 0; text-align: justify; }
+
+ul.compact { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 9mm; }
+ul.compact li { display: flex; align-items: baseline; gap: 1.5mm; padding: 1.2mm 0; break-inside: avoid; font-size: 9pt; }
+ul.compact .cn i { display: block; font: italic 8pt "Cormorant", serif; color: var(--mute); }
+.ed-vi ul.compact .cn i { font: 7pt "Noto Serif CJK JP", serif; }
+ul.compact .dots { flex: 1; border-bottom: .5pt dotted #cdbda5; transform: translateY(-1mm); }
+ul.compact b { font: 600 11pt "Cormorant", serif; white-space: nowrap; }
+ul.compact.big { columns: 1; max-width: 140mm; margin: 6mm auto; }
+ul.compact.big li { font-size: 12pt; padding: 2.4mm 0; }
+ul.compact.big b { font-size: 16pt; color: var(--gold); }
+
+/* Combo */
+.sets { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin: 2mm 0 10mm; }
+.set { border: .5pt solid var(--gold2); padding: 6mm 6mm 5mm; text-align: center; background: #fff8; }
+.set h4 { font: 500 17pt "Cormorant", serif; letter-spacing: .06em; margin: 0; }
+.set p { font-size: 9pt; color: var(--mute); margin: 2mm 0 3mm; }
+.set .sp { font: 600 16pt "Cormorant", serif; color: var(--gold); }
+.set .sum { display: block; font: 400 8pt "Noto Serif CJK JP", serif; color: var(--mute); }
+
+/* Thông tin cuối */
+.info { display: flex; justify-content: space-between; align-items: center; border-top: .6pt solid var(--gold2); padding-top: 4mm; margin-top: 6mm; font-size: 8pt; color: var(--mute); break-inside: avoid; }
+.info p { margin: .4mm 0; }
+.info .brand { font: 500 13pt "Cormorant", serif; color: var(--ink); letter-spacing: .06em; }
+.qrs { display: flex; gap: 5mm; }
+.qrs figure { width: 22mm; text-align: center; }
+.qrs img { width: 22mm; height: 22mm; object-fit: contain; background: #fff; padding: 1mm; }
+.qrs figcaption { font: 600 7pt "Cormorant", serif; letter-spacing: .3em; color: var(--gold); margin-top: .6mm; }
+
+/* Tờ ưu đãi khai trương */
+.opening .ob { border: .6pt solid var(--gold2); outline: .3pt solid var(--line); outline-offset: -2.2mm; padding: 14mm 14mm 10mm; text-align: center; }
+.opening .oen { font: 600 12pt "Cormorant", serif; letter-spacing: .5em; color: var(--gold); }
+.opening h2 { font-size: 22pt; font-weight: 400; letter-spacing: .1em; margin: 3mm 0 1mm; }
+.opening .until { color: var(--mute); margin: 0; }
+.opening .note { text-align: left; font-size: 8pt; }
+
+/* Sửa 1: trang mở đầu mỗi mảng là một trang ảnh lớn */
+.opener:not(.small) { height: 266mm; display: flex; flex-direction: column; break-after: page; margin: 0; }
+.opener:not(.small) .ot { padding-bottom: 5mm; }
+.opener:not(.small) .key { font-size: 80pt; width: 24mm; }
+.opener:not(.small) h2 { font-size: 28pt; }
+.opener:not(.small) .trio { flex: 1; min-height: 0; grid-template-columns: 1.35fr 1fr; grid-template-rows: 1fr 1fr; gap: 4mm; margin-top: 6mm; }
+.opener:not(.small) .trio figure { aspect-ratio: auto; height: 100%; }
+.opener:not(.small) .trio figure:first-child { grid-row: 1 / 3; }
+.opener:not(.small) .trio figure:nth-child(2) { aspect-ratio: auto; }
+.opener:not(.small) .promo { margin-top: 4mm; }
+/* Sửa 2: ảnh trong mục thấp lại cho gọn trang */
+.strip figure img { aspect-ratio: auto; height: 33mm; }
+.strip.n2 figure img { height: 40mm; }
+.cat.has-side .body { grid-template-columns: 30mm 1fr; }
+.cat { margin-bottom: 6mm; }
+.strip.n2 figure img { height: 34mm; }
+.cat.long header, .cat.long .strip { break-after: avoid; }
+td { padding: 1.55mm 0; }
+.cat { margin-bottom: 5mm; }
