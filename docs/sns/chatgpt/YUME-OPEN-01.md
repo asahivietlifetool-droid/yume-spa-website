@@ -32,7 +32,10 @@ Giám đốc chê kiểu cũ (thẻ chữ nhỏ, bài nào cũng một khuôn). 
 | 19/12 08:30 | FB Tokyo (EN) | Album 6 ảnh quán + nail, tiếng Anh | Đã hẹn |
 | 19/12 08:30 | X | 4 ảnh + link web | Đã hẹn |
 | 19/12 10:00 | FB 竹ノ塚, X | Bài khai trương cũ (ワンカラー¥4,500, 先着50名様500円引き) | Đã hẹn từ trước, giữ |
-| 19/12 19:30 | FB ×3 + X | Nail Model | Chờ web lên và giám đốc chốt phạm vi 載せ放題 |
+| 19/12 19:30 | FB 竹ノ塚 | Nail Model: chữ dạng trạng thái (JA), 3 ảnh móng thật (xanh vẽ, trắng sữa, bạc), 載せ放題 nổi bật, câu phạm vi thận trọng, không link | Đã hẹn |
+| 19/12 19:30 | FB YUME SPA (VI) | Nail Model giọng "tụi mình", 1 ảnh móng xanh vẽ | Đã hẹn |
+| 19/12 19:30 | FB Tokyo (EN) | Nail Model tiếng Anh, 1 ảnh móng bạc | Đã hẹn |
+| 19/12 19:30 | X | Nail Model ngắn + 2 ảnh + link yumebeautyspa.com/#model | Đã hẹn |
 | 20–26/12 | FB 竹ノ塚, Google | Đợt da mặt + triệt lông | Đã hẹn từ trước |
 
 - Không đăng Threads tối nay (giới hạn 1 bài/ngày, đã có bài hẹn).
