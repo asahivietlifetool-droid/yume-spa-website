@@ -22,10 +22,24 @@ export function loadMenu(file = SRC) {
 
 const pick = (o) => (o ? { ja: o.ja, vi: o.vi, en: o.en } : undefined);
 
+const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
+
 export function buildKb(M) {
   const items = [];
   const cats = [];
+  const campaigns = [];
   for (const c of M.cats) {
+    // Đợt có thời hạn (campaign: true, vd. A10 期間限定 ネイルモデル募集): KHÔNG đưa vào kho giá thường (cats/items),
+    // nếu không bot sẽ báo giá như món thường, không điều kiện, không hạn. Chỉ giữ id / mã / tên / period để bot biết hạn
+    // (src/campaign.js); câu trả lời là nguyên văn JSON giai đoạn A (consult-data.js › model).
+    if (c.campaign) {
+      const p = c.period;
+      if (!p || p.length !== 2 || !ISO_DAY.test(p[0]) || !ISO_DAY.test(p[1]) || p[0] > p[1]) {
+        throw new Error(`Mục có thời hạn "${c.id}" thiếu period ["YYYY-MM-DD", "YYYY-MM-DD"] hợp lệ`);
+      }
+      campaigns.push({ id: c.id, no: c.no || null, t: pick(c.t), period: [p[0], p[1]] });
+      continue;
+    }
     cats.push({ id: c.id, no: c.no, t: pick(c.t), note: pick(c.note), hasTime: !!c.time });
     c.items.forEach((it, i) => {
       items.push({
@@ -57,7 +71,7 @@ export function buildKb(M) {
     cond: pick(M.opening.cond),
     items: M.opening.items.map((it, i) => ({ id: `open.${i + 1}`, n: pick(it.n), price: it.price })),
   };
-  return { source: "assets/js/menu-data.js", cats, items, sets, setsTitle: pick(M.sets.t), opening };
+  return { source: "assets/js/menu-data.js", cats, items, sets, setsTitle: pick(M.sets.t), opening, campaigns };
 }
 
 export function render(kb) {

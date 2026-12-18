@@ -106,7 +106,11 @@ test("U3 Mọi câu trả lời cố định (4 ngôn ngữ): không emoji/icon,
 
 test("U4 Mọi số tiền trong câu trả lời cố định đều có trong dữ liệu giá", () => {
   const prices = allowedPrices();
-  for (const { lang, name, msgs } of allAnswers()) for (const m of msgs) for (const n of extractAmounts(m.text || "")) assert.ok(prices.has(n), `${name}/${lang}: ¥${n} không có trong menu-data.js`);
+  // Đợt có thời hạn (A10 làm mẫu nail) KHÔNG nằm trong kho giá thường: số tiền trong câu nguyên văn JSON phải là giá của chính mục đó
+  const campaignPrices = new Set(loadMenu().cats.filter((c) => c.campaign).flatMap((c) => c.items.map((i) => i.price)));
+  for (const { lang, name, msgs } of allAnswers()) {
+    for (const m of msgs) for (const n of extractAmounts(m.text || "")) assert.ok((name === "model" ? campaignPrices : prices).has(n), `${name}/${lang}: ¥${n} không có trong menu-data.js`);
+  }
 });
 
 test("U5 Tiếng Nhật đúng ngôn ngữ: câu trả lời ja có kana, vi có dấu tiếng Việt", () => {

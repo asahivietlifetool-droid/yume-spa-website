@@ -4,6 +4,7 @@ import { FACTS } from "./facts.js";
 import { KB } from "./kb-data.js";
 import { item, itemsOf, nameOf, catName, catNote, priceText, durText, lastStart, yen } from "./kb.js";
 import { bubbles, buttonLabel } from "./consult.js";
+import { modelBubbles, modelGreetingLine } from "./campaign.js";
 
 // ---------- Tiện ích ----------
 const L = (o, lang) => o[lang] ?? o.en;
@@ -55,6 +56,11 @@ export const TL_DESC = {
   "set.2": { src: "9d90594c", tl: "one colour sa kamay + basic moisturising facial" },
   "set.3": { src: "bb27c359", tl: "set design na Trend + hydrating mask facial" },
   "set.4": { src: "c5f3c591", tl: "one colour sa kamay at paa + basic moisturising facial" },
+};
+// Điều kiện ưu đãi khai trương (menu-data.js › opening.cond.en, bản 18/12/2026)
+export const OPENING_COND_TL = {
+  src: "93acdcd3",
+  tl: "Para lang po sa unang bisita, isang beses bawat tao, kasama na ang buwis. Libre ang pagtanggal ng soft gel para sa bagong bisita na magpapagawa ng bagong set. Dagdag pa rito, ang unang 50 bisita (ayon sa pagkakasunod ng pagdating simula Disyembre 12) ay may karagdagang ¥500 na bawas sa anumang serbisyo, kasama ang first-visit na presyo. Hindi ito maisasabay sa ibang alok maliban sa dalawang ito. Hindi kasama sa ¥500 na bawas para sa unang 50 bisita ang mga booking sa minimo o Nailie. Valid hanggang Enero 25, 2027, ang panahon ng aming opening (ang natitirang puwesto ay ipapaalam sa menu page ng aming website).",
 };
 // Bản dịch cũ (menu đã đổi): câu chung, vẫn giữ câu "không phải dịch vụ y tế, kết quả tùy người" cho nhóm da / lông.
 const TL_STALE = "Para sa buong detalye at kondisyon, tingnan po ang menu page o magtanong sa staff.";
@@ -345,7 +351,13 @@ export const A = {
       en: "Hello, this is Yume Beauty Spa & Nail.\nThis is our automated assistant. It can help with our menu and prices, how to book, directions and opening hours.\nTo talk to a member of staff, send \"staff\" or tap \"Talk to staff\" below.\nFor anything personal (your name, phone number) or about your skin or health, our staff will help you directly.",
       tl: "Magandang araw po. Ito ang Yume Beauty Spa & Nail.\nIto po ang aming automated assistant. Makakatulong ito tungkol sa menu at presyo, paano mag-book, lokasyon at oras ng salon.\nKung gusto ninyong makausap ang staff, i-send ang \"tao po\" o pindutin ang \"Kausapin ang staff\" sa ibaba.\nPara sa personal na impormasyon (pangalan, numero ng telepono) o tungkol sa balat at kalusugan, ang staff po mismo ang tutulong sa inyo.",
     };
-    return msg(ctx, L(text, ctx.lang));
+    // 期間限定 ネイルモデル募集: dòng của câu chào JSON (chỉ tiếng Nhật), chỉ khi còn hạn (campaign.js)
+    const model = modelGreetingLine(ctx.lang, ctx.now);
+    const t = L(text, ctx.lang);
+    if (!model) return msg(ctx, t);
+    const lines = t.split("\n");
+    lines.splice(2, 0, model);
+    return msg(ctx, lines.join("\n"));
   },
 
   thanks(ctx) {
@@ -644,8 +656,9 @@ export const A = {
     const L3 = lang === "tl" ? "en" : lang;
     const head = `${L(KB.opening.t, L3)}${lang === "ja" ? "（税込）" : TAX[lang] + ":"}`;
     const lines = KB.opening.items.map((o) => (lang === "ja" ? `・${o.n.ja} ${yen(o.price)}` : `- ${o.n[L3]}: ${yen(o.price)}`));
-    const condTl =
-      "Para lang po sa unang bisita, isang beses bawat tao, kasama na ang buwis. Libre ang pagtanggal ng soft gel para sa bagong bisita na magpapagawa ng bagong set. Dagdag pa rito, ang unang 50 bisita (ayon sa pagkakasunod ng pagdating simula Disyembre 12) ay may karagdagang ¥500 na bawas sa anumang serbisyo, kasama ang first-visit na presyo. Hindi ito maisasabay sa ibang alok maliban sa dalawang ito. Valid sa panahon ng aming opening (ang huling araw at natitirang puwesto ay ipapaalam sa menu page ng aming website).";
+    // Bản dịch tl của KB.opening.cond.en (18/12: hạn 25/1/2027, giảm ¥500 không áp dụng cho minimo / Nailie).
+    // Câu tiếng Anh đổi → src lệch → gửi câu chung TL_STALE thay vì điều kiện cũ (test L9 báo cần dịch lại).
+    const condTl = tlFresh(OPENING_COND_TL, KB.opening.cond.en) ? OPENING_COND_TL.tl : TL_STALE;
     const cond = {
       ja: KB.opening.cond.ja.replace("このページ", "ホームページのメニューページ"),
       vi: KB.opening.cond.vi.replace("trang này", "trang bảng giá trên website"),
@@ -675,6 +688,14 @@ export const A = {
   /** Tư vấn da mặt: đúng 2 bong bóng của mục. Bot chuyển khách sang nhân viên phụ trách da mặt. */
   consultFacial(ctx) {
     return bubbleMsgs(ctx, bubbles("skin", ctx.lang), ["menu", "book", "access", "hours"]);
+  },
+
+  /**
+   * 期間限定 ネイルモデル募集 (A10): đúng 2 bong bóng của câu JSON theo ngôn ngữ khách. bot.js chỉ gọi khi còn hạn
+   * (campaign.js) rồi chuyển khách sang nhân viên móng. Không có nút WEB予約: làm mẫu đặt qua chat LINE.
+   */
+  model(ctx) {
+    return bubbleMsgs(ctx, modelBubbles(ctx.lang), ["menu", "access", "hours"]);
   },
 
   /** Khách bấm chọn ngôn ngữ (nút giai đoạn A): câu chào của ngôn ngữ đó. */

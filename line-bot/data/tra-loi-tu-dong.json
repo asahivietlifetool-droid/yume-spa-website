@@ -1,7 +1,7 @@
 {
- "_ghichu": "2/12 khuya (2): trẻ em dưới 15 tuổi. 2/12 khuya: bỏ WAX khỏi câu Menu (giám đốc: tạm dừng WAX). 2/12 tối: câu Menu 4 thứ tiếng theo 3 nhóm A ネイル / B フェイシャル / C ムダ毛ケア + mã dịch vụ (C1-6), soi da miễn phí, liệu trình B2 giá tại quán; câu tư vấn da mặt thêm dòng soi da miễn phí. 2/12 chiều: (1) thêm từ khóa chào hỏi để khách gõ câu chào là nhận câu trả lời + menu đúng tiếng (VI: Xin chào, Chào shop, Alo…; câu Gặp nhân viên thêm Cho em hỏi / Shop ơi…; câu Tư vấn thêm Tôi cần tư vấn…; EN: Hello, Hi, Good morning…; TL: Kumusta, Hello po, Magandang araw…). LINE giới hạn 10 từ khóa mỗi câu và không phân biệt hoa thường (đã bỏ \"tiếng Việt\" trùng). (2) Rich menu đổi sang mẫu 小 3 nút (giám đốc: menu 6 ô chiếm nhiều màn hình): メニュー・料金 / WEB予約 / アクセス, đều là liên kết, ảnh docs/line/richmenu-nho-ja.png (print/line-richmenu-nho.html, node tools/render-line-richmenu.mjs); chạy từ 2/12 16:00, menu 6 ô cũ kết thúc 15:59 (vẫn còn trong danh sách, dùng lại thì sửa thời gian). Câu chào và câu 日本語 bỏ chữ 営業時間 khỏi danh sách nút, thêm (営業時間 10:00〜22:00). Văn mẫu cho nhân viên trả lời tay: docs/line/van-mau-nhan-vien.json. 2/12: thêm dòng ムダ毛ケア ¥1,650〜 vào câu Menu 4 ngôn ngữ, đã sửa trong LINE OA Manager (EN/TL viết ngắn và bỏ \"· glitter gradient\" vì giới hạn 500 ký tự). Câu trả lời tự động LINE @534zwthb (OA Manager, giai đoạn A chưa có bot). Giám đốc 1/12: mỗi lần chỉ 1 ngôn ngữ, khách tự chọn; gạch đầu dòng, ngắn, lịch sự trang trọng; tư vấn tách móng / da. Đã qua ChatGPT YUME-LINE-01 (thêm hỏi tháo gel, số móng nối, da thường/chưa rõ, dị ứng, làm đẹp gần đây, khuyên khám da liễu khi đau/sưng; câu ngày đặt lịch) + Claude tự kiểm. Giá lấy từ assets/js/menu-data.js (qua line-bot/docs/GIAI-DOAN-A-tra-loi-tu-dong.md). Không icon. Bong bóng {rich: tên} = リッチメッセージ đã tạo trong OA Manager (ảnh docs/line/rich-*.png, dựng bằng print/line-rich.html). Sau 12/12 và 19/12 sửa câu nhận khách / khai trương. Liên kết menu (câu trả lời, ô 1 rich message VI/EN/TL, ô 1 rich menu JA) = trang chủ + #menu-list (mở bảng menu trượt), không dùng /menu/ (trang bản in, PDF) – giám đốc 1/12.",
+ "_ghichu": "18/12/2026: thêm câu 期間限定 ネイルモデル募集 (giám đốc 18/12; menu-data.js cat \"model\", mã A10-1…A10-5) cho ja/vi/en/tl + 1 dòng trong câu chào. Giá/thời gian/điều kiện chép từ menu-data.js (ChatGPT YUME-OPEN-01). CHƯA nhập vào LINE OA Manager – nhân viên/giám đốc nhập tay. HẾT HẠN 18/2/2027: ngày 19/2/2027 xóa 4 câu ネイルモデル và dòng ネイルモデル trong câu chào (website tự ẩn, LINE thì không). Ưu đãi làm mẫu cũ ¥2,990 (7/12, 12–16/12, chỉ LINE/điện thoại) đã kết thúc 16/12, không dùng lại. 2/12 khuya (2): trẻ em dưới 15 tuổi. 2/12 khuya: bỏ WAX khỏi câu Menu (giám đốc: tạm dừng WAX). 2/12 tối: câu Menu 4 thứ tiếng theo 3 nhóm A ネイル / B フェイシャル / C ムダ毛ケア + mã dịch vụ (C1-6), soi da miễn phí, liệu trình B2 giá tại quán; câu tư vấn da mặt thêm dòng soi da miễn phí. 2/12 chiều: (1) thêm từ khóa chào hỏi để khách gõ câu chào là nhận câu trả lời + menu đúng tiếng (VI: Xin chào, Chào shop, Alo…; câu Gặp nhân viên thêm Cho em hỏi / Shop ơi…; câu Tư vấn thêm Tôi cần tư vấn…; EN: Hello, Hi, Good morning…; TL: Kumusta, Hello po, Magandang araw…). LINE giới hạn 10 từ khóa mỗi câu và không phân biệt hoa thường (đã bỏ \"tiếng Việt\" trùng). (2) Rich menu đổi sang mẫu 小 3 nút (giám đốc: menu 6 ô chiếm nhiều màn hình): メニュー・料金 / WEB予約 / アクセス, đều là liên kết, ảnh docs/line/richmenu-nho-ja.png (print/line-richmenu-nho.html, node tools/render-line-richmenu.mjs); chạy từ 2/12 16:00, menu 6 ô cũ kết thúc 15:59 (vẫn còn trong danh sách, dùng lại thì sửa thời gian). Câu chào và câu 日本語 bỏ chữ 営業時間 khỏi danh sách nút, thêm (営業時間 10:00〜22:00). Văn mẫu cho nhân viên trả lời tay: docs/line/van-mau-nhan-vien.json. 2/12: thêm dòng ムダ毛ケア ¥1,650〜 vào câu Menu 4 ngôn ngữ, đã sửa trong LINE OA Manager (EN/TL viết ngắn và bỏ \"· glitter gradient\" vì giới hạn 500 ký tự). Câu trả lời tự động LINE @534zwthb (OA Manager, giai đoạn A chưa có bot). Giám đốc 1/12: mỗi lần chỉ 1 ngôn ngữ, khách tự chọn; gạch đầu dòng, ngắn, lịch sự trang trọng; tư vấn tách móng / da. Đã qua ChatGPT YUME-LINE-01 (thêm hỏi tháo gel, số móng nối, da thường/chưa rõ, dị ứng, làm đẹp gần đây, khuyên khám da liễu khi đau/sưng; câu ngày đặt lịch) + Claude tự kiểm. Giá lấy từ assets/js/menu-data.js (qua line-bot/docs/GIAI-DOAN-A-tra-loi-tu-dong.md). Không icon. Bong bóng {rich: tên} = リッチメッセージ đã tạo trong OA Manager (ảnh docs/line/rich-*.png, dựng bằng print/line-rich.html). Sau 12/12 và 19/12 sửa câu nhận khách / khai trương. Liên kết menu (câu trả lời, ô 1 rich message VI/EN/TL, ô 1 rich menu JA) = trang chủ + #menu-list (mở bảng menu trượt), không dùng /menu/ (trang bản in, PDF) – giám đốc 1/12.",
  "greeting": [
-  "友だち追加いただき、誠にありがとうございます。Yume Beauty Spa & Nail（竹ノ塚駅東口 徒歩1分）です。\n・画面下のメニューから、メニュー・料金、WEB予約、アクセスをご覧いただけます（営業時間 10:00〜22:00）\n・ご相談はこのトークにお送りください。スタッフより順番にご返信いたします\n・お名前・お電話番号などの個人情報は、必要な場合のみお送りください\nほかの言語をご希望の方は、下のボタンからお選びください。",
+  "友だち追加いただき、誠にありがとうございます。Yume Beauty Spa & Nail（竹ノ塚駅東口 徒歩1分）です。\n・画面下のメニューから、メニュー・料金、WEB予約、アクセスをご覧いただけます（営業時間 10:00〜22:00）\n・ご相談はこのトークにお送りください。スタッフより順番にご返信いたします\n・期間限定でネイルモデルを募集しています（2月18日まで）。「ネイルモデル」とお送りいただくとご案内いたします\n・お名前・お電話番号などの個人情報は、必要な場合のみお送りください\nほかの言語をご希望の方は、下のボタンからお選びください。",
   {
    "rich": "言語を選択 / Chọn ngôn ngữ / Choose language"
   }
@@ -110,6 +110,22 @@
    ],
    "bubbles": [
     "お支払い方法のご案内です。\n・現金\n・PayPay\nそのほかのお支払い方法は、店頭にてお尋ねください。"
+   ]
+  },
+  {
+   "title": "ネイルモデル",
+   "keywords": [
+    "ネイルモデル",
+    "モデル",
+    "モデル希望",
+    "ネイルモデル希望",
+    "モデル募集",
+    "載せ放題",
+    "ジェル載せ放題"
+   ],
+   "bubbles": [
+    "期間限定 ネイルモデル募集のご案内です（税込）。\n対象施術期間：2026年12月19日（土）〜2027年2月18日（木）\n・ジェル載せ放題 ¥5,500〜（チップ代は含みません・約2時間30分）\n・シンプルデザイン ¥2,500〜（約3時間30分）\n・フレンチ・グラデーション ¥3,500〜（約3時間30分）\n・持ち込みデザイン ¥6,500〜（3時間30分以上）\n・チップ（長さ出し）1本 ¥500〜。パーツ・ストーン・3Dアート・オフは別料金です",
+    "・開始時間はご予約時にご相談ください（閉店22:00までに終わる時間で承ります）\n・追加料金が発生する場合は、施術前にご案内し、ご了承をいただいてから施術いたします\n・手元の写真の掲載は任意です（お顔は写しません）\n・18歳未満の方は保護者の方の同意が必要です\nご希望の日時・メニューをこのトークにお送りください。\nhttps://yumebeautyspa.com/#model"
    ]
   }
  ],
@@ -242,6 +258,20 @@
    "bubbles": [
     "Hình thức thanh toán:\n- Tiền mặt\n- PayPay\nĐối với các hình thức thanh toán khác, quý khách vui lòng hỏi nhân viên tại salon."
    ]
+  },
+  {
+   "title": "VI Làm mẫu nail",
+   "keywords": [
+    "Làm mẫu",
+    "Làm mẫu nail",
+    "Mẫu nail",
+    "Tuyển mẫu",
+    "Gel thoải mái"
+   ],
+   "bubbles": [
+    "Tuyển mẫu nail – có thời hạn (giá đã gồm thuế):\nÁp dụng cho lịch làm từ 19/12/2026 đến 18/2/2027\n- Gel thoải mái từ ¥5,500 (chưa gồm tiền nối tip, khoảng 2 giờ 30 phút)\n- Mẫu đơn giản từ ¥2,500 (khoảng 3 giờ 30 phút)\n- French · ombre từ ¥3,500 (khoảng 3 giờ 30 phút)\n- Mẫu bạn mang đến từ ¥6,500 (từ 3 giờ 30 phút)\n- Nối móng (tip) từ ¥500 mỗi móng. Đá, phụ kiện, vẽ 3D, tháo gel tính riêng",
+    "- Giờ bắt đầu trao đổi khi đặt lịch (xong trước 22:00)\n- Nếu phát sinh phí, tiệm báo trước và chỉ làm khi bạn đồng ý\n- Đăng ảnh bàn tay là tùy bạn (không chụp mặt)\n- Dưới 18 tuổi cần phụ huynh đồng ý\nNhắn ngày giờ và kiểu muốn làm vào đây nhé.\nhttps://yumebeautyspa.com/vi/#model"
+   ]
   }
  ],
  "en": [
@@ -370,6 +400,19 @@
    "bubbles": [
     "Payment methods:\n- Cash\n- PayPay\nFor other payment methods, please ask our staff at the salon."
    ]
+  },
+  {
+   "title": "EN Nail model",
+   "keywords": [
+    "Nail model",
+    "Nail models",
+    "Model",
+    "Unlimited gel art"
+   ],
+   "bubbles": [
+    "Nail models wanted – limited time (tax incl.):\nFor appointments from 19 Dec 2026 to 18 Feb 2027\n- Unlimited gel art from ¥5,500 (tips not included, about 2.5 h)\n- Simple design from ¥2,500 (about 3.5 h)\n- French or gradient from ¥3,500 (about 3.5 h)\n- Bring your own design from ¥6,500 (3.5 h or more)\n- Tip extensions from ¥500 per nail. Parts, stones, 3D art and removal are extra",
+    "- Start time agreed when you book (finishing by 22:00)\n- Any extra charge is explained before we start, only with your OK\n- Photos of your hands are optional (no faces)\n- Under 18: parent or guardian consent needed\nSend us your preferred date, time and design here.\nhttps://yumebeautyspa.com/en/#model"
+   ]
   }
  ],
  "tl": [
@@ -489,6 +532,18 @@
    ],
    "bubbles": [
     "Paraan ng pagbabayad:\n- Cash\n- PayPay\nPara sa ibang paraan ng pagbabayad, magtanong po sa aming staff sa salon."
+   ]
+  },
+  {
+   "title": "TL Nail model",
+   "keywords": [
+    "Nail model po",
+    "Magpa-nail model",
+    "Mag-model"
+   ],
+   "bubbles": [
+    "Nail models wanted – limited time (kasama ang buwis):\nPara sa appointment mula 19 Dec 2026 hanggang 18 Feb 2027\n- Unlimited gel art mula ¥5,500 (hindi kasama ang tips, mga 2.5 oras)\n- Simple design mula ¥2,500 (mga 3.5 oras)\n- French o gradient mula ¥3,500 (mga 3.5 oras)\n- Sariling design mula ¥6,500 (3.5 oras o higit pa)\n- Tips mula ¥500 bawat kuko. Hiwalay ang bayad sa parts, stones, 3D art at removal",
+    "- Pag-usapan ang oras ng simula sa booking (tapos bago 22:00)\n- Sasabihin muna namin ang dagdag na bayad bago magsimula\n- Opsyonal ang litrato ng kamay (walang mukha)\n- Wala pang 18: kailangan ang pahintulot ng magulang\nIpadala po ang gusto ninyong araw, oras at design.\nhttps://yumebeautyspa.com/en/#model"
    ]
   }
  ]

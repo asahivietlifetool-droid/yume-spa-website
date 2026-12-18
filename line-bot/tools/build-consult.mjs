@@ -1,5 +1,6 @@
 // Sinh line-bot/src/consult-data.js từ câu trả lời giai đoạn A (docs/line/tra-loi-tu-dong.json, đã qua ChatGPT rà chéo).
-// Bot dùng NGUYÊN VĂN các bong bóng: chọn ngôn ngữ, menu tư vấn, tư vấn móng (2 bong bóng), tư vấn da mặt (2 bong bóng).
+// Bot dùng NGUYÊN VĂN các bong bóng: chọn ngôn ngữ, menu tư vấn, tư vấn móng (2 bong bóng), tư vấn da mặt (2 bong bóng),
+// làm mẫu nail có thời hạn (2 bong bóng, tùy chọn – hạn đọc từ menu-data.js, xem src/campaign.js).
 // Chạy:   node tools/build-consult.mjs                 (ghi tệp; nguồn mặc định xem SOURCES)
 //         node tools/build-consult.mjs --from <json>   (lấy từ tệp khác, vd. repo web, và cập nhật bản sao data/)
 //         node tools/build-consult.mjs --check         (chỉ kiểm, lệch thì thoát mã 1)
@@ -24,6 +25,11 @@ const PICK = {
 };
 const LANGS = Object.keys(PICK);
 const KINDS = ["lang", "menu", "nail", "skin"];
+// 期間限定 ネイルモデル募集 (menu-data.js cat "model", A10; giám đốc 18/12/2026): mục TÙY CHỌN – sau hạn xóa khỏi JSON cũng được.
+// Không nằm trong KINDS (không phải chữ nút): bot khớp riêng và chỉ trả lời trong hạn (src/campaign.js).
+const MODEL_PICK = { ja: "ネイルモデル", vi: "VI Làm mẫu nail", en: "EN Nail model", tl: "TL Nail model" };
+// Dòng làm mẫu trong câu chào (greeting, chỉ có tiếng Nhật) – bot chèn vào câu chào tiếng Nhật khi còn hạn.
+const MODEL_GREETING_RE = /ネイルモデル/;
 
 // Chuẩn hóa giống src/text.js › analyze().flat để phát hiện từ khóa trùng nhau giữa các mục.
 const norm = (s) =>
@@ -64,6 +70,28 @@ export function buildConsult(J) {
       out[kind][lang] = { title, keywords: e.keywords, bubbles: texts, ...(rich.length ? { richSkipped: rich } : {}) };
     }
   }
+  // Làm mẫu nail: có đủ 4 ngôn ngữ hoặc không có mục nào (đã gỡ sau hạn); thiếu một vài ngôn ngữ = lỗi.
+  const found = LANGS.map((lang) => [lang, J[lang].find((x) => x.title === MODEL_PICK[lang])]);
+  const missing = found.filter(([, e]) => !e).map(([lang]) => `"${MODEL_PICK[lang]}" (${lang})`);
+  if (missing.length && missing.length < LANGS.length) throw new Error(`Câu làm mẫu nail thiếu ngôn ngữ: ${missing.join(", ")}`);
+  out.model = null;
+  if (!missing.length) {
+    out.model = {};
+    for (const [lang, e] of found) {
+      const texts = e.bubbles.filter((b) => typeof b === "string");
+      if (texts.length !== 2 || texts.length !== e.bubbles.length) throw new Error(`"${e.title}" phải có đúng 2 bong bóng chữ`);
+      for (const k of e.keywords) {
+        const n = norm(k);
+        const prev = seen.get(n);
+        if (prev && (prev.kind !== "model" || prev.lang !== lang)) throw new Error(`Từ khóa "${k}" trùng giữa ${prev.kind}/${prev.lang} và model/${lang}`);
+        seen.set(n, { kind: "model", lang });
+      }
+      out.model[lang] = { title: e.title, keywords: e.keywords, bubbles: texts };
+    }
+  }
+  const greet = (J.greeting || []).filter((b) => typeof b === "string").join("\n").split("\n");
+  const line = out.model ? greet.find((l) => MODEL_GREETING_RE.test(l)) : null;
+  out.modelGreeting = line ? { ja: line } : null;
   return out;
 }
 

@@ -84,7 +84,7 @@ export async function handleEvent(ev, deps) {
   const baseLang = user.lang || profileLang || "ja";
   let lang = baseLang;
   const text = ev.type === "message" && ev.message?.type === "text" ? String(ev.message.text || "").slice(0, 1000) : null;
-  const btn = text !== null ? matchButton(text) : null; // chữ của nút giai đoạn A (chọn ngôn ngữ / tư vấn)
+  const btn = text !== null ? matchButton(text, t0) : null; // chữ của nút giai đoạn A (chọn ngôn ngữ / tư vấn / làm mẫu trong hạn)
   const ask = text !== null && !btn ? askedLanguage(text) : null; // "英語話せますか" / "Nói tiếng Việt được không?"…
   if (btn?.kind === "lang") {
     lang = btn.lang;
@@ -177,7 +177,7 @@ export async function handleEvent(ev, deps) {
     if (intent === "aiConsent") consentValue = p.get("v") === "1";
     if (!intent) return finish({ skip: "postback_unknown" });
   } else if (text !== null) {
-    r = route(text);
+    r = route(text, { now: t0 });
     intent = r.intent;
     ctx.items = r.items;
     ctx.cat = r.cat;
@@ -280,7 +280,9 @@ export async function handleEvent(ev, deps) {
   if (intent === "langPick" || intent === "langSwitch" || intent === "langUnsupported") return finish(await send(A[intent](ctx), { intent }));
 
   // Khách bấm nút tư vấn móng / da mặt (hoặc postback): đúng 2 bong bóng giai đoạn A + chuyển sang nhân viên phụ trách.
-  const consultTopic = intent === "consultNail" || intent === "consultFacial";
+  // Làm mẫu nail (trong hạn, campaign.js): cũng 2 bong bóng nguyên văn, rồi chuyển nhân viên móng – câu trả lời mời khách
+  // gửi ngày giờ / kiểu muốn làm vào chat, bot không được chen vào (vd. "Simple" bị hiểu thành giá 定額 thường).
+  const consultTopic = intent === "consultNail" || intent === "consultFacial" || intent === "model";
   if (consultTopic && (btn || ev.type === "postback")) return finish(await consultHandoff({ intent, ctx, patch, send, t0 }));
 
   if (text !== null) {
@@ -293,7 +295,7 @@ export async function handleEvent(ev, deps) {
 
   if (ctx.items.length) Object.assign(patch, { lastItems: ctx.items, lastItemsAt: t0 });
 
-  // Câu tự do xin tư vấn móng / da mặt ("ネイルの相談をしたい", "tư vấn móng tay"…), không nhạy cảm → như bấm nút
+  // Câu tự do xin tư vấn móng / da mặt ("ネイルの相談をしたい", "tư vấn móng tay"…) hoặc hỏi làm mẫu, không nhạy cảm → như bấm nút
   if (consultTopic) return finish(await consultHandoff({ intent, ctx, patch, send, t0 }));
 
   // Chưa hiểu: lần 1 hỏi lại; lần 2 liên tiếp trong 10 phút → tự chuyển nhân viên (YUME-LINE-UX-01)
@@ -319,7 +321,7 @@ const HANDOFF_PATCH = (t0) => ({ mode: "human", handoffAt: t0, handoffBy: "custo
  * rồi chuyển khách sang nhân viên (未対応, có chủ đề) để bot không chen vào lúc khách gửi ảnh / chi tiết.
  */
 async function consultHandoff({ intent, ctx, patch, send, t0 }) {
-  Object.assign(patch, HANDOFF_PATCH(t0), { handoffBy: "consult" });
+  Object.assign(patch, HANDOFF_PATCH(t0), { handoffBy: intent === "model" ? "model" : "consult" });
   return send(A[intent](ctx), { intent, handoff: "consult" });
 }
 

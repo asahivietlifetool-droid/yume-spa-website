@@ -11,6 +11,7 @@ import * as MF from "miniflare";
 const { Miniflare } = MF;
 import { hmacBase64 } from "../src/line-api.js";
 import { CONSULT } from "../src/consult-data.js";
+import { modelActive } from "../src/campaign.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const BOT = path.resolve(HERE, "..");
@@ -103,6 +104,17 @@ try {
   check("tư vấn móng (vi) → đúng 2 bong bóng giai đoạn A", m6.length === 2 && m6[0].text.endsWith(CONSULT.nail.vi.bubbles[0]) && m6[1].text === CONSULT.nail.vi.bubbles[1]);
   const row6 = (await admin({ act: "list" })).rows.find((r) => r.topic === "nail" && r.lang === "vi");
   check("lưu chủ đề + ngôn ngữ, khách chờ nhân viên", row6?.handoffStatus === "waiting" && row6?.mode === "human", row6 && `${row6.code} ${row6.topic}/${row6.lang}`);
+  // 期間限定 ネイルモデル募集 (18/12): trong hạn → nguyên văn 2 bong bóng JSON + chuyển nhân viên móng; sau hạn (giờ Nhật > period[1]) → không nhắc
+  const e8 = ev("UE8", "ネイルモデル希望です");
+  await post([e8]);
+  await replyFor(e8.replyToken);
+  const m8 = outbound.find((o) => o.url.endsWith("/message/reply") && o.body.replyToken === e8.replyToken)?.body.messages || [];
+  if (modelActive(Date.now())) {
+    const row8 = (await admin({ act: "list" })).rows.find((r) => r.handoffBy === "model");
+    check("làm mẫu nail (ja, trong hạn) → đúng 2 bong bóng JSON, chờ nhân viên móng", m8.length === 2 && m8[0].text.endsWith(CONSULT.model.ja.bubbles[0]) && m8[1].text === CONSULT.model.ja.bubbles[1] && row8?.topic === "nail" && row8?.handoffStatus === "waiting", row8 && `${row8.code} ${row8.topic}/${row8.lang}`);
+  } else {
+    check("làm mẫu nail sau hạn → bot không nhắc làm mẫu", m8.length > 0 && !m8.some((m) => /ネイルモデル募集/.test(m.text || "")));
+  }
   // Ngôn ngữ (giám đốc 2/12): khách hỏi "英語話せますか" → xác nhận bằng tiếng Anh, nhớ; /admin › 返信テンプレ chọn sẵn tiếng của khách
   const r7 = await say("UE7", "英語話せますか");
   const row7 = (await admin({ act: "list" })).rows.find((r) => r.lang === "en");

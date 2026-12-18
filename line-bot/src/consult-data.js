@@ -233,5 +233,65 @@ export const CONSULT = {
         "* Ibahagi lamang po ang impormasyong komportable kayong ibigay.\n* Kung kailangan, ipagpapaliban po ang serbisyo at ipapayong magpatingin sa dermatologist.\n* Para po sa pagpapaganda at pagpapahinga lamang, hindi medikal na serbisyo.\nSasagot po kami ayon sa pagkakasunod-sunod.\n* Libre po ang scope skin check at counselling (mga 20 minuto) pagdating sa salon."
       ]
     }
+  },
+  "model": {
+    "ja": {
+      "title": "ネイルモデル",
+      "keywords": [
+        "ネイルモデル",
+        "モデル",
+        "モデル希望",
+        "ネイルモデル希望",
+        "モデル募集",
+        "載せ放題",
+        "ジェル載せ放題"
+      ],
+      "bubbles": [
+        "期間限定 ネイルモデル募集のご案内です（税込）。\n対象施術期間：2026年12月19日（土）〜2027年2月18日（木）\n・ジェル載せ放題 ¥5,500〜（チップ代は含みません・約2時間30分）\n・シンプルデザイン ¥2,500〜（約3時間30分）\n・フレンチ・グラデーション ¥3,500〜（約3時間30分）\n・持ち込みデザイン ¥6,500〜（3時間30分以上）\n・チップ（長さ出し）1本 ¥500〜。パーツ・ストーン・3Dアート・オフは別料金です",
+        "・開始時間はご予約時にご相談ください（閉店22:00までに終わる時間で承ります）\n・追加料金が発生する場合は、施術前にご案内し、ご了承をいただいてから施術いたします\n・手元の写真の掲載は任意です（お顔は写しません）\n・18歳未満の方は保護者の方の同意が必要です\nご希望の日時・メニューをこのトークにお送りください。\nhttps://yumebeautyspa.com/#model"
+      ]
+    },
+    "vi": {
+      "title": "VI Làm mẫu nail",
+      "keywords": [
+        "Làm mẫu",
+        "Làm mẫu nail",
+        "Mẫu nail",
+        "Tuyển mẫu",
+        "Gel thoải mái"
+      ],
+      "bubbles": [
+        "Tuyển mẫu nail – có thời hạn (giá đã gồm thuế):\nÁp dụng cho lịch làm từ 19/12/2026 đến 18/2/2027\n- Gel thoải mái từ ¥5,500 (chưa gồm tiền nối tip, khoảng 2 giờ 30 phút)\n- Mẫu đơn giản từ ¥2,500 (khoảng 3 giờ 30 phút)\n- French · ombre từ ¥3,500 (khoảng 3 giờ 30 phút)\n- Mẫu bạn mang đến từ ¥6,500 (từ 3 giờ 30 phút)\n- Nối móng (tip) từ ¥500 mỗi móng. Đá, phụ kiện, vẽ 3D, tháo gel tính riêng",
+        "- Giờ bắt đầu trao đổi khi đặt lịch (xong trước 22:00)\n- Nếu phát sinh phí, tiệm báo trước và chỉ làm khi bạn đồng ý\n- Đăng ảnh bàn tay là tùy bạn (không chụp mặt)\n- Dưới 18 tuổi cần phụ huynh đồng ý\nNhắn ngày giờ và kiểu muốn làm vào đây nhé.\nhttps://yumebeautyspa.com/vi/#model"
+      ]
+    },
+    "en": {
+      "title": "EN Nail model",
+      "keywords": [
+        "Nail model",
+        "Nail models",
+        "Model",
+        "Unlimited gel art"
+      ],
+      "bubbles": [
+        "Nail models wanted – limited time (tax incl.):\nFor appointments from 19 Dec 2026 to 18 Feb 2027\n- Unlimited gel art from ¥5,500 (tips not included, about 2.5 h)\n- Simple design from ¥2,500 (about 3.5 h)\n- French or gradient from ¥3,500 (about 3.5 h)\n- Bring your own design from ¥6,500 (3.5 h or more)\n- Tip extensions from ¥500 per nail. Parts, stones, 3D art and removal are extra",
+        "- Start time agreed when you book (finishing by 22:00)\n- Any extra charge is explained before we start, only with your OK\n- Photos of your hands are optional (no faces)\n- Under 18: parent or guardian consent needed\nSend us your preferred date, time and design here.\nhttps://yumebeautyspa.com/en/#model"
+      ]
+    },
+    "tl": {
+      "title": "TL Nail model",
+      "keywords": [
+        "Nail model po",
+        "Magpa-nail model",
+        "Mag-model"
+      ],
+      "bubbles": [
+        "Nail models wanted – limited time (kasama ang buwis):\nPara sa appointment mula 19 Dec 2026 hanggang 18 Feb 2027\n- Unlimited gel art mula ¥5,500 (hindi kasama ang tips, mga 2.5 oras)\n- Simple design mula ¥2,500 (mga 3.5 oras)\n- French o gradient mula ¥3,500 (mga 3.5 oras)\n- Sariling design mula ¥6,500 (3.5 oras o higit pa)\n- Tips mula ¥500 bawat kuko. Hiwalay ang bayad sa parts, stones, 3D art at removal",
+        "- Pag-usapan ang oras ng simula sa booking (tapos bago 22:00)\n- Sasabihin muna namin ang dagdag na bayad bago magsimula\n- Opsyonal ang litrato ng kamay (walang mukha)\n- Wala pang 18: kailangan ang pahintulot ng magulang\nIpadala po ang gusto ninyong araw, oras at design.\nhttps://yumebeautyspa.com/en/#model"
+      ]
+    }
+  },
+  "modelGreeting": {
+    "ja": "・期間限定でネイルモデルを募集しています（2月18日まで）。「ネイルモデル」とお送りいただくとご案内いたします"
   }
 };

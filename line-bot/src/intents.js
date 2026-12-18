@@ -2,6 +2,7 @@
 // Câu nào không nhận ra → intent "unknown" → (giai đoạn B) mới hỏi AI.
 import { analyze, hasAny, matchOne } from "./text.js";
 import { idByCode } from "./kb.js";
+import { modelAsked, modelActive } from "./campaign.js";
 
 const W = {
   // --- Chuyển nhân viên ---
@@ -395,16 +396,17 @@ export function topicOf(a, items = [], cat = null) {
 
 /**
  * @param {string} text câu khách gửi
+ * @param {{now?: number}} [opts] now = thời điểm (ms) để xét hạn của đợt có thời hạn (làm mẫu nail); mặc định Date.now()
  * @returns {{intent: string, items: string[], cat: string|null, q: {price:boolean,duration:boolean,last:boolean}, a: object, flags: object}}
  */
-export function route(text) {
-  const res = routeIntent(text);
-  const fixedTopic = { consultNail: "nail", consultFacial: "skin" }[res.intent];
+export function route(text, opts = {}) {
+  const res = routeIntent(text, opts);
+  const fixedTopic = { consultNail: "nail", consultFacial: "skin", model: "nail" }[res.intent];
   res.topic = fixedTopic || topicOf(res.a, res.items, res.cat);
   return res;
 }
 
-function routeIntent(text) {
+function routeIntent(text, opts = {}) {
   const a = analyze(text);
   const q = { price: has(a, "price"), duration: has(a, "duration"), last: has(a, "last") };
   const flags = { off: has(a, "off"), foot: has(a, "foot"), custom: has(a, "custom"), tips: has(a, "tips") };
@@ -422,6 +424,10 @@ function routeIntent(text) {
   if (has(a, "handoffWeak") && (isShort(a, 14) || has(a, "handoffVerb"))) return r("handoff");
   if (has(a, "late")) return r("late");
   if (has(a, "cancel")) return r("cancel");
+  // 期間限定 ネイルモデル募集 (A10): chỉ trong hạn (campaign.js, hạn đọc từ menu-data.js). Đứng sau xin gặp nhân viên / hủy /
+  // đến trễ / hỏi ngôn ngữ, trước giá – thời gian – còn chỗ (câu "載せ放題はいくら？" là hỏi đợt làm mẫu, không phải giá thường).
+  // Sau hạn bỏ qua dòng này → định tuyến như trước.
+  if (modelAsked(a) && modelActive(opts.now)) return r("model");
   if (has(a, "longevity")) return r("longevity");
   if (has(a, "repair")) return r("repair");
   if (has(a, "nailCondition")) return r("nailCondition");

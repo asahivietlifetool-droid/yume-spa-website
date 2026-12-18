@@ -2,6 +2,7 @@
 // khách bấm chọn ngôn ngữ, menu tư vấn, tư vấn móng, tư vấn da mặt. So khớp NGUYÊN câu (không đoán).
 import { CONSULT } from "./consult-data.js";
 import { analyze } from "./text.js";
+import { matchModelExact } from "./campaign.js";
 
 const flat = (s) => analyze(s).flat.trim();
 
@@ -12,13 +13,17 @@ for (const kind of CONSULT.kinds) {
   }
 }
 
-/** Câu khách gửi đúng bằng chữ của một nút → { kind: "lang"|"menu"|"nail"|"skin", lang } (lang = ngôn ngữ của nút). */
-export function matchButton(text) {
-  return MAP.get(flat(text)) || null;
+/**
+ * Câu khách gửi đúng bằng chữ của một nút → { kind: "lang"|"menu"|"nail"|"skin", lang } (lang = ngôn ngữ của nút).
+ * Đúng nguyên một từ khóa làm mẫu nail (chỉ trong hạn, `now` = ms) → { kind: "model", lang } (src/campaign.js).
+ */
+export function matchButton(text, now) {
+  return MAP.get(flat(text)) || matchModelExact(text, now) || null;
 }
 
-export const BUTTON_INTENT = { lang: "langPick", menu: "consult", nail: "consultNail", skin: "consultFacial" };
-export const TOPIC_OF_INTENT = { consultNail: "nail", consultFacial: "skin" };
+export const BUTTON_INTENT = { lang: "langPick", menu: "consult", nail: "consultNail", skin: "consultFacial", model: "model" };
+// Làm mẫu nail → nhân viên phụ trách móng
+export const TOPIC_OF_INTENT = { consultNail: "nail", consultFacial: "skin", model: "nail" };
 export const TOPICS = ["nail", "skin"];
 
 /** Bong bóng chữ nguyên văn của một mục, theo ngôn ngữ khách. */
@@ -31,5 +36,5 @@ export function buttonLabel(kind, lang) {
   return (CONSULT[kind][lang] || CONSULT[kind].ja).keywords[0];
 }
 
-/** Mọi chữ nút đã chuẩn hóa (không dùng để đoán ngôn ngữ khách). */
+/** Mọi chữ nút đã chuẩn hóa (không dùng để đoán ngôn ngữ khách). Không gồm từ khóa làm mẫu: sau hạn chúng là câu thường. */
 export const BUTTON_FLATS = new Set(MAP.keys());

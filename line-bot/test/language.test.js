@@ -11,7 +11,7 @@ import { askedLanguage } from "../src/lang-ask.js";
 import { clearLang } from "../src/lang.js";
 import { langIssues } from "../src/lang-guard.js";
 import { validateAiReply } from "../src/safety.js";
-import { A, STAFF_TEMPLATES, renderTemplate, TL_NOTES, TL_DESC, srcHash, tlFresh } from "../src/answers.js";
+import { A, STAFF_TEMPLATES, renderTemplate, TL_NOTES, TL_DESC, OPENING_COND_TL, srcHash, tlFresh } from "../src/answers.js";
 import { KB } from "../src/kb-data.js";
 import { catNote, nameOf } from "../src/kb.js";
 import { createAI, systemPrompt } from "../src/ai.js";
@@ -191,6 +191,7 @@ test("L9 Bản dịch Tagalog: báo mục cần dịch lại khi menu đổi (kh
     const it = [...KB.items, ...KB.sets].find((x) => x.id === id);
     if (!tlFresh(e, it?.d?.en)) stale.push(`TL_DESC.${id}: src mới ${it?.d?.en ? srcHash(it.d.en) : "(không còn mô tả)"}`);
   }
+  if (!tlFresh(OPENING_COND_TL, KB.opening.cond.en)) stale.push(`OPENING_COND_TL: src mới ${srcHash(KB.opening.cond.en)}`);
   t.diagnostic(stale.length ? `Cần dịch lại Tagalog (đang dùng câu chung thay thế): ${stale.join("; ")}` : "Bản dịch Tagalog khớp menu hiện tại");
   // Nhóm có ghi chú tiếng Anh: bản tl không chứa câu tiếng Anh đó
   for (const c of KB.cats.filter((c) => c.note?.en)) {
