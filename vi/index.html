@@ -4,9 +4,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Yume Beauty Spa &amp; Nail｜Nail và chăm sóc da mặt, 1 phút từ ga Takenotsuka, Tokyo</title>
+  <title>Yume Beauty Spa &amp; Nail (Yume Spa)｜Nail và chăm sóc da mặt, 1 phút từ ga Takenotsuka, Tokyo</title>
   <meta name="description" content="Yume Beauty Spa &amp; Nail là salon nail và chăm sóc da mặt ở Takenotsuka, Adachi-ku, Tokyo, đi bộ 1 phút từ ga Takenotsuka: gel nail, mẫu cố định, nối móng, nail chân, chăm sóc da mặt, chăm sóc lông bằng ánh sáng (có cho bé gái). Phục vụ bằng tiếng Việt và tiếng Nhật. Dự kiến khai trương ngày 19/12/2026.">
-  <meta property="og:title" content="Yume Beauty Spa &amp; Nail｜Nail và chăm sóc da mặt, 1 phút từ ga Takenotsuka, Tokyo">
+  <meta property="og:title" content="Yume Beauty Spa &amp; Nail (Yume Spa)｜Nail và chăm sóc da mặt, 1 phút từ ga Takenotsuka, Tokyo">
   <meta property="og:description" content="Một khoảng lặng đẹp như mơ. Salon nail và chăm sóc da mặt, 1 phút từ ga Takenotsuka, Tokyo. Dự kiến khai trương ngày 19/12/2026.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://yumebeautyspa.com/assets/img/logo.png">
@@ -24,7 +24,7 @@
     "@type": ["NailSalon", "BeautySalon"],
     "@id": "https://yumebeautyspa.com/#salon",
     "name": "Yume Beauty Spa & Nail",
-    "alternateName": ["ユメ ビューティースパ＆ネイル", "Yume Beauty Spa & Nail 竹ノ塚"],
+    "alternateName": ["Yume Spa", "ユメスパ", "ユメ ビューティースパ＆ネイル", "Yume Beauty Spa & Nail 竹ノ塚"],
     "image": "https://yumebeautyspa.com/assets/img/logo.png",
     "logo": "https://yumebeautyspa.com/assets/img/icon-512.png",
     "sameAs": [
@@ -64,7 +64,7 @@
     "telephone": "+81-70-2813-6693",
     "email": "booking.yumespa.takenotsuka@gmail.com",
     "priceRange": "¥¥",
-    "paymentAccepted": "現金, クレジットカード, PayPay, au PAY",
+    "paymentAccepted": "現金, クレジットカード（VISA, Mastercard, 銀聯）, 交通系IC, iD, QUICPay+, Apple Pay, PayPay, 楽天ペイ, d払い, au PAY, WeChat Pay, J-Coin Pay",
     "knowsLanguage": ["ja", "vi"]
   }
   </script>
@@ -119,7 +119,15 @@
       "name": "Thanh toán thế nào?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tiền mặt, thẻ tín dụng (VISA, Mastercard, JCB, AMEX), PayPay hoặc au PAY."
+        "text": "Tiền mặt, thẻ (VISA, Mastercard, UnionPay), thẻ IC giao thông (Suica, PASMO…), iD, QUICPay+, Apple Pay, và ví QR (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Có chỗ để xe không?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Quán có chỗ để xe đạp rộng. Không có bãi đỗ ô tô riêng, nhưng ngay đối diện quán có bãi đỗ xe tính phí (coin parking)."
       }
     }
   ]
@@ -165,23 +173,26 @@
       <h1 id="hero-title" class="reveal-title" data-i18n="hero.title">Một khoảng lặng đẹp như mơ.</h1>
       <p class="hero-lead" data-i18n="hero.lead">Salon nail và chăm sóc da mặt, đi bộ 1 phút từ ga Takenotsuka, Tokyo.</p>
       <p class="hero-open" data-i18n="hero.open">Khai trương 19/12 · Lần đầu: gel một màu từ ¥4,500</p>
-      <div class="hero-actions">
+      <a class="hero-model js-model" href="#model"><span class="hm-tag">Có thời hạn</span><span class="hm-name">Làm mẫu nail<small>đến 18/2</small></span><span class="hm-row"><em>Mẫu đơn giản</em><strong><small>từ </small>¥2,500</strong></span><span class="hm-row hm-star"><em>Gel thoải mái</em><strong><small>từ </small>¥5,500</strong><small>(chưa gồm tip · gồm thuế)</small></span><i aria-hidden="true">→</i></a>
+      <!-- 4 nút lớn (giám đốc 19/12/2026): WEB予約 · メニュー・料金 · LINE · Googleマップ; lưới 2×2 -->
+      <div class="hero-actions hero-actions-4">
         <a class="btn btn-dark" id="cta-line" href="#booking" data-i18n="cta.web">Đặt lịch online</a>
-        <a class="btn btn-line-dark" href="https://www.google.com/maps?cid=10276560440520517902" target="_blank" rel="noopener" data-i18n="cta.map">Google Maps</a>
+        <a class="btn btn-line-dark hero-menu" href="menu/" data-i18n="nav.price">Bảng giá</a>
         <a class="btn btn-line-dark js-line" href="https://line.me/R/ti/p/@534zwthb" target="_blank" rel="noopener" data-i18n="cta.line">Nhắn LINE</a>
         <a class="btn btn-line-dark js-tel" href="tel:+817028136693" data-i18n="cta.tel" hidden>Gọi điện</a>
+        <a class="btn btn-line-dark hero-map" href="https://www.google.com/maps?cid=10276560440520517902" target="_blank" rel="noopener" data-i18n="cta.map">Google Maps</a>
       </div>
       <dl class="hero-quick">
         <div><dt data-i18n="quick.where">Ga Takenotsuka, đi bộ 1 phút</dt><dd data-i18n="quick.addr">1-29-11 Takenotsuka, Adachi-ku, Tokyo (tòa Urban Stage, tầng 1)</dd></div>
         <div><dt data-i18n="quick.hours">10:00 – 22:00</dt><dd data-i18n="quick.hoursv">Nhận khách cuối 20:30 · tạm thời mở cả tuần</dd></div>
+        <div class="hq-park"><dt data-i18n="quick.park">Có chỗ để xe đạp</dt><dd data-i18n="quick.parkv">Chỗ để xe đạp rộng · bãi đỗ ô tô tính phí ngay đối diện</dd></div>
       </dl>
     </div>
     <figure class="hero-photo">
-      <!-- Ảnh thật của quán (móng quán làm, 18/12/2026) – không ghi Image/イメージ -->
-      <img src="../assets/img/photos/yume-hero-1200.webp" srcset="../assets/img/photos/yume-hero-720.webp 720w, ../assets/img/photos/yume-hero-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 55vw" width="1200" height="1500" fetchpriority="high" decoding="async" alt="Móng French trắng đính đá do Yume làm, cạnh bảng logo Yume" data-i18n-alt="photos.a1">
-      <a class="hero-badge is-model js-model" href="#model"><span>Làm mẫu nail</span><em>Gel thoải mái</em><strong><small>từ </small>¥5,500</strong><small>chưa gồm tip · gồm thuế</small></a>
-      <a class="hero-badge js-model-alt" href="menu/#coupon"><span data-i18n="badge.tag">Lần đầu</span><em data-i18n="badge.name">Gel một màu</em><strong>¥4,500<small>〜</small></strong><small data-i18n="badge.note">Khách mới · gồm thuế</small></a>
-      <span class="hero-real" data-i18n="photos.real">Mẫu tiệm làm</span>
+      <!-- Ảnh thật của quán (móng quán làm; 19/12/2026 đổi sang mẫu nude đính đá vàng + bảng logo, giám đốc: "mẫu đẹp hơn").
+           Không đặt nhãn giá lên ảnh: ảnh có đá/parts (tính thêm) – giá Nail Model nằm ở ô .hero-model bên trái (ChatGPT YUME-OPEN-02, 有利誤認). -->
+      <img src="../assets/img/photos/yume-hero-stone-1200.webp" srcset="../assets/img/photos/yume-hero-stone-720.webp 720w, ../assets/img/photos/yume-hero-stone-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 55vw" width="1200" height="1500" fetchpriority="high" decoding="async" alt="Móng gel màu nude, viền vàng và đính đá do Yume làm, cạnh bảng logo Yume" data-i18n-alt="photos.a1">
+      <span class="hero-real" data-i18n="hero.photo">Mẫu tiệm làm · giá tùy kiểu</span>
     </figure>
   </section>
 
@@ -189,7 +200,7 @@
   <section class="mm" id="main-menu" aria-labelledby="mm-title">
     <div class="wrap">
       <div class="mm-head"><h2 id="mm-title">Bảng giá</h2><a class="mm-all" href="menu/">Xem toàn bộ bảng giá</a></div>
-      <ul class="mm-list"><li class="mm-model js-model"><a href="#model"><span class="mm-tag">Có thời hạn</span><b>Làm mẫu nail</b><span class="mm-d">Gel thoải mái <small>từ </small>¥5,500 (chưa gồm tiền nối tip)</span><strong><small>từ </small>¥2,500</strong><i aria-hidden="true">→</i></a></li><li><a href="menu/#g-nail"><img src="../assets/img/menu/yume-n-stone-360.webp" srcset="../assets/img/menu/yume-n-stone-360.webp 360w, ../assets/img/menu/yume-n-stone-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>A · NAIL</em><b>Nail</b><small>Tay, chân, nối móng, mẫu cố định</small><strong><small>từ </small>¥4,400</strong></span></a></li><li><a href="menu/#g-facial"><img src="../assets/img/menu/yume-s-scope-360.webp" srcset="../assets/img/menu/yume-s-scope-360.webp 360w, ../assets/img/menu/yume-s-scope-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>B · FACIAL</em><b>Chăm sóc da mặt</b><small>Soi da miễn phí, dưỡng ẩm, lỗ chân lông</small><strong><small>từ </small>¥5,500</strong></span></a></li><li><a href="menu/#g-hair"><img src="../assets/img/menu/yume-s-room-360.webp" srcset="../assets/img/menu/yume-s-room-360.webp 360w, ../assets/img/menu/yume-s-room-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>C · HAIR CARE</em><b>Chăm sóc lông</b><small>Ánh sáng theo vùng, toàn thân, trẻ em, gói 6/12 lần</small><strong><small>từ </small>¥1,650</strong></span></a></li><li><a href="menu/#kids"><img src="../assets/img/menu/kids-map-360.webp" srcset="../assets/img/menu/kids-map-360.webp 360w, ../assets/img/menu/kids-map-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>C2 · KIDS</em><b>Cho bé</b><small>Bé gái dưới 15 tuổi: tay, chân, ngực</small><strong><small>từ </small>¥1,800</strong></span></a></li></ul>
+      <ul class="mm-list"><li class="mm-model js-model"><a href="#model"><span class="mm-tag">Có thời hạn</span><b>Làm mẫu nail</b><span class="mm-d">Gel thoải mái <small>từ </small>¥5,500 (chưa gồm tiền nối tip)</span><strong><small>từ </small>¥2,500</strong><i aria-hidden="true">→</i></a></li><li><a href="menu/#g-nail"><img src="../assets/img/menu/yume-n-french-360.webp" srcset="../assets/img/menu/yume-n-french-360.webp 360w, ../assets/img/menu/yume-n-french-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>A · NAIL</em><b>Nail</b><small>Tay, chân, nối móng, mẫu cố định</small><strong><small>từ </small>¥4,400</strong></span></a></li><li><a href="menu/#g-facial"><img src="../assets/img/menu/yume-s-scope-360.webp" srcset="../assets/img/menu/yume-s-scope-360.webp 360w, ../assets/img/menu/yume-s-scope-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>B · FACIAL</em><b>Chăm sóc da mặt</b><small>Soi da miễn phí, dưỡng ẩm, lỗ chân lông</small><strong><small>từ </small>¥5,500</strong></span></a></li><li><a href="menu/#g-hair"><img src="../assets/img/menu/yume-s-room-360.webp" srcset="../assets/img/menu/yume-s-room-360.webp 360w, ../assets/img/menu/yume-s-room-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>C · HAIR CARE</em><b>Chăm sóc lông</b><small>Ánh sáng theo vùng, toàn thân, trẻ em, gói 6/12 lần</small><strong><small>từ </small>¥1,650</strong></span></a></li><li><a href="menu/#kids"><img src="../assets/img/menu/kids-map-360.webp" srcset="../assets/img/menu/kids-map-360.webp 360w, ../assets/img/menu/kids-map-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>C2 · KIDS</em><b>Cho bé</b><small>Bé gái dưới 15 tuổi: tay, chân, ngực</small><strong><small>từ </small>¥1,800</strong></span></a></li></ul>
       <p class="note small mm-note">Nếu có phát sinh phí, tiệm báo giá trước và chỉ làm khi bạn đồng ý.</p>
     </div>
   </section>
@@ -228,47 +239,6 @@
     </ul>
   </section>
 
-  <section class="section concept" id="concept" aria-labelledby="concept-title">
-    <div class="wrap two">
-      <div class="col-title">
-        <p class="eyebrow" aria-hidden="true">Concept</p>
-        <h2 id="concept-title" data-i18n="concept.title">Về Yume</h2>
-      </div>
-      <div class="col-body">
-        <p class="big" data-i18n="concept.lead">Thêm cho vẻ đẹp một chút phép màu mang tên giấc mơ.</p>
-        <p class="concept-poem" data-i18n="concept.body">Từ khoảnh khắc bạn mở cửa bước vào,
-câu chuyện của riêng bạn bắt đầu.
-
-Tạm gác lại những bận rộn thường ngày,
-dành cho mình một khoảng thời gian dễ chịu như trong mơ.
-
-Chút lấp lánh nơi đầu ngón tay.
-Chút chăm sóc dịu nhẹ cho làn da.
-Và một chút hạnh phúc còn vương lại trong lòng.
-
-Chúng tôi trân trọng nét đẹp riêng của từng vị khách,
-đón tiếp bằng cả tấm lòng,
-để ngày thường của bạn đặc biệt hơn một chút.
-
-Yume Beauty Spa &amp; Nail là nơi
-bạn thêm yêu chính mình. Mời bạn đến tận hưởng khoảng thời gian như trong mơ.</p>
-        <ul class="values">
-          <li><strong data-i18n="concept.v1">Sạch</strong><span data-i18n="concept.v1b">Dụng cụ khử trùng mỗi lượt. Khăn thay mới cho từng khách.</span></li>
-          <li><strong data-i18n="concept.v2">Tỉ mỉ</strong><span data-i18n="concept.v2b">Lịch hẹn có khoảng trống, không vội, đặt chất lượng lên trước.</span></li>
-          <li><strong data-i18n="concept.v3">Đẹp tự nhiên</strong><span data-i18n="concept.v3b">Thạo các kiểu nhẹ nhàng, thanh lịch, hợp quy định nơi làm việc.</span></li>
-        </ul>
-      </div>
-    </div>
-    <!-- Ảnh chụp tại quán (18/12/2026, thay ảnh Unsplash/Pexels). Nguồn: assets/img/photos/CREDITS.md. -->
-    <div class="wrap photo-wrap">
-      <ul class="space-band">
-        <li><figure><img src="../assets/img/photos/yume-colors-1400.webp" srcset="../assets/img/photos/yume-colors-700.webp 700w, ../assets/img/photos/yume-colors-1400.webp 1400w" sizes="(max-width: 720px) 92vw, 540px" width="1400" height="933" loading="lazy" decoding="async" alt="Góc nail của tiệm với bảng màu gel" data-i18n-alt="photos.a5"><figcaption data-i18n="photos.c5">Bảng màu gel</figcaption></figure></li>
-        <li><figure><img src="../assets/img/photos/yume-lounge-1400.webp" srcset="../assets/img/photos/yume-lounge-700.webp 700w, ../assets/img/photos/yume-lounge-1400.webp 1400w" sizes="(max-width: 720px) 92vw, 540px" width="1400" height="933" loading="lazy" decoding="async" alt="Ghế sofa và bàn ở góc chờ của tiệm" data-i18n-alt="photos.a6"><figcaption data-i18n="photos.c6">Góc chờ</figcaption></figure></li>
-      </ul>
-      <p class="note small photo-note" data-i18n="photos.note">Ảnh chụp tại tiệm.</p>
-    </div>
-  </section>
-
   <!-- Dải móng quán làm, kéo ngang (ảnh thật, 18/12/2026; thứ tự xen kẽ màu). Nguồn: assets/img/photos/CREDITS.md -->
   <section class="designs" aria-labelledby="designs-title">
     <div class="wrap ds-head">
@@ -293,6 +263,64 @@ bạn thêm yêu chính mình. Mời bạn đến tận hưởng khoảng thời
         <li><img src="../assets/img/menu/yume-n-foot-360.webp" srcset="../assets/img/menu/yume-n-foot-360.webp 360w, ../assets/img/menu/yume-n-foot-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Foot gel"><span>Foot gel</span></li>
     </ul>
   </section>
+
+  <!-- Ảnh + video chăm sóc da mặt của quán (giám đốc 19/12/2026; build.mjs dựng từ i18n fm.* + giá từ menu-data.js) -->
+  <section class="fm" id="facial" aria-labelledby="fm-title">
+    <div class="wrap">
+      <div class="fm-head">
+        <div><p class="eyebrow" aria-hidden="true">Facial</p><h2 id="fm-title">Chăm sóc da mặt <span class="fm-price"><small>từ </small>¥5,500</span></h2></div>
+        <p class="fm-lead">Có xông hơi, chăm sóc từng bước theo tình trạng da của bạn.</p>
+        <a class="fm-more" href="menu/#g-facial">Xem dịch vụ và giá da mặt</a>
+      </div>
+      <ul class="fm-media">
+        <li class="fm-video"><video muted loop playsinline preload="none" poster="../assets/video/yume-facial-poster-540.webp" width="540" height="720" aria-label="Chăm sóc da mặt tại Yume"><source src="../assets/video/yume-facial-540.mp4" type="video/mp4"></video><button type="button" class="fm-toggle" data-play="Phát video" data-pause="Tạm dừng video" aria-label="Phát video" hidden></button></li>
+        <li><img src="../assets/img/menu/yume-s-mask-360.webp" srcset="../assets/img/menu/yume-s-mask-360.webp 360w, ../assets/img/menu/yume-s-mask-720.webp 720w" sizes="(max-width: 760px) 46vw, 320px" width="360" height="450" loading="lazy" decoding="async" alt="Chăm sóc da mặt tại Yume"></li>
+        <li><img src="../assets/img/menu/yume-s-facial-360.webp" srcset="../assets/img/menu/yume-s-facial-360.webp 360w, ../assets/img/menu/yume-s-facial-720.webp 720w" sizes="(max-width: 760px) 46vw, 320px" width="360" height="450" loading="lazy" decoding="async" alt="Chăm sóc da mặt tại Yume"></li>
+      </ul>
+      <p class="fm-cap">Chăm sóc da mặt tại Yume</p>
+    </div>
+  </section>
+
+  <!-- Concept (19/12/2026 gọn lại, đặt sau mẫu nail và khối フェイシャル – giám đốc: "quá tốn diện tích"; ChatGPT YUME-OPEN-02):
+       câu dẫn + đoạn thơ đầu, phần còn lại trong 「続きを読む」 (build.mjs dựng từ concept.body); 3 giá trị một hàng; 2 ảnh thấp. -->
+  <section class="section concept concept-sm" id="concept" aria-labelledby="concept-title">
+    <div class="wrap two">
+      <div class="col-title">
+        <p class="eyebrow" aria-hidden="true">Concept</p>
+        <h2 id="concept-title" data-i18n="concept.title">Về Yume</h2>
+      </div>
+      <div class="col-body">
+        <p class="big" data-i18n="concept.lead">Thêm cho vẻ đẹp một chút phép màu mang tên giấc mơ.</p>
+        <p class="concept-poem">Từ khoảnh khắc bạn mở cửa bước vào,
+câu chuyện của riêng bạn bắt đầu.</p>
+        <details class="concept-more"><summary>Đọc tiếp</summary><p class="concept-poem">Tạm gác lại những bận rộn thường ngày,
+dành cho mình một khoảng thời gian dễ chịu như trong mơ.
+
+Chút lấp lánh nơi đầu ngón tay.
+Chút chăm sóc dịu nhẹ cho làn da.
+Và một chút hạnh phúc còn vương lại trong lòng.
+
+Chúng tôi trân trọng nét đẹp riêng của từng vị khách,
+đón tiếp bằng cả tấm lòng,
+để ngày thường của bạn đặc biệt hơn một chút.
+
+Yume Beauty Spa &amp; Nail là nơi
+bạn thêm yêu chính mình. Mời bạn đến tận hưởng khoảng thời gian như trong mơ.</p></details>
+        <ul class="values values-row">
+          <li><strong data-i18n="concept.v1">Sạch</strong><span data-i18n="concept.v1b">Dụng cụ khử trùng mỗi lượt. Khăn thay mới cho từng khách.</span></li>
+          <li><strong data-i18n="concept.v2">Tỉ mỉ</strong><span data-i18n="concept.v2b">Lịch hẹn có khoảng trống, không vội, đặt chất lượng lên trước.</span></li>
+          <li><strong data-i18n="concept.v3">Đẹp tự nhiên</strong><span data-i18n="concept.v3b">Thạo các kiểu nhẹ nhàng, thanh lịch, hợp quy định nơi làm việc.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap photo-wrap photo-wrap-sm">
+      <ul class="space-band space-band-sm">
+        <li><figure><img src="../assets/img/photos/yume-colors-700.webp" srcset="../assets/img/photos/yume-colors-700.webp 700w, ../assets/img/photos/yume-colors-1400.webp 1400w" sizes="(max-width: 720px) 46vw, 540px" width="1400" height="933" loading="lazy" decoding="async" alt="Góc nail của tiệm với bảng màu gel" data-i18n-alt="photos.a5"><figcaption data-i18n="photos.c5">Bảng màu gel</figcaption></figure></li>
+        <li><figure><img src="../assets/img/photos/yume-lounge-700.webp" srcset="../assets/img/photos/yume-lounge-700.webp 700w, ../assets/img/photos/yume-lounge-1400.webp 1400w" sizes="(max-width: 720px) 46vw, 540px" width="1400" height="933" loading="lazy" decoding="async" alt="Ghế sofa và bàn ở góc chờ của tiệm" data-i18n-alt="photos.a6"><figcaption data-i18n="photos.c6">Góc chờ</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="section menu" id="menu" aria-labelledby="menu-title">
     <div class="wrap">
       <div class="menu-head">
@@ -331,7 +359,7 @@ bạn thêm yêu chính mình. Mời bạn đến tận hưởng khoảng thời
           <li><strong data-i18n="flow.s1">Đặt lịch</strong><span data-i18n="flow.s1b">Đặt lịch online 24/24, chọn ngày giờ và dịch vụ. Cũng có thể nhắn LINE, gọi điện hoặc gửi email.</span></li>
           <li><strong data-i18n="flow.s2">Tư vấn</strong><span data-i18n="flow.s2b">Hỏi mong muốn hôm đó, tình trạng da và móng, mùi hương muốn tránh.</span></li>
           <li><strong data-i18n="flow.s3">Thực hiện</strong><span data-i18n="flow.s3b">Trong không gian riêng yên tĩnh. Cứ nói nếu muốn chỉnh lực tay hay nhiệt độ.</span></li>
-          <li><strong data-i18n="flow.s4">Thanh toán · hẹn lần sau</strong><span data-i18n="flow.s4b">Thanh toán bằng tiền mặt, thẻ tín dụng, PayPay hoặc au PAY. Gợi ý thời điểm quay lại.</span></li>
+          <li><strong data-i18n="flow.s4">Thanh toán · hẹn lần sau</strong><span data-i18n="flow.s4b">Thanh toán bằng tiền mặt, thẻ, thẻ IC giao thông hoặc ví QR (PayPay…). Gợi ý thời điểm quay lại.</span></li>
         </ol>
       </div>
     </div>
@@ -420,7 +448,7 @@ Từ Kita-Senju: tàu thường khoảng 11 phút
 Từ Ueno, Akihabara: tàu tuyến Hibiya chạy thẳng tới Takenotsuka, không cần đổi tàu (từ Ueno khoảng 22 phút)
 Từ Hanahata, Hokima: xe buýt Tobu tuyến 竹15, xuống ở 竹の塚駅東口
 * Tàu nhanh (急行・準急) không dừng ở Takenotsuka. Thời gian chỉ là ước tính.</dd></div>
-          <div><dt data-i18n="access.parking">Gửi xe</dt><dd data-i18n="access.parkingv">Quán không có bãi đỗ riêng. Ngay cạnh quán có bãi đỗ xe ô tô tính phí (coin parking). Xe đạp để được trước cửa quán.</dd></div>
+          <div><dt data-i18n="access.parking">Gửi xe</dt><dd data-i18n="access.parkingv">Quán không có bãi đỗ ô tô riêng. Ngay đối diện quán có bãi đỗ xe tính phí (coin parking). Xe đạp để ở chỗ để xe rộng của quán.</dd></div>
           <div><dt data-i18n="access.hours">Giờ mở cửa</dt><dd data-i18n="access.hoursv">10:00 – 22:00 (nhận khách cuối 20:30; dịch vụ dài thì giờ nhận cuối là giờ để xong trước 22:00)</dd></div>
           <div><dt data-i18n="access.closed">Ngày nghỉ</dt><dd data-i18n="access.closedv">Tạm thời mở cả 7 ngày</dd></div>
           <div><dt data-i18n="access.lang">Ngôn ngữ</dt><dd data-i18n="access.langv">Tiếng Việt · Tiếng Nhật (tiếng Anh hỗ trợ bằng công cụ dịch)</dd></div>
@@ -446,7 +474,8 @@ Từ Hanahata, Hokima: xe buýt Tobu tuyến 竹15, xuống ở 竹の塚駅東�
         <details><summary data-i18n="faq.q2">Không giỏi tiếng Nhật có sao không?</summary><p data-i18n="faq.a2">Không sao. Tiệm nói tiếng Việt; tiếng Anh thì hỗ trợ bằng công cụ dịch.</p></details>
         <details><summary data-i18n="faq.q3">Chỉ tháo gel thôi có được không?</summary><p data-i18n="faq.a3">Được, kể cả gel làm ở tiệm khác.</p></details>
         <details><summary data-i18n="faq.q4">Đang mang thai hoặc có bệnh nền?</summary><p data-i18n="faq.a4">Hãy báo khi đặt lịch. Một số dịch vụ có thể không phù hợp; nên hỏi ý kiến bác sĩ trước.</p></details>
-        <details><summary data-i18n="faq.q5">Thanh toán thế nào?</summary><p data-i18n="faq.a5">Tiền mặt, thẻ tín dụng (VISA, Mastercard, JCB, AMEX), PayPay hoặc au PAY.</p></details>
+        <details><summary data-i18n="faq.q5">Thanh toán thế nào?</summary><p data-i18n="faq.a5">Tiền mặt, thẻ (VISA, Mastercard, UnionPay), thẻ IC giao thông (Suica, PASMO…), iD, QUICPay+, Apple Pay, và ví QR (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay).</p></details>
+        <details><summary data-i18n="faq.q6">Có chỗ để xe không?</summary><p data-i18n="faq.a6">Quán có chỗ để xe đạp rộng. Không có bãi đỗ ô tô riêng, nhưng ngay đối diện quán có bãi đỗ xe tính phí (coin parking).</p></details>
       </div>
     </div>
   </section>

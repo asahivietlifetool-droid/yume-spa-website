@@ -23,8 +23,8 @@ const ED = {
   vi: { main: "vi", sub: "ja", html: "vi" },
 };
 const TXT = {
-  ja: { menu: "MENU", cover: "メニュー・料金表", segs: "ネイル ・ フェイシャル ・ ムダ毛ケア", hours: "営業時間 10:00–22:00（最終受付 20:30）", pay: "お支払い：現金・PayPay", book: "WEB予約・LINE", img: "写真はすべてイメージです", tax: "表示価格はすべて税込です", course: "コース料金", time: "目安", per: "1回あたり", photoNote: "写真はイメージです", opening: "オープン記念", until: "2027年1月25日まで", page: "ページ", sets: "セットメニュー", ask: "店頭でご案内" },
-  vi: { menu: "MENU", cover: "Bảng giá dịch vụ", segs: "Nail · Chăm sóc da mặt · Chăm sóc lông", hours: "Giờ mở cửa 10:00–22:00 (nhận khách cuối 20:30)", pay: "Thanh toán: tiền mặt, PayPay", book: "Đặt lịch online · LINE", img: "Tất cả là ảnh minh họa", tax: "Giá đã gồm thuế", course: "Giá gói", time: "Thời gian", per: "mỗi lần", photoNote: "Ảnh minh họa", opening: "Ưu đãi khai trương", until: "đến hết 25/1/2027", page: "trang", sets: "Combo", ask: "Tư vấn tại quán" },
+  ja: { menu: "MENU", cover: "メニュー・料金表", segs: "ネイル ・ フェイシャル ・ ムダ毛ケア", hours: "営業時間 10:00–22:00（最終受付 20:30）", pay: "お支払い：現金・クレジットカード・交通系IC・iD・QUICPay+・PayPayほかQRコード決済", book: "WEB予約・LINE", img: "写真はすべてイメージです", tax: "表示価格はすべて税込です", course: "コース料金", time: "目安", per: "1回あたり", photoNote: "写真はイメージです", opening: "オープン記念", until: "2027年1月25日まで", page: "ページ", sets: "セットメニュー", ask: "店頭でご案内" },
+  vi: { menu: "MENU", cover: "Bảng giá dịch vụ", segs: "Nail · Chăm sóc da mặt · Chăm sóc lông", hours: "Giờ mở cửa 10:00–22:00 (nhận khách cuối 20:30)", pay: "Thanh toán: tiền mặt, thẻ, thẻ IC giao thông, iD, QUICPay+, PayPay và ví QR khác", book: "Đặt lịch online · LINE", img: "Tất cả là ảnh minh họa", tax: "Giá đã gồm thuế", course: "Giá gói", time: "Thời gian", per: "mỗi lần", photoNote: "Ảnh minh họa", opening: "Ưu đãi khai trương", until: "đến hết 25/1/2027", page: "trang", sets: "Combo", ask: "Tư vấn tại quán" },
 };
 // Ảnh mở đầu từng mảng (3 ảnh dọc 4:5)
 const HERO = {

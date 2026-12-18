@@ -12,7 +12,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { menuPage } from "./menu-page.mjs";
 import { newsPages } from "./news-page.mjs";
-import { jstToday, modelOn, modelHeadScript, modelTopbar, modelBadge, modelTile, modelSection, modelOffers } from "./model-campaign.mjs";
+import { jstToday, modelOn, modelHeadScript, modelTopbar, modelHero, modelTile, modelSection, modelOffers } from "./model-campaign.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Địa chỉ gốc của website. Đổi tên miền thì sửa đúng một dòng này rồi dựng lại.
@@ -88,7 +88,7 @@ function mainMenu(lang) {
     `<li><a href="${href}"><img src="assets/img/menu/${img}-360.webp" srcset="assets/img/menu/${img}-360.webp 360w, assets/img/menu/${img}-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt="">` +
     `<span class="mm-body"><em>${esc(key)}</em><b>${esc(title)}</b><small>${esc(desc)}</small><strong>${fmt(price)}</strong></span></a></li>`;
   const tiles = [
-    tile("menu/#g-nail", "yume-n-stone", `A · ${g("g-nail").en}`, t(lang, "sv.nail"), t(lang, "sv.nail.d"), from(g("g-nail").from)),
+    tile("menu/#g-nail", "yume-n-french", `A · ${g("g-nail").en}`, t(lang, "sv.nail"), t(lang, "sv.nail.d"), from(g("g-nail").from)),
     tile("menu/#g-facial", "yume-s-scope", `B · ${g("g-facial").en}`, t(lang, "sv.facial"), t(lang, "sv.facial.d"), from(g("g-facial").from)),
     tile("menu/#g-hair", "yume-s-room", `C · ${g("g-hair").en}`, t(lang, "sv.hair"), t(lang, "sv.hair.d"), from(["light"])),
     tile("menu/#kids", "kids-map", `C2 · KIDS`, t(lang, "sv.kids"), t(lang, "sv.kids.d"), from(["kids"]))
@@ -99,6 +99,41 @@ function mainMenu(lang) {
       <div class="mm-head"><h2 id="mm-title">${esc(t(lang, "mm.title"))}</h2><a class="mm-all" href="menu/">${esc(u.all)}</a></div>
       <ul class="mm-list">${MODEL_ON ? modelTile(h) : ""}${tiles}</ul>
       <p class="note small mm-note">${esc(u.extra)}</p>
+    </div>
+  </section>`;
+}
+
+// Concept gọn (19/12/2026): đoạn thơ đầu hiện sẵn, phần còn lại trong <details> 「続きを読む」. Không gắn data-i18n
+// (main.js gán lại chữ theo data-i18n sẽ làm mất cách tách đoạn).
+function conceptPoem(lang) {
+  const body = String(t(lang, "concept.body") || ""); const i = body.indexOf("\n\n");
+  const first = i < 0 ? body : body.slice(0, i), rest = i < 0 ? "" : body.slice(i + 2);
+  return `<p class="concept-poem">${esc(first)}</p>` +
+    (rest ? `\n        <details class="concept-more"><summary>${esc(t(lang, "concept.more"))}</summary><p class="concept-poem">${esc(rest)}</p></details>` : "");
+}
+
+// Khối ảnh + video chăm sóc da mặt của quán (giám đốc 19/12/2026). Video không tiếng, chỉ tải và chạy khi cuộn tới,
+// có nút dừng (main.js); người dùng chọn giảm chuyển động thì không tự chạy. Giá "¥…〜" tính từ menu-data.js (g-facial).
+function facialMedia(lang) {
+  const u = M.ui[lang]; const byId = Object.fromEntries(M.cats.map((c) => [c.id, c]));
+  const g = M.groups.find((x) => x.id === "g-facial");
+  const min = Math.min(...(g.from || g.cats).flatMap((id) => byId[id] ? byId[id].items : []).filter((it) => it.price && !it.soon).map((it) => it.price));
+  const price = lang === "ja" ? `${yen(min)}<small>〜</small>` : `<small>${esc(u.from)}</small>${yen(min)}`;
+  const img = (name, alt) => `<img src="assets/img/menu/${name}-360.webp" srcset="assets/img/menu/${name}-360.webp 360w, assets/img/menu/${name}-720.webp 720w" sizes="(max-width: 760px) 46vw, 320px" width="360" height="450" loading="lazy" decoding="async" alt="${escAttr(alt)}">`;
+  return `<section class="fm" id="facial" aria-labelledby="fm-title">
+    <div class="wrap">
+      <div class="fm-head">
+        <div><p class="eyebrow" aria-hidden="true">Facial</p><h2 id="fm-title">${esc(t(lang, "fm.title"))} <span class="fm-price">${price}</span></h2></div>
+        <p class="fm-lead">${esc(t(lang, "fm.lead"))}</p>
+        <a class="fm-more" href="menu/#g-facial">${esc(t(lang, "fm.more"))}</a>
+      </div>
+      <ul class="fm-media">
+        <li class="fm-video"><video muted loop playsinline preload="none" poster="assets/video/yume-facial-poster-540.webp" width="540" height="720" aria-label="${escAttr(t(lang, "fm.cap"))}"><source src="assets/video/yume-facial-540.mp4" type="video/mp4"></video>` +
+          `<button type="button" class="fm-toggle" data-play="${escAttr(t(lang, "fm.play"))}" data-pause="${escAttr(t(lang, "fm.pause"))}" aria-label="${escAttr(t(lang, "fm.play"))}" hidden></button></li>
+        <li>${img("yume-s-mask", t(lang, "fm.cap"))}</li>
+        <li>${img("yume-s-facial", t(lang, "fm.cap"))}</li>
+      </ul>
+      <p class="fm-cap">${esc(t(lang, "fm.cap"))}</p>
     </div>
   </section>`;
 }
@@ -138,10 +173,12 @@ function page(lang) {
   //     và phần thay thế (.js-model-alt: dải khai trương, nhãn ¥4,500, nút WEB予約 ở thanh dưới) hiện bình thường.
   const LINE0 = Y.links && Y.links.line && !/XXXX/.test(Y.links.line) ? Y.links.line : "";
   const hm = { M, esc, escAttr, yen, lang, line: LINE0 };
-  html = html.replace("<!--MAIN_MENU-->", mainMenu(lang));
+  html = html.replace("<!--MAIN_MENU-->", mainMenu(lang))
+    .replace("<!--CONCEPT_POEM-->", conceptPoem(lang))
+    .replace("<!--FACIAL_MEDIA-->", facialMedia(lang));
   if (MODEL_ON) {
     html = html.replace("<!--MODEL_TOPBAR-->", modelTopbar(hm))
-      .replace("<!--MODEL_BADGE-->", modelBadge(hm))
+      .replace("<!--MODEL_HERO-->", modelHero(hm))
       .replace("<!--MODEL_SECTION-->", modelSection(hm, "home"));
   } else {
     html = html.replace(/<!--MODEL_[A-Z]+-->\n?/g, "")
@@ -217,7 +254,7 @@ function page(lang) {
 
   // 6. Đường dẫn tới assets từ thư mục con
   if (up) {
-    html = html.replace(/((?:href|src)=")assets\//g, `$1${up}assets/`);
+    html = html.replace(/((?:href|src|poster)=")assets\//g, `$1${up}assets/`);
     html = html.replace(/(srcset=")([^"]+)(")/g, (_whole, open, list, close) =>
       open + list.split(",").map((part) => part.trim().replace(/^assets\//, up + "assets/")).join(", ") + close);
   }

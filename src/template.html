@@ -23,7 +23,7 @@
     "@type": ["NailSalon", "BeautySalon"],
     "@id": "https://yumebeautyspa.com/#salon",
     "name": "Yume Beauty Spa & Nail",
-    "alternateName": ["ユメ ビューティースパ＆ネイル", "Yume Beauty Spa & Nail 竹ノ塚"],
+    "alternateName": ["Yume Spa", "ユメスパ", "ユメ ビューティースパ＆ネイル", "Yume Beauty Spa & Nail 竹ノ塚"],
     "image": "__BASE__assets/img/logo.png",
     "logo": "https://yumebeautyspa.com/assets/img/icon-512.png",
     "sameAs": [
@@ -63,7 +63,7 @@
     "telephone": "+81-70-2813-6693",
     "email": "booking.yumespa.takenotsuka@gmail.com",
     "priceRange": "¥¥",
-    "paymentAccepted": "現金, クレジットカード, PayPay, au PAY",
+    "paymentAccepted": "現金, クレジットカード（VISA, Mastercard, 銀聯）, 交通系IC, iD, QUICPay+, Apple Pay, PayPay, 楽天ペイ, d払い, au PAY, WeChat Pay, J-Coin Pay",
     "knowsLanguage": ["ja", "vi"]
   }
   </script>
@@ -107,23 +107,26 @@
       <h1 id="hero-title" class="reveal-title" data-i18n="hero.title">夢のような、ひとときを。</h1>
       <p class="hero-lead" data-i18n="hero.lead">竹ノ塚駅から徒歩1分。ネイルとフェイシャルケアのサロンです。</p>
       <p class="hero-open" data-i18n="hero.open">2026年12月オープン</p>
-      <div class="hero-actions">
+      <!--MODEL_HERO-->
+      <!-- 4 nút lớn (giám đốc 19/12/2026): WEB予約 · メニュー・料金 · LINE · Googleマップ; lưới 2×2 -->
+      <div class="hero-actions hero-actions-4">
         <a class="btn btn-dark" id="cta-line" href="#booking" data-i18n="cta.web">WEB予約</a>
-        <a class="btn btn-line-dark" href="https://www.google.com/maps?cid=10276560440520517902" target="_blank" rel="noopener" data-i18n="cta.map">Googleマップ</a>
+        <a class="btn btn-line-dark hero-menu" href="menu/" data-i18n="nav.price">メニュー・料金</a>
         <a class="btn btn-line-dark js-line" href="#" target="_blank" rel="noopener" data-i18n="cta.line" hidden>LINEで相談</a>
         <a class="btn btn-line-dark js-tel" href="tel:+817028136693" data-i18n="cta.tel">電話する</a>
+        <a class="btn btn-line-dark hero-map" href="https://www.google.com/maps?cid=10276560440520517902" target="_blank" rel="noopener" data-i18n="cta.map">Googleマップ</a>
       </div>
       <dl class="hero-quick">
         <div><dt data-i18n="quick.where">竹ノ塚駅 徒歩1分</dt><dd data-i18n="quick.addr">東京都足立区竹の塚1-29-11 アーバンステージ 1階</dd></div>
         <div><dt data-i18n="quick.hours">10:00 – 22:00</dt><dd data-i18n="quick.hoursv">最終受付 20:30・当面は無休</dd></div>
+        <div class="hq-park"><dt data-i18n="quick.park">駐輪場あり</dt><dd data-i18n="quick.parkv">広めの駐輪場・向かいにコインパーキング</dd></div>
       </dl>
     </div>
     <figure class="hero-photo">
-      <!-- Ảnh thật của quán (móng quán làm, 18/12/2026) – không ghi Image/イメージ -->
-      <img src="assets/img/photos/yume-hero-1200.webp" srcset="assets/img/photos/yume-hero-720.webp 720w, assets/img/photos/yume-hero-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 55vw" width="1200" height="1500" fetchpriority="high" decoding="async" alt="" data-i18n-alt="photos.a1">
-      <!--MODEL_BADGE-->
-      <a class="hero-badge js-model-alt" href="menu/#coupon"><span data-i18n="badge.tag">初回限定</span><em data-i18n="badge.name">ワンカラー</em><strong>¥4,500<small>〜</small></strong><small data-i18n="badge.note">ご新規様・税込</small></a>
-      <span class="hero-real" data-i18n="photos.real">当店施術例</span>
+      <!-- Ảnh thật của quán (móng quán làm; 19/12/2026 đổi sang mẫu nude đính đá vàng + bảng logo, giám đốc: "mẫu đẹp hơn").
+           Không đặt nhãn giá lên ảnh: ảnh có đá/parts (tính thêm) – giá Nail Model nằm ở ô .hero-model bên trái (ChatGPT YUME-OPEN-02, 有利誤認). -->
+      <img src="assets/img/photos/yume-hero-stone-1200.webp" srcset="assets/img/photos/yume-hero-stone-720.webp 720w, assets/img/photos/yume-hero-stone-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 55vw" width="1200" height="1500" fetchpriority="high" decoding="async" alt="" data-i18n-alt="photos.a1">
+      <span class="hero-real" data-i18n="hero.photo">当店施術例・料金はデザインにより異なります</span>
     </figure>
   </section>
 
@@ -139,32 +142,6 @@
       <li><strong>JA<small>/</small>VI</strong><span data-i18n="pt3">日本語・ベトナム語で対応</span></li>
       <li><strong>24<small>h</small></strong><span data-i18n="pt4">WEB予約は24時間受付</span></li>
     </ul>
-  </section>
-
-  <section class="section concept" id="concept" aria-labelledby="concept-title">
-    <div class="wrap two">
-      <div class="col-title">
-        <p class="eyebrow" aria-hidden="true">Concept</p>
-        <h2 id="concept-title" data-i18n="concept.title">コンセプト</h2>
-      </div>
-      <div class="col-body">
-        <p class="big" data-i18n="concept.lead">美しさに、夢という魔法を。</p>
-        <p class="concept-poem" data-i18n="concept.body">扉を開けたその瞬間から、あなただけの特別な物語が始まります。</p>
-        <ul class="values">
-          <li><strong data-i18n="concept.v1">清潔</strong><span data-i18n="concept.v1b">器具は毎回消毒。タオルはお客様ごとに交換します。</span></li>
-          <li><strong data-i18n="concept.v2">ていねい</strong><span data-i18n="concept.v2b">予約枠に余裕をとり、急がず、仕上がりを大切にします。</span></li>
-          <li><strong data-i18n="concept.v3">自然な美しさ</strong><span data-i18n="concept.v3b">お仕事の制約に合わせた、控えめで上品な仕上がりも得意です。</span></li>
-        </ul>
-      </div>
-    </div>
-    <!-- Ảnh chụp tại quán (18/12/2026, thay ảnh Unsplash/Pexels). Nguồn: assets/img/photos/CREDITS.md. -->
-    <div class="wrap photo-wrap">
-      <ul class="space-band">
-        <li><figure><img src="assets/img/photos/yume-colors-1400.webp" srcset="assets/img/photos/yume-colors-700.webp 700w, assets/img/photos/yume-colors-1400.webp 1400w" sizes="(max-width: 720px) 92vw, 540px" width="1400" height="933" loading="lazy" decoding="async" alt="" data-i18n-alt="photos.a5"><figcaption data-i18n="photos.c5"></figcaption></figure></li>
-        <li><figure><img src="assets/img/photos/yume-lounge-1400.webp" srcset="assets/img/photos/yume-lounge-700.webp 700w, assets/img/photos/yume-lounge-1400.webp 1400w" sizes="(max-width: 720px) 92vw, 540px" width="1400" height="933" loading="lazy" decoding="async" alt="" data-i18n-alt="photos.a6"><figcaption data-i18n="photos.c6"></figcaption></figure></li>
-      </ul>
-      <p class="note small photo-note" data-i18n="photos.note">写真はイメージです。当店で撮影した写真は、ギャラリーに順次掲載します。</p>
-    </div>
   </section>
 
   <!-- Dải móng quán làm, kéo ngang (ảnh thật, 18/12/2026; thứ tự xen kẽ màu). Nguồn: assets/img/photos/CREDITS.md -->
@@ -191,6 +168,36 @@
         <li><img src="assets/img/menu/yume-n-foot-360.webp" srcset="assets/img/menu/yume-n-foot-360.webp 360w, assets/img/menu/yume-n-foot-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Foot gel"><span>Foot gel</span></li>
     </ul>
   </section>
+
+  <!-- Ảnh + video chăm sóc da mặt của quán (giám đốc 19/12/2026; build.mjs dựng từ i18n fm.* + giá từ menu-data.js) -->
+  <!--FACIAL_MEDIA-->
+
+  <!-- Concept (19/12/2026 gọn lại, đặt sau mẫu nail và khối フェイシャル – giám đốc: "quá tốn diện tích"; ChatGPT YUME-OPEN-02):
+       câu dẫn + đoạn thơ đầu, phần còn lại trong 「続きを読む」 (build.mjs dựng từ concept.body); 3 giá trị một hàng; 2 ảnh thấp. -->
+  <section class="section concept concept-sm" id="concept" aria-labelledby="concept-title">
+    <div class="wrap two">
+      <div class="col-title">
+        <p class="eyebrow" aria-hidden="true">Concept</p>
+        <h2 id="concept-title" data-i18n="concept.title">コンセプト</h2>
+      </div>
+      <div class="col-body">
+        <p class="big" data-i18n="concept.lead">美しさに、夢という魔法を。</p>
+        <!--CONCEPT_POEM-->
+        <ul class="values values-row">
+          <li><strong data-i18n="concept.v1">清潔</strong><span data-i18n="concept.v1b">器具は毎回消毒。タオルはお客様ごとに交換します。</span></li>
+          <li><strong data-i18n="concept.v2">ていねい</strong><span data-i18n="concept.v2b">予約枠に余裕をとり、急がず、仕上がりを大切にします。</span></li>
+          <li><strong data-i18n="concept.v3">自然な美しさ</strong><span data-i18n="concept.v3b">お仕事の制約に合わせた、控えめで上品な仕上がりも得意です。</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap photo-wrap photo-wrap-sm">
+      <ul class="space-band space-band-sm">
+        <li><figure><img src="assets/img/photos/yume-colors-700.webp" srcset="assets/img/photos/yume-colors-700.webp 700w, assets/img/photos/yume-colors-1400.webp 1400w" sizes="(max-width: 720px) 46vw, 540px" width="1400" height="933" loading="lazy" decoding="async" alt="" data-i18n-alt="photos.a5"><figcaption data-i18n="photos.c5"></figcaption></figure></li>
+        <li><figure><img src="assets/img/photos/yume-lounge-700.webp" srcset="assets/img/photos/yume-lounge-700.webp 700w, assets/img/photos/yume-lounge-1400.webp 1400w" sizes="(max-width: 720px) 46vw, 540px" width="1400" height="933" loading="lazy" decoding="async" alt="" data-i18n-alt="photos.a6"><figcaption data-i18n="photos.c6"></figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="section menu" id="menu" aria-labelledby="menu-title">
     <div class="wrap">
       <div class="menu-head">
@@ -339,6 +346,7 @@
         <details><summary data-i18n="faq.q3">ネイルのオフだけでもできますか？</summary><p data-i18n="faq.a3">できます。他店で付けたジェルのオフもご相談ください。</p></details>
         <details><summary data-i18n="faq.q4">妊娠中・持病がある場合は？</summary><p data-i18n="faq.a4">ご予約時にお知らせください。内容によってはお受けできないメニューがあります。医師にご相談のうえご利用ください。</p></details>
         <details><summary data-i18n="faq.q5">支払い方法は？</summary><p data-i18n="faq.a5">現金のほか、キャッシュレス決済を準備中です。</p></details>
+        <details><summary data-i18n="faq.q6">駐車場・駐輪場はありますか？</summary><p data-i18n="faq.a6">広めの駐輪場がございます。お店の向かいにコインパーキング（有料）がございます。</p></details>
       </div>
     </div>
   </section>

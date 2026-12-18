@@ -53,7 +53,20 @@ export function modelTopbar(h) {
   return `<a class="topbar topbar-model js-model" href="#model"><span class="tb-long">${h.esc(L(c.title))}</span><span class="tb-short">${h.esc(L(c.t))}</span>${h.lang === "ja" ? "｜" : " | "}${h.esc(L(star.s))} ${h.esc(price)}${h.esc(paren(h.lang, L(star.sd)))}${h.lang === "ja" ? "・" : " · "}${h.esc(untilShort(h.lang, c.period[1]))}</a>`;
 }
 
-// Nhãn tròn trên ảnh lớn đầu trang chủ
+// Ô giá nổi bật trong cột chữ của ảnh lớn (19/12/2026, thay nhãn tròn trên ảnh – ChatGPT YUME-OPEN-02: không đặt giá ¥2,500
+// ngay trên ảnh mẫu có đá/parts). Hai dòng: giá thấp nhất (シンプル) và món nổi bật (ジェル載せ放題, チップ代別).
+export function modelHero(h) {
+  const c = modelCat(h.M); const { star, min } = parts(c); const L = (o) => (o && (o[h.lang] ?? o.ja)) || "";
+  const cheap = c.items.find((it) => !it.addon && it.price === min);
+  const name = h.lang === "ja" ? L(c.title).replace(L(c.badge), "").trim() : L(c.t);
+  return `<a class="hero-model js-model" href="#model"><span class="hm-tag">${h.esc(L(c.badge))}</span>` +
+    `<span class="hm-name">${h.esc(name)}<small>${h.esc(untilShort(h.lang, c.period[1]))}</small></span>` +
+    `<span class="hm-row"><em>${h.esc(L(cheap.s))}</em><strong>${money(h, cheap.price)}</strong></span>` +
+    `<span class="hm-row hm-star"><em>${h.esc(L(star.s))}</em><strong>${money(h, star.price)}</strong><small>${h.esc(paren(h.lang, L(c.hb)).trim())}</small></span>` +
+    `<i aria-hidden="true">→</i></a>`;
+}
+
+// Nhãn tròn trên ảnh lớn đầu trang chủ (từ 19/12/2026 không dùng trên trang chủ – xem modelHero)
 export function modelBadge(h) {
   const c = modelCat(h.M); const { star } = parts(c); const L = (o) => (o && (o[h.lang] ?? o.ja)) || "";
   return `<a class="hero-badge is-model js-model" href="#model"><span>${h.esc(L(c.t))}</span><em>${h.esc(L(star.s))}</em><strong>${money(h, star.price)}</strong><small>${h.esc(L(c.hb))}</small></a>`;

@@ -722,3 +722,69 @@ html.ms-open, html.ms-open body { overflow: hidden; }
 .access-photo figcaption { margin-top: .45rem; font-size: .78rem; color: var(--ink-soft); }
 .topbar-model .tb-short { display: none; }
 @media (max-width: 480px) { .topbar-model .tb-long { display: none; } .topbar-model .tb-short { display: inline; } }
+
+/* ===== 19/12/2026 (giám đốc + ChatGPT YUME-OPEN-02) ===== */
+/* 4 nút lớn ở ảnh đầu trang: lưới 2×2 (WEB予約 · メニュー・料金 / LINE · Googleマップ) */
+.hero-actions.hero-actions-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-bottom: 1.6rem; }
+.hero-actions-4 .btn { min-width: 0; padding: .9rem .5rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: .06em; }
+.hero-actions-4 .btn[hidden] { display: none; }
+@media (max-width: 760px) { .hero-actions.hero-actions-4 { gap: .45rem; margin-bottom: 1.3rem; } .hero-actions-4 .btn { padding: .8rem .3rem; font-size: .82rem; letter-spacing: .03em; } }
+
+/* Ô giá ネイルモデル trong cột chữ (thay nhãn tròn trên ảnh) */
+.hero-model { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .35rem .75rem; margin: 0 0 1rem;
+  padding: .8rem 2.4rem .85rem 1rem; color: #fff; text-decoration: none; background: linear-gradient(120deg, #8E3B4A, #A8475A);
+  box-shadow: 0 12px 26px -14px rgba(142,59,74,.7); transition: filter .2s; }
+.hero-model:hover { filter: brightness(1.06); }
+.hm-tag { font-size: .66rem; letter-spacing: .1em; border: 1px solid rgba(255,255,255,.75); padding: .12rem .45rem; white-space: nowrap; }
+.hm-name { font-family: var(--mincho); font-size: 1.05rem; letter-spacing: .08em; }
+.hm-name small { font-family: var(--body); font-size: .7rem; letter-spacing: .04em; margin-left: .6em; color: rgba(255,255,255,.85); white-space: nowrap; }
+.hm-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .55rem; line-height: 1.3; }
+.hm-row em { font-style: normal; font-size: .8rem; min-width: 5.5em; }
+.hm-row strong { font-family: var(--mincho); font-weight: 500; font-size: 1.45rem; letter-spacing: .02em; color: #FCE6B0; }
+.hm-row strong small { font-size: .85rem; margin: 0 .1em; color: inherit; }
+.hm-row > small { font-size: .68rem; color: rgba(255,255,255,.85); }
+.hm-star strong { font-size: 1.7rem; }
+.hero-model i { position: absolute; right: .9rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 1.15rem; }
+@media (max-width: 760px) { .hero-model { padding: .7rem 2.1rem .75rem .85rem; } .hm-row strong { font-size: 1.3rem; } .hm-star strong { font-size: 1.5rem; } }
+.hero-quick .hq-park dt { color: var(--accent); }
+
+/* Concept gọn */
+.concept-sm { padding-top: clamp(2.5rem, 6vw, 4.5rem); padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.concept-sm .big { margin-bottom: .8rem; }
+.concept-more { margin-top: .5rem; }
+.concept-more summary { display: inline-block; cursor: pointer; list-style: none; font-size: .85rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; padding: .35rem 0; }
+.concept-more summary::-webkit-details-marker { display: none; }
+.concept-more summary::after { content: " ＋"; text-decoration: none; }
+.concept-more[open] summary::after { content: " －"; }
+.concept-more .concept-poem { margin-top: .6rem; }
+.values.values-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.25rem; margin-top: 1.5rem; }
+.values-row li { grid-template-columns: 1fr; gap: .2rem; padding: .75rem 0 0; border-bottom: 0; }
+.values-row li:last-child { border-bottom: 0; }
+.values-row span { font-size: .82rem; line-height: 1.7; }
+@media (max-width: 760px) { .values.values-row { grid-template-columns: 1fr; } .values-row li { grid-template-columns: 6.5rem 1fr; gap: .75rem; padding: .55rem 0; } }
+.photo-wrap.photo-wrap-sm { margin-top: clamp(1.25rem, 3vw, 2rem); }
+.space-band.space-band-sm { grid-template-columns: 1fr 1fr; }
+.space-band-sm img, .space-band-sm li:last-child img { aspect-ratio: 16 / 9; height: auto; }
+
+/* Khối ảnh + video chăm sóc da mặt */
+.fm { padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 2.5rem); border-top: 1px solid var(--line); background: #fff; }
+.fm-head { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: .5rem 2rem; margin-bottom: 1.25rem; }
+.fm-head h2 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
+.fm-price { font-family: var(--mincho); font-size: .95em; color: var(--accent); margin-left: .4em; white-space: nowrap; }
+.fm-price small { font-size: .7em; }
+.fm-lead { margin: 0; color: var(--ink-soft); font-size: .9rem; }
+.fm-more { font-size: .85rem; color: var(--ink); text-underline-offset: 3px; white-space: nowrap; }
+.fm-media { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 1.4vw, 1rem); }
+.fm-media li { position: relative; margin: 0; background: var(--paper-warm); overflow: hidden; }
+.fm-media img, .fm-media video { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.fm-toggle { position: absolute; right: .6rem; bottom: .6rem; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.88); color: var(--ink); cursor: pointer; font-size: .8rem; line-height: 1; }
+.fm-toggle::before { content: "❚❚"; letter-spacing: -.1em; }
+.fm-toggle.is-paused::before { content: "▶"; letter-spacing: 0; }
+.fm-cap { margin: .6rem 0 0; font-size: .78rem; letter-spacing: .1em; color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .fm-head { grid-template-columns: 1fr; gap: .3rem; }
+  .fm-media { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; }
+  .fm-media .fm-video { grid-row: span 2; }
+  .fm-media li:not(.fm-video) img { aspect-ratio: auto; height: 100%; }
+}
