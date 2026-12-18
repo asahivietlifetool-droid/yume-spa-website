@@ -6,9 +6,11 @@
 //
 // Nguồn: src/template.html (khung trang) + assets/js/i18n.js (chữ, bảng giá, link).
 // Sửa chữ hoặc giá xong PHẢI chạy lại lệnh này rồi mới commit, nếu không Google sẽ đọc bản cũ.
+// Sửa tệp trong assets/css hoặc assets/js cũng PHẢI dựng lại: trang gắn ?v=<mã băm nội dung> để trình duyệt khách tải bản mới (--check báo LỆCH nếu quên).
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { menuPage } from "./menu-page.mjs";
 import { newsPages } from "./news-page.mjs";
@@ -285,8 +287,15 @@ outputs.set("robots.txt", `User-agent: *\nAllow: /\n${PRIVATE_PATHS.map((p) => `
 // Trang 404 có thể hiện ở bất kỳ độ sâu thư mục nào, nên mọi đường dẫn trong đó là địa chỉ đầy đủ theo BASE.
 outputs.set("404.html", fs.readFileSync(path.join(ROOT, "src/404.html"), "utf8").replaceAll("__BASE__", BASE));
 
+// 19/12/2026: gắn ?v=<mã băm nội dung> vào CSS / JS của trang dựng. GitHub Pages cho trình duyệt giữ tệp 10 phút và trình duyệt
+// hay giữ lâu hơn, nên sửa CSS (vd. đổi ảnh nền) mà khách vẫn thấy bản cũ. Tệp đổi → mã đổi → trình duyệt tải bản mới ngay khi trang tải lại.
+const HASHES = new Map();
+const verOf = (rel) => { if (!HASHES.has(rel)) { const f = path.join(ROOT, rel); HASHES.set(rel, fs.existsSync(f) ? createHash("sha1").update(fs.readFileSync(f)).digest("hex").slice(0, 8) : ""); } return HASHES.get(rel); };
+const bust = (html) => html.replace(/((?:href|src)=")((?:https:\/\/yumebeautyspa\.com\/|(?:\.\.\/)*)(assets\/(?:css|js)\/[^"?#]+\.(?:css|js)))"/g,
+  (m, a, url, rel) => { const v = verOf(rel); return v ? `${a}${url}?v=${v}"` : m; });
 let stale = 0;
-for (const [file, content] of outputs) {
+for (const [file, raw] of outputs) {
+  const content = file.endsWith(".html") ? bust(raw) : raw;
   const target = path.join(ROOT, file);
   if (CHECK) {
     const current = fs.existsSync(target) ? fs.readFileSync(target, "utf8") : null;

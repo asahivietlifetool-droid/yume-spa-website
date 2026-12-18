@@ -225,7 +225,7 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
 ## 5. Lệnh
 ```
 node tools/build.mjs
-node tools/build.mjs --check      # phải in "Trang tĩnh khớp với i18n.js và template."
+node tools/build.mjs --check      # phải in "Trang tĩnh khớp với i18n.js và template." (sửa assets/css hoặc assets/js cũng phải dựng lại: trang gắn ?v=<mã băm> để trình duyệt khách tải bản mới, từ 19/12/2026)
 node tools/menu-pdf.mjs           # cần playwright; máy nhà không có Chromium của Playwright → dùng Chrome (channel "chrome") với playwright-core
 node tools/menu-pdf-chrome.mjs    # máy nhà (2/12): không cần cài gì, điều khiển Chrome có sẵn, ra cùng PDF + PNG
 ```
