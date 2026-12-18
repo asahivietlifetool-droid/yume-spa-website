@@ -1,0 +1,180 @@
+YUME-SKIN-02 / Phản biện độc lập TRƯỚC KHI ĐĂNG – chiến dịch "da mặt + triệt lông" đợt 2 của salon エステ・ネイル Yume Beauty Spa & Nail (足立区 竹ノ塚, ga 竹ノ塚 cửa Đông 1 phút; nhận khách từ 12/12/2026, khai trương chính thức 19/12/2026).
+
+Vai trò của bạn: cố vấn tuân thủ quảng cáo ở Nhật (薬機法, 医師法, あはき法, 景品表示法 gồm ステマ規制, 特定商取引法, 個人情報保護法) kiêm biên tập viên mạng xã hội. Phản biện thẳng, không khen xã giao. Không có dữ liệu khách hay thông tin cá nhân trong tin này.
+
+Bối cảnh: salon thư giãn và làm đẹp, không làm hành vi y tế. Facial = làm sạch, dưỡng ẩm (40–90 phút, ¥5,500〜¥11,000〜, giá gói cơ bản đã gồm thuế, tùy chọn thêm báo giá trước). Có "スコープ肌チェック＆カウンセリング" 20 phút miễn phí (kính phóng đại chiếu da lên màn hình). Triệt lông bằng ánh sáng (光脱毛, tên menu ムダ毛ケア), chỉ khách nữ, hai nách 15 phút ¥1,650. Giám đốc dự kiến da + triệt lông chiếm 50–60% doanh thu.
+
+Giám đốc yêu cầu (18/12): đăng bài da mặt "hỗ trợ cải thiện mụn", triệt lông, "mát xa mặt"; dùng ảnh trong thư mục Drive (thực tế: ảnh trước/sau trị mụn, sẹo rỗ của một tiệm khác cùng chủ, có chữ "Kết quả sau điều trị"); ghi giá "chỉ từ"; mồi bằng soi da miễn phí; cài bot tự đi bình luận mọi bài liên quan trên mạng xã hội để kéo khách; đăng ngay hôm nay.
+
+=== KẾ HOẠCH (bản nháp của Claude) ===
+## 0. Tóm tắt cho giám đốc
+1. **Đăng tối 18/12:** 1 bài "mai khai trương – soi da 20 phút miễn phí – giá chỉ từ" trên IG, 3 Trang FB và X. Ảnh: bảng giá mới `docs/sns/kho-bai/img/dl-{ja,vi,en}-8.png`.
+2. **Lấp chỗ trống 20–26/12:** Trang FB 竹ノ塚 (tiếng Nhật) chưa có bài nào sau 19/12 → 7 bài da/triệt lông lúc 15:00. Hồ sơ Google chưa có bài sau 19/12 → 4 bài 10:00 (20, 22, 24, 26/12). IG, X, Threads, FB VI/EN tuần 20–26/12 đã có 27 bài da/lông hẹn sẵn từ 2/12 (khoảng 43% lịch).
+3. **Không làm** (lý do ở mục 1): đăng ảnh trước/sau trong thư mục Drive; bot tự đi bình luận các bài trên mạng; chữ "mát xa mặt", "cải thiện mụn", "chẩn đoán da".
+4. **Làm thay:** soi da miễn phí là mồi chính ở mọi bài; giá "chỉ từ" chỉ đặt cạnh gói có thật; trả lời 100% bình luận, tin nhắn; agent tương tác hợp lệ (mục 6) chờ giám đốc bật.
+5. Tất cả bài: không chạy quảng cáo trả phí, không giảm giá mới.
+
+## 1. Quyết định và lý do
+| Việc | Quyết định | Lý do |
+|---|---|---|
+| 20 ảnh thư mục Drive (tải lên 5/12, chưa có ảnh mới) | **Không đăng** | Ảnh trước/sau trị mụn, sẹo rỗ của tiệm khác, có chữ "Kết quả sau dtri". Đăng dưới tên Yume = quảng cáo kết quả Yume chưa làm ra (景品表示法 優良誤認), cho loại việc salon エステ ở Nhật không được làm (trị sẹo, trị mụn = hành vi y tế, 医師法). Mặt khách thấy rõ, khách chỉ đồng ý cho tiệm cũ (個人情報保護法, quyền chân dung). Giám đốc đã yêu cầu lần 1 ngày 6/12, agent đã từ chối với cùng lý do. |
+| Bot tự đi bình luận "tất cả các bài liên quan" | **Không cài** | Meta, Instagram, X, Threads cấm bình luận tự động hàng loạt. Threads đã gỡ 4 bài của Yume vì spam ngày 8/12, tài khoản đang bị để ý; bị khóa là mất cả lịch hẹn giờ. Bình luận quảng cáo dưới bài người khác mà không nói rõ là tiệm còn dính ステマ規制 (từ 1/10/2023). |
+| "Mát xa mặt" | Viết **フェイシャルトリートメント / chăm sóc da mặt thư giãn / facial treatment** | Chữ マッサージ chỉ người có chứng chỉ あん摩マッサージ指圧師 được dùng (あはき法). Áp dụng cả bài tiếng Việt, tiếng Anh vì quảng cáo ở Nhật. |
+| "Hỗ trợ cải thiện mụn" | Viết **"da đang bị mụn làm phiền" + làm sạch lỗ chân lông + dưỡng ẩm**, kèm câu "sưng đỏ, đau thì nên đi da liễu" | 改善・治る・ニキビが消える là nói hiệu quả trên cơ thể (薬機法, 医師法). Mụn viêm là bệnh da; salon chỉ được nói làm sạch, cấp ẩm, giữ da sạch. |
+| "Soi da đánh giá tình hình" | **肌チェック / soi da, xem tình trạng da cùng nhân viên / skin check**. Không 診断, chẩn đoán, diagnosis | 診断 là chữ của bác sĩ. |
+| "Chỉ từ" | **¥5,500〜 / từ ¥5,500 / from ¥5,500**, luôn ghi "giá gói cơ bản, đã gồm thuế" | Hợp lệ khi đúng là đặt được gói đó ở giá đó, không bắt buộc mua thêm (menu-data.js: đúng). Không gạch giá, không %OFF, không "giá gốc". |
+| Soi da miễn phí | Miễn phí thật, không cần mua, ghi "chỉ soi rồi về cũng được / その日に決めなくて大丈夫" | Mời miễn phí rồi ép ký gói đắt là kiểu bị 国民生活センター cảnh báo nhiều nhất ngành エステ. Gói > ¥50,000 và > 1 tháng = 特定継続的役務 → chỉ bán bằng giấy 特商法 (`docs/hop-dong/`), khách có 8 ngày hủy. |
+| Ưu đãi 50 khách đầu −¥500 | **Không nhắc trong bài mới** | Không biết còn bao nhiêu suất; ghi "còn suất" khi đã hết = 有利誤認. Quầy báo khách khi còn. |
+
+## 2. Thông điệp và bậc giá (giá đúng `assets/js/menu-data.js`, đã gồm thuế)
+Thông điệp 3 lớp, mỗi bài dùng 1–2 lớp:
+1. **Mồi:** "Soi da 20 phút, miễn phí. Da hiện trên màn hình, xem cùng nhân viên. Chỉ soi rồi về cũng được."
+2. **Giá cửa vào "chỉ từ":** facial dưỡng ẩm cơ bản 40 phút ¥5,500〜 · làm sạch lỗ chân lông 60 phút ¥8,800〜 · triệt lông hai nách 15 phút ¥1,650 (nữ) · mặt 1 vùng ¥2,200 · VIO lần đầu ¥4,950 · gói 5 lần facial = giá 4 lần, 6 lần triệt lông = giá 5 lần.
+3. **Nỗi lo hay gặp:** da khô mùa đông (máy sưởi + gió lạnh), lỗ chân lông, da đang bị mụn làm phiền, lông mùa đông (dễ hẹn vì ít nắng), muốn một giờ thư giãn sau ca làm (mở đến 22:00, nhận khách cuối 20:30).
+
+## 3. Từ ngữ an toàn (bổ sung bảng ở `KE-HOACH.md` mục 4)
+| Không viết | JA viết | VI viết | EN viết |
+|---|---|---|---|
+| マッサージ, mát xa mặt, face massage | フェイシャルトリートメント、ハンドトリートメント | chăm sóc da mặt thư giãn, thư giãn bằng tay | facial treatment, hands-on relaxation |
+| ニキビ改善, hỗ trợ cải thiện mụn, trị mụn, acne treatment | ニキビが気になる肌、毛穴まわりのクレンジング | da đang bị mụn làm phiền, làm sạch lỗ chân lông | skin prone to breakouts, pore cleansing |
+| 肌診断, chẩn đoán da, đánh giá da | 肌チェック、肌の状態を一緒に確認 | soi da, xem tình trạng da cùng nhân viên | skin check, look at your skin together |
+| 毛穴が消える・引き締まる | 毛穴まわりの汚れを落とし、肌を整える | làm sạch quanh lỗ chân lông | lifts dirt around pores |
+| 美白・小顔・リフトアップ・アンチエイジング | うるおいを与える、ハリとツヤを与える | cấp ẩm, da căng bóng | moisture, a healthy glow |
+| 永久脱毛・生えてこない・○回で完了 | 光脱毛、ムダ毛ケア（仕上がりには個人差） | triệt lông, kết quả mỗi người một khác | light hair removal, results vary |
+| 効果抜群・必ず・No.1・話題の | 書かない | – | – |
+| Câu hỏi đoán bệnh người đọc: 「ニキビに悩んでいませんか？」 | 「ニキビや毛穴が気になるときは」 | "Ai đang bị mụn làm phiền thì…" | "If breakouts bother you…" |
+
+Câu bắt buộc: facial → 「当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。」; triệt lông → 「仕上がりには個人差があります」 + 「女性のお客様のみ」; bài nói tới mụn → 「赤みや痛みが続くときは皮膚科へ」.
+
+## 6. Tăng tương tác (hợp lệ)
+1. **Trả lời 100% bình luận và tin nhắn trong 2 giờ** (giờ mở cửa), văn mẫu ở `KE-HOACH.md` mục 7 và `docs/line/van-mau-nhan-vien.json`.
+2. **Agent tương tác (chờ giám đốc bật):** lệnh ở `docs/sns/agent-tuong-tac-prompt.md`: trả lời bình luận, tin nhắn trên trang của Yume; thả cảm xúc; mời người đã tương tác thích Trang; tối đa 5 câu/ngày trả lời người đang hỏi tìm tiệm quanh 竹ノ塚 (nói rõ là tiệm); ghi nhật ký. Không bình luận rải, không nhắn tin người lạ.
+3. **Story mỗi ngày:** nhãn bình chọn ("da bạn mùa đông: khô / dầu / hỗn hợp / chưa biết"), hộp câu hỏi ẩn danh "hỏi gì về da, lông cũng được"; trả lời bằng story tiếp theo.
+4. **Bài lưu, chia sẻ:** mẹo da mùa đông dạng thẻ 3 ý (IG tính "lưu" nặng hơn "thích").
+5. **Reels 10–15 giây khi có ảnh thật:** màn hình soi da (không mặt), tay KTV, quầy lễ tân.
+6. **Hàng xóm:** tương tác thật với tiệm quanh ga (đã làm 8/12: シェアぞう, quán ăn mới mở); hỏi đặt góc soi da mini ở chợ 竹の塚⑦マルシェ (thứ Bảy tuần 4).
+7. **Google:** mời khách đánh giá sau buổi (không tặng quà đổi đánh giá), trả lời mọi đánh giá; mỗi tuần 2–4 bài Cập nhật.
+8. **LINE:** câu trả lời tự động "soi da miễn phí", "giá triệt lông" đã có trong bot; QR LINE ở quầy.
+
+## 7. Buổi soi da miễn phí tại quầy (20 phút, để khách tin và quay lại)
+1. Hỏi 3 câu: da hay khô/dầu, điều lo nhất, có đang dùng thuốc da liễu không.
+2. Soi 3 vùng (trán, má, cằm), cho khách xem màn hình, nói bằng chữ mô tả ("khô ở má", "lỗ chân lông ở mũi thấy rõ hơn"), không chẩn đoán, không nói bệnh.
+3. Gợi ý 1 cách chăm ở nhà + 1 gói phù hợp kèm giá thấp nhất. Nói rõ "hôm nay không cần quyết".
+4. Da viêm đỏ, đau, chảy dịch → khuyên đi da liễu, không nhận làm.
+5. Ghi sổ: nguồn khách (IG/FB/Google/LINE/tờ rơi), làm trong ngày hay hẹn lại.
+
+=== BÀI ĐĂNG (chữ đầy đủ) ===
+
+--- ja-1218 | 2026-12-18 23:00 | ig+fb-ja | ảnh: thẻ bảng giá có ảnh minh họa ghi イメージ ---
+明日12月19日、Yumeは正式オープンです。
+ネイルのほかに、フェイシャルと光脱毛（ムダ毛ケア・女性のみ）もご用意しています。
+
+はじめての方におすすめしたいのが、スコープ肌チェック（20分・無料）。拡大スコープでお肌を画面に映して、乾燥や毛穴、ニキビ・肌荒れなど気になるところをスタッフと一緒に確認します。チェックだけのご来店も大丈夫です。その日にコースを決める必要はありません。
+
+・ベーシック保湿フェイシャル 40分 ¥5,500〜
+・毛穴クレンジングコース 60分 ¥8,800〜
+・光脱毛 両ワキ 15分 ¥1,650
+（税込・基本コースの料金）
+
+赤みや痛みが続くときは、皮膚科へのご相談をおすすめしています。
+当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。光脱毛の仕上がりには個人差があります。
+
+竹ノ塚駅東口から徒歩1分、10:00〜22:00（最終受付20:30）。
+ご予約・ご相談はプロフィールのリンク（WEB予約／LINE @534zwthb）から。
+※写真はイメージです
+
+#竹ノ塚 #足立区 #肌チェック #竹ノ塚フェイシャル #yumebeautyspa
+
+--- vi-1218 | 2026-12-18 23:00 | fb-vi | ảnh: thẻ bảng giá có ảnh minh họa ghi イメージ ---
+Mai 19/12 Yume chính thức khai trương ở 竹ノ塚 rồi nè.
+Ngoài làm móng, tiệm có chăm sóc da mặt và triệt lông (chỉ nhận khách nữ).
+
+Ai đang băn khoăn da mình khô hay dầu, lỗ chân lông ra sao, hay đang bị mụn làm phiền, thì ghé soi da trước nha: 20 phút, miễn phí. Kính phóng đại chiếu da lên màn hình, bạn xem cùng nhân viên rồi được gợi ý cách chăm sóc. Soi xong về luôn cũng được, không cần mua gì.
+
+Giá gói cơ bản, đã gồm thuế:
+- Facial dưỡng ẩm cơ bản 40 phút: từ ¥5,500
+- Làm sạch lỗ chân lông 60 phút: từ ¥8,800
+- Triệt lông hai nách 15 phút: ¥1,650
+
+Da đang sưng đỏ, đau thì tụi mình sẽ khuyên bạn đi da liễu trước.
+Yume là salon thư giãn và làm đẹp, không thực hiện hoạt động y tế. Triệt lông thì kết quả mỗi người một khác.
+
+10:00–22:00, nhận khách cuối 20:30, cửa Đông ga Takenotsuka đi bộ 1 phút.
+Đặt lịch: https://yumebeautyspa.com/vi/
+LINE: https://line.me/R/ti/p/@534zwthb
+#ChamSocDaTakenotsuka #NguoiVietTaiNhat #LamDepTaiNhat
+
+--- en-1218 | 2026-12-18 23:00 | fb-en | ảnh: thẻ bảng giá có ảnh minh họa ghi イメージ ---
+Tomorrow, 19 December, Yume officially opens in Takenotsuka.
+Besides nails, we offer facials and light hair removal (women only).
+
+New here? Start with the scope skin check: 20 minutes, free. A magnifying scope shows your skin on screen, we look at dryness, pores and breakouts together, then suggest how to care for it. Come just for the check if you like. No purchase needed, and no need to decide on the day.
+
+- Basic moisturising facial, 40 min: from ¥5,500
+- Pore cleansing course, 60 min: from ¥8,800
+- Underarm hair removal, 15 min: ¥1,650
+(Basic course prices, tax included.)
+
+If your skin is red or sore, we will suggest seeing a dermatologist first.
+We are a relaxation and beauty salon and do not provide medical treatment. Hair removal results vary.
+
+Open 10:00–22:00 (last booking 20:30), 1 min from Takenotsuka Station east exit.
+Book: https://yumebeautyspa.com/en/
+LINE: https://line.me/R/ti/p/@534zwthb
+
+--- x-1218 | 2026-12-18 23:00 | x | ảnh: thẻ bảng giá có ảnh minh họa ghi イメージ ---
+明日12/19オープン。肌チェックは20分無料、チェックだけでも大丈夫です。フェイシャル40分¥5,500〜、光脱毛 両ワキ¥1,650（女性のみ・個人差あり）。竹ノ塚駅東口徒歩1分 yumebeautyspa.com
+
+--- fbja-1223 | 2026-12-23 15:00 | fb-ja | ảnh: thẻ bảng giá có ảnh minh họa ghi イメージ ---
+冬は肌を出す機会が少なくて、ムダ毛の自己処理もついお休みしがち。だからこそ、たまにやるときは丁寧にしたいところです。
+① 乾いた肌にカミソリを当てない（シェービングフォームやジェルを使って）
+② 毛の流れに沿って、同じところを何度もなぞらない
+③ 終わったらすぐ保湿。冬は特に乾きやすいので念入りに
+毛抜きで抜くのは、肌への負担になりやすいので控えめがおすすめです。
+医療行為ではなく、ムダ毛を目立ちにくくする美容ケアです。仕上がりには個人差があります。
+光脱毛は両ワキ15分 ¥1,650から（税込・女性のみ）。初回はカウンセリングと肌チェックつきです（追加料金なし）。
+保存して、次の自己処理のときに見返してくださいね。
+
+ご予約・ご相談は https://yumebeautyspa.com/ ／ LINE @534zwthb から。
+
+#竹ノ塚 #足立区 #ムダ毛ケア #自己処理 #yumebeautyspa
+
+--- fbja-1225 | 2026-12-25 15:00 | fb-ja | ảnh: thẻ bảng giá có ảnh minh họa ghi イメージ ---
+メリークリスマス。
+明日からは、街のお店も少しずつお正月ムードですね。この切り替わりの早さ、日本の年末らしくて好きです。
+来年やってみたい美容のお手入れ、何かありますか？
+ムダ毛ケアが気になっている方は、冬のうちにゆっくり情報を集めてみるのもいいですね。
+医療行為ではなく、ムダ毛を目立ちにくくする美容ケアです。仕上がりには個人差があります。
+光脱毛は両ワキ15分 ¥1,650から（税込・女性のみ）。初回はカウンセリングと肌チェックつきです（追加料金なし）。
+
+ご予約・ご相談は https://yumebeautyspa.com/ ／ LINE @534zwthb から。
+
+#竹ノ塚 #足立区 #西新井 #ムダ毛ケア #yumebeautyspa
+
+--- g-1220 | 2026-12-20 10:00 | google | ảnh: thẻ bảng giá có ảnh minh họa ghi イメージ ---
+12月19日に正式オープンしました。
+ネイルのほかに、フェイシャルと光脱毛（ムダ毛ケア・女性のみ）もご用意しています。
+
+はじめての方におすすめしたいのが、スコープ肌チェック（20分・無料）。拡大スコープでお肌を画面に映して、乾燥や毛穴、ニキビ・肌荒れなど気になるところをスタッフと一緒に確認します。チェックだけのご来店も大丈夫です。その日にコースを決める必要はありません。
+
+・ベーシック保湿フェイシャル 40分 ¥5,500〜
+・毛穴クレンジングコース 60分 ¥8,800〜
+・光脱毛 両ワキ 15分 ¥1,650
+（税込・基本コースの料金）
+
+赤みや痛みが続くときは、皮膚科へのご相談をおすすめしています。
+当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。光脱毛の仕上がりには個人差があります。
+
+竹ノ塚駅東口から徒歩1分、10:00〜22:00（最終受付20:30）。
+※写真はイメージです
+
+Các bài 20–26/12 còn lại (fbja-1220/1221/1222/1224/1226, g-1222/1224/1226) lấy nguyên chữ các bài đã qua bạn rà ở YUME-COPY-07 và YUME-SKIN đợt 1, chỉ đổi dòng link; không cần rà lại trừ khi bạn thấy nguyên tắc nào trên đây sai.
+
+=== CÂU HỎI ===
+1. Pháp lý từng bài trên: mã bài | câu có vấn đề | luật | mức (cao/vừa/thấp) | câu sửa đề xuất (đúng ngôn ngữ bài).
+2. Riêng: "¥5,500〜 / từ ¥5,500", "¥1,650", "無料" có cần thêm điều kiện gì? Câu "乾燥や毛穴、ニキビ・肌荒れなど気になるところをスタッフと一緒に確認" và "赤みや痛みが続くときは皮膚科へ" có ổn không?
+3. Hai quyết định KHÔNG làm (ảnh trước/sau của tiệm khác; bot tự bình luận) – bạn đồng ý hay không? Nếu giám đốc muốn chứng minh tay nghề một cách hợp lệ thì nên làm gì?
+4. Văn: câu nào còn giống văn máy hoặc khoa trương? Đưa câu sửa.
+5. 5 việc tăng tương tác hợp lệ nên làm trước trong tuần khai trương, cụ thể, xếp theo hiệu quả.
+6. Kết luận riêng cho (a) 4 bài tối nay, (b) các bài 20–26/12, (c) kế hoạch: GO / CONDITIONAL GO / NO GO.
+Trả lời bằng tiếng Việt, theo bảng, ngắn gọn.

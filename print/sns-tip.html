@@ -140,7 +140,7 @@ function render() {
   const L = c.lang || "ja", t = T[L];
   document.documentElement.lang = L; document.body.className = L;
   document.getElementById("sub").textContent = t.sub;
-  document.getElementById("lqnote").textContent = t.lq;
+  document.getElementById("lqnote").textContent = c.lq || t.lq;   // thẻ da/lông có thể ghi đè (VI "hỏi mẫu" chỉ hợp nail)
   document.getElementById("info").innerHTML = `<div class="st">${t.st}</div><div>${t.hours}</div><div class="url">${t.url}</div>`;
   if (c.page) { const p = document.getElementById("pager"); p.hidden = false; p.textContent = c.page; }
   if (c.vars) for (const k in c.vars) st.style.setProperty("--" + k, c.vars[k]);

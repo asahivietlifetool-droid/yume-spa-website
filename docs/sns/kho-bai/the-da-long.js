@@ -109,5 +109,24 @@ window.KHO_THE = {
       ["Does it hurt?", "Everyone feels it differently. We ask you as we go and adjust the setting."],
       ["How many visits?", "It depends on the area and your hair; we plan it at your first visit. 6- and 12-visit courses available."],
       ["Can men book?", "Hair removal is for women only for now."]],
-    note: "Not medical treatment; results vary." }
+    note: "Not medical treatment; results vary." },
+
+  /* Đợt 2 (18/12/2026, KE-HOACH-2.md): thẻ 'bậc giá' tuần khai trương – soi da miễn phí + giá thấp nhất mỗi mảng. Không ngày tháng trên thẻ để dùng lại. */
+  "dl-ja-8": { photos: ["facial-scope"], vars: ROWV, kicker: "FREE SKIN CHECK",
+    title: "肌チェックは<br><em>20分・無料</em>", rows: [
+      ["スコープ肌チェック", "20分", "無料"], ["ベーシック保湿フェイシャル", "40分", "¥5,500〜"],
+      ["毛穴クレンジング", "60分", "¥8,800〜"], ["光脱毛 両ワキ（女性のみ）", "15分", "¥1,650"]],
+    note: "税込・基本コースの料金。肌チェックだけのご来店も大歓迎です（お申し込み不要）。\n光脱毛の仕上がりには個人差があります。" + FN },
+
+  "dl-vi-8": { lang: "vi", lq: "Đặt lịch · tư vấn", photos: ["facial-scope"], vars: ROWV, kicker: "SOI DA MIỄN PHÍ",
+    title: "Soi da 20 phút,<br><em>miễn phí</em>", rows: [
+      ["Soi da + tư vấn", "20 phút", "Miễn phí"], ["Facial dưỡng ẩm cơ bản", "40 phút", "¥5,500〜"],
+      ["Làm sạch lỗ chân lông", "60 phút", "¥8,800〜"], ["Triệt lông hai nách (nữ)", "15 phút", "¥1,650"]],
+    note: "Giá gói cơ bản, đã gồm thuế. Chỉ soi da, không cần mua dịch vụ cũng được.\nTriệt lông: kết quả mỗi người một khác.\n" + FN_VI },
+
+  "dl-en-8": { lang: "en", photos: ["facial-scope"], vars: ROWV, kicker: "FREE SKIN CHECK",
+    title: "Skin check,<br><em>20 min, free</em>", rows: [
+      ["Scope skin check", "20 min", "Free"], ["Basic moisturising facial", "40 min", "¥5,500〜"],
+      ["Pore cleansing", "60 min", "¥8,800〜"], ["Underarm hair removal (women)", "15 min", "¥1,650"]],
+    note: "Basic course prices, tax included. Come just for the check; no purchase needed.\nHair removal results vary.\n" + FN_EN }
 };
