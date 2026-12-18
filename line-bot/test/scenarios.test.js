@@ -543,11 +543,15 @@ test("53 Hai webhook song song + quản lý bấm từ PC và điện thoại c�
 });
 
 // ---------- N. Quy tắc nội dung, dữ liệu, quyền riêng tư ----------
-test("54 Thanh toán: chỉ 現金・PayPay, không quảng cáo thẻ", async () => {
+test("54 Thanh toán (19/12/2026): theo bảng Airペイ – thẻ VISA/Mastercard/銀聯, IC, QR; không ghi JCB/AMEX", async () => {
   const h = harness();
   const r = await h.say("U54", "クレジットカードは使えますか？");
-  assert.match(r, /現金・PayPay/);
-  assert.doesNotMatch(r, /VISA|Mastercard|クレジットカード.*ご利用いただけます/);
+  assert.match(r, /VISA・Mastercard・銀聯/);
+  assert.match(r, /PayPay/);
+  assert.doesNotMatch(r, /JCB|AMEX/);
+  const p = await h.say("U54b", "駐車場はありますか？");
+  assert.match(p, /駐輪場/);
+  assert.match(p, /向かいにコインパーキング/);
 });
 
 test("55 Head spa / Paragel → 準備中, không nhận", async () => {

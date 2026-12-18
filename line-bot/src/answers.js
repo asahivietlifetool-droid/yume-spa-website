@@ -586,10 +586,10 @@ export const A = {
 
   payment(ctx) {
     return msg(ctx, L({
-      ja: "お支払いは現金・PayPayでお願いしております。そのほかのお支払い方法は、店頭でご確認ください。",
-      vi: "Tiệm nhận thanh toán bằng tiền mặt và PayPay. Các cách thanh toán khác, bạn vui lòng hỏi tại tiệm.",
-      en: "We accept cash and PayPay. For other payment methods, please ask at the salon.",
-      tl: "Tumatanggap po kami ng cash at PayPay. Para sa ibang paraan ng pagbabayad, magtanong po sa salon.",
+      ja: "お支払いは現金・クレジットカード（VISA・Mastercard・銀聯）・電子マネー（交通系IC・iD・QUICPay+・Apple Pay）・QRコード決済（PayPay・楽天ペイ・d払い・au PAY・WeChat Pay・J-Coin Pay）がご利用いただけます。",
+      vi: "Tiệm nhận tiền mặt, thẻ (VISA, Mastercard, UnionPay), thẻ IC giao thông (Suica, PASMO…), iD, QUICPay+, Apple Pay và ví QR (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay).",
+      en: "We accept cash, cards (VISA, Mastercard, UnionPay), transport IC cards (Suica, PASMO, etc.), iD, QUICPay+, Apple Pay and QR payments (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay).",
+      tl: "Tumatanggap po kami ng cash, card (VISA, Mastercard, UnionPay), transport IC card (Suica, PASMO, atbp.), iD, QUICPay+, Apple Pay at QR payment (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay).",
     }, ctx.lang));
   },
 

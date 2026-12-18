@@ -2,8 +2,9 @@
 // Nguồn (đối chiếu ngày 1/12/2026):
 //  - Địa chỉ, ga, giờ, ngày nghỉ, chỗ đỗ xe, ngôn ngữ phục vụ: website yumebeautyspa.com (assets/js/i18n.js) = hồ sơ Google đã xác minh.
 //  - Ngày nhận khách 12/12, khai trương 19/12: BAN-GIAO-CODEX.md (thống nhất 30/11).
-//  - Thanh toán: chỉ thị giám đốc YUME-LINE-AI-01 ("現金・PayPay; không tự quảng cáo nhận thẻ").
-//    LƯU Ý: website hiện ghi thêm thẻ tín dụng và au PAY → lệch, đã ghi trong báo cáo, chờ giám đốc chốt.
+//  - Thanh toán (19/12/2026, giám đốc: "AirPay và PayPay đều đã được đăng ký… có thể xử lý all dịch vụ thanh toán"; theo bảng Airペイ ở quầy,
+//    thay chỉ thị cũ YUME-LINE-AI-01 "chỉ 現金・PayPay"): cùng nội dung với website (i18n.js faq.a5). JCB/AMEX không có trên bảng → không ghi.
+//  - Chỗ để xe (19/12/2026, giám đốc): chỗ để xe đạp rộng, bãi đỗ ô tô tính phí ngay đối diện (không ghi giá).
 //  - Giờ nhận khách cuối theo dịch vụ: theo cách Square đang cắt lịch (kiểm 27/11): dịch vụ + 10 phút dọn phải xong trước 21:40,
 //    khung 30 phút, không muộn hơn 20:30. Website ghi "xong trước 22:00" → lệch, đã ghi trong báo cáo.
 // Đổi giá trị ở đây (hoặc biến môi trường BOOKING_URL) rồi chạy lại test.
@@ -41,10 +42,10 @@ export const FACTS = {
     tl: "Hindi humihinto sa Takenotsuka ang express at semi-express na tren. Mula Ueno, may Hibiya Line na diretso sa Takenotsuka.",
   },
   parking: {
-    ja: "専用駐車場はございません。すぐ隣に有料のコインパーキングがございます。自転車は店舗前にお停めいただけます。",
-    vi: "Quán không có bãi đỗ riêng. Ngay cạnh quán có bãi đỗ ô tô tính phí (coin parking). Xe đạp để được trước cửa quán.",
-    en: "There is no private car park. A paid coin car park is right next door, and bicycles can be left in front of the salon.",
-    tl: "Wala po kaming sariling paradahan. May bayad na coin parking sa tabi mismo, at puwedeng iparada ang bisikleta sa harap ng salon.",
+    ja: "広めの駐輪場がございます。専用駐車場はございませんが、お店の向かいにコインパーキング（有料）がございます。",
+    vi: "Quán có chỗ để xe đạp rộng. Không có bãi đỗ ô tô riêng, nhưng ngay đối diện quán có bãi đỗ xe tính phí (coin parking).",
+    en: "We have roomy bicycle parking. There is no private car park, but a paid coin car park is right across the street.",
+    tl: "May maluwag po kaming paradahan ng bisikleta. Walang sariling paradahan ng kotse, pero may bayad na coin parking sa tapat mismo ng salon.",
   },
   mapsUrl: "https://www.google.com/maps?cid=10276560440520517902",
   // Tọa độ công khai (JSON-LD trang chủ website) – tin "location" của LINE hiện bản đồ ngay trong chat (YUME-LINE-UX-01)
