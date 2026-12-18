@@ -93,8 +93,8 @@ test("U3 Mọi câu trả lời cố định (4 ngôn ngữ): không emoji/icon,
       }
       assert.equal(hasPictograph(m.text), false, `emoji trong ${where}`);
       assert.deepEqual(findForbidden(m.text), [], `từ cấm trong ${where}: ${m.text}`);
-      // 19/12/2026: quán đã nhận thẻ/IC/QR qua Airペイ (giám đốc) → bỏ "クレジット|VISA|au PAY" khỏi danh sách cấm; vẫn cấm JCB/AMEX (không có trên bảng ở quầy).
-      assert.doesNotMatch(m.text, /美白|永久|治療|エステ|JCB|AMEX|tụi mình/, where);
+      // 19/12/2026: quán đã nhận thẻ/IC/QR qua Airペイ (giám đốc) → bỏ "クレジット|VISA|au PAY" khỏi danh sách cấm; JCB/AMEX: giám đốc xác nhận đã nhận (19/12) → bỏ khỏi danh sách cấm.
+      assert.doesNotMatch(m.text, /美白|永久|治療|エステ|tụi mình/, where);
       // Giám đốc 1/12: link menu = bảng menu trượt trang chủ (#menu-list), không dẫn tới /menu/ (bản in A4 / PDF)
       assert.doesNotMatch(m.text, /yumebeautyspa\.com\/(?:(?:vi|en)\/)?menu\//, `link /menu/ trong ${where}`);
       assert.ok(m.text.length < 5000, `quá dài ${where}`);

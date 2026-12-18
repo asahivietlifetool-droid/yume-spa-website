@@ -586,10 +586,10 @@ export const A = {
 
   payment(ctx) {
     return msg(ctx, L({
-      ja: "お支払いは現金・クレジットカード（VISA・Mastercard・銀聯）・電子マネー（交通系IC・iD・QUICPay+・Apple Pay）・QRコード決済（PayPay・楽天ペイ・d払い・au PAY・WeChat Pay・J-Coin Pay）がご利用いただけます。",
-      vi: "Tiệm nhận tiền mặt, thẻ (VISA, Mastercard, UnionPay), thẻ IC giao thông (Suica, PASMO…), iD, QUICPay+, Apple Pay và ví QR (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay).",
-      en: "We accept cash, cards (VISA, Mastercard, UnionPay), transport IC cards (Suica, PASMO, etc.), iD, QUICPay+, Apple Pay and QR payments (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay).",
-      tl: "Tumatanggap po kami ng cash, card (VISA, Mastercard, UnionPay), transport IC card (Suica, PASMO, atbp.), iD, QUICPay+, Apple Pay at QR payment (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay).",
+      ja: "お支払いは現金・クレジットカード（VISA・Mastercard・JCB・AMEX・銀聯）・電子マネー（交通系IC・iD・QUICPay+・Apple Pay）・QRコード決済（PayPay・楽天ペイ・d払い・au PAY・WeChat Pay・J-Coin Pay）がご利用いただけます。",
+      vi: "Tiệm nhận tiền mặt, thẻ (VISA, Mastercard, JCB, AMEX, UnionPay), thẻ IC giao thông (Suica, PASMO…), iD, QUICPay+, Apple Pay và ví QR (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay).",
+      en: "We accept cash, cards (VISA, Mastercard, JCB, AMEX, UnionPay), transport IC cards (Suica, PASMO, etc.), iD, QUICPay+, Apple Pay and QR payments (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay).",
+      tl: "Tumatanggap po kami ng cash, card (VISA, Mastercard, JCB, AMEX, UnionPay), transport IC card (Suica, PASMO, atbp.), iD, QUICPay+, Apple Pay at QR payment (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay).",
     }, ctx.lang));
   },
 

@@ -117,10 +117,13 @@
     "Suica",
     "WeChat",
     "銀聯",
-    "電子マネー"
+    "電子マネー",
+    "JCB",
+    "AMEX",
+    "アメックス"
    ],
    "bubbles": [
-    "お支払い方法のご案内です。\n・現金\n・クレジットカード（VISA・Mastercard・銀聯）\n・電子マネー（交通系IC・iD・QUICPay+・Apple Pay）\n・QRコード決済（PayPay・楽天ペイ・d払い・au PAY・WeChat Pay・J-Coin Pay）"
+    "お支払い方法のご案内です。\n・現金\n・クレジットカード（VISA・Mastercard・JCB・AMEX・銀聯）\n・電子マネー（交通系IC・iD・QUICPay+・Apple Pay）\n・QRコード決済（PayPay・楽天ペイ・d払い・au PAY・WeChat Pay・J-Coin Pay）"
    ]
   },
   {
@@ -271,10 +274,12 @@
     "thanh toán",
     "thẻ tín dụng",
     "quẹt thẻ",
-    "WeChat"
+    "WeChat",
+    "JCB",
+    "AMEX"
    ],
    "bubbles": [
-    "Hình thức thanh toán:\n- Tiền mặt\n- Thẻ (VISA, Mastercard, UnionPay)\n- Thẻ IC giao thông (Suica, PASMO…), iD, QUICPay+, Apple Pay\n- Ví QR: PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay"
+    "Hình thức thanh toán:\n- Tiền mặt\n- Thẻ (VISA, Mastercard, JCB, AMEX, UnionPay)\n- Thẻ IC giao thông (Suica, PASMO…), iD, QUICPay+, Apple Pay\n- Ví QR: PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay"
    ]
   },
   {
@@ -420,10 +425,13 @@
     "credit card",
     "card payment",
     "Suica",
-    "WeChat"
+    "WeChat",
+    "JCB",
+    "AMEX",
+    "Amex"
    ],
    "bubbles": [
-    "Payment methods:\n- Cash\n- Cards (VISA, Mastercard, UnionPay)\n- Transport IC cards (Suica, PASMO, etc.), iD, QUICPay+, Apple Pay\n- QR payments: PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay"
+    "Payment methods:\n- Cash\n- Cards (VISA, Mastercard, JCB, AMEX, UnionPay)\n- Transport IC cards (Suica, PASMO, etc.), iD, QUICPay+, Apple Pay\n- QR payments: PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay"
    ]
   },
   {
@@ -557,10 +565,12 @@
     "Bayad",
     "bayad",
     "credit card",
-    "card"
+    "card",
+    "JCB",
+    "AMEX"
    ],
    "bubbles": [
-    "Paraan ng pagbabayad:\n- Cash\n- Card (VISA, Mastercard, UnionPay)\n- Transport IC card (Suica, PASMO, atbp.), iD, QUICPay+, Apple Pay\n- QR payment: PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay"
+    "Paraan ng pagbabayad:\n- Cash\n- Card (VISA, Mastercard, JCB, AMEX, UnionPay)\n- Transport IC card (Suica, PASMO, atbp.), iD, QUICPay+, Apple Pay\n- QR payment: PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay"
    ]
   },
   {

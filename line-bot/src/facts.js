@@ -3,7 +3,7 @@
 //  - Địa chỉ, ga, giờ, ngày nghỉ, chỗ đỗ xe, ngôn ngữ phục vụ: website yumebeautyspa.com (assets/js/i18n.js) = hồ sơ Google đã xác minh.
 //  - Ngày nhận khách 12/12, khai trương 19/12: BAN-GIAO-CODEX.md (thống nhất 30/11).
 //  - Thanh toán (19/12/2026, giám đốc: "AirPay và PayPay đều đã được đăng ký… có thể xử lý all dịch vụ thanh toán"; theo bảng Airペイ ở quầy,
-//    thay chỉ thị cũ YUME-LINE-AI-01 "chỉ 現金・PayPay"): cùng nội dung với website (i18n.js faq.a5). JCB/AMEX không có trên bảng → không ghi.
+//    thay chỉ thị cũ YUME-LINE-AI-01 "chỉ 現金・PayPay"): cùng nội dung với website (i18n.js faq.a5). JCB/AMEX: giám đốc xác nhận Airペイ đã nhận (19/12) → có ghi.
 //  - Chỗ để xe (19/12/2026, giám đốc): chỗ để xe đạp rộng, bãi đỗ ô tô tính phí ngay đối diện (không ghi giá).
 //  - Giờ nhận khách cuối theo dịch vụ: theo cách Square đang cắt lịch (kiểm 27/11): dịch vụ + 10 phút dọn phải xong trước 21:40,
 //    khung 30 phút, không muộn hơn 20:30. Website ghi "xong trước 22:00" → lệch, đã ghi trong báo cáo.
