@@ -101,3 +101,5 @@ Nguồn: **Pexels**, giấy phép Pexels (https://www.pexels.com/license/): dùn
 | `kids-map` | C2 キッズ – **hình vẽ** do Claude dựng (SVG), không có ảnh trẻ em | – |
 
 Ảnh `facial` cũ (chai lọ) vẫn giữ vì app nội bộ dùng cho ô dịch vụ.
+
+19/12/2026: 16 ảnh `menu/yume-n-*` được chỉnh sáng + cân bằng trắng nhẹ (giám đốc: ảnh phải sáng, sang, trẻ trung). Chỉ chỉnh độ sáng/màu nền, không đổi màu sơn, không làm mịn da, không ghép (ChatGPT YUME-OPEN-02: 「写真は美しく、施術例はありのままに。」). Dải 当店施術例 xếp lại: ảnh sáng có bảng logo lên đầu.
