@@ -77,7 +77,7 @@ window.YUME = {
       "cta.web": "WEB予約", "cta.map": "Googleマップ", "cta.tel": "お電話", "qb.map": "地図", "qb.tel": "お電話",
       "quick.where": "竹ノ塚駅 徒歩1分", "quick.addr": "東京都足立区竹の塚1-29-11 アーバンステージ 1階",
       "quick.hours": "10:00 – 22:00", "quick.hoursv": "最終受付 20:30・当面は無休にて営業いたします",
-      "hero.photo": "当店施術例・料金はデザインにより異なります", "quick.park": "駐輪場あり", "quick.parkv": "広めの駐輪場・お店の向かいにコインパーキング", "concept.more": "続きを読む", "fm.title": "フェイシャルケア", "fm.lead": "スチームを使いながら、お肌の状態に合わせて一つひとつていねいにケアします。", "fm.cap": "当店のフェイシャルケアの様子", "fm.more": "フェイシャルのメニュー・料金", "fm.pause": "動画を一時停止", "fm.play": "動画を再生", "faq.q6": "駐車場・駐輪場はありますか？", "faq.a6": "広めの駐輪場がございます。専用駐車場はございませんが、お店の向かいにコインパーキング（有料）がございます。",
+      "hero.photo": "当店施術例・画像は装飾効果を加えています・料金はデザインにより異なります", "quick.park": "駐輪場あり", "quick.parkv": "広めの駐輪場・お店の向かいにコインパーキング", "concept.more": "続きを読む", "fm.title": "フェイシャルケア", "fm.lead": "スチームを使いながら、お肌の状態に合わせて一つひとつていねいにケアします。", "fm.cap": "当店のフェイシャルケアの様子", "fm.more": "フェイシャルのメニュー・料金", "fm.pause": "動画を一時停止", "fm.play": "動画を再生", "faq.q6": "駐車場・駐輪場はありますか？", "faq.a6": "広めの駐輪場がございます。専用駐車場はございませんが、お店の向かいにコインパーキング（有料）がございます。",
       "concept.title": "コンセプト",
       "concept.lead": "美しさに、夢という魔法を。",
       // 30/11/2026: lời văn mới của giám đốc; \n = xuống dòng (CSS .pre-line giữ nguyên)
@@ -184,7 +184,7 @@ window.YUME = {
       "cta.web": "Đặt lịch online", "cta.map": "Google Maps", "cta.tel": "Gọi điện", "qb.map": "Bản đồ", "qb.tel": "Gọi",
       "quick.where": "Ga Takenotsuka, đi bộ 1 phút", "quick.addr": "1-29-11 Takenotsuka, Adachi-ku, Tokyo (tòa Urban Stage, tầng 1)",
       "quick.hours": "10:00 – 22:00", "quick.hoursv": "Nhận khách cuối 20:30 · tạm thời mở cả tuần",
-      "hero.photo": "Mẫu tiệm làm · giá tùy kiểu", "quick.park": "Có chỗ để xe đạp", "quick.parkv": "Chỗ để xe đạp rộng · bãi đỗ ô tô tính phí ngay đối diện", "concept.more": "Đọc tiếp", "fm.title": "Chăm sóc da mặt", "fm.lead": "Có xông hơi, chăm sóc từng bước theo tình trạng da của bạn.", "fm.cap": "Chăm sóc da mặt tại Yume", "fm.more": "Xem dịch vụ và giá da mặt", "fm.pause": "Tạm dừng video", "fm.play": "Phát video", "faq.q6": "Có chỗ để xe không?", "faq.a6": "Quán có chỗ để xe đạp rộng. Không có bãi đỗ ô tô riêng, nhưng ngay đối diện quán có bãi đỗ xe tính phí (coin parking).",
+      "hero.photo": "Mẫu tiệm làm · ảnh có thêm hiệu ứng trang trí · giá tùy kiểu", "quick.park": "Có chỗ để xe đạp", "quick.parkv": "Chỗ để xe đạp rộng · bãi đỗ ô tô tính phí ngay đối diện", "concept.more": "Đọc tiếp", "fm.title": "Chăm sóc da mặt", "fm.lead": "Có xông hơi, chăm sóc từng bước theo tình trạng da của bạn.", "fm.cap": "Chăm sóc da mặt tại Yume", "fm.more": "Xem dịch vụ và giá da mặt", "fm.pause": "Tạm dừng video", "fm.play": "Phát video", "faq.q6": "Có chỗ để xe không?", "faq.a6": "Quán có chỗ để xe đạp rộng. Không có bãi đỗ ô tô riêng, nhưng ngay đối diện quán có bãi đỗ xe tính phí (coin parking).",
       "concept.title": "Về Yume",
       "concept.lead": "Thêm cho vẻ đẹp một chút phép màu mang tên giấc mơ.",
       // 30/11/2026: theo lời văn JA mới của giám đốc; \n = xuống dòng
@@ -290,7 +290,7 @@ window.YUME = {
       "cta.web": "Book online", "cta.map": "Google Maps", "cta.tel": "Call us", "qb.map": "Map", "qb.tel": "Call",
       "quick.where": "1 min from Takenotsuka Station", "quick.addr": "Urban Stage 1F, 1-29-11 Takenotsuka, Adachi-ku, Tokyo",
       "quick.hours": "10:00 – 22:00", "quick.hoursv": "Last booking 20:30 · open every day for now",
-      "hero.photo": "Done at Yume · price depends on design", "quick.park": "Bicycle parking", "quick.parkv": "Roomy bicycle parking · paid car park right across the street", "concept.more": "Read more", "fm.title": "Facial care", "fm.lead": "With a facial steamer, we care for your skin step by step to suit its condition.", "fm.cap": "Facial care at Yume", "fm.more": "Facial menu & prices", "fm.pause": "Pause video", "fm.play": "Play video", "faq.q6": "Is there parking?", "faq.a6": "We have roomy bicycle parking. There is no private car park, but there is a paid coin car park right across the street.",
+      "hero.photo": "Done at Yume · decorative effects added · price depends on design", "quick.park": "Bicycle parking", "quick.parkv": "Roomy bicycle parking · paid car park right across the street", "concept.more": "Read more", "fm.title": "Facial care", "fm.lead": "With a facial steamer, we care for your skin step by step to suit its condition.", "fm.cap": "Facial care at Yume", "fm.more": "Facial menu & prices", "fm.pause": "Pause video", "fm.play": "Play video", "faq.q6": "Is there parking?", "faq.a6": "We have roomy bicycle parking. There is no private car park, but there is a paid coin car park right across the street.",
       "concept.title": "About",
       "concept.lead": "A little dream magic for your beauty.",
       // 30/11/2026: follows the director's new JA copy; \n = line break
