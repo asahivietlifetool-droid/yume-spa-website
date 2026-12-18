@@ -95,10 +95,14 @@
    "title": "アクセス",
    "keywords": [
     "アクセス",
-    "住所"
+    "住所",
+    "駐車場",
+    "駐輪場",
+    "パーキング",
+    "自転車"
    ],
    "bubbles": [
-    "アクセスのご案内です。\n・住所：〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ\n・東武スカイツリーライン 竹ノ塚駅 東口より徒歩1分\n・Googleマップ：https://www.google.com/maps?cid=10276560440520517902\n※急行・準急は竹ノ塚駅に停車いたしません。上野からは日比谷線直通の竹ノ塚行きで、乗り換えなしでお越しいただけます。"
+    "アクセスのご案内です。\n・住所：〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ\n・東武スカイツリーライン 竹ノ塚駅 東口より徒歩1分\n・駐輪場あり（広め）。専用駐車場はございませんが、お店の向かいにコインパーキング（有料）がございます。\n・Googleマップ：https://www.google.com/maps?cid=10276560440520517902\n※急行・準急は竹ノ塚駅に停車いたしません。上野からは日比谷線直通の竹ノ塚行きで、乗り換えなしでお越しいただけます。"
    ]
   },
   {
@@ -106,10 +110,17 @@
    "keywords": [
     "支払い",
     "お支払い",
-    "PayPay"
+    "PayPay",
+    "クレジット",
+    "カード払い",
+    "交通系",
+    "Suica",
+    "WeChat",
+    "銀聯",
+    "電子マネー"
    ],
    "bubbles": [
-    "お支払い方法のご案内です。\n・現金\n・PayPay\nそのほかのお支払い方法は、店頭にてお尋ねください。"
+    "お支払い方法のご案内です。\n・現金\n・クレジットカード（VISA・Mastercard・銀聯）\n・電子マネー（交通系IC・iD・QUICPay+・Apple Pay）\n・QRコード決済（PayPay・楽天ペイ・d払い・au PAY・WeChat Pay・J-Coin Pay）"
    ]
   },
   {
@@ -243,20 +254,27 @@
    "title": "VI Địa chỉ",
    "keywords": [
     "Địa chỉ",
-    "địa chỉ"
+    "địa chỉ",
+    "đỗ xe",
+    "gửi xe",
+    "bãi xe",
+    "xe đạp"
    ],
    "bubbles": [
-    "Địa chỉ của Yume:\n- 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813 (tòa Urban Stage)\n- Đi bộ 1 phút từ cửa Đông (東口) ga Takenotsuka, tuyến Tobu Skytree\n- Google Maps: https://www.google.com/maps?cid=10276560440520517902\n* Tàu nhanh (急行・準急) không dừng ở Takenotsuka. Từ Ueno, quý khách đi tàu tuyến Hibiya chạy thẳng tới Takenotsuka, không cần đổi tàu."
+    "Địa chỉ của Yume:\n- 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813 (tòa Urban Stage)\n- Đi bộ 1 phút từ cửa Đông (東口) ga Takenotsuka, tuyến Tobu Skytree\n- Có chỗ để xe đạp rộng. Không có bãi đỗ ô tô riêng; ngay đối diện quán có bãi đỗ xe tính phí (coin parking).\n- Google Maps: https://www.google.com/maps?cid=10276560440520517902\n* Tàu nhanh (急行・準急) không dừng ở Takenotsuka. Từ Ueno, quý khách đi tàu tuyến Hibiya chạy thẳng tới Takenotsuka, không cần đổi tàu."
    ]
   },
   {
    "title": "VI Thanh toán",
    "keywords": [
     "Thanh toán",
-    "thanh toán"
+    "thanh toán",
+    "thẻ tín dụng",
+    "quẹt thẻ",
+    "WeChat"
    ],
    "bubbles": [
-    "Hình thức thanh toán:\n- Tiền mặt\n- PayPay\nĐối với các hình thức thanh toán khác, quý khách vui lòng hỏi nhân viên tại salon."
+    "Hình thức thanh toán:\n- Tiền mặt\n- Thẻ (VISA, Mastercard, UnionPay)\n- Thẻ IC giao thông (Suica, PASMO…), iD, QUICPay+, Apple Pay\n- Ví QR: PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay"
    ]
   },
   {
@@ -385,20 +403,27 @@
     "Access",
     "access",
     "Address",
-    "address"
+    "address",
+    "parking",
+    "car park",
+    "bicycle"
    ],
    "bubbles": [
-    "How to find us:\n- Urban Stage, 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813\n- 1 minute on foot from the East Exit of Takenotsuka Station (Tobu Skytree Line)\n- Google Maps: https://www.google.com/maps?cid=10276560440520517902\n* Express and semi-express trains do not stop at Takenotsuka. From Ueno, take a Hibiya Line train bound for Takenotsuka; no transfer is required."
+    "How to find us:\n- Urban Stage, 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813\n- 1 minute on foot from the East Exit of Takenotsuka Station (Tobu Skytree Line)\n- Roomy bicycle parking. No private car park, but there is a paid coin car park right across the street.\n- Google Maps: https://www.google.com/maps?cid=10276560440520517902\n* Express and semi-express trains do not stop at Takenotsuka. From Ueno, take a Hibiya Line train bound for Takenotsuka; no transfer is required."
    ]
   },
   {
    "title": "EN Payment",
    "keywords": [
     "Payment",
-    "payment"
+    "payment",
+    "credit card",
+    "card payment",
+    "Suica",
+    "WeChat"
    ],
    "bubbles": [
-    "Payment methods:\n- Cash\n- PayPay\nFor other payment methods, please ask our staff at the salon."
+    "Payment methods:\n- Cash\n- Cards (VISA, Mastercard, UnionPay)\n- Transport IC cards (Suica, PASMO, etc.), iD, QUICPay+, Apple Pay\n- QR payments: PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay"
    ]
   },
   {
@@ -518,20 +543,24 @@
    "title": "TL Lokasyon",
    "keywords": [
     "Lokasyon",
-    "Saan po kayo"
+    "Saan po kayo",
+    "paradahan",
+    "parking"
    ],
    "bubbles": [
-    "Paano po kami puntahan:\n- Urban Stage, 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813\n- 1 minutong lakad mula sa East Exit ng Takenotsuka Station (Tobu Skytree Line)\n- Google Maps: https://www.google.com/maps?cid=10276560440520517902\n* Hindi humihinto sa Takenotsuka ang express at semi-express na tren. Mula Ueno, sumakay po sa Hibiya Line na papuntang Takenotsuka; hindi na kailangang lumipat ng tren."
+    "Paano po kami puntahan:\n- Urban Stage, 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813\n- 1 minutong lakad mula sa East Exit ng Takenotsuka Station (Tobu Skytree Line)\n- May maluwag na paradahan ng bisikleta. Walang sariling paradahan ng kotse, pero may bayad na coin parking sa tapat mismo ng salon.\n- Google Maps: https://www.google.com/maps?cid=10276560440520517902\n* Hindi humihinto sa Takenotsuka ang express at semi-express na tren. Mula Ueno, sumakay po sa Hibiya Line na papuntang Takenotsuka; hindi na kailangang lumipat ng tren."
    ]
   },
   {
    "title": "TL Bayad",
    "keywords": [
     "Bayad",
-    "bayad"
+    "bayad",
+    "credit card",
+    "card"
    ],
    "bubbles": [
-    "Paraan ng pagbabayad:\n- Cash\n- PayPay\nPara sa ibang paraan ng pagbabayad, magtanong po sa aming staff sa salon."
+    "Paraan ng pagbabayad:\n- Cash\n- Card (VISA, Mastercard, UnionPay)\n- Transport IC card (Suica, PASMO, atbp.), iD, QUICPay+, Apple Pay\n- QR payment: PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay"
    ]
   },
   {
