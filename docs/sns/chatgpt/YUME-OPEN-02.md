@@ -55,3 +55,11 @@ Mỗi dịch vụ dùng một ảnh vuông 1200×1200, cắt từ ảnh thật t
 - A10-1 = 2561a148, A10-2 = 128937fb, A10-3 = ac31e700, A10-4 = 957157086
 
 A1-8 メンズ giữ ảnh mạng, chú thích ghi rõ không phải ảnh của quán. C1/C2/B2 chưa có ảnh.
+
+## Google Maps (19/12)
+- Tên doanh nghiệp giữ nguyên "Yume Beauty Spa & Nail" (không thêm "(Yume Spa)" vào tên – trái nguyên tắc tên của Google).
+- Mô tả: câu đầu thêm 「（ユメ ビューティースパ＆ネイル／愛称：Yume Spa）」; cuối đoạn truy cập thêm 「広めの駐輪場がございます。専用駐車場はございませんが、お店の向かいにコインパーキング（有料）がございます。」; thêm dòng 「お支払いは現金・クレジットカード・交通系IC・電子マネー・QRコード決済（PayPayなど）がご利用いただけます。」 (650/750 ký tự).
+- Thuộc tính thanh toán theo bảng Airペイ ở quầy: Có – thẻ tín dụng, thẻ ghi nợ, VISA, Mastercard, China UnionPay, NFC (Apple Pay/iD/QUICPay), thẻ giao thông IC, PayPay, au PAY, d払い, Rakuten Pay. JCB và AMEX đặt "Không" (bảng ở quầy không có) – giám đốc xác nhận lại trên Airペイ, nếu đã bật thì đổi sang "Có" và thêm vào web/bot.
+- Thuộc tính bãi xe đã đúng sẵn: không có chỗ đỗ riêng, có bãi trả phí, không có bãi miễn phí.
+- Ảnh/video: 2 ảnh làm mặt + 3 video (không tiếng) tải qua `promote/photos/add` (khung trên trang tìm kiếm nằm trong iframe, không tải được). Mọi thay đổi đang chờ Google xét (thường dưới 10 phút).
+- Giấy tờ 特商法 (`docs/hop-dong/tokusho-*.html/.pdf`): dòng phương thức thanh toán sửa theo bảng Airペイ (bỏ JCB/AMEX), xuất lại PDF, vẫn 6 trang.
