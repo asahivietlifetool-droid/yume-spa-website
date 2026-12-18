@@ -664,7 +664,7 @@ html.ms-open, html.ms-open body { overflow: hidden; }
 }
 
 /* ảnh lớn đầu trang = ảnh thật (móng quán làm) */
-.hero-photo img { object-position: 50% 50%; }
+.hero-photo img { object-position: 50% 66%; }
 @media (max-width: 760px) { .hero-photo { aspect-ratio: 1 / 1; } }
 .hero-real { position: absolute; top: .8rem; right: .8rem; z-index: 2; font-size: .66rem; letter-spacing: .1em; line-height: 1.4;
   background: rgba(255,255,255,.9); color: var(--ink); padding: .2rem .55rem; }

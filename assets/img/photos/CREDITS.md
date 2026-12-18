@@ -7,7 +7,8 @@ Trên trang: ảnh móng ghi 「当店施術例」 kèm câu 「デザイン例�
 
 | Tệp | Ảnh gốc (đầu tên tệp) | Chỗ dùng |
 |---|---|---|
-| `photos/yume-hero-stone-720/1200` | 02 · 22d5178c (nude, viền vàng, đính đá + bảng logo; cắt 4:5) | Ảnh lớn đầu trang chủ từ 19/12/2026 |
+| `photos/yume-hero-jelly-720/1200` | 02 · 957157086… (hồng thạch loang, đầu nhũ bạc, cầm bảng logo; cắt 4:5, chỉ chỉnh sáng/cân bằng trắng nhẹ) | Ảnh lớn đầu trang chủ từ 19/12/2026 tối – giám đốc chọn ("ảnh này đẹp") |
+| `photos/yume-hero-stone-720/1200` | 02 · 22d5178c (nude, viền vàng, đính đá + bảng logo; cắt 4:5) | Ảnh lớn đầu trang chủ 19/12/2026 (vài giờ, giữ lại) |
 | `photos/yume-hero-720/1200` | 02 · 957157085… (French trắng đính đá + bảng logo) | Ảnh lớn đầu trang chủ đến 18/12/2026 (giữ lại, không còn dùng trên trang chủ) |
 | `menu/yume-n-french` | cùng ảnh trên | A1 ハンドネイル「フレンチ」; app nhân viên (A1-7) |
 | `menu/yume-n-stone` | 02 · 22d5178c | A3「フレンチ×ストーン」 (ô A ネイル trang chủ đổi sang `yume-n-french` từ 19/12 vì ảnh này đã lên ảnh lớn) |
