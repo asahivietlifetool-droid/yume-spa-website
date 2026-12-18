@@ -13,3 +13,7 @@ Task `yume-threads-nap-lich` (22:40 mỗi tối) và người nạp tay ghi mộ
 - lich-threads.json: giữ 18 bài (1 bài/ngày 9–26/12), bỏ link trong 11 bài; 21 bài còn lại → bo-qua.
 - Đã hẹn 18 bài: 08a, 09a, 10b, 11a, 12a, 13a, 14a, 15a, 16a, 17a, 18a, th-1220…th-1226 (12:00; 10b 19:30; 11a, 18a 10:00). Sau: 18 bài hẹn, 0 link. Không còn bài "cho" → task nạp lịch tối nay sẽ ghi "đã nạp hết".
 - Đã gửi Request review 4 bài bị gỡ (lý do: không vi phạm, đăng để giới thiệu tiệm) – Threads báo phản hồi trong khoảng 4 ngày.
+
+## 18/12/2026 22:40 – task tự động
+- `threads-next.mjs`: da-hen 42, bo-qua 21, cho 0.
+- Đã nạp hết lịch Threads – giám đốc tắt task hoặc giao lịch mới. (Lịch đã hẹn kéo đến 26/12; không mở Threads, không nạp bài nào.)
