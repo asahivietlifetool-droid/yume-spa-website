@@ -28,6 +28,7 @@ Trên trang: ảnh móng ghi 「当店施術例」 kèm câu 「デザイン例�
 | `menu/yume-s-mask-360/720` | 12 · 957157579… (khách nằm, mặt nạ, bảng logo; cắt 4:5) | Khối フェイシャルケア trang chủ (19/12/2026) |
 | `../video/yume-facial-540.mp4` + `yume-facial-poster-540.webp` | 12 · video AQNtBSsv… (12,8 giây, xông hơi, nhân viên đeo khẩu trang; bỏ tiếng, 540×720) | Khối フェイシャルケア trang chủ (19/12/2026) |
 | `menu/yume-s-room` | 01 · 957979072… (phòng + máy) | Ô C ムダ毛ケア; C1 |
+| `photos/yume-room-800/1600` | 01 · 42a46890 (phòng chăm sóc da: giường, hoa hồng, kệ sơn gel phía sau; cắt 16:9) | Nền dải đặt lịch (RESERVATION) từ 19/12/2026 – thay ảnh mạng `salon-1400` (giám đốc: "không phải quán tôi") |
 | `photos/yume-colors-700/1400` | 01 · 958206939… (bảng màu gel) | Mục コンセプト |
 | `photos/yume-lounge-700/1400` | 01 · b70dd44a (sofa chờ) | Mục コンセプト |
 | `photos/yume-front-700/1280` | 01 · ảnh mặt tiền buổi tối (đầu người trong cửa kính đã làm mờ) | Mục アクセス |

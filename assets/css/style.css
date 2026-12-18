@@ -383,7 +383,8 @@ details p { color: var(--ink-soft); font-size: .9rem; margin: 0 0 1.1rem; }
 
 /* dải đặt lịch có ảnh nền */
 .cta-band { position: relative; color: #fff; text-align: center; padding: clamp(4.5rem, 11vw, 8rem) 1.25rem;
-  background: linear-gradient(rgba(20,20,20,.45), rgba(20,20,20,.45)), url("../img/photos/salon-1400.webp") center / cover no-repeat; }
+  background: linear-gradient(rgba(20,20,20,.45), rgba(20,20,20,.45)), url("../img/photos/yume-room-1600.webp") center 60% / cover no-repeat; }
+@media (max-width: 760px) { .cta-band { background-image: linear-gradient(rgba(20,20,20,.45), rgba(20,20,20,.45)), url("../img/photos/yume-room-800.webp"); } }
 .cta-inner { max-width: 40rem; margin: 0 auto; }
 .cta-band .eyebrow { color: rgba(255,255,255,.8); }
 .cta-band h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: .1em; margin-bottom: .9rem; }

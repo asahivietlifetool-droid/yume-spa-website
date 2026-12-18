@@ -7,7 +7,7 @@ Hiện mọi ảnh trên website là ảnh do AI tạo (Canva), luôn có chữ 
 | # | Chụp gì | Thay tệp | Khổ | Dùng ở đâu |
 |---|---|---|---|---|
 | 1 | Mặt tiền có biển Yume Spa, ban ngày, thấy cửa vào | (mới) `assets/img/gallery/space-01.jpg` | ngang 3:2 | Gallery “サロンの空間”, ảnh bìa Google |
-| 2 | Không gian bên trong (quầy nail, ánh sáng thật) | `assets/img/photos/salon-1400.webp`, `salon-700.webp` | ngang 3:2 | Trang chủ mục ảnh |
+| 2 | Không gian bên trong (quầy nail, ánh sáng thật) | ĐÃ XONG 19/12/2026: `assets/img/photos/yume-room-1600.webp`, `yume-room-800.webp` (ảnh thật 42a46890; ảnh mạng salon-* đã xóa) | ngang 16:9 | Nền dải đặt lịch |
 | 3 | Khay dụng cụ đã khử trùng, đóng gói | `assets/img/photos/tools-1400.webp`, `tools-700.webp` | ngang 3:2 | Trang chủ mục ảnh |
 | 4 | Giường/ghế facial, khăn, mỹ phẩm thật (không người) | `assets/img/photos/facial-items-900.webp`, `-480` | dọc 4:5 | Trang chủ, Google |
 
