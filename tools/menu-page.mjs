@@ -4,10 +4,12 @@
 // rồi từng nhóm menu có ảnh mẫu, tên, thời gian, giá; ghi chú điều kiện ngay dưới nhóm.
 // In: nhiều trang A4 (CSS @media print trong assets/css/menu.css).
 
+import { modelSection, modelHeadScript } from "./model-campaign.mjs";
+
 const PHONE = "070-2813-6693";
 const EMAIL = "booking.yumespa.takenotsuka@gmail.com";
 
-export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS }) {
+export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_ON }) {
   const here = LANGS.find((l) => l.code === lang);
   const up = "../" + (here.dir ? "../" : "");
   const self = `${BASE}${here.dir}menu/`;
@@ -29,13 +31,15 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS }) {
 
   // 3 nhóm lớn (giám đốc 2/12): ネイル / フェイシャル / ムダ毛ケア – nút lớn ở đầu trang, mỗi nhóm có mục lục nhỏ riêng.
   const byId = Object.fromEntries(M.cats.map((c) => [c.id, c]));
-  const toc = `<nav class="m-groups" aria-label="${escAttr(u.pick)}">${M.groups.map((g) =>
+  const toc = `<nav class="m-groups" id="groups" aria-label="${escAttr(u.pick)}">${M.groups.map((g) =>
     `<a href="#${g.id}"><b>${g.key}</b><span class="m-gt">${esc(L(g.t))}</span><small>${esc(L(g.d))}</small></a>`).join("")}` +
     `<a class="m-gset" href="#sets"><b>${M.sets.no}</b><span class="m-gt">${esc(L(M.sets.t))}</span></a></nav>`;
 
+  // Nhãn trên ảnh (18/12/2026): "nail" = 当店施術例, "salon" = 店内, "illust" = hình vẽ (chú thích đã ghi), không ghi = ảnh minh họa → イメージ
+  const ptag = (kind) => kind === "illust" ? "" : `<span class="m-ptag${kind ? "" : " is-stock"}">${esc(kind === "nail" ? u.real : kind === "salon" ? u.salon : u.stock)}</span>`;
   const catHtml = (c) => {
-    const photos = (c.photos || []).map(([img, cap]) =>
-      `<figure><img src="${up}assets/img/menu/${img}-360.webp" srcset="${up}assets/img/menu/${img}-360.webp 360w, ${up}assets/img/menu/${img}-720.webp 720w" sizes="(max-width: 640px) 42vw, 170px" width="360" height="450" loading="lazy" decoding="async" alt="${escAttr(L(cap))}"><figcaption>${esc(L(cap))}</figcaption></figure>`).join("");
+    const photos = (c.photos || []).map(([img, cap, kind]) =>
+      `<figure><img src="${up}assets/img/menu/${img}-360.webp" srcset="${up}assets/img/menu/${img}-360.webp 360w, ${up}assets/img/menu/${img}-720.webp 720w" sizes="(max-width: 640px) 42vw, 170px" width="360" height="450" loading="lazy" decoding="async" alt="${escAttr(L(cap))}">${ptag(kind)}<figcaption>${esc(L(cap))}</figcaption></figure>`).join("");
     // cột gói: c.courses = [[trường, trả bằng mấy lần, số lần]] (6回=5回分, 12回=9回分, フェイシャル5回=4回分)
     const cc = c.courses || (c.course ? [["six", 5, 6]] : []);
     const cols = 2 + (c.time ? 1 : 0) + cc.length;
@@ -48,7 +52,7 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS }) {
       (c.time ? `<td class="m-min">${it.min ? esc(it.min + u.min) : "—"}</td>` : "") +
       `<td class="m-price">${fmtPrice(it)}</td>` +
       cc.map(([k, , n]) => `<td class="m-six">${it[k] ? `${yen(it[k])}${it.from ? "〜" : ""}<small>${esc(u.per)} ${per(it[k], n)}</small>` : "—"}</td>`).join("") + `</tr>`).join("");
-    const side = c.photos && c.photos.length <= 2;
+    const side = c.photos && c.photos.length > 0 && c.photos.length <= 2;
     return `<section class="m-cat${c.compact ? " is-compact" : ""}${side ? " is-side" : ""}${cc.length ? " has-six" : ""}${cc.length > 1 ? " has-six2" : ""}" id="${c.id}" aria-labelledby="${c.id}-h">
       <header class="m-sec-head"><p class="m-en"><b>${c.no}</b> ${esc(c.en)}</p><h3 id="${c.id}-h">${esc(L(c.t))}</h3></header>
       ${photos ? `<div class="m-photos">${photos}</div>` : ""}
@@ -75,6 +79,15 @@ ${list.map(catHtml).join("\n")}
         `<li><p class="m-sn"><span class="m-no">${M.sets.no}-${i + 1}</span>${esc(L(it.n))}</p><p class="m-sd">${esc(L(it.d))}</p><p class="m-sp">${it.ask ? `<span class="m-setp"><b>${esc(u.ask)}</b></span>` : `<span class="m-sum">${esc(u.sum)} ${yen(it.sum)}</span><span class="m-setp">${esc(u.setp)} <b>${yen(it.price)}</b></span>`}</p></li>`).join("")}</ul>
     </section>`;
 
+  const LINE = Y.links && Y.links.line && !/XXXX/.test(Y.links.line) ? Y.links.line : "";
+  // Thanh menu cố định dưới màn hình điện thoại – cùng 4 mục với trang chủ, giữ ngôn ngữ của trang (18/12/2026)
+  const qb = (k) => t(lang, k);
+  const quickbar = `<nav class="m-quickbar" aria-label="Quick links">
+    <a class="qb-menu" href="#groups">${esc(qb("qb.menu"))}</a>
+    ${MODEL_ON ? `<a class="qb-model js-model" href="#model">${esc(qb("qb.model"))}</a>\n    <a class="qb-book js-model-alt" href="${up}${here.dir}#booking">${esc(qb("cta.web"))}</a>` : `<a class="qb-book" href="${up}${here.dir}#booking">${esc(qb("cta.web"))}</a>`}
+    <a href="${up}${here.dir}#access">${esc(qb("qb.access"))}</a>
+    ${LINE ? `<a class="qb-line" href="${escAttr(LINE)}" target="_blank" rel="noopener">${esc(qb("qb.line"))}</a>` : ""}
+  </nav>`;
   const alternates = LANGS.map((l) => `  <link rel="alternate" hreflang="${l.hreflang}" href="${BASE}${l.dir}menu/">`).join("\n");
   const langNav = LANGS.map((l) => `<a href="${up}${l.dir}menu/"${l.code === lang ? ' aria-current="page"' : ""}>${{ ja: "日本語", vi: "Tiếng Việt", en: "English" }[l.code]}</a>`).join("");
   const title = `${u.title}｜Yume Beauty Spa & Nail`;
@@ -89,9 +102,9 @@ ${list.map(catHtml).join("\n")}
   <meta name="description" content="${escAttr(t(lang, "mp.loc") + " · " + t(lang, "mp.hours") + " · " + u.lead)}">
   <meta property="og:title" content="${escAttr(title)}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="${BASE}assets/img/menu/trend-720.webp">
+  <meta property="og:image" content="${BASE}assets/img/menu/yume-n-french-720.webp">
   <meta property="og:url" content="${self}">
-  <script>if(location.protocol==="http:"&&/(^|\\.)yumebeautyspa\\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>
+${MODEL_ON ? modelHeadScript(M) : ""}  <script>if(location.protocol==="http:"&&/(^|\\.)yumebeautyspa\\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>
   <link rel="canonical" href="${self}">
 ${alternates}
   <meta name="theme-color" content="#ffffff">
@@ -100,6 +113,7 @@ ${alternates}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${up}assets/css/menu.css">
+  <link rel="stylesheet" href="${up}assets/css/model.css">
 </head>
 <body class="lang-${lang}">
   <nav class="m-tools" aria-label="tools">
@@ -118,8 +132,10 @@ ${alternates}
       <p class="m-meta">${esc(t(lang, "mp.loc"))}<span>·</span>${esc(t(lang, "mp.open"))}</p>
       <p class="m-meta">${esc(t(lang, "mp.hours"))}<span>·</span>${esc(t(lang, "mp.pay"))}</p>
       <p class="m-price-note">${esc(u.lead)}</p>
+      <p class="m-price-note">${esc(u.extra)}</p>
     </header>
 
+    ${MODEL_ON ? modelSection({ M, esc, escAttr, yen, lang, line: LINE }, "menu") : ""}
     ${coupon}
     ${toc}
     <p class="m-photo-note">${esc(u.photo)}</p>
@@ -145,6 +161,7 @@ ${sets}
       <p class="m-legal">${esc(t(lang, "menu.legal"))}</p>
     </footer>
   </main>
+  ${quickbar}
 <script src="${up}assets/js/stats.js" defer></script>
 </body>
 </html>

@@ -12,6 +12,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { menuPage } from "./menu-page.mjs";
 import { newsPages } from "./news-page.mjs";
+import { jstToday, modelOn, modelHeadScript, modelTopbar, modelBadge, modelTile, modelSection, modelOffers } from "./model-campaign.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Địa chỉ gốc của website. Đổi tên miền thì sửa đúng một dòng này rồi dựng lại.
@@ -24,6 +25,8 @@ const LANGS = [
   { code: "vi", dir: "vi/", hreflang: "vi" },
 ];
 const CHECK = process.argv.includes("--check");
+// Ngày dựng theo giờ Nhật (thử: --today=YYYY-MM-DD). Quá hạn mục ネイルモデル (menu-data.js, cat "model".period) thì không đưa mục đó ra HTML.
+const TODAY = jstToday();
 
 const sandbox = { window: {} };
 vm.createContext(sandbox);
@@ -31,6 +34,7 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/i18n.js"), "utf8"), s
 vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/menu-data.js"), "utf8"), sandbox);
 const Y = sandbox.window.YUME;
 const M = sandbox.window.YUME_MENU;
+const MODEL_ON = modelOn(M, TODAY);
 const template = fs.readFileSync(path.join(ROOT, "src/template.html"), "utf8");
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -71,6 +75,34 @@ function menuHtml(lang) {
   }).join("");
 }
 
+// Khối "メニュー・料金" ngay dưới ảnh lớn (giám đốc 18/12/2026: "mở web ra là thấy menu chính, dễ bấm"):
+// ô ネイルモデル (khi còn hạn) + 4 ô ảnh thật A ネイル / B フェイシャル / C ムダ毛ケア / C2 キッズ, giá "¥…〜" tính từ menu-data.js.
+// Liên kết menu/#… được assets/js/menu-sheet.js mở thành bảng menu trượt ngay trên trang.
+function mainMenu(lang) {
+  const u = M.ui[lang];
+  const byId = Object.fromEntries(M.cats.map((c) => [c.id, c]));
+  const from = (ids) => Math.min(...ids.flatMap((id) => byId[id] ? byId[id].items : []).filter((it) => it.price && !it.soon).map((it) => it.price));
+  const fmt = (n) => lang === "ja" ? `${yen(n)}<small>〜</small>` : `<small>${esc(u.from)}</small>${yen(n)}`;
+  const g = (id) => M.groups.find((x) => x.id === id);
+  const tile = (href, img, key, title, desc, price) =>
+    `<li><a href="${href}"><img src="assets/img/menu/${img}-360.webp" srcset="assets/img/menu/${img}-360.webp 360w, assets/img/menu/${img}-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt="">` +
+    `<span class="mm-body"><em>${esc(key)}</em><b>${esc(title)}</b><small>${esc(desc)}</small><strong>${fmt(price)}</strong></span></a></li>`;
+  const tiles = [
+    tile("menu/#g-nail", "yume-n-stone", `A · ${g("g-nail").en}`, t(lang, "sv.nail"), t(lang, "sv.nail.d"), from(g("g-nail").from)),
+    tile("menu/#g-facial", "yume-s-scope", `B · ${g("g-facial").en}`, t(lang, "sv.facial"), t(lang, "sv.facial.d"), from(g("g-facial").from)),
+    tile("menu/#g-hair", "yume-s-room", `C · ${g("g-hair").en}`, t(lang, "sv.hair"), t(lang, "sv.hair.d"), from(["light"])),
+    tile("menu/#kids", "kids-map", `C2 · KIDS`, t(lang, "sv.kids"), t(lang, "sv.kids.d"), from(["kids"]))
+  ].join("");
+  const h = { M, esc, escAttr, yen, lang };
+  return `<section class="mm" id="main-menu" aria-labelledby="mm-title">
+    <div class="wrap">
+      <div class="mm-head"><h2 id="mm-title">${esc(t(lang, "mm.title"))}</h2><a class="mm-all" href="menu/">${esc(u.all)}</a></div>
+      <ul class="mm-list">${MODEL_ON ? modelTile(h) : ""}${tiles}</ul>
+      <p class="note small mm-note">${esc(u.extra)}</p>
+    </div>
+  </section>`;
+}
+
 function faqJsonLd(lang) {
   const entities = [];
   for (let i = 1; t(lang, "faq.q" + i); i++) {
@@ -101,6 +133,21 @@ function page(lang) {
   // 2. Bảng giá nằm sẵn trong HTML
   html = html.replace('<div class="menu-grid" id="menu-grid"></div>',
     `<div class="menu-grid" id="menu-grid" data-static="1">${menuHtml(lang)}</div>`);
+
+  // 2a. Mục ネイルモデル (còn hạn): dải trên cùng, nhãn trên ảnh lớn, menu đầu trang, mục riêng; hết hạn thì bỏ hẳn
+  //     và phần thay thế (.js-model-alt: dải khai trương, nhãn ¥4,500, nút WEB予約 ở thanh dưới) hiện bình thường.
+  const LINE0 = Y.links && Y.links.line && !/XXXX/.test(Y.links.line) ? Y.links.line : "";
+  const hm = { M, esc, escAttr, yen, lang, line: LINE0 };
+  html = html.replace("<!--MAIN_MENU-->", mainMenu(lang));
+  if (MODEL_ON) {
+    html = html.replace("<!--MODEL_TOPBAR-->", modelTopbar(hm))
+      .replace("<!--MODEL_BADGE-->", modelBadge(hm))
+      .replace("<!--MODEL_SECTION-->", modelSection(hm, "home"));
+  } else {
+    html = html.replace(/<!--MODEL_[A-Z]+-->\n?/g, "")
+      .replace(/<a\b[^>]*\bjs-model(?![\w-])[^>]*>[^<]*<\/a>\n?/g, "")
+      .replace(/ js-model-alt\b/g, "");
+  }
 
   // 2b. Giá "¥…〜" của 3 thẻ nhóm ở mục Service (tính từ menu-data.js, groups[].from)
   html = html.replace(/__SVFROM_([a-z-]+)__/g, (_w, gid) => {
@@ -150,11 +197,12 @@ function page(lang) {
       }))
     }))
   };
+  if (MODEL_ON) catalog.itemListElement.unshift(modelOffers({ M, lang }));
   html = html.replace('"hasOfferCatalog": "__OFFERS__"', `"hasOfferCatalog": ${JSON.stringify(catalog)}`);
 
   // 4. Địa chỉ chuẩn và liên kết giữa ba bản ngôn ngữ
   const alternates = LANGS.map((l) => `  <link rel="alternate" hreflang="${l.hreflang}" href="${BASE}${l.dir}">`).join("\n");
-  const headExtra = `  <script>if(location.protocol==="http:"&&/(^|\\.)yumebeautyspa\\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>\n  <link rel="canonical" href="${BASE}${here.dir}">\n${alternates}\n` +
+  const headExtra = (MODEL_ON ? modelHeadScript(M) : "") + `  <script>if(location.protocol==="http:"&&/(^|\\.)yumebeautyspa\\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>\n  <link rel="canonical" href="${BASE}${here.dir}">\n${alternates}\n` +
     `  <link rel="alternate" hreflang="x-default" href="${BASE}">\n` +
     `  <meta property="og:url" content="${BASE}${here.dir}">\n` +
     `  <script type="application/ld+json">\n${faqJsonLd(lang)}\n  </script>\n`;
@@ -188,7 +236,7 @@ function sitemap(extra) {
 }
 
 const outputs = new Map(LANGS.map((l) => [l.dir + "index.html", page(l.code)]));
-for (const l of LANGS) outputs.set(l.dir + "menu/index.html", menuPage(l.code, { Y, M, t, esc, escAttr, yen, BASE, LANGS }));
+for (const l of LANGS) outputs.set(l.dir + "menu/index.html", menuPage(l.code, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_ON }));
 // Tin làm đẹp (src/news.json): news/, news/<slug>/ cho từng ngôn ngữ
 const news = newsPages(ROOT, { Y, M, esc, escAttr, yen, BASE, LANGS });
 for (const [file, html] of news.pages) outputs.set(file, html);

@@ -209,3 +209,29 @@ h1, h2 { margin: 0; font-weight: 500; }
   .m-cat { margin-bottom: 6mm; }
   a { text-decoration: none; }
 }
+
+/* 18/12/2026: nhãn trên ảnh (当店施術例 / 店内 / イメージ) + thanh menu cố định dưới màn hình điện thoại */
+.m-photos figure { position: relative; }
+.m-ptag { position: absolute; top: .35rem; left: .35rem; padding: .1rem .4rem; font-size: .6rem; letter-spacing: .06em; line-height: 1.5; color: #1F1F1F; background: rgba(255,255,255,.9); }
+.m-ptag.is-stock { color: #5F5A57; }
+.m-quickbar { display: none; }
+@media (max-width: 760px) {
+  .m-quickbar { display: flex; gap: .35rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; padding: .4rem .45rem calc(.4rem + env(safe-area-inset-bottom));
+    background: #fff; border-top: 1px solid var(--line); }
+  .m-quickbar a { flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; padding: .3rem .2rem;
+    font-size: .8rem; font-weight: 500; line-height: 1.25; letter-spacing: .04em; text-align: center; text-decoration: none; color: #1F1F1F; border: 1px solid #1F1F1F; }
+  .m-quickbar .qb-menu { background: #1F1F1F; color: #fff; }
+  .m-quickbar .qb-model { background: #A8475A; border-color: #A8475A; color: #fff; }
+  .m-quickbar .qb-line { background: #06C755; border-color: #06C755; color: #fff; }
+  body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+  #groups, .m-group, .m-cat, #model, #coupon { scroll-margin-top: 4.5rem; }
+}
+@media print { .m-quickbar, .m-ptag { display: none !important; } }
+@media (max-width: 480px) {
+  .m-title { gap: .6rem; letter-spacing: .12em; }
+  .m-title::before, .m-title::after { flex-basis: 24px; }
+  #model, #coupon, #groups, .m-group, .m-cat { scroll-margin-top: 6.5rem; }
+  .model-menu { padding: 1.1rem 1rem 1rem; }
+  .model-menu h2 { font-size: 1.22rem; letter-spacing: .04em; }
+  .model-menu .model-star h3 { font-size: 1.2rem; padding-right: 4.2rem; }
+}

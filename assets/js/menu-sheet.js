@@ -71,6 +71,19 @@
     return '<li><button type="button" class="ms-tile grp-' + (g.key || "x").toLowerCase() + '" data-go="ms-' + g.id + '"><b>' + esc(g.key || "") + '</b><span class="ms-tt">' + esc(L(g.t)) + "</span>" +
       (from ? '<span class="ms-tf">' + yen(from) + "〜</span>" : "") + '<small>' + esc(L(g.d)) + "</small></button></li>";
   }).join("") + "</ul></section>";
+  // 18/12/2026: mục 期間限定 ネイルモデル (menu-data.js, cat "model", không thuộc nhóm A/B/C) ở đầu bảng – chỉ khi còn hạn
+  // (class "model-off" trên <html> do script đầu trang đặt khi quá menu-data.js period[1]).
+  var MC = M.cats.filter(function (c) { return c.campaign && c.id === "model"; })[0];
+  if (MC && !document.documentElement.classList.contains("model-off")) {
+    chips.push('<button type="button" class="ms-chip ms-chip-model" data-go="ms-model">' + esc(L(MC.t)) + "</button>");
+    body += '<section class="ms-sec ms-model" id="ms-model"><p class="ms-en">' + esc(MC.en) + "</p><h3>" + esc(L(MC.title)) + "</h3>" +
+      '<p class="ms-promo">' + esc(L(MC.periodText)) + '</p><ul class="ms-list">' +
+      MC.items.map(function (it, i) {
+        return '<li class="ms-item" data-cheap="' + (it.price <= 6000 ? 1 : 0) + '" data-quick="0"><span class="ms-n"><b class="ms-no">' + esc(MC.no + "-" + (i + 1)) + "</b>" +
+          (it.star ? '<em class="ms-star">' + esc(U.rec || U.star) + "</em>" : "") + esc(L(it.s || it.n)) + (it.sd ? "<small>" + esc(L(it.sd)) + "</small>" : "") + "</span>" +
+          '<span class="ms-t">' + esc(L(it.dur)) + '</span><span class="ms-p">' + priceHtml(it) + "</span></li>";
+      }).join("") + '</ul><p class="ms-note">' + esc([L(MC.scope), L(MC.tipNote)].concat(MC.cond.map(L), [L(MC.book)]).join(" ")) + "</p></section>";
+  }
   groups.forEach(function (g) {
     var list = g.cats.map(function (id) { return byId[id]; }).filter(Boolean);
     chips.push('<button type="button" class="ms-chip" data-go="ms-' + g.id + '">' + (g.key ? g.key + ' ' : '') + esc(L(g.t)) + "</button>");

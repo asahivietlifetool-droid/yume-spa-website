@@ -1,4 +1,5 @@
-/* Thẻ ảnh "Tuyển mẫu móng ¥2,990" (giám đốc 7/12/2026: đăng mọi nền tảng, hạn đến hết 16/12). Bài: docs/sns/kho-bai/mau-mong-1216.json
+/* ĐÃ KẾT THÚC 16/12/2026 – không đăng lại. Thay bằng 期間限定 ネイルモデル募集 (18/12/2026, 19/12/2026–18/2/2027), dữ liệu ở assets/js/menu-data.js cat "model" (mã A10-1…A10-5).
+   Thẻ ảnh "Tuyển mẫu móng ¥2,990" (giám đốc 7/12/2026: đăng mọi nền tảng, hạn đến hết 16/12). Bài: docs/sns/kho-bai/mau-mong-1216.json
    Dựng: node docs/sns/kho-bai/render.mjs --f=the-mau-mong   (kiểm tràn: thêm --check)
    Giá ¥2,990 là giá mẫu do giám đốc đặt 7/12, KHÔNG có trong menu-data.js / Square → chỉ nhận đăng ký qua LINE.
    Nội dung mặc định agent chọn (giám đốc chưa nói rõ): gel tay một màu hoặc ombre nhũ; đến làm 12/12–16/12; đồng ý cho chụp ảnh tay đăng SNS/HP; hết suất thì dừng. */

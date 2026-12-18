@@ -1,0 +1,61 @@
+/* Yume Spa – mục "期間限定 ネイルモデル募集" (giám đốc 18/12/2026). Dùng cho trang chủ (.model-home) và trang menu/ (.model-menu).
+   Dữ liệu: assets/js/menu-data.js (cat "model"); HTML: tools/model-campaign.mjs.
+   Hết hạn: script đầu trang thêm class "model-off" vào <html> → ẩn .js-model, hiện .js-model-alt. */
+.model-off .js-model { display: none !important; }
+html:not(.model-off) .js-model-alt { display: none !important; }
+
+.model { --rose: #A8475A; --rose-deep: #8E3B4A; --gold2: #F4D98A; --mline: #EBD3CB; color: #1F1F1F; }
+.model-home { padding: clamp(2.25rem, 6vw, 4rem) clamp(1.25rem, 4vw, 2.5rem); background: linear-gradient(180deg, #FFF7F3 0%, #FBECE6 100%);
+  border-bottom: 1px solid var(--mline); scroll-margin-top: 4.5rem; }
+.model-home .model-wrap { max-width: 1120px; margin: 0 auto; }
+.model-menu { margin: 1.6rem 0 1.4rem; padding: 1.3rem 1.3rem 1.2rem; background: linear-gradient(180deg, #FFF7F3 0%, #FBECE6 100%); border: 1px solid #E2BDB3; }
+
+.model-badge { display: flex; align-items: center; gap: .6rem; margin: 0 0 .6rem; font-size: .72rem; letter-spacing: .24em; color: var(--rose); }
+.model-badge span { letter-spacing: .12em; color: #fff; background: var(--rose); padding: .2rem .6rem; }
+.model h2 { margin: 0; font-family: var(--mincho); font-weight: 500; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.4; letter-spacing: .08em; }
+.model-menu h2 { font-size: 1.45rem; font-weight: 600; }
+.lang-vi .model h2, .lang-en .model h2, html[lang="vi"] .model h2, html[lang="en"] .model h2 { letter-spacing: .02em; }
+.model-period { display: inline-block; margin: .7rem 0 .1rem; padding: .3rem .7rem; font-size: .85rem; font-weight: 500; line-height: 1.5; background: #fff; border: 1px solid #E7C9C0; }
+.model-lead { max-width: 46rem; margin: .6rem 0 0; font-size: .9rem; line-height: 1.8; color: #5F5A57; }
+
+.model-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(.8rem, 2vw, 1.25rem); margin-top: clamp(1.2rem, 3vw, 1.75rem); }
+.model-star { position: relative; padding: 1.5rem 1.4rem 1.25rem; background: #1F1F1F; color: #fff; box-shadow: 0 18px 40px -22px rgba(142,59,74,.6); }
+.model-rec { position: absolute; top: 0; right: 0; margin: 0; padding: .3rem .75rem; font-size: .7rem; font-weight: 500; letter-spacing: .14em; color: #1F1F1F; background: var(--gold2); }
+.model-star h3 { margin: 0; padding-right: 4.5rem; font-family: var(--mincho); font-weight: 500; font-size: 1.5rem; line-height: 1.35; letter-spacing: .06em; }
+.model-sd { margin: .2rem 0 0; font-size: .82rem; color: #F2C9C0; }
+.model-price { margin: .55rem 0 .15rem; font-family: var(--mincho); font-size: clamp(2.1rem, 5vw, 2.7rem); line-height: 1.1; color: var(--gold2); }
+.model-price small { font-size: .5em; }
+.model-dur { margin: 0; font-size: .88rem; }
+.model-scope { margin: .85rem 0 0; padding-top: .75rem; border-top: 1px solid rgba(255,255,255,.22); font-size: .78rem; line-height: 1.7; color: rgba(255,255,255,.85); }
+
+.model-items { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; align-content: start; }
+.model-items li { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "n p" "t p"; align-items: center; gap: .1rem 1rem; padding: .85rem 1rem; background: #fff; border: 1px solid var(--mline); }
+.mi-n { grid-area: n; font-size: 1rem; font-weight: 500; line-height: 1.45; }
+.mi-t { grid-area: t; font-size: .78rem; color: #5F5A57; }
+.mi-p { grid-area: p; font-family: var(--mincho); font-size: 1.4rem; color: var(--rose-deep); white-space: nowrap; }
+.mi-p small { font-size: .62em; }
+.model-items .mi-tip { display: block; padding: .6rem 1rem; background: transparent; border: 1px dashed #DDB3A8; }
+.mi-tip .mi-n { font-size: .82rem; font-weight: 400; color: #5F5A57; }
+.model-no { display: inline-block; margin-right: .45rem; font-family: var(--body); font-size: .72rem; font-weight: 600; letter-spacing: .02em; color: #8A6A5C; }
+.model-star .model-no { color: var(--gold2); }
+
+.model-cond { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .3rem; font-size: .8rem; line-height: 1.7; color: #5F5A57; }
+.model-cond li { position: relative; padding-left: 1.1em; }
+.model-cond li::before { content: "・"; position: absolute; left: 0; }
+.model-cond a { color: inherit; text-underline-offset: 3px; }
+.model-book { margin: 1rem 0 0; font-size: .92rem; font-weight: 500; }
+.model-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: .9rem 0 0; }
+.model-actions a { display: inline-block; padding: .95rem 1.5rem; font-size: .9rem; letter-spacing: .06em; text-align: center; text-decoration: none; border: 1px solid #1F1F1F; color: #1F1F1F; background: transparent; }
+.model-actions .model-line { background: #06C755; border-color: #06C755; color: #fff; font-weight: 500; }
+.model-actions .model-line:hover { background: #05b04b; }
+.model-actions .model-more:hover { background: #1F1F1F; color: #fff; }
+@media (max-width: 760px) {
+  .model-body { grid-template-columns: 1fr; }
+  .model-actions a { flex: 1 1 auto; }
+  .model-star h3 { font-size: 1.35rem; }
+}
+@media print {
+  .model-off .js-model { display: none !important; }
+  .model-star { box-shadow: none; }
+  .model-actions { display: none; }
+}

@@ -21,7 +21,8 @@
       var h = document.createElement("h3"); h.innerHTML = "<i aria-hidden='true'></i>" + t("gallery." + g);
       var grid = document.createElement("div"); grid.className = "tilt-grid";
       var items = G[g] || [];
-      var n = Math.max(items.length, G.slots || 3);
+      if (!items.length) return;  // 18/12/2026: nhóm chưa có ảnh thì không hiện ô trống
+      var n = Math.max(items.length, G.slots || 0);
       for (var i = 0; i < n; i++) {
         var it = items[i];
         if (it) {

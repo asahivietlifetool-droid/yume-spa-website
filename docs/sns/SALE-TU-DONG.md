@@ -37,7 +37,7 @@ Giám đốc 7/12: "cho các tác vụ tự tìm kiếm khách tiềm năng và 
 - **Ảnh móng thật của quán** (giám đốc gửi 8/12): `docs/sns/kho-bai/anh-that/n01–n12.jpg` (4:5, đã bỏ phần mặt) – ưu tiên hơn ảnh minh họa cho story, nhóm FB, Google Maps; ảnh thật thì không ghi 「※写真はイメージです」. Thẻ có chữ "12.19 GRAND OPEN" + đếm ngược: `docs/sns/kho-bai/img/at-*.png`. Bài đăng 15:00 mỗi ngày 9–17/12 do task `yume-anh-that-15h` lo (`anh-that-0917.json`) – lượt sale không đăng lại các bài đó.
 - **Nhóm FB 2 bài/ngày**: lượt sáng 1 nhóm, lượt tối 1 nhóm của **tệp khác** (Nhật / Việt / Philippines / người Hoa xoay vòng), mỗi nhóm cách ≥7 ngày, đúng nội quy.
 - **Threads từ 9/12/2026 (giám đốc duyệt):** tối đa **1 bài/ngày**, **không để link trong bài** (ghi "ご予約はプロフィールのリンクから。LINE @534zwthb"). 7–8/12 Threads gỡ 4 bài vì spam ("actions at high volume") khi lịch có 3–4 bài/ngày kèm 2 link; cả bài không link cũng bị gỡ → số lượng là nguyên nhân chính. Đã gửi Request review cả 4 bài ngày 9/12. Lịch Threads đã hẹn 1 bài/ngày đến 26/12 → lượt sale KHÔNG đăng thêm bài Threads đến hết 26/12.
-- **Bài miễn phí theo dịp** (khi không có bài hẹn sẵn hôm đó trên kênh): Threads/X 1 bài ngắn/ngày từ ưu đãi thật đang chạy (tuyển mẫu ¥2,990 đến 16/12; nhận khách 12/12; khai trương 19/12; sau đó 年末年始ネイル, 成人式, Tết – chỉ giá trong menu-data.js), thẻ địa phương + thẻ của tệp khách. Viết theo skill `viet-tu-nhien`, đúng từ cấm trong BAN-GIAO; không gạch giá; ảnh chỉ lấy từ kho-bai hoặc ảnh thật nhân viên gửi.
+- **Bài miễn phí theo dịp** (khi không có bài hẹn sẵn hôm đó trên kênh): Threads/X 1 bài ngắn/ngày từ ưu đãi thật đang chạy (期間限定 ネイルモデル募集 19/12/2026–18/2/2027, giá trong menu-data.js mã A10; khai trương 19/12; sau đó 年末年始ネイル, 成人式, Tết – chỉ giá trong menu-data.js), thẻ địa phương + thẻ của tệp khách. Viết theo skill `viet-tu-nhien`, đúng từ cấm trong BAN-GIAO; không gạch giá; ảnh chỉ lấy từ kho-bai hoặc ảnh thật nhân viên gửi.
 - **Google Maps**: bài "Ưu đãi"/"Cập nhật" miễn phí (theo lịch ở mục ưu tiên 5); hỏi đáp tự đặt câu hỏi thường gặp (giờ, giá từ, tiếng Việt/Anh/Trung) nếu Google còn cho.
 - **Trang tin/lịch sự kiện địa phương** có mẫu gửi miễn phí: mỗi tuần 1 nơi mới (mục việc tuần).
 - **Hợp tác miễn phí**: tiệm hàng xóm chia sẻ story qua lại (mục dưới).
@@ -58,7 +58,7 @@ Mỗi tuần (lượt sáng thứ Tư):
 
 ## Nền tảng chưa có tài khoản (cần giám đốc tạo – agent không nhập mật khẩu/mã xác minh)
 - ジモティー (gói miễn phí): bài tuyển mẫu/ưu đãi. (エキテン: giám đốc dặn 2/12 tạm bỏ qua.)
-- minimo (ứng dụng tìm mẫu nail/mi lớn nhất Nhật): đăng tuyển mẫu móng – hợp nhất với đợt ¥2,990.
+- minimo (ứng dụng tìm mẫu nail/mi lớn nhất Nhật): đăng tuyển mẫu móng – theo đợt 期間限定 ネイルモデル募集 (A10, đến 18/2/2027). Đợt ¥2,990 cũ đã kết thúc 16/12.
 - Yahoo!プレイス, Bing Places: hồ sơ tiệm miễn phí (cần ID Yahoo/Microsoft của quán).
 - Pinterest (tài khoản doanh nghiệp): ghim mẫu móng dẫn về website.
 - 小红书 (Xiaohongshu/RED): kênh số 1 của người Trung Quốc ở Nhật để tìm tiệm làm đẹp – rất nên có.
@@ -69,7 +69,7 @@ Khi giám đốc tạo xong và đăng nhập sẵn trên Chrome, agent đưa v�
 
 ## Trả lời khách – được nói gì
 - Giá: chỉ lấy từ `assets/js/menu-data.js` (ghi "〜から / chỉ từ" khi có nhiều mức). Không tự đặt giảm giá.
-- Ưu đãi đang chạy được phép nhắc: tuyển mẫu móng gel tay ¥2,990 (đến hết 16/12, đặt qua LINE hoặc điện thoại, không qua Square); thẻ tích điểm; ưu đãi khai trương trong `BAN-GIAO-CODEX.md`.
+- Ưu đãi đang chạy được phép nhắc: 期間限定 ネイルモデル募集 (18/12/2026: đối tượng ngày làm 19/12/2026–18/2/2027; シンプル ¥2,500〜 / フレンチ・グラデーション ¥3,500〜 / 持ち込み ¥6,500〜 / ジェル載せ放題 ¥5,500〜 チップ代別; giá, thời gian, điều kiện lấy từ `assets/js/menu-data.js` cat "model" – là giá mẫu, KHÔNG viết như giảm giá, không 通常価格/%OFF, không 研修中/新人; đặt qua LINE; từ 19/2/2027 không nhắc nữa); thẻ tích điểm; ưu đãi khai trương trong `BAN-GIAO-CODEX.md`. Đợt tuyển mẫu ¥2,990 (7/12, 12–16/12) đã KẾT THÚC – không đăng lại.
 - Đặt lịch: LINE @534zwthb, website yumebeautyspa.com (Square), điện thoại của tiệm (số in trên ảnh bìa/website).
 - Nhận khách từ 12/12, khai trương 19/12, 10:00–22:00 (nhận cuối 20:30), cửa Đông ga 竹ノ塚 đi bộ 1 phút.
 - Không trả lời tin chào bán dịch vụ (đăng báo "miễn phí", SEO, quảng cáo…): ghi vào nhật ký, không bấm link.
