@@ -56,6 +56,10 @@ Mỗi dịch vụ dùng một ảnh vuông 1200×1200, cắt từ ảnh thật t
 
 A1-8 メンズ giữ ảnh mạng, chú thích ghi rõ không phải ảnh của quán. C1/C2/B2 chưa có ảnh.
 
+Kết quả (19/12, đã kiểm trên trang đặt lịch công khai): 22 ảnh đã thay, ảnh mẫu cũ chỉ gỡ khỏi dịch vụ (vẫn còn trong thư viện ảnh Square). Câu đầu mô tả: nail A1/A2/A4 「※写真は当店の施術例です。デザインや追加メニューにより料金が異なります。」; B1-1/B1-3/B1-4 「※写真は当店の施術ルームです。」; B1-2 「※写真は当店のフェイシャルケアの様子です。」; A10-1…4 thêm 「※写真は当店の施術例です。パーツ・ストーンは別料金です。」, giá vẫn 変動価格; A10-5 vẫn ẩn.
+- Lưu ý khi sửa mô tả trên Square Dashboard: ô mô tả gộp mất các chỗ xuống dòng cũ; bấm Save là mô tả thành một đoạn liền. Sửa mô tả nhiều đoạn thì phải gõ lại các chỗ xuống dòng. C2-2 và C2-3 trên trang công khai hiện đã bị dính thành một đoạn (chưa sửa).
+- B1-2 thấy mặt khách (đắp mặt nạ, nhắm mắt): cần giám đốc xác nhận khách đã đồng ý, tốt nhất bằng văn bản; chưa có thì thay ảnh khác hoặc làm mờ mặt. Ảnh/video làm mặt trên web và Google cũng vậy.
+
 ## Google Maps (19/12)
 - Tên doanh nghiệp giữ nguyên "Yume Beauty Spa & Nail" (không thêm "(Yume Spa)" vào tên – trái nguyên tắc tên của Google).
 - Mô tả: câu đầu thêm 「（ユメ ビューティースパ＆ネイル／愛称：Yume Spa）」; cuối đoạn truy cập thêm 「広めの駐輪場がございます。専用駐車場はございませんが、お店の向かいにコインパーキング（有料）がございます。」; thêm dòng 「お支払いは現金・クレジットカード・交通系IC・電子マネー・QRコード決済（PayPayなど）がご利用いただけます。」 (650/750 ký tự).
