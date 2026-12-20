@@ -48,3 +48,4 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Quy trình mới: `docs/sns/DAY-TUONG-TAC-BAI-NHAN-VIEN.md`. Chia sẻ story / ghim bài: chờ giám đốc cho phép.
 - Bài đã hẹn giờ từ trước còn chạy 21–26/12 (theo nhật ký: FB 竹ノ塚 15:00 mỗi ngày, Google 22/24/26, Threads 12:00 mỗi ngày, FB VI/EN, X, story) → hỏi giám đốc hủy hay để chạy nốt.
 - 21/12: giám đốc chọn "Để chạy nốt đến 26/12" → giữ nguyên các bài đã hẹn 21–26/12, không hủy; task coi đó là bài cũ của agent, không phải bài nhân viên.
+- 21/12: giám đốc "Cho phép AI tự chia sẻ story" → task chia sẻ mỗi bài nhân viên (đã qua kiểm) 1 lần lên story của tài khoản đã đăng, ≤3 story/tài khoản/ngày; ghim bài vẫn chưa cho phép.

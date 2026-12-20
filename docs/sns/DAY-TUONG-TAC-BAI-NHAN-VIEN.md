@@ -10,9 +10,25 @@ Từ 20/12/2026:
 Đã góp ý qua ChatGPT YUME-ENG-01 (20/12): hướng đi đúng; agent không tự bấm thích/theo dõi hàng loạt; chia sẻ story và ghim bài phải được giám đốc cho phép.
 
 ## Quyền hiện tại (giám đốc đổi bằng cách sửa dòng này)
-- Chia sẻ bài nhân viên lên story của tiệm: **CHƯA CHO PHÉP**. Agent chỉ đề xuất bài nên chia sẻ, nhân viên tự bấm.
-- Ghim bài tốt nhất tuần: **CHƯA CHO PHÉP**. Agent chỉ đề xuất.
+- Chia sẻ bài nhân viên lên story của tiệm: **ĐÃ CHO PHÉP** (giám đốc 21/12/2026: "Cho phép AI tự chia sẻ story"). Cách làm ở mục "Chia sẻ story" dưới đây.
+- Ghim bài tốt nhất tuần: **CHƯA CHO PHÉP**. Agent chỉ đề xuất, không tự ghim.
 - Bài đã hẹn giờ từ trước 21–26/12 (Threads, FB 3 Trang, X, Google, story): **giám đốc 21/12 cho chạy nốt đến 26/12**, không hủy. Đây là bài cũ của agent, không tính là bài nhân viên (chữ ở `docs/sns/threads/lich-threads.json`, `docs/sns/kho-bai/da-long-19-12.json`, `docs/sns/kho-bai/tuan-20-26-12.json`, `docs/sns/story/stories-3-26-12.json`), nhưng vẫn trả lời bình luận dưới các bài này. Sau 26/12 không còn bài hẹn nào.
+
+## Chia sẻ story (đã cho phép từ 21/12/2026)
+- **Bài được chia sẻ:** bài nhân viên mới, đã qua bước kiểm, không có lỗi. Bài có lỗi thì chờ sửa xong mới chia sẻ. Không chia sẻ lại bài hẹn giờ cũ của agent (đến 26/12 đã có story hẹn sẵn).
+- **Mỗi bài chia sẻ 1 lần** lên story của chính tài khoản đã đăng bài:
+  - bài IG → story IG;
+  - bài FB Trang nào → story Trang đó.
+  - Bài tiếng Việt hoặc tiếng Anh hợp khách nước ngoài thì có thể thêm 1 lần lên story Trang YUME SPA (VI) / Tokyo (EN).
+  - Threads, X, TikTok, Google: không có story để chia sẻ → bỏ qua.
+- **Tối đa 3 story mỗi tài khoản mỗi ngày**, tính cả story hẹn giờ cũ. Cách nhau ít nhất 2 giờ.
+- **Cách làm, theo thứ tự ưu tiên:**
+  1. Nút "Chia sẻ lên tin / Share to story" ngay trên bài.
+  2. Không có nút trên web → Meta Business Suite, phần tạo tin. Dùng ảnh/video gốc của bài: tải về thư mục tạm ngoài repo, không chỉnh, không thêm chữ quảng cáo mới.
+  - Có thể thêm nhãn liên kết `https://yumebeautyspa.com/?utm_source=<ig|fb>&utm_medium=story&utm_campaign=staff`.
+- **Không làm được** (web không hỗ trợ, đòi đăng nhập/xác minh) → ghi "chưa chia sẻ được – nhân viên chia sẻ bằng điện thoại" vào gợi ý cuối ngày.
+- **Ghi nhật ký:** mỗi story đã chia sẻ (bài nào, tài khoản nào, giờ). Cột `ghi_chu` trong CSV ghi "story <kênh> <giờ>".
+- Nền tảng báo hạn chế → dừng chia sẻ story, báo giám đốc.
 
 ## Agent làm mỗi lượt (11:30, 15:30, 21:30)
 1. **Tìm bài mới của nhân viên** trên FB 3 Trang (竹ノ塚 JA, YUME SPA VI, Tokyo EN), Instagram, Threads, X, TikTok và ảnh/bài mới trên hồ sơ Google.
@@ -41,7 +57,7 @@ Từ 20/12/2026:
 
 ## Agent không làm
 - Không tự viết/đăng bài, story, bài nhóm, bài Google, bài website mới.
-- Không tự chia sẻ hay ghim khi mục "Quyền hiện tại" chưa cho phép.
+- Không tự ghim (chưa cho phép). Story chỉ chia sẻ theo mục "Chia sẻ story".
 - Không sửa, xóa, ẩn bài hay bình luận.
 - Không bình luận giả làm khách; không dùng tài khoản cá nhân giả khách; không nhóm đổi like; không mua like/follow; không gắn thẻ người lạ; không nhắn tin riêng hàng loạt.
 - X: không tự bấm thích (luật X cấm tự động thích ngoài API).
