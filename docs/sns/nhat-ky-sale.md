@@ -39,3 +39,12 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Giám đốc duyệt sửa Threads ("ok làm thế đi"): xóa bản hẹn 08a cũ (có link); lịch còn 1 bài/ngày 9–26/12, bỏ link trong bài (ghi "ご予約はプロフィールのリンクから。LINE @534zwthb"), 21 bài khác → bo-qua; đã hẹn lại 18 bài trên Threads (kiểm trong Drafts: 18 bài, 0 link). Gửi Request review 4 bài bị gỡ – cả 4 đang "In review".
 - Bài r3 (không link) cũng bị gỡ → nguyên nhân chính là đăng nhiều bài/ngày. Quy tắc mới ghi vào SALE-TU-DONG.md và threads/HEN-GIO-THREADS.md: Threads ≤1 bài/ngày, không link; lượt sale không đăng thêm Threads đến 26/12.
 - Ghi nhận: Threads mới có 1 người theo dõi, 30 ngày 56 lượt xem → kênh nhỏ, ưu tiên IG/FB/Google.
+
+## 20/12/2026 khuya – đổi cách làm (giám đốc)
+- Giám đốc: "Không đăng bài tự động lên các nền tảng nữa mà hãy giúp đẩy tương tác các bài mà nhân viên tôi sẽ đăng kể từ hôm nay."
+- Tạm dừng task `yume-threads-nap-lich` (nạp lịch Threads) và `yume-anh-that-15h` (đăng ảnh 15:00).
+- Task `yume-sale-moi-ngay`: bỏ bước đăng bài nhóm FB, story, Threads/X theo dịp, Google 2 bài/tuần, bài 美容コラム + chia sẻ link; thêm tìm – kiểm – trả lời bình luận – đo số liệu bài nhân viên; chạy 11:30, 15:30, 21:30.
+- X: không tự bấm thích nữa (ChatGPT YUME-ENG-01: luật X cấm tự động thích).
+- Quy trình mới: `docs/sns/DAY-TUONG-TAC-BAI-NHAN-VIEN.md`. Chia sẻ story / ghim bài: chờ giám đốc cho phép.
+- Bài đã hẹn giờ từ trước còn chạy 21–26/12 (theo nhật ký: FB 竹ノ塚 15:00 mỗi ngày, Google 22/24/26, Threads 12:00 mỗi ngày, FB VI/EN, X, story) → hỏi giám đốc hủy hay để chạy nốt.
+

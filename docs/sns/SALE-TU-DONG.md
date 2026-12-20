@@ -1,6 +1,8 @@
 # Sale tự động – việc hằng ngày của agent (từ 7/12/2026)
 
-Giám đốc 7/12: "Tự nghiên cứu chiến thuật marketing và đem khách hàng về, tự đặt tự chạy. Giờ bạn là nhân viên sale." Task chạy: `yume-sale-moi-ngay` (2 lượt/ngày: 11:30 và 19:30; giám đốc 7/12 tối: gấp đôi mức tương tác). Nhật ký: `docs/sns/nhat-ky-sale.md`.
+> **Từ 20/12/2026 (giám đốc): KHÔNG đăng bài tự động nữa.** Agent không tự viết/đăng bài, story, bài nhóm FB, bài Google, bài Threads/X hay bài 美容コラム website. Việc chính: đẩy tương tác cho bài nhân viên đăng – xem `docs/sns/DAY-TUONG-TAC-BAI-NHAN-VIEN.md` (ưu tiên hơn mọi mục bên dưới). Các mục "quảng cáo miễn phí", "nhóm FB 2 bài/ngày", "bài theo dịp", "Google 2 bài/tuần", "chia sẻ bài viết", "bài 美容コラム" dưới đây **đã dừng**; trả lời khách, tìm người đang hỏi tiệm, tương tác địa phương IG (không tự thích trên X) vẫn giữ.
+
+Giám đốc 7/12: "Tự nghiên cứu chiến thuật marketing và đem khách hàng về, tự đặt tự chạy. Giờ bạn là nhân viên sale." Task chạy: `yume-sale-moi-ngay` (từ 21/12: 3 lượt/ngày 11:30, 15:30, 21:30; trước đó 11:30 và 19:30; giám đốc 7/12 tối: gấp đôi mức tương tác). Nhật ký: `docs/sns/nhat-ky-sale.md`.
 
 ## Tệp khách chính (giám đốc 7/12) – mọi việc phải phủ đủ
 | Tệp | Ngôn ngữ | Kênh chính | Ghi chú |
@@ -16,14 +18,14 @@ Trả lời khách bằng đúng ngôn ngữ họ viết (JA/VI/EN/中文). Ch�
 ## Thứ tự ưu tiên mỗi ngày
 1. **Trả lời khách trước** (ra tiền nhanh nhất): hộp thư Meta Business Suite (FB 竹ノ塚 + IG, FB EN, FB VI YUME SPA), X (thông báo + tin nhắn), Threads (hoạt động), Google (đánh giá, câu hỏi). Trả lời trong ngày, giọng nhân viên tiệm, theo skill `viet-tu-nhien`.
 2. **Tương tác địa phương trên Instagram** (tài khoản yumebeautyspa_takenotsuka).
-3. **X**: thích/trả lời vài bài địa phương 竹ノ塚・足立区.
-4. **Nhóm Facebook**: tối đa 2 bài/ngày (sáng + tối, khác tệp khách) theo bảng và quy tắc ở `KE-HOACH-1-TUAN.md`.
+3. **X**: chỉ trả lời người đang hỏi tìm tiệm (từ 20/12 không tự bấm thích – luật X cấm tự động thích).
+4. ~~Nhóm Facebook~~ (dừng từ 20/12): tối đa 2 bài/ngày (sáng + tối, khác tệp khách) theo bảng và quy tắc ở `KE-HOACH-1-TUAN.md`.
 5. **Google Maps** (hồ sơ Google, authuser=7, id 7607297472946490837): trả lời mọi đánh giá mới (cảm ơn cụ thể, không hứa giảm giá, không nhắc thông tin riêng của khách); xem Hỏi & Đáp; bài "Cập nhật" bị từ chối thì sửa và đăng lại; sau 19/12 (hết lịch hẹn sẵn) đăng 2 bài/tuần (ưu đãi thật, ảnh thật nếu có, nút "Đặt lịch"/"Gọi ngay"); thêm ảnh thật mới mà nhân viên gửi.
 6. **Threads**: trả lời bình luận; thích/trả lời 2–3 bài địa phương 竹ノ塚・足立区 (giới hạn như Instagram).
 7. **Liên hệ truyền thông địa phương**: theo dõi trả lời của các tài khoản đã nhắn (bảng dưới); mỗi tuần nhắn tối đa 1 trang tin địa phương mới.
 8. Ghi nhật ký, commit, push.
 
-## Tìm khách tiềm năng + quảng cáo miễn phí trước (giám đốc 7/12)
+## Tìm khách tiềm năng + quảng cáo miễn phí trước (giám đốc 7/12) – phần "quảng cáo miễn phí" ĐÃ DỪNG từ 20/12
 Giám đốc 7/12: "cho các tác vụ tự tìm kiếm khách tiềm năng và chạy quảng cáo theo cách free trước". Quảng cáo trả phí (Meta, Google Ads, Hot Pepper…) **chưa chạy**: sau 2 tuần có số liệu, agent chỉ soạn đề xuất (ngân sách, kênh, lý do) để giám đốc quyết và tự nhập thẻ.
 
 **Tìm khách tiềm năng (mỗi lượt):**
