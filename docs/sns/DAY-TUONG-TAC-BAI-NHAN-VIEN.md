@@ -12,11 +12,11 @@ Từ 20/12/2026:
 ## Quyền hiện tại (giám đốc đổi bằng cách sửa dòng này)
 - Chia sẻ bài nhân viên lên story của tiệm: **CHƯA CHO PHÉP**. Agent chỉ đề xuất bài nên chia sẻ, nhân viên tự bấm.
 - Ghim bài tốt nhất tuần: **CHƯA CHO PHÉP**. Agent chỉ đề xuất.
-- Bài đã hẹn giờ từ trước (21–26/12: Threads, FB, Google, story) đang chờ giám đốc quyết: hủy hay để chạy nốt.
+- Bài đã hẹn giờ từ trước 21–26/12 (Threads, FB 3 Trang, X, Google, story): **giám đốc 21/12 cho chạy nốt đến 26/12**, không hủy. Đây là bài cũ của agent, không tính là bài nhân viên (chữ ở `docs/sns/threads/lich-threads.json`, `docs/sns/kho-bai/da-long-19-12.json`, `docs/sns/kho-bai/tuan-20-26-12.json`, `docs/sns/story/stories-3-26-12.json`), nhưng vẫn trả lời bình luận dưới các bài này. Sau 26/12 không còn bài hẹn nào.
 
 ## Agent làm mỗi lượt (11:30, 15:30, 21:30)
 1. **Tìm bài mới của nhân viên** trên FB 3 Trang (竹ノ塚 JA, YUME SPA VI, Tokyo EN), Instagram, Threads, X, TikTok và ảnh/bài mới trên hồ sơ Google.
-   - Bài mới = bài đăng từ 20/12 không nằm trong lịch cũ của agent (`docs/sns/threads/lich-threads.json`, `docs/sns/kho-bai/da-long-19-12.json`).
+   - Bài mới = bài đăng từ 20/12 không nằm trong lịch cũ của agent (4 tệp ở mục "Quyền hiện tại").
    - Ghi vào `docs/sns/bao-cao/bai-nhan-vien.csv`. Cột: ngày giờ đăng, kênh, link bài, loại (ảnh/video/reel), chủ đề, ngôn ngữ, lỗi kiểm, số liệu 24h/72h/7 ngày.
    - **Không ghi tên nhân viên** (repo công khai).
 2. **Kiểm bài (không sửa, không xóa bài của nhân viên):**
