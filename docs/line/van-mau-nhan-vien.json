@@ -1,5 +1,5 @@
 {
- "_ghichu": "Văn mẫu (定型文) cho nhân viên trả lời tay trong LINE Chat (chat.line.biz → チャット設定 → 定型文; trong ô chat bấm nút コンテンツを選択 → 定型文, gõ 'VI' / 'EN' / 'TL' / 'JA' để lọc đúng tiếng). Tạo 2/12/2026 vì LINE không tự đổi ngôn ngữ văn mẫu: AI có sẵn của LINE (AIチャットボット(β)) chỉ chọn câu trả lời từ danh sách Q&A soạn sẵn, không có cài đặt ngôn ngữ, phải mua チャットProオプション ¥3,300/tháng và gửi tin sang OpenAI. Bot tự nhận ngôn ngữ = giai đoạn B (repo yume-line-ai, nhánh claude/line-ai-01, line-bot/), chờ giám đốc bật. Mỗi tình huống có số giống nhau ở 4 tiếng (VI 03 = JA 03). 〇〇 = chỗ nhân viên phải điền trước khi gửi. Giá không ghi sẵn: lấy từ assets/js/menu-data.js hoặc bảng menu. Tiêu đề ≤ 30 ký tự, nội dung ≤ 1000 ký tự. Không icon, không từ cấm (脱毛/永久/治療…), ムダ毛ケア chỉ nhận khách nữ (giám đốc 2/12).",
+ "_ghichu": "Văn mẫu (定型文) cho nhân viên trả lời tay trong LINE Chat (chat.line.biz → チャット設定 → 定型文; trong ô chat bấm nút コンテンツを選択 → 定型文, gõ 'VI' / 'EN' / 'TL' / 'JA' để lọc đúng tiếng). Tạo 2/12/2026 vì LINE không tự đổi ngôn ngữ văn mẫu: AI có sẵn của LINE (AIチャットボット(β)) chỉ chọn câu trả lời từ danh sách Q&A soạn sẵn, không có cài đặt ngôn ngữ, phải mua チャットProオプション ¥3,300/tháng và gửi tin sang OpenAI. Bot tự nhận ngôn ngữ = giai đoạn B (repo yume-line-ai, nhánh claude/line-ai-01, line-bot/), chờ giám đốc bật. Mỗi tình huống có số giống nhau ở 4 tiếng (VI 03 = JA 03). 〇〇 = chỗ nhân viên phải điền trước khi gửi. Giá không ghi sẵn: lấy từ assets/js/menu-data.js hoặc bảng menu. Tiêu đề ≤ 30 ký tự, nội dung ≤ 1000 ký tự. Không icon, không từ cấm (脱毛/永久/治療…), mẫu 08: nhận cả khách nam từ menu bản 3 (giám đốc 21/12/2026; trước đó chỉ nhận nữ).",
  "items": [
   {"title": "JA 01 受付", "text": "お問い合わせいただき、ありがとうございます。\n内容を確認いたしますので、少々お待ちください。"},
   {"title": "JA 02 ご予約内容の確認", "text": "ご予約のため、次の点をお知らせください。\n・ご希望のメニュー\n・ご希望の日時（第2希望もあると助かります）\n・ネイルの場合：デザインの画像、いまジェルが付いているか（当店／他店）\n・お名前とお電話番号"},
@@ -8,7 +8,7 @@
   {"title": "JA 05 料金・所要時間", "text": "〇〇は¥〇,〇〇〇（税込）、所要時間は約〇〇分です。\n全メニューと料金はこちらからご覧いただけます。\nhttps://yumebeautyspa.com/#menu-list"},
   {"title": "JA 06 アクセス", "text": "アクセスのご案内です。\n・住所：〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ\n・東武スカイツリーライン 竹ノ塚駅 東口より徒歩1分\n・Googleマップ：https://www.google.com/maps?cid=10276560440520517902\n※急行・準急は竹ノ塚駅に停車いたしません。"},
   {"title": "JA 07 前日のご確認", "text": "明日のご予約の確認です。\n・日時：〇月〇日（〇）〇〇:〇〇〜\n・メニュー：〇〇\nご変更やキャンセルの際は、このトークまたはお電話（070-2813-6693）でお知らせください。"},
-  {"title": "JA 08 ムダ毛ケア 男性", "text": "お問い合わせいただき、ありがとうございます。\nムダ毛ケアは現在、女性のお客様のみ承っております。ご希望に沿えず申し訳ございません。\nネイルとフェイシャルは男性のお客様もご利用いただけます。"},
+  {"title": "JA 08 ムダ毛ケア 男性", "text": "お問い合わせいただき、ありがとうございます。\n男性のお客様向けの光ムダ毛ケアもございます。\nヒゲ・顔は女性スタッフ、顔以外は男性スタッフが担当いたします（顔以外は事前予約制）。VIO・全身は承っておりません。\nご希望の部位と日時をお知らせください。\nメニューと料金: https://yumebeautyspa.com/#menu-list"},
   {"title": "JA 09 ご来店のお礼", "text": "本日はご来店いただき、ありがとうございました。\n気になる点がございましたら、このトークでお気軽にお知らせください。\nまたのお越しをお待ちしております。"},
 
   {"title": "VI 01 Tiếp nhận", "text": "Cảm ơn quý khách đã liên hệ Yume.\nNhân viên đang kiểm tra, quý khách vui lòng chờ trong giây lát."},
@@ -18,7 +18,7 @@
   {"title": "VI 05 Giá và thời gian", "text": "Dịch vụ 〇〇 giá ¥〇,〇〇〇 (đã gồm thuế), làm trong khoảng 〇〇 phút.\nBảng giá đầy đủ: https://yumebeautyspa.com/vi/#menu-list"},
   {"title": "VI 06 Đường đi", "text": "Địa chỉ Yume:\n- 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813 (tòa Urban Stage)\n- Đi bộ 1 phút từ cửa Đông (東口) ga Takenotsuka, tuyến Tobu Skytree\n- Google Maps: https://www.google.com/maps?cid=10276560440520517902\nLưu ý: tàu nhanh (急行・準急) không dừng ở ga Takenotsuka."},
   {"title": "VI 07 Nhắc lịch ngày mai", "text": "Yume xin nhắc lịch hẹn ngày mai của quý khách:\n- Thời gian: 〇〇:〇〇, ngày 〇/〇\n- Dịch vụ: 〇〇\nNếu cần đổi hoặc hủy lịch, quý khách vui lòng nhắn qua LINE này hoặc gọi 070-2813-6693."},
-  {"title": "VI 08 Chăm sóc lông, khách nam", "text": "Cảm ơn quý khách đã quan tâm.\nHiện tại dịch vụ chăm sóc lông bằng ánh sáng chỉ nhận khách nữ. Mong quý khách thông cảm.\nDịch vụ nail và chăm sóc da mặt thì khách nam vẫn sử dụng được."},
+  {"title": "VI 08 Chăm sóc lông, khách nam", "text": "Cảm ơn quý khách đã quan tâm.\nTiệm có nhận chăm sóc lông bằng ánh sáng cho nam.\nRâu và mặt do nhân viên nữ làm; các vùng khác do nhân viên nam làm, cần đặt trước. Tiệm chưa nhận VIO và toàn thân cho nam.\nQuý khách cho Yume biết vùng muốn làm và ngày giờ nhé.\nBảng giá: https://yumebeautyspa.com/vi/#menu-list"},
   {"title": "VI 09 Cảm ơn sau khi đến", "text": "Cảm ơn quý khách đã ghé Yume hôm nay.\nNếu có điều gì chưa hài lòng hoặc cần hỏi thêm, quý khách cứ nhắn qua LINE này.\nMong được gặp lại quý khách."},
 
   {"title": "EN 01 Received", "text": "Thank you for contacting Yume.\nOur staff are checking now. Please wait a moment."},
@@ -28,7 +28,7 @@
   {"title": "EN 05 Price and time", "text": "〇〇 is ¥〇,〇〇〇 (tax included) and takes about 〇〇 minutes.\nFull menu and prices: https://yumebeautyspa.com/en/#menu-list"},
   {"title": "EN 06 Directions", "text": "Our address:\n- Urban Stage, 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813\n- 1 minute on foot from the East Exit of Takenotsuka Station (Tobu Skytree Line)\n- Google Maps: https://www.google.com/maps?cid=10276560440520517902\nNote: express and semi-express trains do not stop at Takenotsuka."},
   {"title": "EN 07 Reminder for tomorrow", "text": "This is a reminder of your booking tomorrow.\n- Date: 〇〇\n- Time: 〇〇:〇〇\n- Service: 〇〇\nIf you need to change or cancel, please message us here or call 070-2813-6693."},
-  {"title": "EN 08 Hair care, men", "text": "Thank you for your interest.\nOur light-based body hair care is currently for women only. We apologise for any inconvenience.\nMen are welcome for our nail and facial services."},
+  {"title": "EN 08 Hair care, men", "text": "Thank you for your interest.\nWe also offer light-based body hair care for men.\nBeard and face are done by female staff; other areas by male staff, so please book in advance. We do not offer men's VIO or full body.\nPlease tell us the area and the date you would like.\nMenu and prices: https://yumebeautyspa.com/en/#menu-list"},
   {"title": "EN 09 Thank you for visiting", "text": "Thank you for visiting Yume today.\nIf anything is not quite right, or you have any questions, please message us here.\nWe hope to see you again."},
 
   {"title": "TL 01 Natanggap", "text": "Salamat po sa pagmensahe sa Yume.\nTinitingnan na po ito ng aming staff. Sandali lang po."},
@@ -38,7 +38,7 @@
   {"title": "TL 05 Presyo at tagal", "text": "Ang 〇〇 ay ¥〇,〇〇〇 (kasama ang buwis) at tatagal nang mga 〇〇 minuto.\nBuong menu at presyo: https://yumebeautyspa.com/en/#menu-list"},
   {"title": "TL 06 Lokasyon", "text": "Ang aming address:\n- Urban Stage, 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813\n- 1 minutong lakad mula sa East Exit ng Takenotsuka Station (Tobu Skytree Line)\n- Google Maps: https://www.google.com/maps?cid=10276560440520517902\nPaalala: hindi humihinto sa Takenotsuka ang express at semi-express na tren."},
   {"title": "TL 07 Paalala sa booking bukas", "text": "Paalala po ito sa inyong booking bukas.\n- Petsa: 〇〇\n- Oras: 〇〇:〇〇\n- Serbisyo: 〇〇\nKung kailangan ninyong baguhin o kanselahin, mag-message po rito o tumawag sa 070-2813-6693."},
-  {"title": "TL 08 Hair care, lalaki", "text": "Salamat po sa inyong interes.\nSa ngayon, para sa mga babae lamang ang aming light-based body hair care. Pasensya na po.\nMaaari pong gamitin ng mga lalaki ang aming nail at facial services."},
+  {"title": "TL 08 Hair care, lalaki", "text": "Salamat po sa inyong interes.\nMayroon din po kaming light-based body hair care para sa mga lalaki.\nBabaeng staff ang gagawa sa balbas at mukha; lalaking staff sa ibang area, kaya mag-book po nang maaga. Walang VIO at full body para sa lalaki.\nPakisabi po ang area at petsa na gusto ninyo.\nMenu at presyo: https://yumebeautyspa.com/en/#menu-list"},
   {"title": "TL 09 Salamat sa pagbisita", "text": "Salamat po sa pagbisita sa Yume ngayong araw.\nKung may hindi kayo nagustuhan o may tanong pa kayo, mag-message lang po rito.\nSana po ay makita namin kayo ulit."}
  ]
 }
