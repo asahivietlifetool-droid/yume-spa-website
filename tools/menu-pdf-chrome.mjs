@@ -2,7 +2,7 @@
 // Bản thay cho tools/menu-pdf.mjs khi máy không có Playwright: điều khiển Chrome cài sẵn qua DevTools Protocol
 // (Node 22+ có sẵn fetch và WebSocket, không cần cài gì).
 //   node tools/menu-pdf-chrome.mjs          (chạy sau node tools/build.mjs)
-// Kết quả giống menu-pdf.mjs: assets/menu/yume-spa-menu-{ja,vi,en}.pdf và .png.
+// Kết quả: assets/menu/yume-spa-menu-{ja,vi,en}.png (PDF: tools/menu-ban.mjs).
 // Đường dẫn Chrome khác thì đặt biến môi trường CHROME.
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -49,8 +49,8 @@ const evaluate = async (expression) => (await send("Runtime.evaluate", { express
 try {
   await send("Page.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 794, height: 1123, deviceScaleFactor: 2, mobile: false });
-  // 21/12/2026: thêm 2 bản song ngữ (chữ Nhật lớn + Việt / Anh nhỏ) cho nút 印刷・PDF – chỉ PDF, không xuất PNG
-  for (const [lang, file] of [["ja", "menu/index.html"], ["vi", "vi/menu/index.html"], ["en", "en/menu/index.html"], ["ja-vi", "menu/ja-vi/index.html"], ["ja-en", "menu/ja-en/index.html"]]) {
+  // 21/12/2026: PDF nay do tools/menu-ban.mjs xuất (cùng mẫu với menu để bàn); tệp này chỉ còn ảnh PNG 3 thứ tiếng
+  for (const [lang, file] of [["ja", "menu/index.html"], ["vi", "vi/menu/index.html"], ["en", "en/menu/index.html"]]) {
     await send("Emulation.setEmulatedMedia", { media: "" });
     const loaded = once("Page.loadEventFired");
     await send("Page.navigate", { url: pathToFileURL(path.join(ROOT, file)).href });
@@ -58,11 +58,6 @@ try {
     await evaluate("document.fonts.ready.then(() => true)");
     await sleep(1500); // phông Google tải chậm
     await send("Emulation.setEmulatedMedia", { media: "print" });
-    const overflow = await evaluate("(() => { const s = document.querySelector('.sheet'); return s.scrollHeight - s.clientHeight; })()");
-    if (overflow > 2) console.log(`CẢNH BÁO ${lang}: nội dung dài hơn A4 ${overflow}px`);
-    const pdf = await send("Page.printToPDF", { printBackground: true, preferCSSPageSize: true, paperWidth: 8.27, paperHeight: 11.69, marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0 });
-    fs.writeFileSync(path.join(OUT, `yume-spa-menu-${lang}.pdf`), Buffer.from(pdf.data, "base64"));
-    if (lang.includes("-")) { console.log("Đã xuất " + lang); continue; }
     // Ảnh PNG: mở khung cao bằng cả trang rồi mới đo .sheet (captureBeyondViewport tự đổi khung làm lệch vị trí).
     const fullH = await evaluate("Math.ceil(document.documentElement.scrollHeight)");
     await send("Emulation.setDeviceMetricsOverride", { width: 794, height: fullH, deviceScaleFactor: 2, mobile: false });

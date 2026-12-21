@@ -10,7 +10,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
-import { execFileSync } from "node:child_process";
+import os from "node:os";
+import { spawn } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,21 +26,29 @@ const ED = {
   "ja-vi": { main: "ja", sub: "vi", html: "ja" },
   ja: { main: "ja", sub: "en", html: "ja" },
   vi: { main: "vi", sub: "ja", html: "vi" },
+  // bản một ngôn ngữ, chỉ để khách tải trên web (assets/menu)
+  "web-ja": { main: "ja", sub: "", html: "ja" },
+  "web-vi": { main: "vi", sub: "", html: "vi" },
+  "web-en": { main: "en", sub: "", html: "en" },
 };
 const TXT = {
-  ja: { menu: "MENU", cover: "メニュー・料金表", segs: "ネイル ・ フェイシャル ・ ムダ毛ケア", hours: "営業時間 10:00–22:00（最終受付 20:30）", pay: "お支払い：現金・クレジットカード・交通系IC・iD・QUICPay+・PayPayほかQRコード決済（コース・プランは各注記のとおり）", book: "WEB予約・LINE", img: "写真はすべてイメージです", tax: "表示価格はすべて税込です", course: "コース料金", time: "目安", per: "1回あたり", photoNote: "写真はイメージです", opening: "オープン記念", until: "2027年1月25日まで", page: "ページ", sets: "セットメニュー", ask: "店頭でご案内" },
-  vi: { menu: "MENU", cover: "Bảng giá dịch vụ", segs: "Nail · Chăm sóc da mặt · Chăm sóc lông", hours: "Giờ mở cửa 10:00–22:00 (nhận khách cuối 20:30)", pay: "Thanh toán: tiền mặt, thẻ, thẻ IC giao thông, iD, QUICPay+, PayPay và ví QR khác (gói, khóa: xem ghi chú từng mục)", book: "Đặt lịch online · LINE", img: "Tất cả là ảnh minh họa", tax: "Giá đã gồm thuế", course: "Giá gói", time: "Thời gian", per: "mỗi lần", photoNote: "Ảnh minh họa", opening: "Ưu đãi khai trương", until: "đến hết 25/1/2027", page: "trang", sets: "Combo", ask: "Tư vấn tại quán" },
-  en: { menu: "MENU", cover: "Menu & prices", segs: "Nails · Facials · Hair care", hours: "Open 10:00–22:00 (last booking 20:30)", pay: "Payment: cash, credit card, transit IC, iD, QUICPay+, PayPay and other QR payments (courses and plans: see each note)", book: "Web booking · LINE", img: "All photos are for illustration", tax: "All prices include tax", course: "Course price", time: "Time", per: "per visit", photoNote: "Photos for illustration", opening: "Grand opening", until: "until 25 January 2027", page: "page", sets: "Set menu", ask: "Ask at the salon" },
+  ja: { menu: "MENU", cover: "メニュー・料金表", segs: "ネイル ・ フェイシャル ・ ムダ毛ケア", hours: "営業時間 10:00–22:00（最終受付 20:30）", pay: "お支払い：現金・クレジットカード・交通系IC・iD・QUICPay+・PayPayほかQRコード決済（コース・プランは各注記のとおり）", book: "WEB予約・LINE", img: "写真は当店の施術例・店内です", tax: "表示価格はすべて税込です", course: "コース料金", time: "目安", per: "1回あたり", photoNote: "写真はイメージです", opening: "オープン記念", until: "2027年1月25日まで", page: "ページ", sets: "セットメニュー", ask: "店頭でご案内" },
+  vi: { menu: "MENU", cover: "Bảng giá dịch vụ", segs: "Nail · Chăm sóc da mặt · Chăm sóc lông", hours: "Giờ mở cửa 10:00–22:00 (nhận khách cuối 20:30)", pay: "Thanh toán: tiền mặt, thẻ, thẻ IC giao thông, iD, QUICPay+, PayPay và ví QR khác (gói, khóa: xem ghi chú từng mục)", book: "Đặt lịch online · LINE", img: "Ảnh: mẫu làm tại tiệm và không gian tiệm", tax: "Giá đã gồm thuế", course: "Giá gói", time: "Thời gian", per: "mỗi lần", photoNote: "Ảnh minh họa", opening: "Ưu đãi khai trương", until: "đến hết 25/1/2027", page: "trang", sets: "Combo", ask: "Tư vấn tại quán" },
+  en: { menu: "MENU", cover: "Menu & prices", segs: "Nails · Facials · Hair care", hours: "Open 10:00–22:00 (last booking 20:30)", pay: "Payment: cash, credit card, transit IC, iD, QUICPay+, PayPay and other QR payments (courses and plans: see each note)", book: "Web booking · LINE", img: "Photos: work done at our salon and our space", tax: "All prices include tax", course: "Course price", time: "Time", per: "per visit", photoNote: "Photos for illustration", opening: "Grand opening", until: "until 25 January 2027", page: "page", sets: "Set menu", ask: "Ask at the salon" },
 };
-const T = (ed) => TXT[ED[ed].main], T2 = (ed) => TXT[ED[ed].sub];
-// Ảnh mở đầu từng mảng (3 ảnh dọc 4:5)
+const T = (ed) => TXT[ED[ed].main], T2 = (ed) => TXT[ED[ed].sub] || {};
+// Ảnh mở đầu từng mảng: ảnh thật chụp tại tiệm (21/12/2026, thay ảnh minh họa)
 const HERO = {
-  "g-nail": ["trend", "premium", "foot"],
-  "g-facial": ["facial-mask", "facial-glow", "facial-scope"],
-  "g-hair": ["hair-set", "hair-legs", "hair-back"],
+  "g-nail": ["yume-n-stone", "yume-n-pearl", "yume-n-foot"],
+  "g-facial": ["yume-s-mask", "yume-s-scope", "yume-s-facial"],
+  "g-hair": ["photos/yume-room-1600", "yume-s-room", "photos/yume-lounge-1400"],
 };
+const COVER = "photos/yume-hero-gold-1016";
 // Ảnh: dùng bản JPEG trong print/menu-ban/img (tools/menu-ban-jpg.py) nếu có – PDF nhẹ hơn ~10 lần; không có thì dùng WebP.
-const img = k => fs.existsSync(path.join(OUT, "img", k + "-720.jpg")) ? `img/${k}-720.jpg` : `../../assets/img/menu/${k}-720.webp`;
+const img = (k) => { const f = k.includes("/") ? k : `menu/${k}-720`, b = path.basename(f); return fs.existsSync(path.join(OUT, "img", b + ".jpg")) ? `img/${b}.jpg` : `../../assets/img/${f}.webp`; };
+const byCode = (code) => { const [no, k] = code.split("-"), x = M.cats.find((c) => c.no === no); if (!x || !x.items[k - 1]) throw new Error("Không có mã " + code); return x.items[k - 1]; };
+// chữ ngôn ngữ phụ (nhỏ hơn, vẫn đậm màu)
+const l2 = (o, ed) => { const L = ED[ed].main, S = ED[ed].sub; return S && o && o[S] && o[S] !== o[L] ? `<span class="l2" lang="${ED[ed].sub}">${esc(o[S])}</span>` : ""; };
 
 function price(it, L, u) {
   if (it.soon) return `<span class="tag">${esc(u.soon)}</span>`;
@@ -50,99 +59,116 @@ function price(it, L, u) {
   return L === "ja" ? `${p}<small>〜</small>` : `<small>${esc(u.from)}</small>${p}`;
 }
 
+// bảng có cả giá gói: ghi rõ cột đầu là giá 1 lần
+const ONE = { ja: "1回料金", vi: "Giá 1 lần", en: "1 visit" };
 function rows(cat, ed) {
-  const L = ED[ed].main, S = ED[ed].sub, u = M.ui[L];
-  const courses = cat.courses || [];
-  let h = "", lastSub = null;
-  const head = `<tr class="th"><th></th>${cat.time !== false ? `<th class="t">${esc(T(ed).time)}</th>` : ""}<th class="p">${esc(u.price)}</th>${courses.map(([k]) => `<th class="p c">${esc(u[k])}</th>`).join("")}</tr>`;
-  for (const it of (cat.view || cat.items.map((_, k) => k)).map((k) => cat.items[k]).filter((it) => !it.hidden)) {
-    if (it.sub) {
-      lastSub = it.sub;
-      const span = 2 + (cat.time !== false ? 1 : 0) + courses.length;
-      h += `<tr class="sub"><td colspan="${span}">${it.simg ? `<img src="${img(it.simg)}" alt="">` : ""}<span>${esc(it.sub[L])}</span><em>${esc(it.sub[S] || "")}</em></td></tr>`;
-    }
-    const nm = esc(it.n[L]), sn = it.n[S] && it.n[S] !== it.n[L] ? `<span class="sn">${esc(it.n[S])}</span>` : "";
-    const badge = it.star ? `<span class="star">${esc(u.star)}</span>` : it.top ? `<span class="star">★</span>` : "";
-    // 21/12/2026: da mặt – in câu お悩み thay mô tả ngắn; プリヴェ in thêm lý do chọn
-    const two = (o, c = "") => (o && o[L] ? `<div class="d${c}">${esc(o[L])}</div>` : "") + (o && o[S] && o[S] !== o[L] ? `<div class="d2">${esc(o[S])}</div>` : "");
-    const d = it.steps ? two(it.pain, " pain") + two(it.why) + two(it.d) : two(it.pain || it.d, it.pain ? " pain" : "");
-    const t = cat.time !== false ? `<td class="t">${it.min ? `${it.min}${L === "ja" ? "分" : "′"}` : ""}</td>` : "";
-    const cs = courses.map(([k]) => `<td class="p c">${it[k] ? yen(it[k]) : ""}</td>`).join("");
-    h += `<tr><td class="n"><div class="nm">${nm}${badge}</div>${sn}${d}</td>${t}<td class="p">${price(it, L, u)}</td>${cs}</tr>`;
+  const L = ED[ed].main, S = ED[ed].sub, u = M.ui[L], u2 = M.ui[S] || {};
+  const courses = cat.courses || [], time = cat.time !== false && cat.items.some((it) => it.min);
+  const th = (a, b, c = "") => `<th${c}>${esc(a)}${b ? `<span class="l2">${esc(b)}</span>` : ""}</th>`;
+  const head = `<thead><tr><th colspan="2"></th>${time ? th(u.time, u2.time) : ""}${courses.length ? th(ONE[L], ONE[S]) : th(u.price, u2.price)}${courses.map(([k]) => th(u[k], u2[k], ' class="c"')).join("")}</tr></thead>`;
+  const pts = (it) => `<div class="pts">${[["pain", it.pain], ["care", it.inc], ["why", it.why]].filter(([, o]) => o).map(([k, o]) => `<b>${esc(u[k])}</b><p>${esc(o[L])}</p>${S ? `<p class="l2" lang="${S}">${esc(o[S])}</p>` : ""}`).join("")}</div>`;
+  let h = "";
+  // mã món = thứ tự gốc trong menu-data.js (giống web, app nhân viên, LINE), không phụ thuộc thứ tự hiển thị
+  for (const k of (cat.view || cat.items.map((_, i) => i)).filter((i) => !cat.items[i].hidden)) {
+    const it = cat.items[k];
+    if (it.sub) h += `<tr class="sub"><td colspan="${3 + (time ? 1 : 0) + courses.length}"><span>${esc(it.sub[L])}</span>${l2(it.sub, ed)}</td></tr>`;
+    h += `<tr${it.pain ? ' class="hp"' : ""}><td class="k"><span class="cd">${cat.no}-${k + 1}</span></td><td class="n"><div class="nm"><b>${esc(it.n[L])}</b>${it.star ? `<span class="star">${esc(u.star)}</span>` : ""}${l2(it.n, ed)}</div>${it.pain ? "" : it.d ? `<div class="d"><b>${esc(it.d[L])}</b>${l2(it.d, ed)}</div>` : ""}</td>`
+      + (time ? `<td class="t">${it.min ? it.min + esc(u.min) : ""}</td>` : "") + `<td class="p">${price(it, L, u)}</td>`
+      + courses.map(([c]) => `<td class="p c">${it[c] ? yen(it[c]) : "–"}</td>`).join("") + `</tr>` + (it.pain ? `<tr class="pr"><td colspan="${3 + (time ? 1 : 0) + courses.length}">${pts(it)}</td></tr>` : "");
   }
-  return `<table class="${courses.length ? "wide" : ""}">${head}${h}</table>`;
+  return `<table>${head}<tbody>${h}</tbody></table>`;
 }
 
 function compact(cat, ed) {
-  const L = ED[ed].main, S = ED[ed].sub, u = M.ui[L];
-  return `<ul class="compact">${cat.items.map(it => `<li><span class="cn">${esc(it.n[L])}${it.n[S] && it.n[S] !== it.n[L] ? `<i>${esc(it.n[S])}</i>` : ""}</span><span class="dots"></span><b>${price(it, L, u)}</b></li>`).join("")}</ul>`;
+  const L = ED[ed].main, u = M.ui[L];
+  return `<ul class="compact">${cat.items.map((it, k) => `<li><span class="cd">${cat.no}-${k + 1}</span><span class="cn">${esc(it.n[L])}${l2(it.n, ed)}</span><strong>${price(it, L, u)}</strong></li>`).join("")}</ul>`;
 }
 
+// プリヴェ: cùng cách tính với tools/menu-page.mjs (tên, phút, giá lẻ lấy từ món gốc; 35% / 65%)
+function programs(cat, ed) {
+  const L = ED[ed].main, S = ED[ed].sub, u = M.ui[L], u2 = M.ui[S] || {};
+  return cat.items.map((it, k) => {
+    const st = it.steps.map((x) => ({ ...x, it: byCode(x.ref) })), n = st.reduce((a, x) => a + x.x, 0), sum = st.reduce((a, x) => a + x.x * x.it.price, 0);
+    if (!it.d.ja.includes(yen(sum)) || !it.d.ja.includes(`全${n}回`)) throw new Error(`${cat.no}-${k + 1}: 単品合計 ${yen(sum)} / ${n}回 không khớp d`);
+    const p1 = Math.round(it.price * 0.35);
+    return `<article class="prog"><div class="ph"><h4><span class="cd">${cat.no}-${k + 1}</span>${esc(it.n[L])}${l2(it.n, ed)}</h4><p class="pp">${yen(it.price)}</p></div>
+    <div class="pb"><div class="pts"><b>${esc(u.pain)}</b><p>${esc(it.pain[L])}${l2(it.pain, ed)}</p><b>${esc(u.why)}</b><p>${esc(it.why[L])}${l2(it.why, ed)}</p></div>
+    <ul class="st">${st.map((x) => `<li><strong>${x.x}<small>${esc(u.times)}</small></strong><span>${esc(x.it.n[L])}${L === "ja" ? `（${x.it.min}分）` : ` (${x.it.min}${esc(u.min)})`}${l2(x.it.n, ed)}</span></li>`).join("")}</ul></div>
+    <div class="pf"><p>${esc(it.d[L])}${l2(it.d, ed)}</p><p class="pay">${esc(u.pay1)} ${yen(p1)} ／ ${esc(u.pay2)} ${yen(it.price - p1)}${S ? `<span class="l2">${esc(u2.pay1)} ${yen(p1)} / ${esc(u2.pay2)} ${yen(it.price - p1)}</span>` : ""}</p></div></article>`;
+  }).join("");
+}
+
+const br = (t) => esc(t).replace(/\n/g, "<br>");
+const notes = (o, ed) => o ? `<div class="notes"><p>${br(o[ED[ed].main])}</p>${ED[ed].sub ? `<p class="l2" lang="${ED[ed].sub}">${br(o[ED[ed].sub])}</p>` : ""}</div>` : "";
+
 function catBlock(cat, ed) {
-  const L = ED[ed].main, S = ED[ed].sub;
-  const photos = (cat.photos || []).filter(p => !String(p[0]).startsWith("kids") || true);
-  const strip = photos.length > 1 ? `<div class="strip n${Math.min(photos.length, 4)}">${photos.slice(0, 4).map(([k, lab]) => `<figure><img src="${img(k)}" alt=""><figcaption>${esc(lab[L])}</figcaption></figure>`).join("")}</div>` : "";
-  const side = photos.length === 1 ? `<figure class="side"><img src="${img(photos[0][0])}" alt=""><figcaption>${esc(photos[0][1][L])}</figcaption></figure>` : "";
-  const note = (cat.note && cat.note[L] ? `<p class="note">${esc(cat.note[L]).replace(/\n/g, "<br>")}</p>` : "") + (cat.note && cat.note[S] ? `<p class="note2">${esc(cat.note[S]).replace(/\n/g, "<br>")}</p>` : "");
-  return `<section class="cat${side ? " has-side" : ""}${cat.items.length > 3 ? " long" : ""}">
-  <header><span class="no">${esc(cat.no)}</span><span class="en">${esc(cat.en)}</span><h3>${esc(cat.t[L])}<em>${esc(cat.t[S] || "")}</em></h3></header>
-  ${strip}<div class="body">${side}<div class="list">${cat.compact ? compact(cat, ed) : rows(cat, ed)}</div></div>${note}
+  const L = ED[ed].main, S = ED[ed].sub, photos = cat.photos || [], prog = cat.items.some((it) => it.steps);
+  const cap = (lab) => `<figcaption>${esc(lab[L])}${l2(lab, ed)}</figcaption>`;
+  const strip = photos.length > 1 && cat.id !== "facial" ? `<div class="strip">${photos.slice(0, 3).map(([k, lab]) => `<figure><img src="${img(k)}" alt="">${cap(lab)}</figure>`).join("")}</div>` : "";
+  // ảnh của B1, C1, A5 đã nằm ở dải ảnh đầu mảng; chỉ giữ hình chỉ vùng của キッズ
+  const side = cat.id === "kids" && photos[0] ? `<figure><img src="${img(photos[0][0])}" alt="">${cap(photos[0][1])}</figure>` : "";
+  const list = prog ? programs(cat, ed) : cat.compact ? compact(cat, ed) : rows(cat, ed);
+  return `<section class="cat${cat.items.length > 10 || prog || (cat.items.length > 3 && cat.items.some((it) => it.pain)) ? " long" : ""}">
+  <header><span class="no">${esc(cat.no)}</span><h3>${esc(cat.t[L])}${S && cat.t[S] !== cat.t[L] ? `<em>${esc(cat.t[S] || "")}</em>` : ""}</h3></header>
+  ${cat.lead ? `<p class="lead">${br(cat.lead[L])}${S ? `<span class="l2">${br(cat.lead[S])}</span>` : ""}</p>` : ""}${strip}<div class="body${side ? " side" : ""}">${side ? `<div>${list}</div>${side}` : list}</div>${notes(cat.note, ed)}
 </section>`;
 }
 
-function opener(g, ed) {
+function band(key, t, d, ed) {
   const L = ED[ed].main, S = ED[ed].sub;
-  const promo = g.promo && g.promo[L] ? `<p class="promo">${esc(g.promo[L])}</p>` : "";
-  return `<div class="opener">
-  <div class="ot"><span class="key">${esc(g.key)}</span><div><span class="oen">${esc(g.en)}</span><h2>${esc(g.t[L])}${g.t[S] ? `<em class="h2s">${esc(g.t[S])}</em>` : ""}</h2><p class="od">${esc(g.d[L])}</p>${g.d[S] ? `<p class="od2">${esc(g.d[S])}</p>` : ""}</div></div>
-  <div class="trio">${HERO[g.id].map(k => `<figure><img src="${img(k)}" alt=""></figure>`).join("")}</div>
-  <p class="imgnote">${esc(T(ed).photoNote)}</p>${promo}
-</div>`;
+  return `<div class="ot${t[L].length > 14 ? " lg" : ""}"><span class="key">${esc(key)}</span><div><h2>${esc(t[L])}${S && t[S] !== t[L] ? `<em>${esc(t[S])}</em>` : ""}</h2><p class="od">${esc(d[L])}</p>${S ? `<p class="od2">${esc(d[S])}</p>` : ""}</div></div>`;
 }
 
-function segment(g, ed) {
-  const cats = g.cats.map(id => M.cats.find(c => c.id === id)).filter(Boolean);
-  return `<article class="seg" data-seg="${g.key}">${opener(g, ed)}${cats.map(c => catBlock(c, ed)).join("")}</article>`;
+function opener(g, ed) {
+  const L = ED[ed].main;
+  return `${band(g.key, g.t, g.d, ed)}
+  <div class="trio">${HERO[g.id].map((k) => `<figure><img src="${img(k)}" alt=""></figure>`).join("")}</div>${g.promo && g.promo[L] ? `<p class="promo">${esc(g.promo[L])}${l2(g.promo, ed)}</p>` : ""}`;
+}
+
+function segment(g, ed, tail = "") {
+  const cats = g.cats.map((id) => M.cats.find((c) => c.id === id)).filter(Boolean);
+  return `<article class="seg" data-seg="${g.key}">${opener(g, ed)}${cats.map((c) => catBlock(c, ed)).join("")}${tail}</article>`;
 }
 
 function setsPage(ed) {
-  const L = ED[ed].main, S = ED[ed].sub, u = M.ui[L], s = M.sets;
-  return `<article class="seg" data-seg="D"><div class="opener small"><div class="ot"><span class="key">${esc(s.no)}</span><div><span class="oen">${esc(s.en)}</span><h2>${esc(s.t[L])}${s.t[S] ? `<em class="h2s">${esc(s.t[S])}</em>` : ""}</h2><p class="od">${esc(s.note[L])}</p>${s.note[S] ? `<p class="od2">${esc(s.note[S])}</p>` : ""}</div></div></div>
-  <div class="sets">${(s.view || s.items.map((_, k) => k)).map(k => s.items[k]).map(it => `<div class="set"><h4>${esc(it.n[L])}</h4>${it.n[S] && it.n[S] !== it.n[L] ? `<span class="sn">${esc(it.n[S])}</span>` : ""}<p>${esc(it.d ? it.d[L] : "")}</p>${it.d && it.d[S] ? `<p class="d2">${esc(it.d[S])}</p>` : ""}<div class="sp">${price(it, L, u)}${it.sum ? `<small class="sum">${esc(u.sum)} ${yen(it.sum)}</small>` : ""}</div></div>`).join("")}</div>
+  const L = ED[ed].main, S = ED[ed].sub, u = M.ui[L], u2 = M.ui[S] || {}, s = M.sets;
+  return `<article class="seg" data-seg="D">${band(s.no, s.t, s.note, ed)}
+  <div class="sets">${(s.view || s.items.map((_, k) => k)).filter((k) => !s.items[k].hidden).map((k) => [s.items[k], k]).map(([it, k]) => `<div class="set"><h4><span class="cd">${s.no}-${k + 1}</span>${esc(it.n.ja)}</h4><p class="sb">${esc(it.d[L])}${l2(it.d, ed)}</p><div class="sp">${it.sum ? `<span class="sum">${esc(u.sum)} ${yen(it.sum)}${S ? `<span class="l2">${esc(u2.sum)} ${yen(it.sum)}</span>` : ""}</span>` : "<span></span>"}<span>${price(it, L, u)}</span></div></div>`).join("")}</div>
   ${backInfo(ed)}</article>`;
 }
 
 function backInfo(ed) {
-  return `<div class="info"><div><p class="brand">Yume Beauty Spa &amp; Nail</p><p>〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ</p><p>${esc(T(ed).hours)}</p><p>${esc(T(ed).pay)}</p>${ED[ed].sub !== "ja" ? `<p class="i2">${esc(T2(ed).hours)} / ${esc(T2(ed).pay)}</p>` : ""}${M.student ? `<p class="stu">${esc(M.student.short[ED[ed].main])}</p>${ED[ed].sub !== "ja" ? `<p class="i2">${esc(M.student.short[ED[ed].sub])}</p>` : ""}` : ""}<p>yumebeautyspa.com ・ LINE @534zwthb</p></div>
+  const t = T(ed), t2 = T2(ed), L = ED[ed].main;
+  return `<div class="info"><div><p class="brand">Yume Beauty Spa &amp; Nail</p><p>〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ</p><p class="hr">${esc(t.hours)}</p>${t2.hours ? `<p class="l2">${esc(t2.hours)}</p>` : ""}<p>${esc(t.pay)}</p>${t2.pay ? `<p class="l2">${esc(t2.pay)}</p>` : ""}${M.student ? `<p class="stu">${esc(M.student.short[L])}</p>${ED[ed].sub ? `<p>${l2(M.student.short, ed)}</p>` : ""}` : ""}<p>yumebeautyspa.com ・ LINE @534zwthb</p></div>
   <div class="qrs"><figure><img src="../qr-web-poster.svg" alt=""><figcaption>WEB</figcaption></figure><figure><img src="../qr-line.svg" alt=""><figcaption>LINE</figcaption></figure></div></div>`;
 }
 
 function openingSheet(ed) {
-  const L = ED[ed].main, S = ED[ed].sub, o = M.opening, u = M.ui[L];
-  return `<article class="seg opening" data-seg="O"><div class="ob">
-  <span class="oen">${esc(o.en)}</span><h2>${esc(o.t[L])}</h2><p class="until">${esc(T(ed).until)}</p>
-  <ul class="compact big">${o.items.map(it => `<li><span class="cn">${esc(it.n[L])}${it.n[S] && it.n[S] !== it.n[L] ? `<i>${esc(it.n[S])}</i>` : ""}</span><span class="dots"></span><b>${yen(it.price)}</b></li>`).join("")}</ul>
-  <p class="note">${esc(o.cond[L]).replace(/\n/g, "<br>")}</p></div>${backInfo(ed)}</article>`;
+  const L = ED[ed].main, S = ED[ed].sub, o = M.opening;
+  return `<article class="seg opening" data-seg="O"><div class="oh"><p class="oen">${esc(o.en)}</p><h2>${esc(o.t[L])}${l2(o.t, ed)}</h2><p class="until">${esc(T(ed).until)}</p></div>
+  <ul class="compact">${o.items.map((it) => `<li><span class="cn">${esc(it.n[L])}${l2(it.n, ed)}</span><strong>${yen(it.price)}</strong></li>`).join("")}</ul>
+  ${notes(o.cond, ed)}${backInfo(ed)}</article>`;
 }
 
 function cover(ed) {
-  const L = ED[ed].main;
-  return `<article class="cover"><div class="frame">
-  <img class="logo" src="../../assets/img/icon-gold.svg" alt="">
-  <p class="name">Yume Beauty Spa &amp; Nail</p><p class="tagline">夢のような、ひとときを。</p>
-  <p class="big">${T(ed).menu}</p><p class="cv">${esc(T(ed).cover)}</p>${ED[ed].sub !== "ja" ? `<p class="cv2">${esc(T2(ed).cover)}</p>` : ""}
-  <div class="cphotos">${["one", "facial-glow", "hair-legs"].map(k => `<figure><img src="${img(k)}" alt=""></figure>`).join("")}</div>
-  <p class="segs">${esc(T(ed).segs)}</p>${ED[ed].sub !== "ja" ? `<p class="segs2">${esc(T2(ed).segs)}</p>` : ""}
-  <p class="small">${esc(T(ed).tax)} ・ ${esc(T(ed).img)}</p></div></article>`;
+  const L = ED[ed].main, S = ED[ed].sub, seg = [...M.groups.map((g) => [g.key, g.t]), [M.sets.no, M.sets.nav]];
+  return `<article class="cover"><img class="logo" src="../../assets/img/icon-gold.svg" alt=""><p class="name">Yume Beauty Spa &amp; Nail</p>
+  <img class="shot" src="${img(COVER)}" alt=""><p class="big">MENU</p><p class="cv">${esc(T(ed).cover)}</p>${T2(ed).cover ? `<p class="cv2">${esc(T2(ed).cover)}</p>` : ""}
+  <ul class="segs">${seg.map(([k, t]) => `<li><b>${esc(k)}</b>${esc(t[L])}${l2(t, ed)}</li>`).join("")}</ul></article>`;
 }
 
 const CSS = fs.readFileSync(path.join(OUT, "menu-ban.css"), "utf8");
+// cụm không được cắt đôi khi xuống dòng
+const nb = (h) => h.replace(/(?:\d+〜)?\d+か月|うるおい|仕上がり/g, '<i class="nb">$&</i>');
 function page(ed, body, title) {
-  const u = M.ui[ED[ed].main];
+  const L = ED[ed].main, foot = `Yume Beauty Spa & Nail　${T(ed).tax}・${T(ed).img}`;
+  const heads = [...M.groups.map((g) => [g.key, g.t]), ["D", M.sets.nav], ["O", M.opening.t]].map(([k, t]) => `@page s${k} { @top-right { content: "${k === "O" ? "" : k + "　"}${t[L].replace(/"/g, "")}"; } } .seg[data-seg="${k}"] { page: s${k}; }`).join("\n");
   return `<!doctype html><html lang="${ED[ed].html}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${esc(title)}</title>
 <style>${CSS}
-@page { @bottom-left { content: "Yume Beauty Spa & Nail　${esc(T(ed).tax)}・${esc(T(ed).img)}"; } @bottom-right { content: counter(page); } }</style></head>
-<body class="ed-${ED[ed].main} sub-${ED[ed].sub}">${body}<p class="lead-hidden">${esc(u.lead)}</p></body></html>`;
+@page { @bottom-left { content: "${foot}"; } @bottom-right { content: counter(page); } }
+@page bia { @bottom-left { content: none; } @bottom-right { content: none; } }
+${heads}</style></head>
+<body class="ed-${L}${L === "ja" ? "" : " ed-lat"}${ED[ed].sub ? "" : " solo"}">${nb(body)}<p class="lead-hidden">${esc(M.ui[L].lead)}</p></body></html>`;
 }
 
 const groups = M.groups;
@@ -150,20 +176,32 @@ const builds = [];
 for (const ed of Object.keys(ED)) {
   const segs = groups.map(g => [g.key, g.en.toLowerCase().replace(/\s+/g, "-"), segment(g, ed)]);
   const full = cover(ed) + segs.map(s => s[2]).join("") + setsPage(ed);
+  // PDF khách tải trên web: cùng mẫu với menu để bàn + tờ ưu đãi khai trương ở cuối (bỏ sau 25/1/2027)
+  const web = { "ja-vi": "ja-vi", ja: "ja-en", "web-ja": "ja", "web-vi": "vi", "web-en": "en" }[ed];
+  if (web) builds.push([`web-${web}`, page(ed, full + openingSheet(ed), "Yume Beauty Spa & Nail – Menu"), path.join(ROOT, "assets/menu", `yume-spa-menu-${web}.pdf`)]);
+  if (!ED[ed].sub) continue;
   builds.push([`yume-menu-ban-${ed}-full`, page(ed, full, "Yume Beauty Spa & Nail – Menu")]);
-  for (const [key, slug, html] of segs) builds.push([`yume-menu-ban-${ed}-${key}-${slug}`, page(ed, html + backInfoWrap(ed), "Menu " + key)]);
+  for (const g of groups) builds.push([`yume-menu-ban-${ed}-${g.key}-${g.en.toLowerCase().replace(/\s+/g, "-")}`, page(ed, segment(g, ed, backInfo(ed)), "Menu " + g.key)]);
   builds.push([`yume-menu-ban-${ed}-D-set`, page(ed, setsPage(ed), "Set menu")]);
   builds.push([`yume-menu-ban-${ed}-uu-dai-khai-truong`, page(ed, openingSheet(ed), "Opening offers")]);
 }
-function backInfoWrap(ed) { return `<div class="tailinfo">${backInfo(ed)}</div>`; }
 
 const chrome = [process.env.CHROME, "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome"].find((x) => x && (x === process.env.CHROME || fs.existsSync(x))) || "google-chrome";
-for (const [name, html] of builds) {
-  const f = path.join(OUT, name + ".html");
-  fs.writeFileSync(f, html);
-  if (process.argv.includes("--no-pdf")) continue;
-  execFileSync(chrome, ["--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", "--allow-file-access-from-files",
-    "--virtual-time-budget=8000", `--print-to-pdf=${path.join(OUT, name + ".pdf")}`, pathToFileURL(f).href], { stdio: "ignore" });
-  console.log("Đã xuất", name);
+const only = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7);
+const jobs = builds.filter(([n]) => !only || n.includes(only));
+const html = (n) => path.join(OUT, n + ".html");
+for (const [name, h] of jobs) fs.writeFileSync(html(name), h);
+if (!process.argv.includes("--no-pdf")) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "menu-ban-"));
+  const run = ([name, , dest], k) => new Promise((ok, bad) => {
+    const out = dest || path.join(OUT, name + ".pdf"), t0 = Date.now();
+    spawn(chrome, ["--headless=new", "--no-sandbox", "--disable-gpu", "--no-pdf-header-footer", "--allow-file-access-from-files", `--user-data-dir=${path.join(tmp, String(k))}`,
+      "--virtual-time-budget=8000", `--print-to-pdf=${out}`, pathToFileURL(path.join(OUT, name + ".html")).href], { stdio: "ignore" })
+      .on("error", bad).on("exit", (c) => c || !fs.existsSync(out) || fs.statSync(out).mtimeMs < t0 - 1000 ? bad(new Error("Không xuất được " + name)) : ok(console.log("Đã xuất", name)));
+  });
+  const q = [...jobs];
+  await Promise.all([0, 1, 2].map(async (k) => { while (q.length) await run(q.shift(), k); }));
+  for (const [name, , dest] of jobs) if (dest) fs.rmSync(html(name)); // HTML trung gian của bản web, không giữ
+  fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 }

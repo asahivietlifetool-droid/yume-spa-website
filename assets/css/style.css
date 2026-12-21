@@ -205,7 +205,7 @@ html[lang="ja"] .concept-poem { font-family: var(--mincho); font-size: 1.04rem; 
 .svc-group .d { color: var(--ink-soft); font-size: .8rem; margin: .6rem 0 .3rem; }
 .svc-group .price-list { flex: 1; }
 .svc-group .price-list li { padding: .6rem 0; }
-.svc-group .code { display: inline-block; min-width: 2.9em; margin-right: .3rem; font-size: .68rem; font-weight: 600; color: #A07E6E; }
+.svc-group .code { display: inline-block; min-width: 2.9em; margin-right: .3rem; font-size: .68rem; font-weight: 600; color: #6F4D10; }
 .svc-group .d2 { color: #8A6A5C; font-weight: 500; }
 .svc-promo { margin: .8rem 0 0; padding: .55rem .75rem; background: #FBF7F3; border-left: 3px solid #C9A28F; font-size: .78rem; line-height: 1.6; }
 .svc-more { display: block; margin-top: .9rem; padding: .7rem 1rem; text-align: center; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font-size: .85rem; letter-spacing: .04em; transition: background .2s, color .2s; }
@@ -523,73 +523,74 @@ html.ms-open, html.ms-open body { overflow: hidden; }
 .ms-head h2 { font-size: 1.35rem; letter-spacing: .08em; }
 .ms-x { position: absolute; top: .55rem; right: .6rem; width: 44px; height: 44px; border: 0; background: none; font-size: 1.6rem; line-height: 1; color: var(--ink); cursor: pointer; border-radius: 50%; }
 .ms-x:hover { background: #F6F3EF; }
-.ms-lead { margin: .3rem 0 .6rem; font-size: .76rem; color: var(--ink-mute); }
+.ms-lead { margin: .3rem 0 .6rem; font-size: .88rem; color: #2F2A27; }
 .ms-filters { display: flex; gap: .4rem; margin-bottom: .55rem; }
-.ms-f { font: inherit; font-size: .74rem; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink-soft); cursor: pointer; }
+.ms-f { font: inherit; font-size: .82rem; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: #2F2A27; cursor: pointer; }
 .ms-f[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
 .ms-f[aria-pressed="true"]::before { content: "✓ "; }
 .ms-chips { display: flex; gap: .35rem; overflow-x: auto; scrollbar-width: none; padding-bottom: .55rem; margin: 0 -1.25rem; padding-left: 1.25rem; padding-right: 1.25rem; }
 .ms-chips::-webkit-scrollbar { display: none; }
-.ms-chip { flex: none; font: inherit; font-size: .78rem; padding: .45rem .85rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
+.ms-chip { flex: none; font: inherit; font-size: .88rem; padding: .45rem .85rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; transition: background .2s, color .2s; }
 .ms-chip.is-on { background: #F4E7DF; border-color: #E3C9BC; color: #7A4E3C; }
 .ms-chip:first-child { }
 .ms-chip.ms-chip-coupon.is-on { background: #FBF1D6; }
 .ms-body { position: relative; flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: .4rem 1.25rem 1.5rem; -webkit-overflow-scrolling: touch; }
 .ms-sec { padding: 1.2rem 0 .8rem; border-bottom: 1px solid var(--line); }
-.ms-en { margin: 0; font-size: .64rem; letter-spacing: .26em; color: var(--accent); }
+.ms-en { margin: 0; font-size: .78rem; letter-spacing: .26em; color: var(--accent); }
 .ms-sec h3 { font-size: 1.08rem; letter-spacing: .06em; margin: .15rem 0 .7rem; }
 .ms-coupon { background: linear-gradient(135deg, #FFFAF0, #FDF3F0); margin: .6rem -1.25rem 0; padding: 1.1rem 1.25rem; border: 0; }
 .ms-student { margin: 0 -1.25rem; padding: .8rem 1.25rem .9rem; background: #FBF7F3; border-top: 1px dashed #C9A28F; border-bottom: 0; }
 .ms-student h3 { margin-bottom: .2rem; }
 .ms-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .ms-cards li { position: relative; background: #fff; border: 1px solid #EBD9A8; border-radius: 12px; padding: .7rem .75rem .6rem; display: grid; gap: .15rem; }
-.ms-cards b { font-weight: 500; font-size: .8rem; line-height: 1.4; }
-.ms-cards strong { font-family: var(--mincho); font-weight: 500; font-size: 1.25rem; color: #8A6620; }
-.ms-tag { justify-self: start; font-size: .6rem; letter-spacing: .06em; padding: .05rem .45rem; border-radius: 999px; background: var(--ink); color: #fff; }
+.ms-cards b { font-weight: 500; font-size: .88rem; line-height: 1.4; }
+.ms-cards strong { font-family: var(--body); font-weight: 700; font-size: 1.3rem; color: #8A1836; }
+.ms-tag { justify-self: start; font-size: .78rem; letter-spacing: .06em; padding: .05rem .45rem; border-radius: 999px; background: var(--ink); color: #fff; }
 .ms-photos { display: flex; gap: .5rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -1.25rem .6rem; padding: 0 1.25rem; }
 .ms-photos::-webkit-scrollbar { display: none; }
 .ms-photos figure { flex: none; width: 112px; margin: 0; scroll-snap-align: start; }
 .ms-photos img { width: 112px; height: 140px; object-fit: cover; border-radius: 10px; background: var(--paper-warm); }
-.ms-photos figcaption { font-size: .66rem; color: var(--ink-soft); margin-top: .2rem; }
+.ms-photos figcaption { font-size: .78rem; color: #2F2A27; margin-top: .2rem; }
 .ms-list { list-style: none; margin: 0; padding: 0; }
-.ms-item { display: grid; grid-template-columns: 1fr auto auto; gap: .6rem; align-items: baseline; padding: .55rem 0; border-top: 1px dashed #EEE6DF; font-size: .86rem; }
+.ms-item { display: grid; grid-template-columns: 1fr auto auto; gap: .6rem; align-items: baseline; padding: .55rem 0; border-top: 1px dashed #EEE6DF; font-size: .98rem; }
 .ms-item:first-child { border-top: 0; }
-.ms-n small { display: block; font-size: .7rem; color: var(--ink-mute); line-height: 1.5; }
-.ms-star { font-style: normal; font-size: .6rem; margin-right: .35rem; padding: .05rem .4rem; border-radius: 999px; background: #FBF1D6; color: #8A6620; vertical-align: .1em; }
-.ms-t { font-size: .72rem; color: var(--ink-mute); white-space: nowrap; }
-.ms-p { font-family: var(--mincho); font-size: 1rem; white-space: nowrap; text-align: right; min-width: 4.8em; }
-.ms-p small { font-size: .7rem; }
-.ms-soft { font-family: var(--body); font-size: .72rem; color: var(--ink-mute); }
-.ms-free { font-family: var(--body); font-size: .78rem; color: #2E7D5B; }
-.ms-note { font-size: .7rem; color: var(--ink-mute); line-height: 1.7; margin: .5rem 0 0; }
-.ms-empty { text-align: center; color: var(--ink-mute); padding: 2rem 0; }
+.ms-n { font-weight: 700; }
+.ms-n small { display: block; font-size: .82rem; font-weight: 400; color: #2F2A27; line-height: 1.5; }
+.ms-star { font-style: normal; font-size: .78rem; margin-right: .35rem; padding: .05rem .4rem; border-radius: 999px; background: #FBF1D6; color: #6F4D10; vertical-align: .1em; }
+.ms-t { font-size: .82rem; color: #2F2A27; white-space: nowrap; }
+.ms-p { font-family: var(--body); font-size: 1.12rem; font-weight: 700; font-feature-settings: "tnum"; white-space: nowrap; text-align: right; min-width: 4.8em; }
+.ms-p small { font-size: .82rem; }
+.ms-soft { font-family: var(--body); font-size: .82rem; color: #2F2A27; }
+.ms-free { font-family: var(--body); font-size: .88rem; color: #2E7D5B; }
+.ms-note { font-size: .82rem; color: #2F2A27; line-height: 1.7; margin: .5rem 0 0; }
+.ms-empty { text-align: center; color: #2F2A27; padding: 2rem 0; }
 /* 3 nhóm lớn trong bảng trượt (2/12/2026): ネイル / フェイシャル / ムダ毛ケア */
 .ms-grp > h3 { font-size: 1.25rem; margin-bottom: .55rem; }
 .ms-sub { display: flex; flex-wrap: wrap; gap: .3rem; margin: 0 0 .7rem; }
-.ms-subchip { font: inherit; font-size: .72rem; padding: .28rem .65rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-warm, #FAF7F4); color: var(--ink-soft); cursor: pointer; }
+.ms-subchip { font: inherit; font-size: .82rem; padding: .28rem .65rem; border: 1px solid var(--line); border-radius: 999px; background: var(--paper-warm, #FAF7F4); color: #2F2A27; cursor: pointer; }
 .ms-cat { padding: .6rem 0 .4rem; }
 .ms-cat + .ms-cat { border-top: 1px dotted var(--line); }
 .ms-cat h4 { font-size: .95rem; font-weight: 600; letter-spacing: .04em; margin: .2rem 0 .5rem; }
-.ms-subh { padding: .8rem 0 .25rem; font-size: .72rem; font-weight: 600; letter-spacing: .08em; color: #8A6A5C; border-bottom: 1px solid #E3C9BC; }
+.ms-subh { padding: .8rem 0 .25rem; font-size: .82rem; font-weight: 600; letter-spacing: .08em; color: #6F4D10; border-bottom: 1px solid #E3C9BC; }
 .ms-subh + .ms-item { border-top: 0; }
-.ms-subh.has-img { display: flex; align-items: flex-end; gap: .8rem; padding-top: 1rem; font-size: .8rem; }
+.ms-subh.has-img { display: flex; align-items: flex-end; gap: .8rem; padding-top: 1rem; font-size: .88rem; }
 .ms-subh.has-img img { flex: none; width: 84px; height: 105px; object-fit: cover; border-radius: 10px; background: var(--paper-warm); margin-bottom: .35rem; }
-.ms-no { display: inline-block; min-width: 2.9em; margin-right: .35rem; font-size: .66rem; font-weight: 600; letter-spacing: .02em; color: #A07E6E; white-space: nowrap; }
+.ms-no { display: inline-block; min-width: 2.9em; margin-right: .35rem; font-size: .78rem; font-weight: 600; letter-spacing: .02em; color: #6F4D10; white-space: nowrap; }
 /* tổng quan 3 nhóm ở đầu bảng trượt + dòng gói tiết kiệm (2/12/2026 khuya) */
 .ms-over { padding-top: .9rem; }
 .ms-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
 .ms-tile { width: 100%; height: 100%; display: grid; gap: .1rem; text-align: left; font: inherit; padding: .65rem .6rem .6rem; border: 1px solid var(--line); border-top: 3px solid #C9A28F; border-radius: 10px; background: #fff; color: var(--ink); cursor: pointer; }
 .ms-tile.grp-b { border-top-color: #B8A6C9; } .ms-tile.grp-c { border-top-color: #9FBFAE; }
-.ms-tile b { font-family: var(--mincho); font-size: 1.2rem; line-height: 1; color: #A07E6E; }
-.ms-tt { font-size: .86rem; font-weight: 600; line-height: 1.3; }
+.ms-tile b { font-family: var(--mincho); font-size: 1.2rem; line-height: 1; color: #6F4D10; }
+.ms-tt { font-size: .98rem; font-weight: 600; line-height: 1.3; }
 .ms-tf { font-family: var(--mincho); font-size: .95rem; }
-.ms-tile small { font-size: .62rem; color: var(--ink-mute); line-height: 1.4; }
-.ms-promo { margin: 0 0 .7rem; padding: .5rem .7rem; border-left: 3px solid #C9A28F; background: #FBF7F3; font-size: .74rem; line-height: 1.6; }
-.ms-chip.ms-chip-coupon { border-color: #E7C76A; color: #8A6620; }
-.ms-p .ms-six { display: block; font-family: var(--body); font-size: .64rem; color: var(--ink-mute); margin-top: .1rem; }
-.ms-photo-note { font-size: .68rem; color: var(--ink-mute); margin: 1rem 0 .4rem; }
-.ms-links { font-size: .76rem; margin: 0; }
-.ms-links a { color: var(--ink-soft); }
+.ms-tile small { font-size: .78rem; color: #2F2A27; line-height: 1.4; }
+.ms-promo { margin: 0 0 .7rem; padding: .5rem .7rem; border-left: 3px solid #C9A28F; background: #FBF7F3; font-size: .82rem; line-height: 1.6; }
+.ms-chip.ms-chip-coupon { border-color: #E7C76A; color: #6F4D10; }
+.ms-p .ms-six { display: block; font-family: var(--body); font-size: .78rem; color: #2F2A27; margin-top: .1rem; }
+.ms-photo-note { font-size: .78rem; color: #2F2A27; margin: 1rem 0 .4rem; }
+.ms-links { font-size: .88rem; margin: 0; }
+.ms-links a { color: #2F2A27; }
 .ms-foot { display: flex; gap: .5rem; padding: .75rem 1.25rem calc(.75rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
 .ms-foot a { flex: 1; text-align: center; text-decoration: none; font-weight: 500; letter-spacing: .08em; padding: .85rem .5rem; border-radius: 999px; }
 .ms-book { background: var(--ink); color: #fff; }
@@ -599,17 +600,17 @@ html.ms-open, html.ms-open body { overflow: hidden; }
   .ms-grip { display: block; width: 42px; height: 4px; border-radius: 4px; background: #E2D6CE; margin: -.4rem auto .7rem; }
 }
 /* 21/12/2026: nhãn NEW, tên tiếng Anh nhỏ; máy tính = bảng lớn giữa màn hình (giám đốc: "ấn vào menu nó hiện màn bé lắm") */
-.ms-new { font-style: normal; font-size: .6rem; font-weight: 600; letter-spacing: .06em; margin-left: .4rem; padding: .05rem .45rem; border-radius: 999px; background: #A07E6E; color: #fff; vertical-align: .12em; }
-.ms-n small.ms-pain { font-size: .74rem; color: var(--ink); }
-.ms-n small.ms-tagline { color: #8A6A5C; font-weight: 600; }
+.ms-new { font-style: normal; font-size: .78rem; font-weight: 600; letter-spacing: .06em; margin-left: .4rem; padding: .05rem .45rem; border-radius: 999px; background: #6F4D10; color: #fff; vertical-align: .12em; }
+.ms-n small.ms-pain { font-size: .82rem; color: var(--ink); }
+.ms-n small.ms-tagline { color: #6F4D10; font-weight: 600; }
 .ms-n small.ms-why { margin-top: .15rem; }
 .ms-n small a { text-decoration: underline; }
-.ms-n small.ms-en2 { font-family: var(--mincho); font-size: .72rem; letter-spacing: .02em; color: #8A6A5C; }
+.ms-n small.ms-en2 { font-family: var(--mincho); font-size: .82rem; letter-spacing: .02em; color: #6F4D10; }
 @media (max-width: 760px) {
   .ms-item { font-size: .93rem; }
-  .ms-n small { font-size: .75rem; }
-  .ms-t { font-size: .76rem; }
-  .ms-note, .ms-promo { font-size: .76rem; }
+  .ms-n small { font-size: .82rem; }
+  .ms-t { font-size: .88rem; }
+  .ms-note, .ms-promo { font-size: .88rem; }
   .ms-photos figure { width: 128px; } .ms-photos img { width: 128px; height: 160px; }
 }
 @media (min-width: 761px) {
@@ -619,32 +620,32 @@ html.ms-open, html.ms-open body { overflow: hidden; }
   .ms-head { padding: 1.5rem 2.2rem .5rem; }
   .ms-head h2 { font-size: 1.7rem; }
   .ms-x { top: 1rem; right: 1.2rem; width: 48px; height: 48px; font-size: 2rem; }
-  .ms-lead { font-size: .88rem; }
-  .ms-f { font-size: .86rem; padding: .45rem 1rem; }
+  .ms-lead { font-size: .98rem; }
+  .ms-f { font-size: .98rem; padding: .45rem 1rem; }
   .ms-chips { margin: 0 -2.2rem; padding-left: 2.2rem; padding-right: 2.2rem; }
   .ms-chip { font-size: .95rem; padding: .55rem 1.1rem; }
   .ms-body { padding: .6rem 2.2rem 2.2rem; }
   .ms-coupon { margin: .6rem -2.2rem 0; padding: 1.4rem 2.2rem; }
   .ms-photos { margin: 0 -2.2rem .8rem; padding: 0 2.2rem; gap: .7rem; }
   .ms-photos figure { width: 176px; } .ms-photos img { width: 176px; height: 220px; border-radius: 12px; }
-  .ms-photos figcaption { font-size: .78rem; }
+  .ms-photos figcaption { font-size: .88rem; }
   .ms-tiles { gap: .8rem; }
   .ms-tile { padding: 1rem 1.1rem .9rem; }
-  .ms-tile b { font-size: 1.5rem; } .ms-tt { font-size: 1.05rem; } .ms-tf { font-size: 1.15rem; } .ms-tile small { font-size: .76rem; }
+  .ms-tile b { font-size: 1.5rem; } .ms-tt { font-size: 1.05rem; } .ms-tf { font-size: 1.15rem; } .ms-tile small { font-size: .88rem; }
   .ms-grp > h3 { font-size: 1.6rem; }
   .ms-promo { font-size: .9rem; padding: .7rem 1rem; }
-  .ms-subchip { font-size: .85rem; padding: .4rem .9rem; }
+  .ms-subchip { font-size: .98rem; padding: .4rem .9rem; }
   .ms-cat h4 { font-size: 1.15rem; }
   .ms-item { font-size: 1.02rem; padding: .7rem 0; gap: .9rem; }
-  .ms-n small { font-size: .8rem; }
-  .ms-n small.ms-en2 { font-size: .82rem; }
-  .ms-no { font-size: .74rem; }
-  .ms-t { font-size: .84rem; }
+  .ms-n small { font-size: .88rem; }
+  .ms-n small.ms-en2 { font-size: .98rem; }
+  .ms-no { font-size: .82rem; }
+  .ms-t { font-size: .98rem; }
   .ms-p { font-size: 1.18rem; }
-  .ms-p small { font-size: .8rem; }
-  .ms-p .ms-six { font-size: .74rem; }
-  .ms-subh { font-size: .84rem; padding-top: 1rem; }
-  .ms-note { font-size: .8rem; }
+  .ms-p small { font-size: .88rem; }
+  .ms-p .ms-six { font-size: .82rem; }
+  .ms-subh { font-size: .98rem; padding-top: 1rem; }
+  .ms-note { font-size: .88rem; }
   .ms-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; }
   .ms-cards b { font-size: .9rem; } .ms-cards strong { font-size: 1.45rem; }
   .ms-foot { justify-content: center; padding: .9rem 2.2rem; }

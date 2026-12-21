@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Xuất menu A4 ra PDF và ảnh PNG từ menu/index.html, vi/menu/, en/menu/ (chạy sau node tools/build.mjs).
 //   node tools/menu-pdf.mjs
+// Từ 21/12/2026 PDF trên web do tools/menu-ban.mjs xuất; tệp này chỉ còn để tham khảo, chạy lại sẽ ghi đè PDF mới bằng kiểu cũ.
 // Kết quả: assets/menu/yume-spa-menu-{ja,vi,en}.pdf và .png (PNG dùng cho Google Maps, Instagram, in nhanh).
 import path from "node:path";
 import fs from "node:fs";

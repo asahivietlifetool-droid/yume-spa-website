@@ -39,7 +39,7 @@ Khi chia sẻ cho người Việt, dùng link `/vi/`; cho người nói tiếng 
 - Trang `menu/`, `vi/menu/`, `en/menu/`: kiểu Hot Pepper (クーポン lần đầu ở trên, từng nhóm có ảnh mẫu, tên, thời gian, giá). Trang chủ hiện 4 nhóm chính + nút sang trang đầy đủ.
 - Ưu đãi khai trương chỉ ghi giá ưu đãi và điều kiện, không gạch giá thường (二重価格表示).
 - Ảnh mẫu: `assets/img/menu/*.webp`, ảnh minh họa do AI tạo (Canva), trang ghi "写真はすべてイメージです". Có ảnh thật: thay tệp cùng tên.
-- Sửa xong: `node tools/build.mjs`, rồi `NODE_PATH=$(npm root -g) node tools/menu-pdf.mjs` (PDF nhiều trang A4 + PNG dài).
+- Sửa xong: `node tools/build.mjs`, rồi `node tools/menu-ban.mjs` (PDF để bàn và PDF trên web) và `node tools/menu-pdf-chrome.mjs` (ảnh PNG).
 - `i18n.js › menu` (bảng cũ) chỉ còn để `site_audit.py` so với `yume/facts.yaml`; cập nhật khi tệp gốc lên bản 0.8.
 
 ## Quy tắc từ ngữ (bắt buộc – luật Nhật)

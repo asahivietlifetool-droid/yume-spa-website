@@ -6,7 +6,7 @@
 // 21/12/2026 (giám đốc: "tính năng in menu trên website… ưu tiên chữ Nhật lớn + Việt nhỏ, chữ Nhật lớn + Anh nhỏ"):
 //   menuPage("ja", { sub: "vi" | "en" }) → menu/ja-vi/, menu/ja-en/ (noindex, canonical về menu/): chữ Nhật như trang chính,
 //   thêm dòng nhỏ ngôn ngữ phụ ở tên món, mô tả, 内容, tiêu đề nhóm và ghi chú. Nút "印刷・PDF" ở mọi trang menu mở 2 bản này
-//   (PDF dựng sẵn bằng tools/menu-pdf-chrome.mjs → assets/menu/yume-spa-menu-ja-vi.pdf, -ja-en.pdf; "印刷" mở trang rồi tự in).
+//   (PDF dựng sẵn bằng tools/menu-ban.mjs, cùng mẫu với menu để bàn → assets/menu/yume-spa-menu-ja-vi.pdf, -ja-en.pdf; "印刷" mở trang rồi tự in).
 
 import { modelSection, modelHeadScript } from "./model-campaign.mjs";
 
@@ -62,6 +62,8 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
     // cột gói: c.courses = [[trường, trả bằng mấy lần, số lần]] (từ 21/12/2026: mọi gói = (giá × 0.88, làm tròn xuống ¥10) × số lần)
     const cc = c.courses || (c.course ? [["six", 5, 6]] : []);
     const cols = 2 + (c.time ? 1 : 0) + cc.length;
+    // bảng có cả giá gói: ghi rõ cột đầu là giá 1 lần (giống menu để bàn)
+    const one = (l) => cc.length ? { ja: "1回料金", vi: "Giá 1 lần", en: "1 visit" }[l] : M.ui[l].price;
     // 21/12/2026: chia không chẵn ghi 約 / khoảng / about (không dùng ≈); tiếng Anh: "¥4,400 per visit"
     const per = (v, n) => { const x = v / n; return (Number.isInteger(x) ? "" : { ja: "約", vi: "khoảng ", en: "about " }[lang]) + yen(Math.round(x)); };
     const perLine = (v, n) => lang === "en" ? `${per(v, n)} ${esc(u.per)}` : `${esc(u.per)} ${per(v, n)}`;
@@ -75,7 +77,7 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
       (it.sub ? `<tr class="m-sub${it.simg ? " has-img" : ""}"><th scope="colgroup" colspan="${cols}">${it.simg ? `<img class="m-subimg" src="${up}assets/img/menu/${it.simg}-360.webp" srcset="${up}assets/img/menu/${it.simg}-360.webp 360w, ${up}assets/img/menu/${it.simg}-720.webp 720w" sizes="110px" width="360" height="450" loading="lazy" decoding="async" alt="">` : ""}<span>${esc(L(it.sub))}${l2(it.sub)}</span></th></tr>` : "") +
       `<tr${it.star ? ' class="is-star"' : ""}><th scope="row"><span class="m-no">${c.no}-${i + 1}</span>${esc(L(it.n))}${it.star ? ` <span class="m-star">${esc(u.star)}</span>` : ""}${it.isnew ? ` <span class="m-star m-new">NEW</span>` : ""}${S ? l2(it.n, " m-l2n") : it.en2 && lang !== "en" ? `<small class="m-en2">${esc(it.en2)}</small>` : ""}${it.pain ? `<small class="m-pain"><b>${esc(u.pain)}</b>${esc(L(it.pain))}</small>${l2(it.pain, " m-inc2")}` : it.d ? `<small>${esc(L(it.d))}</small>${l2(it.d)}` : ""}${it.inc ? `<small class="m-inc"><b>${esc(it.pain ? u.care : u.inc)}</b>${esc(L(it.inc))}</small>${l2(it.inc, " m-inc2")}` : ""}${it.why ? `<small class="m-why"><b>${esc(u.why)}</b>${esc(L(it.why))}</small>${l2(it.why, " m-inc2")}` : ""}${c.time && it.min && cc.length ? `<small class="m-tm">${esc(it.min + u.min)}</small>` : ""}</th>` +
       (c.time ? `<td class="m-min">${it.min ? esc(it.min + u.min) : "—"}</td>` : "") +
-      `<td class="m-price" data-l="${escAttr(it.free ? "" : u.price)}">${fmtPrice(it)}</td>` +
+      `<td class="m-price" data-l="${escAttr(it.free ? "" : one(lang))}">${fmtPrice(it)}</td>` +
       cc.map(([k, , n]) => `<td class="m-six" data-l="${escAttr(u[k])}">${it[k] ? `${total(it[k], it.from)}<small>${perLine(it[k], n)}</small>` : "—"}</td>`).join("") + `</tr>`).join("");
     // 21/12/2026 (giám đốc: "phải chỉ ra vấn đề cho khách – cách khắc phục – lý do chọn lựa"): món có steps (B3 プリヴェ) hiện thành thẻ
     // お悩み → 進め方 → 選ぶ理由 → giá. Tên, phút, giá lẻ lấy từ món gốc (ref); tổng giá lẻ phải khớp câu 単品合計 trong d.
@@ -100,7 +102,7 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
       ${c.lead ? `<p class="m-lead2 m-catlead">${br(L(c.lead))}</p>${p2(c.lead, " m-catlead")}` : ""}
       ${c.guide ? `<div class="m-guide"><p class="m-guide-h">${esc(L(c.guideT))}</p><ul>${c.guide.map((g) => `<li><b>${esc(L(g.q))}</b><span>${esc(L(g.a))}</span></li>`).join("")}</ul></div>` : ""}
       ${photos ? `<div class="m-photos">${photos}</div>` : ""}
-      <div class="m-body">${isProg ? prog : `<table class="m-table"><thead><tr><th scope="col"></th>${c.time ? `<th scope="col" class="m-min-h">${esc(u.time)}${S ? `<small class="m-l2">${esc(u2.time)}</small>` : ""}</th>` : ""}<th scope="col">${esc(u.price)}${S ? `<small class="m-l2">${esc(u2.price)}</small>` : ""}</th>${cc.map(([k]) => `<th scope="col">${esc(u[k])}${S ? `<small class="m-l2">${esc(u2[k])}</small>` : ""}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`}
+      <div class="m-body">${isProg ? prog : `<table class="m-table"><thead><tr><th scope="col"></th>${c.time ? `<th scope="col" class="m-min-h">${esc(u.time)}${S ? `<small class="m-l2">${esc(u2.time)}</small>` : ""}</th>` : ""}<th scope="col">${esc(one(lang))}${S ? `<small class="m-l2">${esc(one(S))}</small>` : ""}</th>${cc.map(([k]) => `<th scope="col">${esc(u[k])}${S ? `<small class="m-l2">${esc(u2[k])}</small>` : ""}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`}
       ${c.note ? `<p class="m-note">${br(L(c.note))}</p>${p2(c.note, " m-note")}` : ""}</div>
     </section>`;
   };
@@ -147,7 +149,7 @@ ${list.map(catHtml).join("\n")}
       <p class="m-pm-h">${esc(PM.pdf)}</p>
       <a href="${up}assets/menu/yume-spa-menu-ja-vi.pdf" download>${esc(PM.jv)}</a><a href="${up}assets/menu/yume-spa-menu-ja-en.pdf" download>${esc(PM.je)}</a>
       <p class="m-pm-h">${esc(PM.print)}</p>
-      <a href="${up}menu/ja-vi/#print">${esc(PM.jv)}</a><a href="${up}menu/ja-en/#print">${esc(PM.je)}</a>
+      <a href="${up}assets/menu/yume-spa-menu-ja-vi.pdf" target="_blank" rel="noopener">${esc(PM.jv)}</a><a href="${up}assets/menu/yume-spa-menu-ja-en.pdf" target="_blank" rel="noopener">${esc(PM.je)}</a>
       <button type="button" onclick="window.print()">${esc(PM.here)}</button>
     </div></details>`;
 
@@ -171,7 +173,7 @@ ${sub ? "" : alternates}
   <link rel="icon" href="${up}assets/img/icon-32.png" sizes="32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${up}assets/css/menu.css">
   <link rel="stylesheet" href="${up}assets/css/model.css">
 </head>
@@ -185,15 +187,15 @@ ${sub ? "" : alternates}
 
   <main class="sheet">
     <header class="m-top">
-      <img class="m-logo" src="${up}assets/img/logo-gold.svg" alt="" width="56" height="62">
+      <img class="m-logo" src="${up}assets/img/icon-gold.svg" alt="" width="56" height="56">
       <p class="m-brand">Yume Beauty Spa &amp; Nail</p>
       <p class="m-kana">${esc(t(lang, "mp.kana"))}</p>
       <h1 class="m-title"><span>${esc(u.title)}</span></h1>
       <p class="m-meta">${esc(t(lang, "mp.loc"))}<span>${lang === "ja" ? "｜" : "·"}</span>${esc(t(lang, "mp.open"))}</p>
-      <p class="m-meta">${esc(t(lang, "mp.hours"))}<span>${lang === "ja" ? "｜" : "·"}</span>${esc(t(lang, "mp.pay"))}</p>
+      <p class="m-meta m-hours">${esc(t(lang, "mp.hours"))}</p>
       <p class="m-price-note">${esc(u.lead)}</p>
       <p class="m-price-note">${esc(u.extra)}</p>
-      ${S ? `<p class="m-l2p m-center">${esc(u2.title)} · ${esc(t(S, "mp.hours"))} · ${esc(u2.lead)}</p><p class="m-l2p m-center">${esc(t(S, "mp.pay"))}</p>` : ""}
+      ${S ? `<p class="m-l2p m-center">${esc(u2.title)} · ${esc(t(S, "mp.hours"))} · ${esc(u2.lead)}</p>` : ""}
     </header>
 
     ${MODEL_ON ? modelSection({ M, esc, escAttr, yen, lang, line: LINE }, "menu") : ""}
