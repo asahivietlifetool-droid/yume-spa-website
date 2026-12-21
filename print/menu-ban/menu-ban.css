@@ -116,7 +116,7 @@ tr.sub td { background: var(--tint); border-left: 1.4mm solid var(--gold); borde
 tr.sub { break-after: avoid; }
 tr.sub span { font-size: 11.5pt; font-weight: 700; }
 tr.sub span.l2 { font-size: 9.6pt; font-weight: 400; margin-left: 2.5mm; }
-.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 2mm; font-size: 9pt; line-height: 1.42; break-inside: avoid; }
+.notes { display: grid; grid-template-columns: 1.12fr 1fr; gap: 5mm; margin-top: 2mm; font-size: 9pt; line-height: 1.42; break-inside: avoid; }
 .notes .l2 { font-size: 8.9pt; }
 
 ul.compact { columns: 2; column-gap: 8mm; column-rule: .25mm solid var(--line); margin-top: 1mm; }
