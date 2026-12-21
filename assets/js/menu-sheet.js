@@ -38,6 +38,7 @@
   };
   var LINE = Y && Y.links && Y.links.line && !/XXXX/.test(Y.links.line) ? Y.links.line : "";
   var pdf = BASE + "assets/menu/yume-spa-menu-" + lang + ".pdf";
+  var MENU = BASE + (lang === "ja" ? "" : lang + "/") + "menu/";
 
   // sub: tiêu đề nhóm nhỏ (人気セット, 顔…); c.courses: giá gói (6回/12回/5回) ghi nhỏ dưới giá kèm "1回あたり"
   function row(it, code, c) {
@@ -48,7 +49,10 @@
       '<span class="ms-n">' + (code ? '<b class="ms-no">' + esc(code) + '</b>' : '') + (it.star ? '<em class="ms-star">' + esc(U.star) + "</em>" : "") + esc(L(it.n)) +
       (it.isnew ? '<em class="ms-new">NEW</em>' : "") +
       (it.en2 && lang !== "en" ? '<small class="ms-en2">' + esc(it.en2) + "</small>" : "") +
-      (it.d ? '<small>' + esc(L(it.d)) + "</small>" : "") + "</span>" +
+      (it.tag ? '<small class="ms-tagline">' + esc(L(it.tag)) + "</small>" : "") +
+      (it.pain ? '<small class="ms-pain">' + esc(L(it.pain)) + "</small>" : "") +
+      (it.d && (!it.pain || it.steps) ? '<small>' + esc(L(it.d)) + "</small>" : "") +
+      (it.steps ? '<small class="ms-why">' + esc(L(it.why)) + '</small><small><a href="' + MENU + '#program" data-ms-skip>' + esc(S.page) + "</a></small>" : "") + "</span>" +
       (it.min ? '<span class="ms-t">' + it.min + esc(U.min) + "</span>" : '<span class="ms-t"></span>') +
       '<span class="ms-p">' + priceHtml(it) + courses + "</span></li>";
   }
@@ -112,7 +116,7 @@
     (M.sets.view || M.sets.items.map(function (_, k) { return k; })).map(function (i) { var it = M.sets.items[i]; return row(it, M.sets.no ? M.sets.no + "-" + (i + 1) : ""); }).join("") + '</ul><p class="ms-note">' + esc(L(M.sets.note)) + "</p></section>" +
     '<p class="ms-empty" hidden>' + esc(S.none) + "</p>" +
     '<p class="ms-photo-note">' + esc(U.photo) + "</p>" +
-    '<p class="ms-links"><a href="' + pdf + '" target="_blank" rel="noopener">' + esc(S.pdf) + '</a> · <a href="' + BASE + 'menu/" data-ms-skip>' + esc(S.page) + "</a></p>";
+    '<p class="ms-links"><a href="' + pdf + '" target="_blank" rel="noopener">' + esc(S.pdf) + '</a> · <a href="' + MENU + '" data-ms-skip>' + esc(S.page) + "</a></p>";
 
   var wrap = document.createElement("div");
   wrap.className = "ms";

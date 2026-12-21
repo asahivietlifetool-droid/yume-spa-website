@@ -121,6 +121,57 @@ h1, h2 { margin: 0; font-weight: 500; }
 .m-table tbody th small.m-inc, .m-table tbody th small.m-who { margin-top: .3rem; line-height: 1.55; }
 .m-inc b, .m-who b { display: inline-block; font-weight: 600; font-size: .68rem; color: var(--gold-deep); border: 1px solid var(--gold); padding: 0 .35rem; margin-right: .4rem; letter-spacing: .04em; }
 .m-who b { color: #fff; background: var(--gold); }
+/* 21/12/2026: お悩み → ケア → 選ぶ理由 */
+.m-table tbody th small.m-pain { margin-top: .3rem; font-size: .86rem; font-weight: 500; color: var(--ink); line-height: 1.55; }
+.m-table tbody th small.m-why { margin-top: .3rem; line-height: 1.55; color: var(--ink); }
+.m-pain b, .m-why b { display: inline-block; font-weight: 600; font-size: .68rem; padding: 0 .35rem; margin-right: .4rem; letter-spacing: .04em; border: 1px solid var(--gold); }
+.m-pain b { color: #fff; background: #8A6A5C; border-color: #8A6A5C; }
+.m-why b { color: #fff; background: var(--gold); }
+.m-progs { display: grid; gap: 1rem; }
+.m-prog { border: 1px solid var(--gold); background: #fff; padding: 1.1rem 1.2rem 1rem; display: grid; grid-template-columns: minmax(0, 1fr) 15rem; column-gap: 1.4rem; align-content: start; }
+.m-prog > * { grid-column: 1; }
+.m-prog-tag { font-size: .78rem; font-weight: 600; color: #8A6A5C; letter-spacing: .04em; }
+.m-prog h4 { margin: .15rem 0 .7rem; font-family: var(--mincho); font-size: 1.15rem; font-weight: 600; line-height: 1.45; }
+.m-prog h4 small { display: block; font-weight: 400; font-size: .76rem; }
+.m-prog h4 .m-en2 { font-family: var(--display); letter-spacing: .06em; color: var(--ink-soft); }
+.m-prog dl { margin: 0; display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: .65rem .8rem; font-size: .88rem; line-height: 1.65; }
+.lang-vi .m-prog dl, .lang-en .m-prog dl { grid-template-columns: 5.6rem minmax(0, 1fr); }
+.m-prog dt { font-size: .74rem; font-weight: 600; color: #8A6A5C; padding-top: .15rem; border-top: 2px solid var(--gold); align-self: start; }
+.m-prog dd { margin: 0; }
+.m-prog dt:first-child + dd { font-weight: 500; }
+.m-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.m-steps li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .6rem; }
+.m-steps b { font-family: var(--display); font-size: 1.35rem; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.m-steps b i { font-style: normal; font-family: var(--body); font-size: .68rem; font-weight: 500; }
+.m-steps em { font-style: normal; font-size: .74rem; color: var(--ink-soft); margin-left: .45rem; }
+.m-steps small { display: block; font-size: .78rem; color: var(--ink-soft); line-height: 1.55; }
+.m-prog .m-prog-price { grid-column: 2; grid-row: 1 / span 4; align-self: start; background: #FBF7F3; padding: .9rem 1rem; }
+.m-prog-price strong { display: block; font-family: var(--display); font-size: 1.75rem; font-weight: 600; line-height: 1.15; }
+.m-prog-price p span { font-size: .82rem; font-weight: 500; }
+.m-prog-price > small { display: block; margin-top: .3rem; font-size: .72rem; color: var(--ink-soft); line-height: 1.5; }
+.m-prog-price ul { list-style: none; margin: .6rem 0 0; padding: .55rem 0 0; border-top: 1px solid var(--line); font-size: .8rem; display: grid; gap: .2rem; }
+.m-prog-price li { display: flex; justify-content: space-between; gap: .6rem; }
+.m-prog-price li b { font-weight: 600; }
+.m-try { margin-top: .8rem; padding-top: .55rem; border-top: 1px dashed var(--line); font-size: .78rem; color: var(--ink-soft); }
+.m-prog h4 .m-no { display: block; margin: 0; }
+/* điện thoại: món có お悩み / 選ぶ理由 – chữ chạy hết bề ngang, giá nằm dưới */
+@media screen and (max-width: 640px) {
+  .is-long .m-table thead { display: none; }
+  .is-long .m-table tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1.2rem; padding: .8rem 0 .7rem; }
+  .is-long .m-table tbody tr.m-sub { display: block; padding: 0; }
+  .is-long .m-table tbody tr:not(.m-sub) th { flex: 0 0 100%; padding: 0; }
+  .is-long .m-table td { display: block; width: auto; padding: 0; text-align: left; }
+  .is-long .m-table td[data-l]::before { content: attr(data-l); margin-right: .45rem; font-family: var(--body); font-size: .7rem; font-weight: 500; color: var(--ink-soft); }
+  .is-long .m-table td.m-six small { display: inline; margin-left: .4rem; }
+  .is-long .m-tm { display: none !important; }
+  .is-long .m-table td.m-min { display: block; }
+}
+@media (max-width: 720px) {
+  .m-prog { grid-template-columns: minmax(0, 1fr); padding: 1rem .9rem .9rem; }
+  .m-prog .m-prog-price { grid-column: 1; grid-row: auto; margin-top: .9rem; }
+  .m-prog dl, .lang-vi .m-prog dl, .lang-en .m-prog dl { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .m-prog dt { margin-top: .6rem; padding-top: .4rem; }
+}
 .m-new { background: #B8836B; }
 .m-catlead { margin: 0 0 .8rem; line-height: 1.7; }
 .m-guide { margin: 0 0 1rem; padding: .75rem 1rem; background: #FBF7F3; border: 1px solid #E8DCCF; }
@@ -237,7 +288,10 @@ th .m-l2 { font-size: .62rem; }
   .m-table tr, .m-guide li { break-inside: avoid; }
   .m-sec-head, .m-catlead, .m-guide, .m-group-head + .m-promo { break-after: avoid; }
   .m-table tr.m-sub { break-after: avoid; page-break-after: avoid; }
-  .m-table tbody th small.m-who { display: none; }
+  .m-table tbody th small.m-who, .m-table tbody th small.m-why, .m-table tbody th small.m-why + .m-inc2, .m-try { display: none; }
+  .m-prog { break-inside: avoid; padding: 3mm 4mm; zoom: .87; }
+  .m-progs { gap: 3mm; }
+  #program { break-before: page; }
   .m-sets, .m-foot { break-inside: avoid; }
   .m-photos { overflow: visible; flex-wrap: nowrap; }
   .m-photos figure { flex: 0 0 auto; }

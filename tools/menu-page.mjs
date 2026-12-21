@@ -49,6 +49,7 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
 
   // 3 nhóm lớn (giám đốc 2/12): ネイル / フェイシャル / ムダ毛ケア – nút lớn ở đầu trang, mỗi nhóm có mục lục nhỏ riêng.
   const byId = Object.fromEntries(M.cats.map((c) => [c.id, c]));
+  const byCode = (code) => { const [no, k] = code.split("-"), x = M.cats.find((c) => c.no === no); if (!x || !x.items[k - 1]) throw new Error("Không có mã " + code); return x.items[k - 1]; };
   const toc = `<nav class="m-groups" id="groups" aria-label="${escAttr(u.pick)}">${M.groups.map((g) =>
     `<a href="#${g.id}"><b>${g.key}</b><span class="m-gt">${esc(L(g.t))}</span><small>${esc(L(g.d))}</small></a>`).join("")}` +
     `<a class="m-gset" href="#sets"><b>${M.sets.no}</b><span class="m-gt">${esc(L(M.sets.nav))}</span><small>${esc(L(M.sets.navd))} ${lang === "vi" ? "từ " : lang === "en" ? "from " : ""}${yen(Math.min(...M.sets.items.map((x) => x.price)))}${lang === "vi" || lang === "en" ? "" : "〜"}</small></a></nav>`;
@@ -72,17 +73,34 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
     if (c.view && [...c.view].sort((x, y) => x - y).join() !== c.items.map((_, k) => k).join()) throw new Error(`${c.id}: view phải liệt kê mỗi món đúng 1 lần`);
     const rows = order.filter((i) => !c.items[i].hidden).map((i) => [c.items[i], i]).map(([it, i]) =>
       (it.sub ? `<tr class="m-sub${it.simg ? " has-img" : ""}"><th scope="colgroup" colspan="${cols}">${it.simg ? `<img class="m-subimg" src="${up}assets/img/menu/${it.simg}-360.webp" srcset="${up}assets/img/menu/${it.simg}-360.webp 360w, ${up}assets/img/menu/${it.simg}-720.webp 720w" sizes="110px" width="360" height="450" loading="lazy" decoding="async" alt="">` : ""}<span>${esc(L(it.sub))}${l2(it.sub)}</span></th></tr>` : "") +
-      `<tr${it.star ? ' class="is-star"' : ""}><th scope="row"><span class="m-no">${c.no}-${i + 1}</span>${esc(L(it.n))}${it.star ? ` <span class="m-star">${esc(u.star)}</span>` : ""}${it.isnew ? ` <span class="m-star m-new">NEW</span>` : ""}${S ? l2(it.n, " m-l2n") : it.en2 && lang !== "en" ? `<small class="m-en2">${esc(it.en2)}</small>` : ""}${it.d ? `<small>${esc(L(it.d))}</small>${l2(it.d)}` : ""}${it.inc ? `<small class="m-inc"><b>${esc(u.inc)}</b>${esc(L(it.inc))}</small>${l2(it.inc, " m-inc2")}` : ""}${it.who ? `<small class="m-who"><b>${esc(u.who)}</b>${esc(L(it.who))}</small>` : ""}${c.time && it.min && cc.length ? `<small class="m-tm">${esc(it.min + u.min)}</small>` : ""}</th>` +
+      `<tr${it.star ? ' class="is-star"' : ""}><th scope="row"><span class="m-no">${c.no}-${i + 1}</span>${esc(L(it.n))}${it.star ? ` <span class="m-star">${esc(u.star)}</span>` : ""}${it.isnew ? ` <span class="m-star m-new">NEW</span>` : ""}${S ? l2(it.n, " m-l2n") : it.en2 && lang !== "en" ? `<small class="m-en2">${esc(it.en2)}</small>` : ""}${it.pain ? `<small class="m-pain"><b>${esc(u.pain)}</b>${esc(L(it.pain))}</small>${l2(it.pain, " m-inc2")}` : it.d ? `<small>${esc(L(it.d))}</small>${l2(it.d)}` : ""}${it.inc ? `<small class="m-inc"><b>${esc(it.pain ? u.care : u.inc)}</b>${esc(L(it.inc))}</small>${l2(it.inc, " m-inc2")}` : ""}${it.why ? `<small class="m-why"><b>${esc(u.why)}</b>${esc(L(it.why))}</small>${l2(it.why, " m-inc2")}` : ""}${c.time && it.min && cc.length ? `<small class="m-tm">${esc(it.min + u.min)}</small>` : ""}</th>` +
       (c.time ? `<td class="m-min">${it.min ? esc(it.min + u.min) : "—"}</td>` : "") +
-      `<td class="m-price">${fmtPrice(it)}</td>` +
-      cc.map(([k, , n]) => `<td class="m-six">${it[k] ? `${total(it[k], it.from)}<small>${perLine(it[k], n)}</small>` : "—"}</td>`).join("") + `</tr>`).join("");
+      `<td class="m-price" data-l="${escAttr(it.free ? "" : u.price)}">${fmtPrice(it)}</td>` +
+      cc.map(([k, , n]) => `<td class="m-six" data-l="${escAttr(u[k])}">${it[k] ? `${total(it[k], it.from)}<small>${perLine(it[k], n)}</small>` : "—"}</td>`).join("") + `</tr>`).join("");
+    // 21/12/2026 (giám đốc: "phải chỉ ra vấn đề cho khách – cách khắc phục – lý do chọn lựa"): món có steps (B3 プリヴェ) hiện thành thẻ
+    // お悩み → 進め方 → 選ぶ理由 → giá. Tên, phút, giá lẻ lấy từ món gốc (ref); tổng giá lẻ phải khớp câu 単品合計 trong d.
+    const isProg = c.items.some((it) => it.steps);
+    const prog = !isProg ? "" : `<div class="m-progs">${c.items.map((it, i) => {
+      const st = it.steps.map((x) => ({ ...x, it: byCode(x.ref) }));
+      const n = st.reduce((a, x) => a + x.x, 0), sum = st.reduce((a, x) => a + x.x * x.it.price, 0);
+      if (!it.d.ja.includes(yen(sum)) || !it.d.ja.includes(`全${n}回`)) throw new Error(`${c.no}-${i + 1}: 単品合計 ${yen(sum)} / ${n}回 không khớp d`);
+      const p1 = Math.round(it.price * 0.35), tr = byCode(it.trial);
+      return `<article class="m-prog"><p class="m-prog-tag">${esc(L(it.tag))}${l2(it.tag)}</p>
+        <h4><span class="m-no">${c.no}-${i + 1}</span>${esc(L(it.n))}${S ? l2(it.n) : lang !== "en" ? `<small class="m-en2">${esc(it.en2)}</small>` : ""}</h4>
+        <dl><dt>${esc(u.pain)}</dt><dd>${esc(L(it.pain))}${l2(it.pain)}</dd>
+        <dt>${esc(u.flow)}</dt><dd><ul class="m-steps">${st.map((x) => `<li><b>${x.x}<i>${esc(u.times)}</i></b><span>${esc(L(x.it.n))}<em>${esc(x.it.min + u.min)}</em><small>${esc(L(x.t))}</small>${l2(x.t)}</span></li>`).join("")}</ul></dd>
+        <dt>${esc(u.why)}</dt><dd>${esc(L(it.why))}${l2(it.why)}</dd></dl>
+        <div class="m-prog-price"><p><strong>${yen(it.price)}</strong><span>${perLine(it.price, n)}</span></p><small>${esc(L(it.d))}${l2(it.d)}</small>
+        <ul><li>${esc(u.pay1)} <b>${yen(p1)}</b></li><li>${esc(u.pay2)} <b>${yen(it.price - p1)}</b></li></ul></div>
+        <p class="m-try">${esc(u.try1)}${lang === "ja" ? "：" : ": "}${it.trial} ${esc(L(tr.n))} ${yen(tr.price)}</p></article>`;
+    }).join("")}</div>`;
     const side = c.photos && c.photos.length > 0 && c.photos.length <= 2;
-    return `<section class="m-cat${c.compact ? " is-compact" : ""}${side ? " is-side" : ""}${cc.length ? " has-six" : ""}${cc.length > 1 ? " has-six2" : ""}" id="${c.id}" aria-labelledby="${c.id}-h">
+    return `<section class="m-cat${c.compact ? " is-compact" : ""}${side ? " is-side" : ""}${cc.length ? " has-six" : ""}${cc.length > 1 ? " has-six2" : ""}${!isProg && c.items.some((it) => it.pain) ? " is-long" : ""}" id="${c.id}" aria-labelledby="${c.id}-h">
       <header class="m-sec-head"><p class="m-en"><b>${c.no}</b> ${esc(c.en)}</p><h3 id="${c.id}-h">${esc(L(c.t))}${l2(c.t)}</h3></header>
       ${c.lead ? `<p class="m-lead2 m-catlead">${br(L(c.lead))}</p>${p2(c.lead, " m-catlead")}` : ""}
       ${c.guide ? `<div class="m-guide"><p class="m-guide-h">${esc(L(c.guideT))}</p><ul>${c.guide.map((g) => `<li><b>${esc(L(g.q))}</b><span>${esc(L(g.a))}</span></li>`).join("")}</ul></div>` : ""}
       ${photos ? `<div class="m-photos">${photos}</div>` : ""}
-      <div class="m-body"><table class="m-table"><thead><tr><th scope="col"></th>${c.time ? `<th scope="col" class="m-min-h">${esc(u.time)}${S ? `<small class="m-l2">${esc(u2.time)}</small>` : ""}</th>` : ""}<th scope="col">${esc(u.price)}${S ? `<small class="m-l2">${esc(u2.price)}</small>` : ""}</th>${cc.map(([k]) => `<th scope="col">${esc(u[k])}${S ? `<small class="m-l2">${esc(u2[k])}</small>` : ""}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>
+      <div class="m-body">${isProg ? prog : `<table class="m-table"><thead><tr><th scope="col"></th>${c.time ? `<th scope="col" class="m-min-h">${esc(u.time)}${S ? `<small class="m-l2">${esc(u2.time)}</small>` : ""}</th>` : ""}<th scope="col">${esc(u.price)}${S ? `<small class="m-l2">${esc(u2.price)}</small>` : ""}</th>${cc.map(([k]) => `<th scope="col">${esc(u[k])}${S ? `<small class="m-l2">${esc(u2[k])}</small>` : ""}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`}
       ${c.note ? `<p class="m-note">${br(L(c.note))}</p>${p2(c.note, " m-note")}` : ""}</div>
     </section>`;
   };
