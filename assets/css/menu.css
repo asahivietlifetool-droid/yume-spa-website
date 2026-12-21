@@ -17,6 +17,8 @@
   --mincho: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
   --body: "Noto Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
 }
+/* Shippori Mincho không có dấu tiếng Việt: trang Việt dùng Noto Serif cho tiêu đề */
+html[lang="vi"] { --mincho: "Noto Serif", Georgia, "Times New Roman", serif; --display: "Noto Serif", Georgia, "Times New Roman", serif; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body { margin: 0; background: #EDE7DC; color: var(--ink); font-family: var(--body); line-height: 1.65; font-feature-settings: "palt"; }
@@ -70,7 +72,7 @@ h1, h2 { margin: 0; font-weight: 500; }
 /* 21/12/2026: 学割 15% (học sinh đến hết cấp 3) */
 .m-student { margin: 0 0 1.2rem; padding: .9rem 1.2rem .8rem; border: 1px dashed var(--gold); border-radius: 10px; background: var(--silk-deep); }
 .m-student .m-en { margin: 0; letter-spacing: .12em; }
-.m-student h2 { margin: .15rem 0 0; font-size: 1.12rem; }
+.m-student h2 { margin: .15rem 0 0; font-size: 1.12rem; font-weight: 700; }
 .m-student .m-cond { margin-top: .45rem; }
 
 /* mục lục */
@@ -343,8 +345,8 @@ th .m-l2 { font-size: .8rem; }
   .m-quickbar a { flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; padding: .3rem .2rem;
     font-size: .88rem; font-weight: 500; line-height: 1.25; letter-spacing: .04em; text-align: center; text-decoration: none; color: #1F1F1F; border: 1px solid #1F1F1F; }
   .m-quickbar .qb-menu { background: #1F1F1F; color: #fff; }
-  .m-quickbar .qb-model { background: #A8475A; border-color: #A8475A; color: #fff; }
-  .m-quickbar .qb-line { background: #06C755; border-color: #06C755; color: #fff; }
+  .m-quickbar .qb-model { background: #8A1836; border-color: #8A1836; color: #fff; }
+  .m-quickbar .qb-line { background: #06C755; border-color: #06C755; color: #141110; }
   body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
   #groups, .m-group, .m-cat, #model, #coupon { scroll-margin-top: 1rem; }
 }

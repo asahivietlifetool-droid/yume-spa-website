@@ -71,7 +71,7 @@ ${LANGS.map((a) => `  <link rel="alternate" hreflang="${a.hreflang}" href="${BAS
   <link rel="icon" href="${up}assets/img/icon-32.png" sizes="32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=${lang === "vi" ? "Noto+Serif:wght@600;700" : "Shippori+Mincho:wght@700"}&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${up}assets/css/news.css">
 ${extra || ""}</head>
 <body class="lang-${lang}">`;

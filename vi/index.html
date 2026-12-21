@@ -15,9 +15,9 @@
   <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=42728250">
-  <link rel="stylesheet" href="../assets/css/model.css?v=9c633f5c">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=f23aa5c1">
+  <link rel="stylesheet" href="../assets/css/model.css?v=f14176ad">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -119,7 +119,7 @@
       "name": "Thanh toán thế nào?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Tiền mặt, thẻ (VISA, Mastercard, JCB, AMEX, UnionPay), thẻ IC giao thông (Suica, PASMO…), iD, QUICPay+, Apple Pay, và ví QR (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay). Riêng gói 5 lần, 6 lần và Privé không nhận ví QR, tiền điện tử."
+        "text": "Tiền mặt, thẻ (VISA, Mastercard, JCB, AMEX, UnionPay), thẻ IC giao thông (Suica, PASMO…), iD, QUICPay+, Apple Pay, và ví QR (PayPay, Rakuten Pay, d Barai, au PAY, WeChat Pay, J-Coin Pay). Riêng gói 5 lần, 6 lần và Privé không nhận ví QR, tiền điện tử."
       }
     },
     {
@@ -173,7 +173,6 @@
       <h1 id="hero-title" class="reveal-title" data-i18n="hero.title">Một khoảng lặng đẹp như mơ.</h1>
       <p class="hero-lead" data-i18n="hero.lead">Salon nail và chăm sóc da mặt, đi bộ 1 phút từ ga Takenotsuka, Tokyo.</p>
       <p class="hero-open" data-i18n="hero.open">Ưu đãi khai trương đến 25/1/2027 · Lần đầu: gel một màu từ ¥4,500</p>
-      <a class="hero-model js-model" href="#model"><span class="hm-tag">Có thời hạn</span><span class="hm-name">Làm mẫu nail<small>đến 18/2</small></span><span class="hm-row"><em>Mẫu đơn giản</em><strong><small>từ </small>¥2,500</strong></span><span class="hm-row hm-star"><em>Gel thoải mái</em><strong><small>từ </small>¥5,500</strong><small>(chưa gồm tip · gồm thuế)</small></span><i aria-hidden="true">→</i></a>
       <!-- 4 nút lớn (giám đốc 19/12/2026): WEB予約 · メニュー・料金 · LINE · Googleマップ; lưới 2×2 -->
       <div class="hero-actions hero-actions-4">
         <a class="btn btn-dark" id="cta-line" href="#booking" data-i18n="cta.web">Đặt lịch online</a>
@@ -182,6 +181,7 @@
         <a class="btn btn-line-dark js-tel" href="tel:+817028136693" data-i18n="cta.tel" hidden>Gọi điện</a>
         <a class="btn btn-line-dark hero-map" href="https://www.google.com/maps?cid=10276560440520517902" target="_blank" rel="noopener" data-i18n="cta.map">Google Maps</a>
       </div>
+      <a class="hero-model js-model" href="#model"><span class="hm-tag">Có thời hạn</span><span class="hm-name">Làm mẫu nail<small>đến 18/2</small></span><span class="hm-row"><em>Mẫu đơn giản</em><strong><small>từ </small>¥2,500</strong></span><span class="hm-row hm-star"><em>Gel thoải mái</em><strong><small>từ </small>¥5,500</strong><small>(chưa gồm tip · gồm thuế)</small></span><i aria-hidden="true">→</i></a>
       <dl class="hero-quick">
         <div><dt data-i18n="quick.where">Ga Takenotsuka, đi bộ 1 phút</dt><dd data-i18n="quick.addr">1-29-11 Takenotsuka, Adachi-ku, Tokyo (tòa Urban Stage, tầng 1)</dd></div>
         <div><dt data-i18n="quick.hours">10:00 – 22:00</dt><dd data-i18n="quick.hoursv">Nhận khách cuối 20:30 · tạm thời mở cả tuần</dd></div>
@@ -200,15 +200,15 @@
   <!-- Menu chính ngay dưới ảnh lớn + mục ネイルモデル (dựng từ menu-data.js trong tools/build.mjs) -->
   <section class="mm" id="main-menu" aria-labelledby="mm-title">
     <div class="wrap">
-      <div class="mm-head"><h2 id="mm-title">Bảng giá</h2><a class="mm-all" href="menu/">Xem toàn bộ bảng giá</a></div>
-      <ul class="mm-list"><li class="mm-model js-model"><a href="#model"><span class="mm-tag">Có thời hạn</span><b>Làm mẫu nail</b><span class="mm-d">Gel thoải mái <small>từ </small>¥5,500 (chưa gồm tiền nối tip)</span><strong><small>từ </small>¥2,500</strong><i aria-hidden="true">→</i></a></li><li><a href="menu/#g-nail"><img src="../assets/img/menu/yume-n-french-360.webp" srcset="../assets/img/menu/yume-n-french-360.webp 360w, ../assets/img/menu/yume-n-french-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>A · NAIL</em><b>Nail</b><small>Tay, chân, nối móng, mẫu cố định</small><strong><small>từ </small>¥4,400</strong></span></a></li><li><a href="menu/#g-facial"><img src="../assets/img/menu/yume-s-scope-360.webp" srcset="../assets/img/menu/yume-s-scope-360.webp 360w, ../assets/img/menu/yume-s-scope-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>B · FACIAL</em><b>Chăm sóc da mặt</b><small>Soi da miễn phí, dưỡng ẩm, lỗ chân lông</small><strong><small>từ </small>¥5,500</strong></span></a></li><li><a href="menu/#g-hair"><img src="../assets/img/menu/yume-s-room-360.webp" srcset="../assets/img/menu/yume-s-room-360.webp 360w, ../assets/img/menu/yume-s-room-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>C · HAIR CARE</em><b>Chăm sóc lông</b><small>Ánh sáng theo vùng, toàn thân, trẻ em, gói 6 lần</small><strong><small>từ </small>¥1,650</strong></span></a></li><li><a href="menu/#kids"><img src="../assets/img/menu/kids-map-360.webp" srcset="../assets/img/menu/kids-map-360.webp 360w, ../assets/img/menu/kids-map-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>C2 · KIDS</em><b>Cho bé</b><small>Bé gái dưới 15 tuổi: tay, chân, ngực</small><strong><small>từ </small>¥1,800</strong></span></a></li></ul>
+      <div class="mm-head"><h2 class="h-bar" id="mm-title">Bảng giá</h2><a class="mm-all" href="menu/">Xem toàn bộ bảng giá</a></div>
+      <ul class="mm-list"><li class="mm-model js-model"><a href="#model"><span class="mm-tag">Có thời hạn</span><b>Làm mẫu nail</b><span class="mm-d">Gel thoải mái <small>từ </small>¥5,500 (chưa gồm tiền nối tip)</span><strong><small>từ </small>¥2,500</strong><i aria-hidden="true">→</i></a></li><li><a href="menu/#g-nail"><img src="../assets/img/menu/yume-n-french-360.webp" srcset="../assets/img/menu/yume-n-french-360.webp 360w, ../assets/img/menu/yume-n-french-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>A</em><b>Nail</b><small>Tay, chân, nối móng, mẫu cố định</small><strong><small>từ </small>¥4,400</strong></span></a></li><li><a href="menu/#g-facial"><img src="../assets/img/menu/yume-s-scope-360.webp" srcset="../assets/img/menu/yume-s-scope-360.webp 360w, ../assets/img/menu/yume-s-scope-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>B</em><b>Chăm sóc da mặt</b><small>Soi da miễn phí, dưỡng ẩm, lỗ chân lông</small><strong><small>từ </small>¥5,500</strong></span></a></li><li><a href="menu/#g-hair"><img src="../assets/img/menu/yume-s-room-360.webp" srcset="../assets/img/menu/yume-s-room-360.webp 360w, ../assets/img/menu/yume-s-room-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>C</em><b>Chăm sóc lông</b><small>Ánh sáng theo vùng, toàn thân, trẻ em, gói 6 lần</small><strong><small>từ </small>¥1,650</strong></span></a></li><li><a href="menu/#kids"><img src="../assets/img/menu/kids-map-360.webp" srcset="../assets/img/menu/kids-map-360.webp 360w, ../assets/img/menu/kids-map-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>C2</em><b>Cho bé</b><small>Bé gái dưới 15 tuổi: tay, chân, ngực</small><strong><small>từ </small>¥1,800</strong></span></a></li></ul>
       <p class="note small mm-note">Nếu có phát sinh phí, tiệm báo giá trước và chỉ làm khi bạn đồng ý.</p>
     </div>
   </section>
   <section class="model model-home js-model" id="model" aria-labelledby="model-title">
     <div class="model-wrap">
       <header class="model-head">
-        <p class="model-badge"><span>Có thời hạn</span>NAIL MODEL</p>
+        <p class="model-badge"><span>Có thời hạn</span></p>
         <h2 id="model-title">Tuyển mẫu nail – có thời hạn</h2>
         <p class="model-period">Áp dụng cho lịch làm từ 19/12/2026 (thứ Bảy) đến 18/2/2027 (thứ Năm)</p>
         <p class="model-lead">Làm mẫu cần nhiều thời gian hơn, nên tiệm áp dụng giá dành cho người làm mẫu. Phù hợp với bạn có thời gian rảnh và thích thử nhiều mẫu nail khác nhau. Học sinh, sinh viên hay bất kỳ ai cũng có thể đăng ký.</p>
@@ -233,18 +233,17 @@
   <!-- 4 điểm mạnh -->
   <section class="points" aria-label="Yume">
     <ul class="wrap point-list">
-      <li><strong>1<small>min</small></strong><span data-i18n="pt1">1 phút đi bộ từ ga Takenotsuka</span></li>
+      <li><strong>1<small data-i18n="pt1.u">phút</small></strong><span data-i18n="pt1">1 phút đi bộ từ ga Takenotsuka</span></li>
       <li><strong>22:00</strong><span data-i18n="pt2">Mở đến 22:00, nhận khách cuối 20:30</span></li>
-      <li><strong>JA<small>/</small>VI</strong><span data-i18n="pt3">Phục vụ tiếng Nhật và tiếng Việt</span></li>
-      <li><strong>24<small>h</small></strong><span data-i18n="pt4">Đặt lịch online 24/24</span></li>
+      <li><strong>2<small data-i18n="pt3.u">thứ tiếng</small></strong><span data-i18n="pt3">Phục vụ tiếng Nhật và tiếng Việt</span></li>
+      <li><strong>24<small data-i18n="pt4.u">giờ</small></strong><span data-i18n="pt4">Đặt lịch online 24/24</span></li>
     </ul>
   </section>
 
   <!-- Dải móng quán làm, kéo ngang (ảnh thật, 18/12/2026; thứ tự xen kẽ màu). Nguồn: assets/img/photos/CREDITS.md -->
   <section class="designs" aria-labelledby="designs-title">
     <div class="wrap ds-head">
-      <p class="eyebrow" aria-hidden="true">Design</p>
-      <h2 id="designs-title" data-i18n="ds.title">Mẫu tiệm đã làm</h2>
+      <h2 class="h-bar" id="designs-title" data-i18n="ds.title">Mẫu tiệm đã làm</h2>
       <p class="note" data-i18n="ds.note">Móng do Yume làm. Đây là mẫu tham khảo; giá thay đổi theo phụ kiện và kiểu vẽ.</p>
     </div>
     <ul class="ds-strip">
@@ -269,7 +268,7 @@
   <section class="fm" id="facial" aria-labelledby="fm-title">
     <div class="wrap">
       <div class="fm-head">
-        <div><p class="eyebrow" aria-hidden="true">Facial</p><h2 id="fm-title">Chăm sóc da mặt <span class="fm-price"><small>từ </small>¥5,500</span></h2></div>
+        <div><h2 class="h-bar" id="fm-title">Chăm sóc da mặt <span class="fm-price"><small>từ </small>¥5,500</span></h2></div>
         <p class="fm-lead">Có xông hơi, chăm sóc từng bước theo tình trạng da của bạn.</p>
         <a class="fm-more" href="menu/#g-facial">Xem dịch vụ và giá da mặt</a>
       </div>
@@ -287,8 +286,7 @@
   <section class="section concept concept-sm" id="concept" aria-labelledby="concept-title">
     <div class="wrap two">
       <div class="col-title">
-        <p class="eyebrow" aria-hidden="true">Concept</p>
-        <h2 id="concept-title" data-i18n="concept.title">Về Yume</h2>
+        <h2 class="h-bar" id="concept-title" data-i18n="concept.title">Về Yume</h2>
       </div>
       <div class="col-body">
         <p class="big" data-i18n="concept.lead">Thêm cho vẻ đẹp một chút phép màu mang tên giấc mơ.</p>
@@ -325,11 +323,10 @@ bạn thêm yêu chính mình. Mời bạn đến tận hưởng khoảng thời
   <section class="section menu" id="menu" aria-labelledby="menu-title">
     <div class="wrap">
       <div class="menu-head">
-        <p class="eyebrow" aria-hidden="true">Menu</p>
-        <h2 id="menu-title" data-i18n="menu.title">Bảng giá</h2>
+        <h2 class="h-bar" id="menu-title" data-i18n="menu.title">Bảng giá</h2>
         <p class="note" data-i18n="menu.note">Giá đã gồm thuế. Đây là các dịch vụ chính; tùy chọn thêm, tháo gel và combo xem ở trang bảng giá đầy đủ.</p>
       </div>
-      <div class="menu-grid" id="menu-grid" data-static="1"><div class="svc-group grp-a"><div class="svc-head"><span class="svc-key" aria-hidden="true">A</span><div class="svc-title"><p class="svc-en">NAIL</p><h3>Nail</h3></div><p class="svc-from"><small>từ </small>¥4,400</p></div><p class="d">Nail tay, mẫu cố định, nối móng, nail chân, chăm sóc, tháo gel</p><ul class="price-list"><li><span class="n"><b class="code">A1-2</b>Gel một màu</span><span class="p">¥5,500</span><span class="t">60 phút</span></li><li><span class="n"><b class="code">A1-4</b>Mắt mèo · flash</span><span class="p">¥6,050</span><span class="t">70 phút</span></li><li><span class="n"><b class="code">A2-1</b>Simple (mẫu đơn giản)</span><span class="p">¥6,600</span><span class="t">75 phút</span></li><li><span class="n"><b class="code">A4-1</b>Một màu · ombre nhũ</span><span class="p">¥11,000</span><span class="t">120 phút</span></li><li><span class="n"><b class="code">A5-1</b>Gel chân một màu</span><span class="p">¥6,600</span><span class="t">60 phút</span></li></ul><a class="svc-more" href="menu/#g-nail">Nail · Xem toàn bộ bảng giá</a></div><div class="svc-group grp-b"><div class="svc-head"><span class="svc-key" aria-hidden="true">B</span><div class="svc-title"><p class="svc-en">FACIAL</p><h3>Chăm sóc da mặt</h3></div><p class="svc-from"><small>từ </small>¥5,500</p></div><p class="d">Soi da miễn phí, facial 40–150 phút, liệu trình theo vấn đề da, Privé 3–6 tháng, cho nam</p><ul class="price-list"><li><span class="n"><b class="code">B2-1</b>Soi da trực tiếp + tư vấn</span><span class="p">Miễn phí</span><span class="t">20 phút</span></li><li><span class="n"><b class="code">B1-1</b>Chăm sóc da cấp ẩm cơ bản<small class="d2">Gói 5 lần ¥24,200 (mỗi lần ¥4,840)</small></span><span class="p">¥5,500</span><span class="t">40 phút</span></li><li><span class="n"><b class="code">B1-6</b>Thư giãn hương thơm cho mặt, cổ và vai<small class="d2">Gói 5 lần ¥35,200 (mỗi lần ¥7,040)</small></span><span class="p">¥8,000</span><span class="t">60 phút</span></li><li><span class="n"><b class="code">B1-3</b>Làm sạch lỗ chân lông Crystal<small class="d2">Gói 5 lần ¥38,700 (mỗi lần ¥7,740)</small></span><span class="p">¥8,800</span><span class="t">60 phút</span></li><li><span class="n"><b class="code">B1-4</b>Chăm sóc da căng bóng cao cấp Lumière<small class="d2">Gói 5 lần ¥48,400 (mỗi lần ¥9,680)</small></span><span class="p">¥11,000</span><span class="t">90 phút</span></li><li><span class="n"><b class="code">B1-7</b>Chăm sóc toàn diện: lỗ chân lông và hương thơm</span><span class="p">¥16,000</span><span class="t">120 phút</span></li></ul><p class="svc-promo">Gói 5 lần và Yume Privé giảm 12% so với tổng giá lẻ. Soi da miễn phí.</p><a class="svc-more" href="menu/#g-facial">Chăm sóc da mặt · Xem toàn bộ bảng giá</a></div><div class="svc-group grp-c"><div class="svc-head"><span class="svc-key" aria-hidden="true">C</span><div class="svc-title"><p class="svc-en">HAIR CARE</p><h3>Chăm sóc lông</h3></div><p class="svc-from"><small>từ </small>¥1,650</p></div><p class="d">Ánh sáng (theo vùng, toàn thân), trẻ em, cho nam, gói 6 lần</p><ul class="price-list"><li><span class="n"><b class="code">C1-6</b>Hai nách<small class="d2">Gói 6 lần ¥8,700 (mỗi lần ¥1,450)</small></span><span class="p">¥1,650</span><span class="t">15 phút</span></li><li><span class="n"><b class="code">C1-10</b>Bikini toàn vùng (VIO)<small class="d2">Gói 6 lần ¥26,100 (mỗi lần ¥4,350)</small></span><span class="p">¥4,950</span><span class="t">40 phút</span></li><li><span class="n"><b class="code">C1-12</b>Cả tay<small class="d2">Gói 6 lần ¥23,220 (mỗi lần ¥3,870)</small></span><span class="p">¥4,400</span><span class="t">25 phút</span></li><li><span class="n"><b class="code">C1-19</b>Toàn thân (không mặt, không VIO)<small class="d2">Gói 6 lần ¥63,840 (mỗi lần ¥10,640)</small></span><span class="p">¥12,100</span><span class="t">90 phút</span></li><li><span class="n"><b class="code">C2-1</b>Bé Cả tay<small class="d2">Gói 6 lần ¥15,300 (mỗi lần ¥2,550)</small></span><span class="p">¥2,900</span><span class="t">20 phút</span></li></ul><p class="svc-promo">Gói 6 lần và set phổ biến giảm 12% so với tổng giá lẻ.</p><a class="svc-more" href="menu/#g-hair">Chăm sóc lông · Xem toàn bộ bảng giá</a></div></div>
+      <div class="menu-grid" id="menu-grid" data-static="1"><div class="svc-group grp-a"><div class="svc-head"><span class="svc-key" aria-hidden="true">A</span><div class="svc-title"><h3>Nail</h3></div><p class="svc-from"><small>từ </small>¥4,400</p></div><p class="d">Nail tay, mẫu cố định, nối móng, nail chân, chăm sóc, tháo gel</p><ul class="price-list"><li><span class="n"><b class="code">A1-2</b>Gel một màu</span><span class="p">¥5,500</span><span class="t">60 phút</span></li><li><span class="n"><b class="code">A1-4</b>Mắt mèo · flash</span><span class="p">¥6,050</span><span class="t">70 phút</span></li><li><span class="n"><b class="code">A2-1</b>Simple (mẫu đơn giản)</span><span class="p">¥6,600</span><span class="t">75 phút</span></li><li><span class="n"><b class="code">A4-1</b>Một màu · ombre nhũ</span><span class="p">¥11,000</span><span class="t">120 phút</span></li><li><span class="n"><b class="code">A5-1</b>Gel chân một màu</span><span class="p">¥6,600</span><span class="t">60 phút</span></li></ul><a class="svc-more" href="menu/#g-nail">Nail · Xem toàn bộ bảng giá</a></div><div class="svc-group grp-b"><div class="svc-head"><span class="svc-key" aria-hidden="true">B</span><div class="svc-title"><h3>Chăm sóc da mặt</h3></div><p class="svc-from"><small>từ </small>¥5,500</p></div><p class="d">Soi da miễn phí, facial 40–150 phút, liệu trình theo vấn đề da, Privé 3–6 tháng, cho nam</p><ul class="price-list"><li><span class="n"><b class="code">B2-1</b>Soi da trực tiếp + tư vấn</span><span class="p">Miễn phí</span><span class="t">20 phút</span></li><li><span class="n"><b class="code">B1-1</b>Chăm sóc da cấp ẩm cơ bản<small class="d2"><span class="nb">Gói 5 lần ¥24,200</span><span class="nb"> (mỗi lần ¥4,840)</span></small></span><span class="p">¥5,500</span><span class="t">40 phút</span></li><li><span class="n"><b class="code">B1-6</b>Thư giãn hương thơm cho mặt, cổ và vai<small class="d2"><span class="nb">Gói 5 lần ¥35,200</span><span class="nb"> (mỗi lần ¥7,040)</span></small></span><span class="p">¥8,000</span><span class="t">60 phút</span></li><li><span class="n"><b class="code">B1-3</b>Làm sạch lỗ chân lông Crystal<small class="d2"><span class="nb">Gói 5 lần ¥38,700</span><span class="nb"> (mỗi lần ¥7,740)</span></small></span><span class="p">¥8,800</span><span class="t">60 phút</span></li><li><span class="n"><b class="code">B1-4</b>Chăm sóc da căng bóng cao cấp Lumière<small class="d2"><span class="nb">Gói 5 lần ¥48,400</span><span class="nb"> (mỗi lần ¥9,680)</span></small></span><span class="p">¥11,000</span><span class="t">90 phút</span></li><li><span class="n"><b class="code">B1-7</b>Chăm sóc toàn diện: lỗ chân lông và hương thơm</span><span class="p">¥16,000</span><span class="t">120 phút</span></li></ul><p class="svc-promo">Gói 5 lần và Yume Privé giảm 12% so với tổng giá lẻ. Soi da miễn phí.</p><a class="svc-more" href="menu/#g-facial">Chăm sóc da mặt · Xem toàn bộ bảng giá</a></div><div class="svc-group grp-c"><div class="svc-head"><span class="svc-key" aria-hidden="true">C</span><div class="svc-title"><h3>Chăm sóc lông</h3></div><p class="svc-from"><small>từ </small>¥1,650</p></div><p class="d">Ánh sáng (theo vùng, toàn thân), trẻ em, cho nam, gói 6 lần</p><ul class="price-list"><li><span class="n"><b class="code">C1-6</b>Hai nách<small class="d2"><span class="nb">Gói 6 lần ¥8,700</span><span class="nb"> (mỗi lần ¥1,450)</span></small></span><span class="p">¥1,650</span><span class="t">15 phút</span></li><li><span class="n"><b class="code">C1-10</b>Bikini toàn vùng (VIO)<small class="d2"><span class="nb">Gói 6 lần ¥26,100</span><span class="nb"> (mỗi lần ¥4,350)</span></small></span><span class="p">¥4,950</span><span class="t">40 phút</span></li><li><span class="n"><b class="code">C1-12</b>Cả tay<small class="d2"><span class="nb">Gói 6 lần ¥23,220</span><span class="nb"> (mỗi lần ¥3,870)</span></small></span><span class="p">¥4,400</span><span class="t">25 phút</span></li><li><span class="n"><b class="code">C1-19</b>Toàn thân (không mặt, không VIO)<small class="d2"><span class="nb">Gói 6 lần ¥63,840</span><span class="nb"> (mỗi lần ¥10,640)</span></small></span><span class="p">¥12,100</span><span class="t">90 phút</span></li><li><span class="n"><b class="code">C2-1</b>Bé Cả tay<small class="d2"><span class="nb">Gói 6 lần ¥15,300</span><span class="nb"> (mỗi lần ¥2,550)</span></small></span><span class="p">¥2,900</span><span class="t">20 phút</span></li></ul><p class="svc-promo">Gói 6 lần và set phổ biến giảm 12% so với tổng giá lẻ.</p><a class="svc-more" href="menu/#g-hair">Chăm sóc lông · Xem toàn bộ bảng giá</a></div></div>
       <p class="note menu-off" data-i18n="menu.off">Khách mới được tháo gel mềm miễn phí khi làm bộ mới; gel làm tại Yume cũng tháo miễn phí nếu làm lại trong 4 tuần. Vẽ thêm hoặc gắn đá, phụ kiện ngoài bảng mẫu sẽ được báo giá trước khi làm.</p>
       <p class="menu-print"><a class="link" href="menu/" data-i18n="menu.print">Xem toàn bộ bảng giá và ưu đãi lần đầu</a></p>
       <p class="note small" data-i18n="menu.legal">Yume Beauty Spa &amp; Nail là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế.</p>
@@ -341,8 +338,7 @@ bạn thêm yêu chính mình. Mời bạn đến tận hưởng khoảng thời
   <section class="section gallery" id="gallery" aria-labelledby="gallery-title" hidden>
     <div class="wrap">
       <div class="menu-head">
-        <p class="eyebrow" aria-hidden="true">Gallery</p>
-        <h2 id="gallery-title" data-i18n="gallery.title">Hình ảnh</h2>
+        <h2 class="h-bar" id="gallery-title" data-i18n="gallery.title">Hình ảnh</h2>
         <p class="note" data-i18n="gallery.note">Ảnh chụp tại tiệm.</p>
       </div>
       <div class="gallery-groups" id="gallery-groups"></div>
@@ -352,8 +348,7 @@ bạn thêm yêu chính mình. Mời bạn đến tận hưởng khoảng thời
   <section class="section flow" id="flow" aria-labelledby="flow-title">
     <div class="wrap two">
       <div class="col-title">
-        <p class="eyebrow" aria-hidden="true">Flow</p>
-        <h2 id="flow-title" data-i18n="flow.title">Quy trình</h2>
+        <h2 class="h-bar" id="flow-title" data-i18n="flow.title">Quy trình</h2>
       </div>
       <div class="col-body">
         <ol class="steps">
@@ -369,8 +364,7 @@ bạn thêm yêu chính mình. Mời bạn đến tận hưởng khoảng thời
   <section class="section opening" id="opening" aria-labelledby="opening-title">
     <div class="wrap">
       <div class="opening-card">
-        <p class="eyebrow" aria-hidden="true">Opening</p>
-        <h2 id="opening-title" data-i18n="opening.title">Ưu đãi khai trương</h2>
+        <h2 class="h-bar" id="opening-title" data-i18n="opening.title">Ưu đãi khai trương</h2>
         <p data-i18n="opening.body">Nhân dịp khai trương ngày 19/12/2026, quán có giá ưu đãi cho khách lần đầu, và 50 khách đầu tiên được giảm thêm ¥500. Áp dụng đến hết thứ Hai 25/1/2027. Nội dung và điều kiện xem ở trang bảng giá đầy đủ.</p>
         <a class="btn btn-gold" href="menu/#coupon" data-i18n="opening.cta">Xem giá ưu đãi lần đầu</a>
       </div>
@@ -380,7 +374,6 @@ bạn thêm yêu chính mình. Mời bạn đến tận hưởng khoảng thời
   <!-- Dải đặt lịch có ảnh nền -->
   <section class="cta-band" aria-labelledby="cta-title">
     <div class="cta-inner">
-      <p class="eyebrow" aria-hidden="true">Reservation</p>
       <h2 id="cta-title" data-i18n="cta.title">Đặt lịch online 24/24</h2>
       <p data-i18n="cta.sub">Mở cửa mỗi ngày 10:00–22:00 (nhận khách cuối 20:30). Cũng có thể nhắn LINE.</p>
       <div class="cta-actions"><a class="btn btn-white" href="#booking" data-i18n="cta.web">Đặt lịch online</a><a class="btn btn-line-white js-line" href="https://line.me/R/ti/p/@534zwthb" target="_blank" rel="noopener" data-i18n="cta.line">Nhắn LINE</a><a class="btn btn-line-white js-tel" href="tel:+817028136693" data-i18n="cta.tel" hidden>Gọi điện</a></div>
@@ -390,9 +383,9 @@ bạn thêm yêu chính mình. Mời bạn đến tận hưởng khoảng thời
   <section class="section booking" id="booking" aria-labelledby="booking-title">
     <div class="wrap">
       <div class="bk-head">
-        <p class="eyebrow" aria-hidden="true">Reservation</p>
-        <h2 id="booking-title" data-i18n="booking.title">Đặt lịch · Liên hệ</h2>
+        <h2 class="h-bar" id="booking-title" data-i18n="booking.title">Đặt lịch · Liên hệ</h2>
         <p class="note" data-i18n="booking.lead">Chọn ngay ngày giờ còn trống trong lịch bên dưới. Đặt lịch online 24/24.</p>
+        <p class="bk-openp"><a class="btn btn-line-dark bk-open" href="https://book.squareup.com/appointments/69awg5w0exe62m/location/LK15VJNH9TBDG/services" target="_blank" rel="noopener" data-i18n="bk.open">Mở trang đặt lịch ở cửa sổ mới</a></p>
       </div>
       <div class="bk-grid">
         <div class="bk-embed" id="bk-embed">
@@ -409,7 +402,6 @@ bạn thêm yêu chính mình. Mời bạn đến tận hưởng khoảng thời
             <li data-i18n="bk.s4">Tiệm kiểm tra rồi gửi email xác nhận cho bạn</li>
           </ol>
           <p class="note" data-i18n="bk.note">Đổi hoặc hủy lịch: nhắn LINE hoặc gọi điện cho tiệm.</p>
-          <p><a class="btn btn-line-dark bk-open" href="https://book.squareup.com/appointments/69awg5w0exe62m/location/LK15VJNH9TBDG/services" target="_blank" rel="noopener" data-i18n="bk.open">Mở trang đặt lịch ở cửa sổ mới</a></p>
           <div class="bk-linebox js-line-box">
             <p class="bk-label" data-i18n="bk.line">Đặt lịch, hỏi đáp qua LINE</p>
             <a class="btn bk-line-btn js-line" href="https://line.me/R/ti/p/@534zwthb" target="_blank" rel="noopener" data-i18n="bk.linebtn">Kết bạn LINE</a>
@@ -435,20 +427,19 @@ bạn thêm yêu chính mình. Mời bạn đến tận hưởng khoảng thời
   <section class="section access" id="access" aria-labelledby="access-title">
     <div class="wrap two">
       <div class="col-title">
-        <p class="eyebrow" aria-hidden="true">Access</p>
-        <h2 id="access-title" data-i18n="access.title">Địa chỉ</h2>
+        <h2 class="h-bar" id="access-title" data-i18n="access.title">Địa chỉ</h2>
       </div>
       <div class="col-body">
         <dl class="info">
           <div><dt data-i18n="access.addr">Địa chỉ</dt><dd data-i18n="access.addrv">1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813 (tòa Urban Stage, tầng 1, mặt tiền đường)</dd></div>
-          <div><dt data-i18n="access.station">Ga gần nhất</dt><dd data-i18n="access.stationv">Ga Takenotsuka (tuyến Tobu Skytree), đi bộ 1 phút từ cửa Đông (東口)</dd></div>
+          <div><dt data-i18n="access.station">Ga gần nhất</dt><dd data-i18n="access.stationv">Ga Takenotsuka (tuyến Tobu Skytree), đi bộ 1 phút từ cửa Đông</dd></div>
           <div class="access-near"><dt data-i18n="access.near">Từ các ga lân cận</dt><dd class="pre-line" data-i18n="access.nearv">Từ Nishiarai: tàu thường 1 ga (khoảng 2 phút)
 Từ Yatsuka: tàu thường 1 ga
 Từ Soka: tàu thường 2 ga
 Từ Kita-Senju: tàu thường khoảng 11 phút
 Từ Ueno, Akihabara: tàu tuyến Hibiya chạy thẳng tới Takenotsuka, không cần đổi tàu (từ Ueno khoảng 22 phút)
-Từ Hanahata, Hokima: xe buýt Tobu tuyến 竹15, xuống ở 竹の塚駅東口
-* Tàu nhanh (急行・準急) không dừng ở Takenotsuka. Thời gian chỉ là ước tính.</dd></div>
+Từ Hanahata, Hokima: xe buýt Tobu tuyến 竹15 (Take 15), xuống ở bến cửa Đông ga Takenotsuka
+* Tàu nhanh (Express, Semi-Express) không dừng ở Takenotsuka. Thời gian chỉ là ước tính.</dd></div>
           <div><dt data-i18n="access.parking">Gửi xe</dt><dd data-i18n="access.parkingv">Quán không có bãi đỗ ô tô riêng. Ngay đối diện quán có bãi đỗ xe tính phí (coin parking). Xe đạp để ở chỗ để xe rộng của quán.</dd></div>
           <div><dt data-i18n="access.hours">Giờ mở cửa</dt><dd data-i18n="access.hoursv">10:00–22:00 (nhận khách cuối 20:30; dịch vụ dài thì giờ nhận cuối là giờ để xong trước 22:00)</dd></div>
           <div><dt data-i18n="access.closed">Ngày nghỉ</dt><dd data-i18n="access.closedv">Tạm thời mở cả 7 ngày</dd></div>
@@ -467,15 +458,14 @@ Từ Hanahata, Hokima: xe buýt Tobu tuyến 竹15, xuống ở 竹の塚駅東�
   <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap two">
       <div class="col-title">
-        <p class="eyebrow" aria-hidden="true">FAQ</p>
-        <h2 id="faq-title" data-i18n="faq.title">Hỏi đáp</h2>
+        <h2 class="h-bar" id="faq-title" data-i18n="faq.title">Hỏi đáp</h2>
       </div>
       <div class="col-body">
         <details><summary data-i18n="faq.q1">Không đặt trước có làm được không?</summary><p data-i18n="faq.a1">Nếu còn trống thì được, nhưng vì tiệm nhỏ, bạn nên đặt lịch trước.</p></details>
         <details><summary data-i18n="faq.q2">Không giỏi tiếng Nhật có sao không?</summary><p data-i18n="faq.a2">Không sao. Tiệm nói tiếng Việt; tiếng Anh thì hỗ trợ bằng công cụ dịch.</p></details>
         <details><summary data-i18n="faq.q3">Chỉ tháo gel thôi có được không?</summary><p data-i18n="faq.a3">Được, kể cả gel làm ở tiệm khác.</p></details>
         <details><summary data-i18n="faq.q4">Đang mang thai hoặc có bệnh nền thì có làm được không?</summary><p data-i18n="faq.a4">Hãy báo khi đặt lịch. Một số dịch vụ có thể không phù hợp; nên hỏi ý kiến bác sĩ trước.</p></details>
-        <details><summary data-i18n="faq.q5">Thanh toán thế nào?</summary><p data-i18n="faq.a5">Tiền mặt, thẻ (VISA, Mastercard, JCB, AMEX, UnionPay), thẻ IC giao thông (Suica, PASMO…), iD, QUICPay+, Apple Pay, và ví QR (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay). Riêng gói 5 lần, 6 lần và Privé không nhận ví QR, tiền điện tử.</p></details>
+        <details><summary data-i18n="faq.q5">Thanh toán thế nào?</summary><p data-i18n="faq.a5">Tiền mặt, thẻ (VISA, Mastercard, JCB, AMEX, UnionPay), thẻ IC giao thông (Suica, PASMO…), iD, QUICPay+, Apple Pay, và ví QR (PayPay, Rakuten Pay, d Barai, au PAY, WeChat Pay, J-Coin Pay). Riêng gói 5 lần, 6 lần và Privé không nhận ví QR, tiền điện tử.</p></details>
         <details><summary data-i18n="faq.q6">Có chỗ để xe không?</summary><p data-i18n="faq.a6">Quán có chỗ để xe đạp rộng. Không có bãi đỗ ô tô riêng, nhưng ngay đối diện quán có bãi đỗ xe tính phí (coin parking).</p></details>
       </div>
     </div>
@@ -499,7 +489,7 @@ Từ Hanahata, Hokima: xe buýt Tobu tuyến 竹15, xuống ở 竹の塚駅東�
     <img src="../assets/img/logo-white.svg" alt="Yume Beauty Spa &amp; Nail" width="120" height="142" class="foot-logo">
     <p class="foot-tag" data-i18n="foot.tag">Nail · Chăm sóc da mặt — 1 phút từ ga Takenotsuka, Tokyo</p>
     <p class="foot-links"><a href="news/" data-i18n="nav.news">Tin làm đẹp</a> · <a href="menu/" data-i18n="nav.menu">Bảng giá</a></p>
-    <p class="foot-legal" data-i18n="foot.legal">© 2026 Yume Beauty Spa &amp; Nail. Vận hành: Asahi VietLife LLC (合同会社朝日越南ライフ)</p>
+    <p class="foot-legal" data-i18n="foot.legal">© 2026 Yume Beauty Spa &amp; Nail. Vận hành: Asahi VietLife LLC</p>
     <p class="foot-legal small" data-i18n="foot.privacy">Thông tin cá nhân chỉ dùng để quản lý lịch hẹn và liên lạc, không cung cấp cho bên thứ ba.</p>
   </div>
 </footer>
@@ -508,15 +498,15 @@ Từ Hanahata, Hokima: xe buýt Tobu tuyến 竹15, xuống ở 竹の塚駅東�
 
 <script src="../assets/js/vendor/gsap.min.js?v=2d26f4c0"></script>
 <script src="../assets/js/vendor/ScrollTrigger.min.js?v=489bcf6d"></script>
-<script src="../assets/js/i18n.js?v=ad9b73aa"></script>
-<script src="../assets/js/menu-data.js?v=51fc63d3"></script>
+<script src="../assets/js/i18n.js?v=a7b6f34d"></script>
+<script src="../assets/js/menu-data.js?v=209cbab9"></script>
 <script src="../assets/js/gallery.js?v=f4f8b75b"></script>
-<script src="../assets/js/main.js?v=d0b0c090"></script>
-<script src="../assets/js/effects.js?v=8bf577ee"></script>
+<script src="../assets/js/main.js?v=817dd0f9"></script>
+<script src="../assets/js/effects.js?v=2a9bfe91"></script>
 <script src="../assets/js/fairy.js?v=212d89e5"></script>
 <script src="../assets/js/soft-bg.js?v=24a0606b"></script>
 <script src="../assets/js/ambient.js?v=48aa9cf1"></script>
-<script src="../assets/js/menu-sheet.js?v=8db10196"></script>
+<script src="../assets/js/menu-sheet.js?v=2cede8d8"></script>
 <script src="../assets/js/receptionist.js?v=ddb700bb"></script>
 <script src="../assets/js/mascot.js?v=37caa08c"></script>
 <script src="../assets/js/stats.js?v=61a10d5f" defer></script>

@@ -71,13 +71,13 @@ function menuHtml(lang) {
         const per = (Number.isInteger(x) ? "" : { ja: "約", vi: "khoảng ", en: "about " }[lang]) + yen(Math.round(x));
         const total = lang === "ja" ? yen(tot) + (it.from ? "〜" : "") : (it.from ? esc(u.from) : "") + yen(tot);
         const perTxt = lang === "ja" ? `（${esc(u.per)} ${per}）` : lang === "vi" ? ` (${esc(u.per)} ${per})` : ` (${per} ${esc(u.per)})`;
-        course = `<small class="d2">${esc(u[best[0]])} ${total}${perTxt}</small>`;
+        course = `<small class="d2"><span class="nb">${esc(u[best[0]])} ${total}</span><span class="nb">${perTxt}</span></small>`;
       }
-      return `<li><span class="n"><b class="code">${c.no}-${n}</b>${c.short ? esc(L(c.short)) + " " : ""}${esc(L(it.n))}${course}</span>` +
+      return `<li><span class="n"><b class="code">${c.no}-${n}</b>${c.short ? esc(L(c.short)) + " " : ""}${esc(L(it.n)).replace("うるおい", '<span class="nb">うるおい</span>')}${course}</span>` +
         `<span class="p">${p}</span><span class="t">${it.min ? esc(it.min + u.min) : ""}</span></li>`;
     }).join("");
     return `<div class="svc-group grp-${g.key.toLowerCase()}">` +
-      `<div class="svc-head"><span class="svc-key" aria-hidden="true">${g.key}</span><div class="svc-title"><p class="svc-en">${esc(g.en)}</p><h3>${esc(L(g.t))}</h3></div>` +
+      `<div class="svc-head"><span class="svc-key" aria-hidden="true">${g.key}</span><div class="svc-title"><h3>${esc(L(g.t))}</h3></div>` +
       `<p class="svc-from">${fmt(min, true)}</p></div>` +
       `<p class="d">${esc(L(g.d))}</p><ul class="price-list">${items}</ul>` +
       (g.promo ? `<p class="svc-promo">${esc(L(g.promo))}</p>` : "") +
@@ -98,15 +98,15 @@ function mainMenu(lang) {
     `<li><a href="${href}"><img src="assets/img/menu/${img}-360.webp" srcset="assets/img/menu/${img}-360.webp 360w, assets/img/menu/${img}-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt="">` +
     `<span class="mm-body"><em>${esc(key)}</em><b>${esc(title)}</b><small>${esc(desc)}</small><strong>${fmt(price)}</strong></span></a></li>`;
   const tiles = [
-    tile("menu/#g-nail", "yume-n-french", `A · ${g("g-nail").en}`, t(lang, "sv.nail"), t(lang, "sv.nail.d"), from(g("g-nail").from)),
-    tile("menu/#g-facial", "yume-s-scope", `B · ${g("g-facial").en}`, t(lang, "sv.facial"), t(lang, "sv.facial.d"), from(g("g-facial").from)),
-    tile("menu/#g-hair", "yume-s-room", `C · ${g("g-hair").en}`, t(lang, "sv.hair"), t(lang, "sv.hair.d"), from(["light"])),
-    tile("menu/#kids", "kids-map", `C2 · KIDS`, t(lang, "sv.kids"), t(lang, "sv.kids.d"), from(["kids"]))
+    tile("menu/#g-nail", "yume-n-french", "A", t(lang, "sv.nail"), t(lang, "sv.nail.d"), from(g("g-nail").from)),
+    tile("menu/#g-facial", "yume-s-scope", "B", t(lang, "sv.facial"), t(lang, "sv.facial.d"), from(g("g-facial").from)),
+    tile("menu/#g-hair", "yume-s-room", "C", t(lang, "sv.hair"), t(lang, "sv.hair.d"), from(["light"])),
+    tile("menu/#kids", "kids-map", "C2", t(lang, "sv.kids"), t(lang, "sv.kids.d"), from(["kids"]))
   ].join("");
   const h = { M, esc, escAttr, yen, lang };
   return `<section class="mm" id="main-menu" aria-labelledby="mm-title">
     <div class="wrap">
-      <div class="mm-head"><h2 id="mm-title">${esc(t(lang, "mm.title"))}</h2><a class="mm-all" href="menu/">${esc(u.all)}</a></div>
+      <div class="mm-head"><h2 class="h-bar" id="mm-title">${esc(t(lang, "mm.title"))}</h2><a class="mm-all" href="menu/">${esc(u.all)}</a></div>
       <ul class="mm-list">${MODEL_ON ? modelTile(h) : ""}${tiles}</ul>
       <p class="note small mm-note">${esc(u.extra)}</p>
     </div>
@@ -133,7 +133,7 @@ function facialMedia(lang) {
   return `<section class="fm" id="facial" aria-labelledby="fm-title">
     <div class="wrap">
       <div class="fm-head">
-        <div><p class="eyebrow" aria-hidden="true">Facial</p><h2 id="fm-title">${esc(t(lang, "fm.title"))} <span class="fm-price">${price}</span></h2></div>
+        <div><h2 class="h-bar" id="fm-title">${esc(t(lang, "fm.title"))} <span class="fm-price">${price}</span></h2></div>
         <p class="fm-lead">${esc(t(lang, "fm.lead"))}</p>
         <a class="fm-more" href="menu/#g-facial">${esc(t(lang, "fm.more"))}</a>
       </div>
@@ -204,6 +204,8 @@ function page(lang) {
   });
 
   // 3. Ngôn ngữ của trang, tiêu đề, mô tả
+  // Shippori Mincho không có dấu tiếng Việt: trang Việt tải Noto Serif cho tiêu đề
+  if (lang === "vi") html = html.replace("Shippori+Mincho:wght@700", "Noto+Serif:wght@600;700");
   html = html.replace('<html lang="ja">', `<html lang="${lang}" data-page-lang="${lang}" data-base="${up}">`);
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(t(lang, "meta.title"))}</title>`);
   html = html.replace(/(<meta name="description" content=")[^"]*(">)/, `$1${escAttr(t(lang, "meta.desc"))}$2`);

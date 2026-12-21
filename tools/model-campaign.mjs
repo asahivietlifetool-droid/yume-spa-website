@@ -93,7 +93,7 @@ export function modelSection(h, page) {
   return `<section class="model model-${page} js-model" id="model" aria-labelledby="model-title">
     <div class="model-wrap">
       <header class="model-head">
-        <p class="model-badge"><span>${h.esc(L(c.badge))}</span>${h.esc(c.en)}</p>
+        <p class="model-badge"><span>${h.esc(L(c.badge))}</span></p>
         <h2 id="model-title">${h.esc(L(c.title))}</h2>
         <p class="model-period">${h.esc(L(c.periodText))}</p>
         <p class="model-lead">${h.esc(L(c.lead))}${h.lang === "ja" ? "" : " "}${h.esc(L(c.who))}</p>

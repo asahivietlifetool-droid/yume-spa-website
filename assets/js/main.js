@@ -180,3 +180,16 @@
     });
   }, { threshold: 0.35 }).observe(v);
 })();
+
+/* Điện thoại: linh vật và nút nhạc tạm ẩn khi nút đặt lịch / ô ネイルモデル ở đầu trang đang nằm ngay dưới chúng,
+   để không che nút (21/12/2026). Cuộn qua là hiện lại. CSS: html.cta-near */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var els = document.querySelectorAll(".hero-actions-4, .hero-model"); if (!els.length) return;
+  var seen = [];
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { var k = seen.indexOf(e.target); if (e.isIntersecting && k < 0) seen.push(e.target); if (!e.isIntersecting && k >= 0) seen.splice(k, 1); });
+    document.documentElement.classList.toggle("cta-near", seen.length > 0);
+  }, { rootMargin: "-72% 0px 0px 0px" });
+  els.forEach(function (el) { io.observe(el); });
+})();

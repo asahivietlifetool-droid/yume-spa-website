@@ -5,8 +5,8 @@
 // In: nhiều trang A4 (CSS @media print trong assets/css/menu.css).
 // 21/12/2026 (giám đốc: "tính năng in menu trên website… ưu tiên chữ Nhật lớn + Việt nhỏ, chữ Nhật lớn + Anh nhỏ"):
 //   menuPage("ja", { sub: "vi" | "en" }) → menu/ja-vi/, menu/ja-en/ (noindex, canonical về menu/): chữ Nhật như trang chính,
-//   thêm dòng nhỏ ngôn ngữ phụ ở tên món, mô tả, 内容, tiêu đề nhóm và ghi chú. Nút "印刷・PDF" ở mọi trang menu mở 2 bản này
-//   (PDF dựng sẵn bằng tools/menu-ban.mjs, cùng mẫu với menu để bàn → assets/menu/yume-spa-menu-ja-vi.pdf, -ja-en.pdf; "印刷" mở trang rồi tự in).
+//   thêm dòng nhỏ ngôn ngữ phụ ở tên món, mô tả, 内容, tiêu đề nhóm và ghi chú (để tiệm in, không dẫn từ trang khách).
+//   Nút "印刷・PDF" mở 3 tệp riêng từng tiếng do tools/menu-ban.mjs xuất: assets/menu/yume-spa-menu-ja.pdf, -vi.pdf, -en.pdf.
 
 import { modelSection, modelHeadScript } from "./model-campaign.mjs";
 
@@ -36,14 +36,14 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
     : it.soon || it.free || it.ask ? price(it) : `${it.from ? `<small>${esc(u.from)}</small>` : ""}${yen(it.price)}`;
 
   const coupon = `<section class="m-coupon" id="coupon" aria-labelledby="coupon-h">
-      <header class="m-sec-head"><p class="m-en">${esc(M.opening.en)}</p><h2 id="coupon-h">${esc(L(M.opening.t))}${l2(M.opening.t)}</h2></header>
+      <header class="m-sec-head"><h2 id="coupon-h">${esc(L(M.opening.t))}${l2(M.opening.t)}</h2></header>
       <ul class="m-coupons">${M.opening.items.map((it) =>
         `<li><span class="m-tag">${esc(u.coupon)}</span><span class="m-cn">${esc(L(it.n))}${l2(it.n)}</span><span class="m-cp">${yen(it.price)}</span></li>`).join("")}</ul>
       <p class="m-cond">${br(L(M.opening.cond))}</p>${p2(M.opening.cond, " m-cond")}
     </section>`;
   // Học sinh giảm 15% (giám đốc 21/12/2026) – khối riêng ngay dưới ưu đãi khai trương
   const student = M.student ? `<section class="m-student" id="student" aria-labelledby="student-h">
-      <p class="m-en">${esc(M.student.en)}</p><h2 id="student-h">${esc(L(M.student.t))}${l2(M.student.t)}</h2>
+      <h2 id="student-h">${esc(L(M.student.t))}${l2(M.student.t)}</h2>
       <p class="m-cond">${br(L(M.student.cond))}</p>${p2(M.student.cond, " m-cond")}
     </section>` : "";
 
@@ -98,7 +98,7 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
     }).join("")}</div>`;
     const side = c.photos && c.photos.length > 0 && c.photos.length <= 2;
     return `<section class="m-cat${c.compact ? " is-compact" : ""}${side ? " is-side" : ""}${cc.length ? " has-six" : ""}${cc.length > 1 ? " has-six2" : ""}${!isProg && c.items.some((it) => it.pain) ? " is-long" : ""}" id="${c.id}" aria-labelledby="${c.id}-h">
-      <header class="m-sec-head"><p class="m-en"><b>${c.no}</b> ${esc(c.en)}</p><h3 id="${c.id}-h">${esc(L(c.t))}${l2(c.t)}</h3></header>
+      <header class="m-sec-head"><p class="m-en"><b>${c.no}</b></p><h3 id="${c.id}-h">${esc(L(c.t))}${l2(c.t)}</h3></header>
       ${c.lead ? `<p class="m-lead2 m-catlead">${br(L(c.lead))}</p>${p2(c.lead, " m-catlead")}` : ""}
       ${c.guide ? `<div class="m-guide"><p class="m-guide-h">${esc(L(c.guideT))}</p><ul>${c.guide.map((g) => `<li><b>${esc(L(g.q))}</b><span>${esc(L(g.a))}</span></li>`).join("")}</ul></div>` : ""}
       ${photos ? `<div class="m-photos">${photos}</div>` : ""}
@@ -111,7 +111,7 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
     const sub = list.length > 1 ? `<nav class="m-toc" aria-label="${escAttr(L(g.t))}">${list.map((c) =>
       `<a href="#${c.id}"><b>${c.no}</b>${esc(L(c.t))}</a>`).join("")}</nav>` : "";
     return `<section class="m-group" id="${g.id}" aria-labelledby="${g.id}-h">
-      <header class="m-group-head"><span class="m-gkey" aria-hidden="true">${g.key}</span><div><p class="m-gen">${esc(g.en)}</p><h2 id="${g.id}-h">${esc(L(g.t))}${l2(g.t)}</h2></div></header>
+      <header class="m-group-head"><span class="m-gkey" aria-hidden="true">${g.key}</span><div><h2 id="${g.id}-h">${esc(L(g.t))}${l2(g.t)}</h2></div></header>
       ${g.promo ? `<p class="m-promo">${br(L(g.promo))}</p>${p2(g.promo)}` : ""}
       ${sub}
 ${list.map(catHtml).join("\n")}
@@ -121,7 +121,7 @@ ${list.map(catHtml).join("\n")}
   const setOrder = M.sets.view || M.sets.items.map((_, k) => k);
   if ([...setOrder].sort((x, y) => x - y).join() !== M.sets.items.map((_, k) => k).join()) throw new Error("sets: view phải liệt kê mỗi set đúng 1 lần");
   const sets = `<section class="m-cat m-sets" id="sets" aria-labelledby="sets-h">
-      <header class="m-sec-head"><p class="m-en"><b>${M.sets.no}</b> ${esc(M.sets.en)}</p><h2 id="sets-h">${esc(L(M.sets.t))}${l2(M.sets.t)}</h2></header>
+      <header class="m-sec-head"><p class="m-en"><b>${M.sets.no}</b></p><h2 id="sets-h">${esc(L(M.sets.t))}${l2(M.sets.t)}</h2></header>
       <p class="m-lead2">${esc(L(M.sets.note))}</p>${p2(M.sets.note)}
       <ul class="m-setlist">${setOrder.map((i) => [M.sets.items[i], i]).map(([it, i]) =>
         `<li><p class="m-sn"><span class="m-no">${M.sets.no}-${i + 1}</span>${esc(L(it.n))}${l2(it.n)}</p><p class="m-sd">${esc(L(it.d))}${l2(it.d)}</p><p class="m-sp">${it.ask ? `<span class="m-setp"><b>${esc(u.ask)}</b></span>` : `<span class="m-sum">${esc(u.sum)} ${yen(it.sum)}</span><span class="m-setp">${esc(u.setp)} <b>${yen(it.price)}</b></span>`}</p></li>`).join("")}</ul>
@@ -139,17 +139,17 @@ ${list.map(catHtml).join("\n")}
   const alternates = LANGS.map((l) => `  <link rel="alternate" hreflang="${l.hreflang}" href="${BASE}${l.dir}menu/">`).join("\n");
   const langNav = LANGS.map((l) => `<a href="${up}${l.dir}menu/"${l.code === lang ? ' aria-current="page"' : ""}>${{ ja: "日本語", vi: "Tiếng Việt", en: "English" }[l.code]}</a>`).join("");
   const title = `${u.title}${sub ? { vi: "（日本語・Tiếng Việt）", en: "（日本語・English）" }[sub] : ""}｜Yume Beauty Spa & Nail`;
-  // Nút "印刷・PDF": 2 bản song ngữ (PDF dựng sẵn + in trực tiếp) và in trang đang xem
+  // Nút "印刷・PDF" (giám đốc 21/12: "chia riêng hẳn ra các tiếng cho chuyên nghiệp"): mỗi tiếng một tệp PDF riêng,
+  // tiếng của trang đang xem đứng đầu. Bản song ngữ (menu/ja-vi, ja-en) chỉ còn để tiệm in, không dẫn từ trang khách.
   const PM = {
-    ja: { btn: "印刷・PDF", pdf: "PDFをダウンロード", print: "印刷する", jv: "日本語＋ベトナム語", je: "日本語＋英語", here: "このページを印刷" },
-    vi: { btn: "In · PDF", pdf: "Tải PDF", print: "In", jv: "Tiếng Nhật + tiếng Việt", je: "Tiếng Nhật + tiếng Anh", here: "In trang này" },
-    en: { btn: "Print · PDF", pdf: "Download PDF", print: "Print", jv: "Japanese + Vietnamese", je: "Japanese + English", here: "Print this page" },
+    ja: { btn: "印刷・PDF", pdf: "メニューをダウンロード（PDF）", here: "このページを印刷" },
+    vi: { btn: "In · PDF", pdf: "Tải menu (PDF)", here: "In trang này" },
+    en: { btn: "Print · PDF", pdf: "Download the menu (PDF)", here: "Print this page" },
   }[lang];
+  const pdfLangs = [lang, ...LANGS.map((l) => l.code).filter((c) => c !== lang)];
   const printMenu = `<details class="m-printmenu"><summary>${esc(PM.btn)}</summary><div class="m-pm-panel">
       <p class="m-pm-h">${esc(PM.pdf)}</p>
-      <a href="${up}assets/menu/yume-spa-menu-ja-vi.pdf" download>${esc(PM.jv)}</a><a href="${up}assets/menu/yume-spa-menu-ja-en.pdf" download>${esc(PM.je)}</a>
-      <p class="m-pm-h">${esc(PM.print)}</p>
-      <a href="${up}assets/menu/yume-spa-menu-ja-vi.pdf" target="_blank" rel="noopener">${esc(PM.jv)}</a><a href="${up}assets/menu/yume-spa-menu-ja-en.pdf" target="_blank" rel="noopener">${esc(PM.je)}</a>
+      ${pdfLangs.map((c) => `<a href="${up}assets/menu/yume-spa-menu-${c}.pdf" target="_blank" rel="noopener" lang="${c}">${{ ja: "日本語", vi: "Tiếng Việt", en: "English" }[c]}</a>`).join("")}
       <button type="button" onclick="window.print()">${esc(PM.here)}</button>
     </div></details>`;
 
@@ -173,7 +173,7 @@ ${sub ? "" : alternates}
   <link rel="icon" href="${up}assets/img/icon-32.png" sizes="32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=${lang === "vi" ? "Noto+Serif:wght@500;600;700" : "Shippori+Mincho:wght@400;500;600"}&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${up}assets/css/menu.css">
   <link rel="stylesheet" href="${up}assets/css/model.css">
 </head>
@@ -189,7 +189,7 @@ ${sub ? "" : alternates}
     <header class="m-top">
       <img class="m-logo" src="${up}assets/img/icon-gold.svg" alt="" width="56" height="56">
       <p class="m-brand">Yume Beauty Spa &amp; Nail</p>
-      <p class="m-kana">${esc(t(lang, "mp.kana"))}</p>
+      ${t(lang, "mp.kana") ? `<p class="m-kana">${esc(t(lang, "mp.kana"))}</p>` : ""}
       <h1 class="m-title"><span>${esc(u.title)}</span></h1>
       <p class="m-meta">${esc(t(lang, "mp.loc"))}<span>${lang === "ja" ? "｜" : "·"}</span>${esc(t(lang, "mp.open"))}</p>
       <p class="m-meta m-hours">${esc(t(lang, "mp.hours"))}</p>

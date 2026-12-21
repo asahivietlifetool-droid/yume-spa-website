@@ -15,9 +15,9 @@
   <link rel="apple-touch-icon" href="../assets/img/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=42728250">
-  <link rel="stylesheet" href="../assets/css/model.css?v=9c633f5c">
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css?v=f23aa5c1">
+  <link rel="stylesheet" href="../assets/css/model.css?v=f14176ad">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -119,7 +119,7 @@
       "name": "How can I pay?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cash, cards (VISA, Mastercard, JCB, AMEX, UnionPay), transport IC cards (Suica, PASMO, etc.), iD, QUICPay+, Apple Pay, and QR payments (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay). 5-visit and 6-visit courses and Privé cannot be paid by QR or e-money."
+        "text": "Cash, cards (VISA, Mastercard, JCB, AMEX, UnionPay), transport IC cards (Suica, PASMO, etc.), iD, QUICPay+, Apple Pay, and QR payments (PayPay, Rakuten Pay, d Barai, au PAY, WeChat Pay, J-Coin Pay). 5-visit and 6-visit courses and Privé cannot be paid by QR or e-money."
       }
     },
     {
@@ -173,7 +173,6 @@
       <h1 id="hero-title" class="reveal-title" data-i18n="hero.title">A moment as soft as a dream.</h1>
       <p class="hero-lead" data-i18n="hero.lead">A nail and facial care salon, a 1-minute walk from Takenotsuka Station, Tokyo.</p>
       <p class="hero-open" data-i18n="hero.open">Opening offer until 25 Jan 2027 · First visit: one colour from ¥4,500</p>
-      <a class="hero-model js-model" href="#model"><span class="hm-tag">Limited time</span><span class="hm-name">Nail model<small>until 18 Feb</small></span><span class="hm-row"><em>Simple design</em><strong><small>from </small>¥2,500</strong></span><span class="hm-row hm-star"><em>Unlimited gel art</em><strong><small>from </small>¥5,500</strong><small>(tips extra · tax incl.)</small></span><i aria-hidden="true">→</i></a>
       <!-- 4 nút lớn (giám đốc 19/12/2026): WEB予約 · メニュー・料金 · LINE · Googleマップ; lưới 2×2 -->
       <div class="hero-actions hero-actions-4">
         <a class="btn btn-dark" id="cta-line" href="#booking" data-i18n="cta.web">Book online</a>
@@ -182,6 +181,7 @@
         <a class="btn btn-line-dark js-tel" href="tel:+817028136693" data-i18n="cta.tel" hidden>Call us</a>
         <a class="btn btn-line-dark hero-map" href="https://www.google.com/maps?cid=10276560440520517902" target="_blank" rel="noopener" data-i18n="cta.map">Google Maps</a>
       </div>
+      <a class="hero-model js-model" href="#model"><span class="hm-tag">Limited time</span><span class="hm-name">Nail model<small>until 18 Feb</small></span><span class="hm-row"><em>Simple design</em><strong><small>from </small>¥2,500</strong></span><span class="hm-row hm-star"><em>Unlimited gel art</em><strong><small>from </small>¥5,500</strong><small>(tips extra · tax incl.)</small></span><i aria-hidden="true">→</i></a>
       <dl class="hero-quick">
         <div><dt data-i18n="quick.where">1 min from Takenotsuka Station</dt><dd data-i18n="quick.addr">Urban Stage 1F, 1-29-11 Takenotsuka, Adachi-ku, Tokyo</dd></div>
         <div><dt data-i18n="quick.hours">10:00 – 22:00</dt><dd data-i18n="quick.hoursv">Last booking 20:30 · open every day for now</dd></div>
@@ -200,15 +200,15 @@
   <!-- Menu chính ngay dưới ảnh lớn + mục ネイルモデル (dựng từ menu-data.js trong tools/build.mjs) -->
   <section class="mm" id="main-menu" aria-labelledby="mm-title">
     <div class="wrap">
-      <div class="mm-head"><h2 id="mm-title">Menu &amp; prices</h2><a class="mm-all" href="menu/">See all prices</a></div>
-      <ul class="mm-list"><li class="mm-model js-model"><a href="#model"><span class="mm-tag">Limited time</span><b>Nail model</b><span class="mm-d">Unlimited gel art <small>from </small>¥5,500 (tips not included)</span><strong><small>from </small>¥2,500</strong><i aria-hidden="true">→</i></a></li><li><a href="menu/#g-nail"><img src="../assets/img/menu/yume-n-french-360.webp" srcset="../assets/img/menu/yume-n-french-360.webp 360w, ../assets/img/menu/yume-n-french-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>A · NAIL</em><b>Nails</b><small>Hand, foot, extensions, set designs</small><strong><small>from </small>¥4,400</strong></span></a></li><li><a href="menu/#g-facial"><img src="../assets/img/menu/yume-s-scope-360.webp" srcset="../assets/img/menu/yume-s-scope-360.webp 360w, ../assets/img/menu/yume-s-scope-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>B · FACIAL</em><b>Facial care</b><small>Free scope skin check, moisture, pore care</small><strong><small>from </small>¥5,500</strong></span></a></li><li><a href="menu/#g-hair"><img src="../assets/img/menu/yume-s-room-360.webp" srcset="../assets/img/menu/yume-s-room-360.webp 360w, ../assets/img/menu/yume-s-room-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>C · HAIR CARE</em><b>Body hair care</b><small>Light-based by area or full body, kids, 6-visit courses</small><strong><small>from </small>¥1,650</strong></span></a></li><li><a href="menu/#kids"><img src="../assets/img/menu/kids-map-360.webp" srcset="../assets/img/menu/kids-map-360.webp 360w, ../assets/img/menu/kids-map-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>C2 · KIDS</em><b>Kids</b><small>Girls under 15: arms, legs, chest</small><strong><small>from </small>¥1,800</strong></span></a></li></ul>
+      <div class="mm-head"><h2 class="h-bar" id="mm-title">Menu &amp; prices</h2><a class="mm-all" href="menu/">See all prices</a></div>
+      <ul class="mm-list"><li class="mm-model js-model"><a href="#model"><span class="mm-tag">Limited time</span><b>Nail model</b><span class="mm-d">Unlimited gel art <small>from </small>¥5,500 (tips not included)</span><strong><small>from </small>¥2,500</strong><i aria-hidden="true">→</i></a></li><li><a href="menu/#g-nail"><img src="../assets/img/menu/yume-n-french-360.webp" srcset="../assets/img/menu/yume-n-french-360.webp 360w, ../assets/img/menu/yume-n-french-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>A</em><b>Nails</b><small>Hand, foot, extensions, set designs</small><strong><small>from </small>¥4,400</strong></span></a></li><li><a href="menu/#g-facial"><img src="../assets/img/menu/yume-s-scope-360.webp" srcset="../assets/img/menu/yume-s-scope-360.webp 360w, ../assets/img/menu/yume-s-scope-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>B</em><b>Facial care</b><small>Free scope skin check, moisture, pore care</small><strong><small>from </small>¥5,500</strong></span></a></li><li><a href="menu/#g-hair"><img src="../assets/img/menu/yume-s-room-360.webp" srcset="../assets/img/menu/yume-s-room-360.webp 360w, ../assets/img/menu/yume-s-room-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>C</em><b>Body hair care</b><small>Light-based by area or full body, kids, 6-visit courses</small><strong><small>from </small>¥1,650</strong></span></a></li><li><a href="menu/#kids"><img src="../assets/img/menu/kids-map-360.webp" srcset="../assets/img/menu/kids-map-360.webp 360w, ../assets/img/menu/kids-map-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="mm-body"><em>C2</em><b>Kids</b><small>Girls under 15: arms, legs, chest</small><strong><small>from </small>¥1,800</strong></span></a></li></ul>
       <p class="note small mm-note">If anything costs extra, we tell you the price before we start and go ahead only with your agreement.</p>
     </div>
   </section>
   <section class="model model-home js-model" id="model" aria-labelledby="model-title">
     <div class="model-wrap">
       <header class="model-head">
-        <p class="model-badge"><span>Limited time</span>NAIL MODEL</p>
+        <p class="model-badge"><span>Limited time</span></p>
         <h2 id="model-title">Nail models wanted – limited time</h2>
         <p class="model-period">For appointments from Saturday 19 December 2026 to Thursday 18 February 2027</p>
         <p class="model-lead">Model appointments take longer, so they come at model prices. Ideal if you have time to spare and enjoy trying different nail designs. Students and everyone else are welcome to apply.</p>
@@ -233,18 +233,17 @@
   <!-- 4 điểm mạnh -->
   <section class="points" aria-label="Yume">
     <ul class="wrap point-list">
-      <li><strong>1<small>min</small></strong><span data-i18n="pt1">1 minute from Takenotsuka Station</span></li>
+      <li><strong>1<small data-i18n="pt1.u">min</small></strong><span data-i18n="pt1">1 minute from Takenotsuka Station</span></li>
       <li><strong>22:00</strong><span data-i18n="pt2">Open until 22:00, last appointment 20:30</span></li>
-      <li><strong>JA<small>/</small>VI</strong><span data-i18n="pt3">Japanese &amp; Vietnamese spoken</span></li>
-      <li><strong>24<small>h</small></strong><span data-i18n="pt4">Book online 24/7</span></li>
+      <li><strong>2<small data-i18n="pt3.u">languages</small></strong><span data-i18n="pt3">Japanese &amp; Vietnamese spoken</span></li>
+      <li><strong>24<small data-i18n="pt4.u">h</small></strong><span data-i18n="pt4">Book online 24/7</span></li>
     </ul>
   </section>
 
   <!-- Dải móng quán làm, kéo ngang (ảnh thật, 18/12/2026; thứ tự xen kẽ màu). Nguồn: assets/img/photos/CREDITS.md -->
   <section class="designs" aria-labelledby="designs-title">
     <div class="wrap ds-head">
-      <p class="eyebrow" aria-hidden="true">Design</p>
-      <h2 id="designs-title" data-i18n="ds.title">Done at Yume</h2>
+      <h2 class="h-bar" id="designs-title" data-i18n="ds.title">Done at Yume</h2>
       <p class="note" data-i18n="ds.note">Nails we did at the salon. They are design examples; prices vary with the parts and design you choose.</p>
     </div>
     <ul class="ds-strip">
@@ -269,7 +268,7 @@
   <section class="fm" id="facial" aria-labelledby="fm-title">
     <div class="wrap">
       <div class="fm-head">
-        <div><p class="eyebrow" aria-hidden="true">Facial</p><h2 id="fm-title">Facial care <span class="fm-price"><small>from </small>¥5,500</span></h2></div>
+        <div><h2 class="h-bar" id="fm-title">Facial care <span class="fm-price"><small>from </small>¥5,500</span></h2></div>
         <p class="fm-lead">With a facial steamer, we care for your skin step by step to suit its condition.</p>
         <a class="fm-more" href="menu/#g-facial">Facial menu &amp; prices</a>
       </div>
@@ -287,8 +286,7 @@
   <section class="section concept concept-sm" id="concept" aria-labelledby="concept-title">
     <div class="wrap two">
       <div class="col-title">
-        <p class="eyebrow" aria-hidden="true">Concept</p>
-        <h2 id="concept-title" data-i18n="concept.title">About</h2>
+        <h2 class="h-bar" id="concept-title" data-i18n="concept.title">About</h2>
       </div>
       <div class="col-body">
         <p class="big" data-i18n="concept.lead">A little dream magic for your beauty.</p>
@@ -325,11 +323,10 @@ to love yourself a little more. Come and enjoy a dreamlike moment with us.</p></
   <section class="section menu" id="menu" aria-labelledby="menu-title">
     <div class="wrap">
       <div class="menu-head">
-        <p class="eyebrow" aria-hidden="true">Menu</p>
-        <h2 id="menu-title" data-i18n="menu.title">Menu</h2>
+        <h2 class="h-bar" id="menu-title" data-i18n="menu.title">Menu</h2>
         <p class="note" data-i18n="menu.note">All prices include tax. These are our main services; add-ons, removal and sets are on the full menu page.</p>
       </div>
-      <div class="menu-grid" id="menu-grid" data-static="1"><div class="svc-group grp-a"><div class="svc-head"><span class="svc-key" aria-hidden="true">A</span><div class="svc-title"><p class="svc-en">NAIL</p><h3>Nails</h3></div><p class="svc-from"><small>from </small>¥4,400</p></div><p class="d">Hand, set designs, extensions, foot, care, removal</p><ul class="price-list"><li><span class="n"><b class="code">A1-2</b>One colour</span><span class="p">¥5,500</span><span class="t">60 min</span></li><li><span class="n"><b class="code">A1-4</b>Magnet · flash</span><span class="p">¥6,050</span><span class="t">70 min</span></li><li><span class="n"><b class="code">A2-1</b>Simple</span><span class="p">¥6,600</span><span class="t">75 min</span></li><li><span class="n"><b class="code">A4-1</b>One colour · glitter gradient</span><span class="p">¥11,000</span><span class="t">120 min</span></li><li><span class="n"><b class="code">A5-1</b>Foot, one colour</span><span class="p">¥6,600</span><span class="t">60 min</span></li></ul><a class="svc-more" href="menu/#g-nail">Nails · See all prices</a></div><div class="svc-group grp-b"><div class="svc-head"><span class="svc-key" aria-hidden="true">B</span><div class="svc-title"><p class="svc-en">FACIAL</p><h3>Facial care</h3></div><p class="svc-from"><small>from </small>¥5,500</p></div><p class="d">Free scope skin check, 40–150 min facials, concern rituals, 3–6 month Privé, men's</p><ul class="price-list"><li><span class="n"><b class="code">B2-1</b>Scope skin check &amp; counselling</span><span class="p">Free</span><span class="t">20 min</span></li><li><span class="n"><b class="code">B1-1</b>Pure Moist Facial<small class="d2">5 visits ¥24,200 (¥4,840 per visit)</small></span><span class="p">¥5,500</span><span class="t">40 min</span></li><li><span class="n"><b class="code">B1-6</b>Aroma Serenity Face &amp; Shoulder<small class="d2">5 visits ¥35,200 (¥7,040 per visit)</small></span><span class="p">¥8,000</span><span class="t">60 min</span></li><li><span class="n"><b class="code">B1-3</b>Crystal Pore Cleanse Facial<small class="d2">5 visits ¥38,700 (¥7,740 per visit)</small></span><span class="p">¥8,800</span><span class="t">60 min</span></li><li><span class="n"><b class="code">B1-4</b>Lumière Premium Facial<small class="d2">5 visits ¥48,400 (¥9,680 per visit)</small></span><span class="p">¥11,000</span><span class="t">90 min</span></li><li><span class="n"><b class="code">B1-7</b>Prestige Pore &amp; Aroma Ritual</span><span class="p">¥16,000</span><span class="t">120 min</span></li></ul><p class="svc-promo">5-visit courses and Yume Privé are 12% off the single prices combined. The scope skin check is free.</p><a class="svc-more" href="menu/#g-facial">Facial care · See all prices</a></div><div class="svc-group grp-c"><div class="svc-head"><span class="svc-key" aria-hidden="true">C</span><div class="svc-title"><p class="svc-en">HAIR CARE</p><h3>Body hair care</h3></div><p class="svc-from"><small>from </small>¥1,650</p></div><p class="d">Light-based (by area, full body), kids, men's, 6-visit courses</p><ul class="price-list"><li><span class="n"><b class="code">C1-6</b>Both underarms<small class="d2">6 visits ¥8,700 (¥1,450 per visit)</small></span><span class="p">¥1,650</span><span class="t">15 min</span></li><li><span class="n"><b class="code">C1-10</b>VIO (full bikini area)<small class="d2">6 visits ¥26,100 (¥4,350 per visit)</small></span><span class="p">¥4,950</span><span class="t">40 min</span></li><li><span class="n"><b class="code">C1-12</b>Full arms<small class="d2">6 visits ¥23,220 (¥3,870 per visit)</small></span><span class="p">¥4,400</span><span class="t">25 min</span></li><li><span class="n"><b class="code">C1-19</b>Full body (without face and VIO)<small class="d2">6 visits ¥63,840 (¥10,640 per visit)</small></span><span class="p">¥12,100</span><span class="t">90 min</span></li><li><span class="n"><b class="code">C2-1</b>Kids Full arms<small class="d2">6 visits ¥15,300 (¥2,550 per visit)</small></span><span class="p">¥2,900</span><span class="t">20 min</span></li></ul><p class="svc-promo">6-visit courses and popular sets are 12% off the single prices combined.</p><a class="svc-more" href="menu/#g-hair">Body hair care · See all prices</a></div></div>
+      <div class="menu-grid" id="menu-grid" data-static="1"><div class="svc-group grp-a"><div class="svc-head"><span class="svc-key" aria-hidden="true">A</span><div class="svc-title"><h3>Nails</h3></div><p class="svc-from"><small>from </small>¥4,400</p></div><p class="d">Hand, set designs, extensions, foot, care, removal</p><ul class="price-list"><li><span class="n"><b class="code">A1-2</b>One colour</span><span class="p">¥5,500</span><span class="t">60 min</span></li><li><span class="n"><b class="code">A1-4</b>Magnet · flash</span><span class="p">¥6,050</span><span class="t">70 min</span></li><li><span class="n"><b class="code">A2-1</b>Simple</span><span class="p">¥6,600</span><span class="t">75 min</span></li><li><span class="n"><b class="code">A4-1</b>One colour · glitter gradient</span><span class="p">¥11,000</span><span class="t">120 min</span></li><li><span class="n"><b class="code">A5-1</b>Foot, one colour</span><span class="p">¥6,600</span><span class="t">60 min</span></li></ul><a class="svc-more" href="menu/#g-nail">Nails · See all prices</a></div><div class="svc-group grp-b"><div class="svc-head"><span class="svc-key" aria-hidden="true">B</span><div class="svc-title"><h3>Facial care</h3></div><p class="svc-from"><small>from </small>¥5,500</p></div><p class="d">Free scope skin check, 40–150 min facials, concern rituals, 3–6 month Privé, men's</p><ul class="price-list"><li><span class="n"><b class="code">B2-1</b>Scope skin check &amp; counselling</span><span class="p">Free</span><span class="t">20 min</span></li><li><span class="n"><b class="code">B1-1</b>Pure Moist Facial<small class="d2"><span class="nb">5 visits ¥24,200</span><span class="nb"> (¥4,840 per visit)</span></small></span><span class="p">¥5,500</span><span class="t">40 min</span></li><li><span class="n"><b class="code">B1-6</b>Aroma Serenity Face &amp; Shoulder<small class="d2"><span class="nb">5 visits ¥35,200</span><span class="nb"> (¥7,040 per visit)</span></small></span><span class="p">¥8,000</span><span class="t">60 min</span></li><li><span class="n"><b class="code">B1-3</b>Crystal Pore Cleanse Facial<small class="d2"><span class="nb">5 visits ¥38,700</span><span class="nb"> (¥7,740 per visit)</span></small></span><span class="p">¥8,800</span><span class="t">60 min</span></li><li><span class="n"><b class="code">B1-4</b>Lumière Premium Facial<small class="d2"><span class="nb">5 visits ¥48,400</span><span class="nb"> (¥9,680 per visit)</span></small></span><span class="p">¥11,000</span><span class="t">90 min</span></li><li><span class="n"><b class="code">B1-7</b>Prestige Pore &amp; Aroma Ritual</span><span class="p">¥16,000</span><span class="t">120 min</span></li></ul><p class="svc-promo">5-visit courses and Yume Privé are 12% off the single prices combined. The scope skin check is free.</p><a class="svc-more" href="menu/#g-facial">Facial care · See all prices</a></div><div class="svc-group grp-c"><div class="svc-head"><span class="svc-key" aria-hidden="true">C</span><div class="svc-title"><h3>Body hair care</h3></div><p class="svc-from"><small>from </small>¥1,650</p></div><p class="d">Light-based (by area, full body), kids, men's, 6-visit courses</p><ul class="price-list"><li><span class="n"><b class="code">C1-6</b>Both underarms<small class="d2"><span class="nb">6 visits ¥8,700</span><span class="nb"> (¥1,450 per visit)</span></small></span><span class="p">¥1,650</span><span class="t">15 min</span></li><li><span class="n"><b class="code">C1-10</b>VIO (full bikini area)<small class="d2"><span class="nb">6 visits ¥26,100</span><span class="nb"> (¥4,350 per visit)</span></small></span><span class="p">¥4,950</span><span class="t">40 min</span></li><li><span class="n"><b class="code">C1-12</b>Full arms<small class="d2"><span class="nb">6 visits ¥23,220</span><span class="nb"> (¥3,870 per visit)</span></small></span><span class="p">¥4,400</span><span class="t">25 min</span></li><li><span class="n"><b class="code">C1-19</b>Full body (without face and VIO)<small class="d2"><span class="nb">6 visits ¥63,840</span><span class="nb"> (¥10,640 per visit)</span></small></span><span class="p">¥12,100</span><span class="t">90 min</span></li><li><span class="n"><b class="code">C2-1</b>Kids Full arms<small class="d2"><span class="nb">6 visits ¥15,300</span><span class="nb"> (¥2,550 per visit)</span></small></span><span class="p">¥2,900</span><span class="t">20 min</span></li></ul><p class="svc-promo">6-visit courses and popular sets are 12% off the single prices combined.</p><a class="svc-more" href="menu/#g-hair">Body hair care · See all prices</a></div></div>
       <p class="note menu-off" data-i18n="menu.off">Soft gel removal is free for first-time guests getting a new set, and for Yume gel redone within 4 weeks. Art or parts outside our samples are quoted before we start.</p>
       <p class="menu-print"><a class="link" href="menu/" data-i18n="menu.print">See the full menu and first-visit offers</a></p>
       <p class="note small" data-i18n="menu.legal">Yume Beauty Spa &amp; Nail is a relaxation and beauty salon. We do not provide medical treatment.</p>
@@ -341,8 +338,7 @@ to love yourself a little more. Come and enjoy a dreamlike moment with us.</p></
   <section class="section gallery" id="gallery" aria-labelledby="gallery-title" hidden>
     <div class="wrap">
       <div class="menu-head">
-        <p class="eyebrow" aria-hidden="true">Gallery</p>
-        <h2 id="gallery-title" data-i18n="gallery.title">Gallery</h2>
+        <h2 class="h-bar" id="gallery-title" data-i18n="gallery.title">Gallery</h2>
         <p class="note" data-i18n="gallery.note">Photos taken at our salon.</p>
       </div>
       <div class="gallery-groups" id="gallery-groups"></div>
@@ -352,8 +348,7 @@ to love yourself a little more. Come and enjoy a dreamlike moment with us.</p></
   <section class="section flow" id="flow" aria-labelledby="flow-title">
     <div class="wrap two">
       <div class="col-title">
-        <p class="eyebrow" aria-hidden="true">Flow</p>
-        <h2 id="flow-title" data-i18n="flow.title">Your visit</h2>
+        <h2 class="h-bar" id="flow-title" data-i18n="flow.title">Your visit</h2>
       </div>
       <div class="col-body">
         <ol class="steps">
@@ -369,8 +364,7 @@ to love yourself a little more. Come and enjoy a dreamlike moment with us.</p></
   <section class="section opening" id="opening" aria-labelledby="opening-title">
     <div class="wrap">
       <div class="opening-card">
-        <p class="eyebrow" aria-hidden="true">Opening</p>
-        <h2 id="opening-title" data-i18n="opening.title">Opening offer</h2>
+        <h2 class="h-bar" id="opening-title" data-i18n="opening.title">Opening offer</h2>
         <p data-i18n="opening.body">To celebrate our opening on 19 December 2026, we have first-visit prices for new guests, and our first 50 guests get a further ¥500 off. The offer runs until Monday 25 January 2027. See the details and conditions on the full menu page.</p>
         <a class="btn btn-gold" href="menu/#coupon" data-i18n="opening.cta">See first-visit prices</a>
       </div>
@@ -380,7 +374,6 @@ to love yourself a little more. Come and enjoy a dreamlike moment with us.</p></
   <!-- Dải đặt lịch có ảnh nền -->
   <section class="cta-band" aria-labelledby="cta-title">
     <div class="cta-inner">
-      <p class="eyebrow" aria-hidden="true">Reservation</p>
       <h2 id="cta-title" data-i18n="cta.title">Book online any time</h2>
       <p data-i18n="cta.sub">Open daily 10:00–22:00 (last appointment 20:30). You can also message us on LINE.</p>
       <div class="cta-actions"><a class="btn btn-white" href="#booking" data-i18n="cta.web">Book online</a><a class="btn btn-line-white js-line" href="https://line.me/R/ti/p/@534zwthb" target="_blank" rel="noopener" data-i18n="cta.line">Message on LINE</a><a class="btn btn-line-white js-tel" href="tel:+817028136693" data-i18n="cta.tel" hidden>Call us</a></div>
@@ -390,9 +383,9 @@ to love yourself a little more. Come and enjoy a dreamlike moment with us.</p></
   <section class="section booking" id="booking" aria-labelledby="booking-title">
     <div class="wrap">
       <div class="bk-head">
-        <p class="eyebrow" aria-hidden="true">Reservation</p>
-        <h2 id="booking-title" data-i18n="booking.title">Book · Contact</h2>
+        <h2 class="h-bar" id="booking-title" data-i18n="booking.title">Book · Contact</h2>
         <p class="note" data-i18n="booking.lead">Pick any free time straight from the calendar below. Online booking is open 24/7.</p>
+        <p class="bk-openp"><a class="btn btn-line-dark bk-open" href="https://book.squareup.com/appointments/69awg5w0exe62m/location/LK15VJNH9TBDG/services" target="_blank" rel="noopener" data-i18n="bk.open">Open the booking page in a new window</a></p>
       </div>
       <div class="bk-grid">
         <div class="bk-embed" id="bk-embed">
@@ -409,7 +402,6 @@ to love yourself a little more. Come and enjoy a dreamlike moment with us.</p></
             <li data-i18n="bk.s4">Once we have checked your booking, we email you a confirmation</li>
           </ol>
           <p class="note" data-i18n="bk.note">To change or cancel, message us on LINE or call.</p>
-          <p><a class="btn btn-line-dark bk-open" href="https://book.squareup.com/appointments/69awg5w0exe62m/location/LK15VJNH9TBDG/services" target="_blank" rel="noopener" data-i18n="bk.open">Open the booking page in a new window</a></p>
           <div class="bk-linebox js-line-box">
             <p class="bk-label" data-i18n="bk.line">Book or ask on LINE</p>
             <a class="btn bk-line-btn js-line" href="https://line.me/R/ti/p/@534zwthb" target="_blank" rel="noopener" data-i18n="bk.linebtn">Add us on LINE</a>
@@ -435,8 +427,7 @@ to love yourself a little more. Come and enjoy a dreamlike moment with us.</p></
   <section class="section access" id="access" aria-labelledby="access-title">
     <div class="wrap two">
       <div class="col-title">
-        <p class="eyebrow" aria-hidden="true">Access</p>
-        <h2 id="access-title" data-i18n="access.title">Access</h2>
+        <h2 class="h-bar" id="access-title" data-i18n="access.title">Access</h2>
       </div>
       <div class="col-body">
         <dl class="info">
@@ -447,7 +438,7 @@ Yatsuka: 1 stop by local train
 Soka: 2 stops by local train
 Kita-Senju: about 11 min by local train
 Ueno, Akihabara: Hibiya Line trains bound for Takenotsuka run straight through, no change (about 22 min from Ueno)
-Hanahata, Hokima: Tobu bus 竹15 to 竹の塚駅東口 (Takenotsuka Station East Exit)
+Hanahata, Hokima: Tobu bus 竹15 (Take 15) to Takenotsuka Station East Exit
 * Express and semi-express trains do not stop at Takenotsuka. Times are approximate.</dd></div>
           <div><dt data-i18n="access.parking">Parking</dt><dd data-i18n="access.parkingv">No private car park. There is a paid coin car park right across the street. Bicycles can use our roomy bicycle parking.</dd></div>
           <div><dt data-i18n="access.hours">Hours</dt><dd data-i18n="access.hoursv">10:00–22:00 (last appointment 20:30; for longer services, the last start time is the one that finishes by 22:00)</dd></div>
@@ -467,15 +458,14 @@ Hanahata, Hokima: Tobu bus 竹15 to 竹の塚駅東口 (Takenotsuka Station East
   <section class="section faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap two">
       <div class="col-title">
-        <p class="eyebrow" aria-hidden="true">FAQ</p>
-        <h2 id="faq-title" data-i18n="faq.title">FAQ</h2>
+        <h2 class="h-bar" id="faq-title" data-i18n="faq.title">FAQ</h2>
       </div>
       <div class="col-body">
         <details><summary data-i18n="faq.q1">Can I walk in without booking?</summary><p data-i18n="faq.a1">If there is space, yes, but the salon is small, so booking is recommended.</p></details>
         <details><summary data-i18n="faq.q2">I don't speak Japanese. Is that OK?</summary><p data-i18n="faq.a2">Yes. We speak Vietnamese, and help in English with a translation tool.</p></details>
         <details><summary data-i18n="faq.q3">Can I come just for gel removal?</summary><p data-i18n="faq.a3">Yes, including gel done at another salon.</p></details>
         <details><summary data-i18n="faq.q4">Can I visit if I'm pregnant or have a medical condition?</summary><p data-i18n="faq.a4">Please tell us when booking. Some services may not be suitable; check with your doctor first.</p></details>
-        <details><summary data-i18n="faq.q5">How can I pay?</summary><p data-i18n="faq.a5">Cash, cards (VISA, Mastercard, JCB, AMEX, UnionPay), transport IC cards (Suica, PASMO, etc.), iD, QUICPay+, Apple Pay, and QR payments (PayPay, Rakuten Pay, d払い, au PAY, WeChat Pay, J-Coin Pay). 5-visit and 6-visit courses and Privé cannot be paid by QR or e-money.</p></details>
+        <details><summary data-i18n="faq.q5">How can I pay?</summary><p data-i18n="faq.a5">Cash, cards (VISA, Mastercard, JCB, AMEX, UnionPay), transport IC cards (Suica, PASMO, etc.), iD, QUICPay+, Apple Pay, and QR payments (PayPay, Rakuten Pay, d Barai, au PAY, WeChat Pay, J-Coin Pay). 5-visit and 6-visit courses and Privé cannot be paid by QR or e-money.</p></details>
         <details><summary data-i18n="faq.q6">Is there parking?</summary><p data-i18n="faq.a6">We have roomy bicycle parking. There is no private car park, but there is a paid coin car park right across the street.</p></details>
       </div>
     </div>
@@ -499,7 +489,7 @@ Hanahata, Hokima: Tobu bus 竹15 to 竹の塚駅東口 (Takenotsuka Station East
     <img src="../assets/img/logo-white.svg" alt="Yume Beauty Spa &amp; Nail" width="120" height="142" class="foot-logo">
     <p class="foot-tag" data-i18n="foot.tag">Nails · Facial care — 1 min from Takenotsuka Station, Tokyo</p>
     <p class="foot-links"><a href="news/" data-i18n="nav.news">Beauty notes</a> · <a href="menu/" data-i18n="nav.menu">Menu</a></p>
-    <p class="foot-legal" data-i18n="foot.legal">© 2026 Yume Beauty Spa &amp; Nail. Operated by Asahi VietLife LLC (合同会社朝日越南ライフ)</p>
+    <p class="foot-legal" data-i18n="foot.legal">© 2026 Yume Beauty Spa &amp; Nail. Operated by Asahi VietLife LLC</p>
     <p class="foot-legal small" data-i18n="foot.privacy">Personal details are used only to manage bookings and contact you, and are never shared.</p>
   </div>
 </footer>
@@ -508,15 +498,15 @@ Hanahata, Hokima: Tobu bus 竹15 to 竹の塚駅東口 (Takenotsuka Station East
 
 <script src="../assets/js/vendor/gsap.min.js?v=2d26f4c0"></script>
 <script src="../assets/js/vendor/ScrollTrigger.min.js?v=489bcf6d"></script>
-<script src="../assets/js/i18n.js?v=ad9b73aa"></script>
-<script src="../assets/js/menu-data.js?v=51fc63d3"></script>
+<script src="../assets/js/i18n.js?v=a7b6f34d"></script>
+<script src="../assets/js/menu-data.js?v=209cbab9"></script>
 <script src="../assets/js/gallery.js?v=f4f8b75b"></script>
-<script src="../assets/js/main.js?v=d0b0c090"></script>
-<script src="../assets/js/effects.js?v=8bf577ee"></script>
+<script src="../assets/js/main.js?v=817dd0f9"></script>
+<script src="../assets/js/effects.js?v=2a9bfe91"></script>
 <script src="../assets/js/fairy.js?v=212d89e5"></script>
 <script src="../assets/js/soft-bg.js?v=24a0606b"></script>
 <script src="../assets/js/ambient.js?v=48aa9cf1"></script>
-<script src="../assets/js/menu-sheet.js?v=8db10196"></script>
+<script src="../assets/js/menu-sheet.js?v=2cede8d8"></script>
 <script src="../assets/js/receptionist.js?v=ddb700bb"></script>
 <script src="../assets/js/mascot.js?v=37caa08c"></script>
 <script src="../assets/js/stats.js?v=61a10d5f" defer></script>

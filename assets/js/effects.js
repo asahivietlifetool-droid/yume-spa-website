@@ -85,7 +85,8 @@
 
     // 2. title reveal on load (clip from bottom) + lead fade
     gsap.fromTo(".reveal-title", { clipPath: "inset(0 0 100% 0)", y: 24 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 1.1, ease: "power3.out", delay: .15 });
-    gsap.from(".hero-lead, .hero-open, .hero-actions", { opacity: 0, y: 18, duration: .9, stagger: .12, delay: .5, ease: "power2.out" });
+    gsap.from(".hero-lead", {   // nút đặt lịch và ưu đãi hiện ngay, không mờ dần (21/12/2026)
+      opacity: 0, y: 18, duration: .9, stagger: .12, delay: .5, ease: "power2.out" });
 
     // 5. cascade for menu cards, gallery cards, steps
     gsap.utils.toArray(".menu-card, .gallery-group, .steps li, .opening-card").forEach(function (el, i) {
