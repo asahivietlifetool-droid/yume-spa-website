@@ -158,8 +158,8 @@
 
 // Video chăm sóc da mặt (19/12/2026): không tiếng, chỉ tải và chạy khi cuộn tới, dừng khi ra khỏi màn hình;
 // nút dừng/phát (WCAG 2.2.2); người dùng chọn giảm chuyển động thì không tự chạy.
-(function () {
-  var v = document.querySelector(".fm-video video"), btn = document.querySelector(".fm-toggle");
+document.querySelectorAll(".fm-video").forEach(function (box) {
+  var v = box.querySelector("video"), btn = box.querySelector(".fm-toggle");
   if (!v || !btn) return;
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var held = reduce, seen = false;
@@ -179,7 +179,7 @@
       else if (seen && !v.paused) { v.pause(); }
     });
   }, { threshold: 0.35 }).observe(v);
-})();
+});
 
 /* Điện thoại: linh vật và nút nhạc tạm ẩn khi nút đặt lịch / ô ネイルモデル ở đầu trang đang nằm ngay dưới chúng,
    để không che nút (21/12/2026). Cuộn qua là hiện lại. CSS: html.cta-near */

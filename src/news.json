@@ -11,7 +11,8 @@
    "slug": "grand-opening",
    "date": "2026-12-01",
    "cat": "news",
-   "img": "one",
+   "img": "yume-s-flowers",
+   "real": true,
    "title": {
     "ja": "12月12日ご来店受付開始・12月19日グランドオープンのお知らせ",
     "vi": "Yume đón khách từ 12/12, khai trương 19/12",

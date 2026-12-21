@@ -130,6 +130,8 @@ function facialMedia(lang) {
   const min = Math.min(...(g.from || g.cats).flatMap((id) => byId[id] ? byId[id].items : []).filter((it) => it.price && !it.soon).map((it) => it.price));
   const price = lang === "ja" ? `${yen(min)}<small>〜</small>` : `<small>${esc(u.from)}</small>${yen(min)}`;
   const img = (name, alt) => `<img src="assets/img/menu/${name}-360.webp" srcset="assets/img/menu/${name}-360.webp 360w, assets/img/menu/${name}-720.webp 720w" sizes="(max-width: 760px) 46vw, 320px" width="360" height="450" loading="lazy" decoding="async" alt="${escAttr(alt)}">`;
+  const video = (name) => `<li class="fm-video"><video muted loop playsinline preload="none" poster="assets/video/${name}-poster-540.webp" width="540" height="720" aria-label="${escAttr(t(lang, "fm.cap"))}"><source src="assets/video/${name}-540.mp4" type="video/mp4"></video>` +
+    `<button type="button" class="fm-toggle" data-play="${escAttr(t(lang, "fm.play"))}" data-pause="${escAttr(t(lang, "fm.pause"))}" aria-label="${escAttr(t(lang, "fm.play"))}" hidden></button></li>`;
   return `<section class="fm" id="facial" aria-labelledby="fm-title">
     <div class="wrap">
       <div class="fm-head">
@@ -138,10 +140,10 @@ function facialMedia(lang) {
         <a class="fm-more" href="menu/#g-facial">${esc(t(lang, "fm.more"))}</a>
       </div>
       <ul class="fm-media">
-        <li class="fm-video"><video muted loop playsinline preload="none" poster="assets/video/yume-facial-poster-540.webp" width="540" height="720" aria-label="${escAttr(t(lang, "fm.cap"))}"><source src="assets/video/yume-facial-540.mp4" type="video/mp4"></video>` +
-          `<button type="button" class="fm-toggle" data-play="${escAttr(t(lang, "fm.play"))}" data-pause="${escAttr(t(lang, "fm.pause"))}" aria-label="${escAttr(t(lang, "fm.play"))}" hidden></button></li>
+        ${video("yume-facial")}
+        <li>${img("yume-s-glow", t(lang, "fm.cap"))}</li>
         <li>${img("yume-s-mask", t(lang, "fm.cap"))}</li>
-        <li>${img("yume-s-facial", t(lang, "fm.cap"))}</li>
+        ${video("yume-facial-hand")}
       </ul>
       <p class="fm-cap">${esc(t(lang, "fm.cap"))}</p>
     </div>

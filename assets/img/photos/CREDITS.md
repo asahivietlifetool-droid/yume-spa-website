@@ -104,3 +104,17 @@ Nguồn: **Pexels**, giấy phép Pexels (https://www.pexels.com/license/): dùn
 Ảnh `facial` cũ (chai lọ) vẫn giữ vì app nội bộ dùng cho ô dịch vụ.
 
 19/12/2026: 16 ảnh `menu/yume-n-*` được chỉnh sáng + cân bằng trắng nhẹ (giám đốc: ảnh phải sáng, sang, trẻ trung). Chỉ chỉnh độ sáng/màu nền, không đổi màu sơn, không làm mịn da, không ghép (ChatGPT YUME-OPEN-02: 「写真は美しく、施術例はありのままに。」). Dải 当店施術例 xếp lại: ảnh sáng có bảng logo lên đầu.
+
+## Ảnh, video giám đốc gửi 21/12/2026 (chụp tại quán, dịp khai trương)
+Chỉ cắt khung và chỉnh sáng nhẹ, không sửa da hay dáng người. Khách mời đã đồng ý cho đăng (giám đốc xác nhận 19/12/2026).
+
+| Tệp | Nội dung | Chỗ dùng |
+|---|---|---|
+| `yume-team-*` (`photos/`) | Chủ tiệm và nhân viên đang làm | Trang chủ, mục コンセプト |
+| `yume-lounge-talk-*` (`photos/`) | Góc chờ có khách | Trang chủ, mục コンセプト |
+| `yume-s-glow-*` (`menu/`) | Khách đang chăm sóc da | Khối フェイシャルケア, trang menu B1 |
+| `yume-s-team-*` (`menu/`) | Nhân viên đang làm | Trang menu B1 |
+| `yume-s-flowers-*` (`menu/`) | Hoa mừng khai trương (đã cắt bỏ bảng tên người gửi) | Bài khai trương |
+| `video/yume-facial-hand-540.mp4` | Thao tác tay khi chăm sóc da, không tiếng | Khối フェイシャルケア |
+
+Không dùng: ảnh ghép 4 khung (trùng ảnh trên), ảnh có bảng tên người tặng hoa chưa cắt.

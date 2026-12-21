@@ -148,7 +148,7 @@ ${cta(up)}
         <h1>${esc(h1)}</h1>
         <p class="n-lead">${esc(desc)}</p>
       </header>
-      <figure class="n-hero"><img src="${up}assets/img/menu/${a.img}-720.webp" width="720" height="900" decoding="async" alt=""><figcaption>${esc(u.photo)}</figcaption></figure>
+      <figure class="n-hero"><img src="${up}assets/img/menu/${a.img}-720.webp" width="720" height="900" decoding="async" alt="">${a.real ? "" : `<figcaption>${esc(u.photo)}</figcaption>`}</figure>
       <div class="n-body">
         ${L(a.body).map((b) => block(b, up)).join("\n        ")}
       </div>
