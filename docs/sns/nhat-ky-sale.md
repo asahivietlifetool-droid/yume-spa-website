@@ -68,3 +68,4 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Instagram và Threads đang dùng: @booking.yumespa.takenotsuka. Chưa nối với Trang FB nên Business Suite không hẹn giờ cho Instagram được.
 - Bài nhân viên mới trên Instagram: 2 bài cần giám đốc xem lại nội dung và ảnh (ghi trong bai-nhan-vien.csv, agent không sửa, không ẩn).
 - Không mua quảng cáo.
+- Giám đốc cho ẩn bài ngoài menu của ngày 21/12: đã lưu trữ (không xóa) trên Instagram và Threads, kiểm lại không còn hiện.
