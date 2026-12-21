@@ -615,7 +615,7 @@ html.ms-open, html.ms-open body { overflow: hidden; }
 }
 /* 21/12/2026: nhãn NEW, tên tiếng Anh nhỏ; máy tính = bảng lớn giữa màn hình (giám đốc: "ấn vào menu nó hiện màn bé lắm") */
 .ms-new { font-style: normal; font-size: .78rem; font-weight: 700; letter-spacing: .04em; margin-left: .4rem; padding: .05rem .4rem; background: #8A1836; color: #fff; vertical-align: .1em; }
-.ms-n small.ms-pain { font-size: .82rem; color: var(--ink); }
+.ms-n small.ms-pain { font-size: .85rem; font-weight: 700; color: var(--ink); }
 .ms-n small.ms-tagline { color: #6F4D10; font-weight: 600; }
 .ms-n small.ms-why { margin-top: .15rem; }
 .ms-n small a { text-decoration: underline; }

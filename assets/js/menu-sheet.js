@@ -51,6 +51,7 @@
       (it.en2 && lang !== "en" ? '<small class="ms-en2">' + esc(it.en2) + "</small>" : "") +
       (it.tag ? '<small class="ms-tagline">' + esc(L(it.tag)) + "</small>" : "") +
       (it.pain ? '<small class="ms-pain">' + esc(L(it.pain)) + "</small>" : "") +
+      (it.diff ? '<small class="ms-diff">' + esc(L(it.diff)) + "</small>" : "") +
       (it.d && (!it.pain || it.steps) ? '<small>' + esc(L(it.d)) + "</small>" : "") +
       (it.steps ? '<small class="ms-why">' + esc(L(it.why)) + '</small><small><a href="' + MENU + '#program" data-ms-skip>' + esc(S.page) + "</a></small>" : "") + "</span>" +
       (it.min ? '<span class="ms-t">' + it.min + esc(U.min) + "</span>" : '<span class="ms-t"></span>') +

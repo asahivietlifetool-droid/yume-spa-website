@@ -142,7 +142,7 @@ function facialMedia(lang) {
     const low = Math.min(...opts.map((o) => o.it.price));
     return `<details name="fm-q"${i ? "" : " open"}><summary><span class="fm-q">${esc(L(x.q))}</span><span class="fm-from">${opts.length > 1 ? from(low) : yen(low)}</span></summary>
           <div class="fm-a"><p>${esc(L(x.a))}</p>
-          <ul>${opts.map((o) => `<li><a href="menu/#${o.ref}"><b>${esc(L(o.it.n))}</b><span class="fm-min">${esc(o.it.min + u.min)}</span><span class="fm-yen">${yen(o.it.price)}</span><small>${esc(L(o.k))}</small></a></li>`).join("")}</ul></div></details>`;
+          <ul>${opts.map((o) => `<li><a href="menu/#${o.ref}" data-ms-skip><b>${esc(L(o.it.n))}</b><span class="fm-min">${esc(o.it.min + u.min)}</span><span class="fm-yen">${yen(o.it.price)}</span><small>${esc(L(o.k))}</small></a></li>`).join("")}</ul></div></details>`;
   }).join("\n        ");
   return `<section class="fm" id="facial" aria-labelledby="fm-title">
     <div class="wrap">
