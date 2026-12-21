@@ -539,6 +539,8 @@ html.ms-open, html.ms-open body { overflow: hidden; }
 .ms-en { margin: 0; font-size: .64rem; letter-spacing: .26em; color: var(--accent); }
 .ms-sec h3 { font-size: 1.08rem; letter-spacing: .06em; margin: .15rem 0 .7rem; }
 .ms-coupon { background: linear-gradient(135deg, #FFFAF0, #FDF3F0); margin: .6rem -1.25rem 0; padding: 1.1rem 1.25rem; border: 0; }
+.ms-student { margin: 0 -1.25rem; padding: .8rem 1.25rem .9rem; background: #FBF7F3; border-top: 1px dashed #C9A28F; border-bottom: 0; }
+.ms-student h3 { margin-bottom: .2rem; }
 .ms-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
 .ms-cards li { position: relative; background: #fff; border: 1px solid #EBD9A8; border-radius: 12px; padding: .7rem .75rem .6rem; display: grid; gap: .15rem; }
 .ms-cards b { font-weight: 500; font-size: .8rem; line-height: 1.4; }
@@ -595,6 +597,61 @@ html.ms-open, html.ms-open body { overflow: hidden; }
 @media (max-width: 760px) {
   .ms-panel { top: auto; left: 0; width: 100%; height: 92vh; height: 92dvh; border-radius: 18px 18px 0 0; transform: translateY(100%); }
   .ms-grip { display: block; width: 42px; height: 4px; border-radius: 4px; background: #E2D6CE; margin: -.4rem auto .7rem; }
+}
+/* 21/12/2026: nhãn NEW, tên tiếng Anh nhỏ; máy tính = bảng lớn giữa màn hình (giám đốc: "ấn vào menu nó hiện màn bé lắm") */
+.ms-new { font-style: normal; font-size: .6rem; font-weight: 600; letter-spacing: .06em; margin-left: .4rem; padding: .05rem .45rem; border-radius: 999px; background: #A07E6E; color: #fff; vertical-align: .12em; }
+.ms-n small.ms-en2 { font-family: var(--mincho); font-size: .72rem; letter-spacing: .02em; color: #8A6A5C; }
+@media (max-width: 760px) {
+  .ms-item { font-size: .93rem; }
+  .ms-n small { font-size: .75rem; }
+  .ms-t { font-size: .76rem; }
+  .ms-note, .ms-promo { font-size: .76rem; }
+  .ms-photos figure { width: 128px; } .ms-photos img { width: 128px; height: 160px; }
+}
+@media (min-width: 761px) {
+  .ms-panel { top: 50%; left: 50%; right: auto; bottom: auto; width: min(1180px, 94vw); height: min(92vh, 1040px); border-radius: 20px;
+    transform: translate(-50%, -47%) scale(.985); opacity: 0; transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .22s; box-shadow: 0 30px 80px rgba(40,25,20,.28); overflow: hidden; }
+  .ms.is-in .ms-panel { transform: translate(-50%, -50%); opacity: 1; }
+  .ms-head { padding: 1.5rem 2.2rem .5rem; }
+  .ms-head h2 { font-size: 1.7rem; }
+  .ms-x { top: 1rem; right: 1.2rem; width: 48px; height: 48px; font-size: 2rem; }
+  .ms-lead { font-size: .88rem; }
+  .ms-f { font-size: .86rem; padding: .45rem 1rem; }
+  .ms-chips { margin: 0 -2.2rem; padding-left: 2.2rem; padding-right: 2.2rem; }
+  .ms-chip { font-size: .95rem; padding: .55rem 1.1rem; }
+  .ms-body { padding: .6rem 2.2rem 2.2rem; }
+  .ms-coupon { margin: .6rem -2.2rem 0; padding: 1.4rem 2.2rem; }
+  .ms-photos { margin: 0 -2.2rem .8rem; padding: 0 2.2rem; gap: .7rem; }
+  .ms-photos figure { width: 176px; } .ms-photos img { width: 176px; height: 220px; border-radius: 12px; }
+  .ms-photos figcaption { font-size: .78rem; }
+  .ms-tiles { gap: .8rem; }
+  .ms-tile { padding: 1rem 1.1rem .9rem; }
+  .ms-tile b { font-size: 1.5rem; } .ms-tt { font-size: 1.05rem; } .ms-tf { font-size: 1.15rem; } .ms-tile small { font-size: .76rem; }
+  .ms-grp > h3 { font-size: 1.6rem; }
+  .ms-promo { font-size: .9rem; padding: .7rem 1rem; }
+  .ms-subchip { font-size: .85rem; padding: .4rem .9rem; }
+  .ms-cat h4 { font-size: 1.15rem; }
+  .ms-item { font-size: 1.02rem; padding: .7rem 0; gap: .9rem; }
+  .ms-n small { font-size: .8rem; }
+  .ms-n small.ms-en2 { font-size: .82rem; }
+  .ms-no { font-size: .74rem; }
+  .ms-t { font-size: .84rem; }
+  .ms-p { font-size: 1.18rem; }
+  .ms-p small { font-size: .8rem; }
+  .ms-p .ms-six { font-size: .74rem; }
+  .ms-subh { font-size: .84rem; padding-top: 1rem; }
+  .ms-note { font-size: .8rem; }
+  .ms-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; }
+  .ms-cards b { font-size: .9rem; } .ms-cards strong { font-size: 1.45rem; }
+  .ms-foot { justify-content: center; padding: .9rem 2.2rem; }
+  .ms-foot a { flex: 0 1 320px; font-size: 1rem; }
+}
+/* màn rộng: các mục trong một nhóm xếp 2 cột */
+@media (min-width: 1100px) {
+  .ms-grp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 3rem; align-items: start; }
+  .ms-grp > .ms-en, .ms-grp > h3, .ms-grp > .ms-promo, .ms-grp > .ms-sub { grid-column: 1 / -1; }
+  .ms-grp > .ms-cat, .ms-grp > .ms-cat + .ms-cat { border-top: 1px dotted var(--line); }
+  .ms-grp > .ms-cat .ms-photos { margin-left: 0; margin-right: 0; padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ms-panel, .ms-back { transition: none; } }
 

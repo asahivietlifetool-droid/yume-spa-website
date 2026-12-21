@@ -60,6 +60,11 @@ h1, h2 { margin: 0; font-weight: 500; }
 .m-cn { font-size: .9rem; }
 .m-cp { font-family: var(--display); font-size: 1.3rem; font-weight: 600; color: #1F1F1F; white-space: nowrap; }
 .m-cond { margin-top: .7rem; font-size: .75rem; color: var(--ink-soft); line-height: 1.6; }
+/* 21/12/2026: 学割 15% (học sinh đến hết cấp 3) */
+.m-student { margin: 0 0 1.2rem; padding: .9rem 1.2rem .8rem; border: 1px dashed var(--gold); border-radius: 10px; background: #FBF7F3; }
+.m-student .m-en { margin: 0; font-size: .68rem; letter-spacing: .16em; color: var(--gold); }
+.m-student h2 { margin: .15rem 0 0; font-size: 1.12rem; }
+.m-student .m-cond { margin-top: .45rem; }
 
 /* mục lục */
 .m-toc { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .6rem; }
@@ -75,9 +80,7 @@ h1, h2 { margin: 0; font-weight: 500; }
 .m-gt { font-family: var(--mincho); font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
 .lang-vi .m-gt, .lang-en .m-gt { font-family: var(--display); font-size: 1.12rem; }
 .m-groups small { font-size: .68rem; color: var(--ink-soft); line-height: 1.4; }
-.m-groups .m-gset { grid-column: 1 / -1; justify-self: start; padding: .35rem .8rem; border-color: var(--line); grid-template-rows: auto; }
-.m-groups .m-gset b { grid-row: auto; font-size: 1.2rem; }
-.m-groups .m-gset .m-gt { font-size: .82rem; font-weight: 500; }
+.m-groups .m-gset { grid-column: 1 / -1; }
 .m-group { margin: 2.2rem 0 0; }
 .m-group-head { display: flex; align-items: center; gap: .9rem; margin: 0 0 .9rem; padding: .7rem 1rem; background: #1F1F1F; color: #fff; }
 .m-gkey { font-family: var(--display); font-size: 2rem; font-weight: 600; line-height: 1; color: var(--gold); }
@@ -113,6 +116,20 @@ h1, h2 { margin: 0; font-weight: 500; }
 .m-table thead th { font-size: .7rem; font-weight: 500; color: var(--gold-deep); text-align: right; padding: 0 0 .25rem; letter-spacing: .05em; }
 .m-table tbody th { text-align: left; font-weight: 500; font-size: .95rem; padding: .55rem .8rem .55rem 0; line-height: 1.45; }
 .m-table tbody th small { display: block; font-weight: 400; font-size: .76rem; color: var(--ink-soft); margin-top: .1rem; }
+/* 21/12/2026: menu da mặt – các bước gồm trong dịch vụ (inc), dành cho ai (who), tên tiếng Anh nhỏ (en2), hướng dẫn chọn theo vấn đề da (guide) */
+.m-table tbody th small.m-en2 { font-family: var(--display); font-size: .74rem; letter-spacing: .06em; color: var(--gold-deep); margin-top: 0; }
+.m-table tbody th small.m-inc, .m-table tbody th small.m-who { margin-top: .3rem; line-height: 1.55; }
+.m-inc b, .m-who b { display: inline-block; font-weight: 600; font-size: .68rem; color: var(--gold-deep); border: 1px solid var(--gold); padding: 0 .35rem; margin-right: .4rem; letter-spacing: .04em; }
+.m-who b { color: #fff; background: var(--gold); }
+.m-new { background: #B8836B; }
+.m-catlead { margin: 0 0 .8rem; line-height: 1.7; }
+.m-guide { margin: 0 0 1rem; padding: .75rem 1rem; background: #FBF7F3; border: 1px solid #E8DCCF; }
+.m-guide-h { margin: 0 0 .45rem; font-size: .82rem; font-weight: 600; color: var(--gold-deep); letter-spacing: .06em; }
+.m-guide ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+.m-guide li { display: grid; grid-template-columns: minmax(9rem, 38%) 1fr; gap: .6rem; font-size: .8rem; line-height: 1.5; }
+.m-guide li b { font-weight: 600; }
+.m-guide li span { color: var(--ink-soft); }
+@media (max-width: 640px) { .m-guide li { grid-template-columns: 1fr; gap: .05rem; } }
 .m-table td { padding: .55rem 0 .55rem .8rem; text-align: right; white-space: nowrap; vertical-align: middle; }
 .m-table tbody tr { border-bottom: 1px solid #E4DED8; }
 .m-table tbody tr:last-child { border-bottom: 0; }
@@ -134,7 +151,7 @@ h1, h2 { margin: 0; font-weight: 500; }
 }
 
 .is-side { display: grid; grid-template-columns: 190px 1fr; column-gap: 1.6rem; }
-.is-side .m-sec-head { grid-column: 1 / -1; }
+.is-side .m-sec-head, .is-side .m-catlead, .is-side .m-guide { grid-column: 1 / -1; } /* 21/12: lời dẫn + お悩みから選ぶ trải hết chiều ngang (trước bị dồn vào cột ảnh 190px) */
 .is-side .m-photos { flex-direction: column; overflow: visible; margin: 0; }
 .is-side .m-photos figure { flex: 0 0 auto; }
 .is-side .m-photos img { width: 190px; }
@@ -189,6 +206,25 @@ h1, h2 { margin: 0; font-weight: 500; }
 
 /* in A4 nhiều trang */
 @page { size: A4; margin: 12mm 12mm 12mm; }
+/* 21/12/2026: nút 印刷・PDF (2 bản song ngữ) + chữ nhỏ ngôn ngữ phụ ở menu/ja-vi/, menu/ja-en/ */
+.m-printmenu { position: relative; }
+.m-printmenu summary { list-style: none; cursor: pointer; background: var(--gold); color: #1F1F1F; padding: .4rem .9rem; font-weight: 500; }
+.m-printmenu summary::-webkit-details-marker { display: none; }
+.m-printmenu summary::after { content: " ▾"; font-size: .75em; }
+.m-pm-panel { position: absolute; right: 0; top: calc(100% + .35rem); z-index: 30; min-width: 15.5rem; padding: .7rem .9rem .8rem; background: #fff; color: #1F1F1F; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0,0,0,.18); text-align: left; }
+.m-pm-h { margin: .3rem 0 .2rem; font-size: .7rem; letter-spacing: .12em; color: var(--ink-soft); }
+.m-tools .m-pm-panel a, .m-tools .m-pm-panel button { display: block; width: 100%; color: #1F1F1F; background: none; padding: .45rem .2rem; border: 0; border-bottom: 1px solid var(--line); text-align: left; font-weight: 400; }
+.m-tools .m-pm-panel a:hover, .m-tools .m-pm-panel button:hover { background: #FBF7F3; }
+.m-tools .m-pm-panel button { margin-top: .5rem; border: 1px solid #1F1F1F; text-align: center; }
+@media (max-width: 760px) { .m-pm-panel { position: fixed; left: .6rem; right: .6rem; top: 3.2rem; } }
+.m-l2, .m-l2p { font-family: "Noto Sans", "Noto Sans JP", sans-serif; font-weight: 400; letter-spacing: 0; color: var(--ink-soft); }
+.m-l2 { display: block; font-size: .72rem; line-height: 1.45; margin-top: .1rem; }
+.m-l2.m-l2n { font-size: .78rem; color: #4A4542; }
+.m-l2.m-inc2 { padding-left: .2rem; border-left: 2px solid var(--line); }
+.m-l2p { font-size: .72rem; line-height: 1.55; margin: .25rem 0 0; }
+.m-l2p.m-center { text-align: center; }
+.m-sec-head .m-l2, .m-group-head .m-l2 { font-size: .8rem; letter-spacing: .02em; }
+th .m-l2 { font-size: .62rem; }
 @media print {
   body { background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10pt; }
   .m-tools, .m-toc, .m-groups { display: none; }
@@ -196,13 +232,20 @@ h1, h2 { margin: 0; font-weight: 500; }
   .m-group + .m-group { break-before: page; }
   .m-group-head { padding: 2mm 4mm; margin-bottom: 4mm; break-after: avoid; }
   .sheet { width: auto; margin: 0; padding: 0; box-shadow: none; background-image: none; }
-  .m-cat, .m-coupon { break-inside: avoid; }
+  /* 21/12/2026: mục dài được ngắt giữa các dòng (không đẩy cả mục sang trang mới, đỡ trang trắng); bản in bỏ dòng こんな方に */
+  .m-cat.is-compact, .m-coupon, .m-student { break-inside: avoid; }
+  .m-table tr, .m-guide li { break-inside: avoid; }
+  .m-sec-head, .m-catlead, .m-guide, .m-group-head + .m-promo { break-after: avoid; }
+  .m-table tr.m-sub { break-after: avoid; page-break-after: avoid; }
+  .m-table tbody th small.m-who { display: none; }
   .m-sets, .m-foot { break-inside: avoid; }
   .m-photos { overflow: visible; flex-wrap: nowrap; }
   .m-photos figure { flex: 0 0 auto; }
   .m-photos img { width: 23mm; }
-  .is-side { grid-template-columns: 38mm 1fr; column-gap: 6mm; }
-  .is-side .m-photos img { width: 38mm; }
+  /* bảng chiếm cả bề ngang (lưới ảnh bên cạnh làm Chrome đẩy dòng sang trang mới, để trống nửa trang) */
+  .is-side { display: block; }
+  .is-side .m-photos { margin-bottom: 3mm; }
+  .is-side .m-photos img { width: 30mm; }
   .m-photos figcaption { font-size: 6.5pt; }
   .m-subimg { width: 16mm; height: 20mm; margin-right: 3mm; }
   .m-sub.has-img th span { padding-top: 14mm; }

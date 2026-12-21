@@ -49,7 +49,8 @@ const evaluate = async (expression) => (await send("Runtime.evaluate", { express
 try {
   await send("Page.enable");
   await send("Emulation.setDeviceMetricsOverride", { width: 794, height: 1123, deviceScaleFactor: 2, mobile: false });
-  for (const [lang, file] of [["ja", "menu/index.html"], ["vi", "vi/menu/index.html"], ["en", "en/menu/index.html"]]) {
+  // 21/12/2026: thêm 2 bản song ngữ (chữ Nhật lớn + Việt / Anh nhỏ) cho nút 印刷・PDF – chỉ PDF, không xuất PNG
+  for (const [lang, file] of [["ja", "menu/index.html"], ["vi", "vi/menu/index.html"], ["en", "en/menu/index.html"], ["ja-vi", "menu/ja-vi/index.html"], ["ja-en", "menu/ja-en/index.html"]]) {
     await send("Emulation.setEmulatedMedia", { media: "" });
     const loaded = once("Page.loadEventFired");
     await send("Page.navigate", { url: pathToFileURL(path.join(ROOT, file)).href });
@@ -61,6 +62,7 @@ try {
     if (overflow > 2) console.log(`CẢNH BÁO ${lang}: nội dung dài hơn A4 ${overflow}px`);
     const pdf = await send("Page.printToPDF", { printBackground: true, preferCSSPageSize: true, paperWidth: 8.27, paperHeight: 11.69, marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0 });
     fs.writeFileSync(path.join(OUT, `yume-spa-menu-${lang}.pdf`), Buffer.from(pdf.data, "base64"));
+    if (lang.includes("-")) { console.log("Đã xuất " + lang); continue; }
     // Ảnh PNG: mở khung cao bằng cả trang rồi mới đo .sheet (captureBeyondViewport tự đổi khung làm lệch vị trí).
     const fullH = await evaluate("Math.ceil(document.documentElement.scrollHeight)");
     await send("Emulation.setDeviceMetricsOverride", { width: 794, height: fullH, deviceScaleFactor: 2, mobile: false });

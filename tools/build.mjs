@@ -64,7 +64,15 @@ function menuHtml(lang) {
       const p = it.soon ? esc(u.soon) : it.free ? esc(u.free) : it.ask ? `<small>${esc(u.ask)}</small>` : fmt(it.price, it.from);
       // gói dài nhất của món (12回 / 5回) ghi nhỏ dưới tên để khách thấy lợi ích
       const cc = c.courses || []; const best = cc.length ? cc[cc.length - 1] : null;
-      const course = best && it[best[0]] ? `<small class="d2">${esc(u[best[0]])} ${yen(it[best[0]])}${it.from ? "〜" : ""}（${esc(u.per)} ${yen(Math.round(it[best[0]] / best[2]))}）</small>` : "";
+      // 21/12/2026: chia không chẵn thì ghi 約 / khoảng / about; 〜 và （） chỉ dùng cho tiếng Nhật
+      let course = "";
+      if (best && it[best[0]]) {
+        const tot = it[best[0]], x = tot / best[2];
+        const per = (Number.isInteger(x) ? "" : { ja: "約", vi: "khoảng ", en: "about " }[lang]) + yen(Math.round(x));
+        const total = lang === "ja" ? yen(tot) + (it.from ? "〜" : "") : (it.from ? esc(u.from) : "") + yen(tot);
+        const perTxt = lang === "ja" ? `（${esc(u.per)} ${per}）` : lang === "vi" ? ` (${esc(u.per)} ${per})` : ` (${per} ${esc(u.per)})`;
+        course = `<small class="d2">${esc(u[best[0]])} ${total}${perTxt}</small>`;
+      }
       return `<li><span class="n"><b class="code">${c.no}-${n}</b>${c.short ? esc(L(c.short)) + " " : ""}${esc(L(it.n))}${course}</span>` +
         `<span class="p">${p}</span><span class="t">${it.min ? esc(it.min + u.min) : ""}</span></li>`;
     }).join("");
@@ -276,6 +284,8 @@ function sitemap(extra) {
 
 const outputs = new Map(LANGS.map((l) => [l.dir + "index.html", page(l.code)]));
 for (const l of LANGS) outputs.set(l.dir + "menu/index.html", menuPage(l.code, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_ON }));
+// Bản in song ngữ (giám đốc 21/12/2026): chữ Nhật lớn + tiếng Việt / tiếng Anh nhỏ – noindex, không vào sitemap
+for (const sub of ["vi", "en"]) outputs.set(`menu/ja-${sub}/index.html`, menuPage("ja", { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_ON, sub }));
 // Tin làm đẹp (src/news.json): news/, news/<slug>/ cho từng ngôn ngữ
 const news = newsPages(ROOT, { Y, M, esc, escAttr, yen, BASE, LANGS });
 for (const [file, html] of news.pages) outputs.set(file, html);

@@ -12,12 +12,12 @@
 
 :root { --ink: #2a2420; --mute: #857a6f; --gold: #a9834c; --gold2: #c9a96e; --line: #e4d8c6; --paper: #fbf7f0; --blush: #f4ebe3; }
 @page { size: A4; margin: 13mm 14mm 16mm; background: var(--paper);
-  @bottom-left { font: 7pt "Noto Serif CJK JP", serif; color: #a39684; }
+  @bottom-left { font: 7pt "Noto Serif CJK JP", "Noto Serif JP", serif; color: #a39684; }
   @bottom-right { font: 8pt "Cormorant", serif; color: var(--gold); } }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--paper); color: var(--ink); }
-body { font: 9.2pt/1.5 "NotoSerifVI", "Noto Serif CJK JP", serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body.ed-ja { font-family: "Noto Serif CJK JP", "NotoSerifVI", serif; }
+body { font: 9.2pt/1.5 "NotoSerifVI", "Noto Serif CJK JP", "Noto Serif JP", serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body.ed-ja { font-family: "Noto Serif CJK JP", "Noto Serif JP", "NotoSerifVI", serif; }
 img { display: block; width: 100%; height: 100%; object-fit: cover; }
 figure { margin: 0; }
 .lead-hidden { display: none; }
@@ -27,7 +27,7 @@ figure { margin: 0; }
 .cover .frame { height: 100%; border: .6pt solid var(--gold2); outline: .3pt solid var(--line); outline-offset: -2.2mm; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 12mm; gap: 2.6mm; }
 .cover .logo { width: 24mm; height: auto; }
 .cover .name { font: 500 21pt "Cormorant", serif; letter-spacing: .08em; margin: 2mm 0 0; }
-.cover .tagline { font: 10pt "Noto Serif CJK JP", serif; color: var(--mute); letter-spacing: .3em; margin: 0; }
+.cover .tagline { font: 10pt "Noto Serif CJK JP", "Noto Serif JP", serif; color: var(--mute); letter-spacing: .3em; margin: 0; }
 .cover .big { font: 400 54pt/1 "Cormorant", serif; letter-spacing: .35em; color: var(--gold); margin: 8mm 0 0 .35em; }
 .cover .cv { font-size: 12pt; letter-spacing: .2em; margin: 0 0 6mm; }
 .cover .cphotos { display: grid; grid-template-columns: repeat(3, 44mm); gap: 4mm; margin: 2mm 0 6mm; }
@@ -59,7 +59,7 @@ figure { margin: 0; }
 .cat .en { font: 600 8pt "Cormorant", serif; letter-spacing: .35em; color: var(--gold); }
 .cat h3 { grid-column: 1 / -1; font-size: 14pt; font-weight: 400; letter-spacing: .08em; margin: .4mm 0 0; }
 .cat h3 em { font: italic 400 10.5pt "Cormorant", serif; color: var(--mute); margin-left: 3mm; letter-spacing: .02em; }
-.ed-vi .cat h3 em { font: 400 9pt "Noto Serif CJK JP", serif; font-style: normal; }
+.ed-vi .cat h3 em { font: 400 9pt "Noto Serif CJK JP", "Noto Serif JP", serif; font-style: normal; }
 .strip { display: grid; gap: 2.6mm; margin: 0 0 3mm; break-inside: avoid; }
 .strip.n2 { grid-template-columns: repeat(2, 1fr); } .strip.n3 { grid-template-columns: repeat(3, 1fr); } .strip.n4 { grid-template-columns: repeat(4, 1fr); }
 .strip figure img { aspect-ratio: 4/3.4; height: auto; }
@@ -71,33 +71,33 @@ figure { margin: 0; }
 table { width: 100%; border-collapse: collapse; }
 tr { break-inside: avoid; }
 th { font: 600 7.5pt "Cormorant", serif; letter-spacing: .2em; color: var(--gold); text-align: right; padding: 0 0 1mm; }
-.ed-ja th, .ed-vi th { font: 400 7pt "Noto Serif CJK JP", "NotoSerifVI", serif; letter-spacing: .1em; }
+.ed-ja th, .ed-vi th { font: 400 7pt "Noto Serif CJK JP", "Noto Serif JP", "NotoSerifVI", serif; letter-spacing: .1em; }
 td { padding: 1.9mm 0; border-bottom: .3pt dotted #d9cbb6; vertical-align: top; }
 td.n { padding-right: 3mm; }
 .nm { font-size: 10.4pt; }
 .sn { display: block; font: italic 9pt/1.25 "Cormorant", serif; color: var(--mute); }
-.ed-vi .sn { font: 7.6pt/1.3 "Noto Serif CJK JP", serif; }
+.ed-vi .sn { font: 7.6pt/1.3 "Noto Serif CJK JP", "Noto Serif JP", serif; }
 .d { font-size: 7.6pt; color: var(--mute); margin-top: .5mm; line-height: 1.45; }
 td.t { width: 13mm; text-align: right; font: 9.5pt "Cormorant", serif; color: var(--mute); white-space: nowrap; }
 td.p { width: 22mm; text-align: right; font: 600 12pt "Cormorant", serif; white-space: nowrap; }
 td.p small { font-size: 8pt; font-weight: 400; color: var(--mute); }
 table.wide td.p { width: 19mm; font-size: 11pt; }
 table.wide td.p.c, table.wide th.c { color: var(--gold); font-weight: 500; }
-.star { display: inline-block; font: 600 6.5pt/1.6 "Noto Serif CJK JP", sans-serif; color: #fff; background: var(--gold); padding: 0 1.6mm; margin-left: 2mm; vertical-align: 1pt; letter-spacing: .1em; }
-.tag { font: 8pt "Noto Serif CJK JP", "NotoSerifVI", serif; color: var(--mute); border: .4pt solid var(--line); padding: .4mm 1.6mm; }
+.star { display: inline-block; font: 600 6.5pt/1.6 "Noto Serif CJK JP", "Noto Serif JP", sans-serif; color: #fff; background: var(--gold); padding: 0 1.6mm; margin-left: 2mm; vertical-align: 1pt; letter-spacing: .1em; }
+.tag { font: 8pt "Noto Serif CJK JP", "Noto Serif JP", "NotoSerifVI", serif; color: var(--mute); border: .4pt solid var(--line); padding: .4mm 1.6mm; }
 .tag.gold { color: var(--gold); border-color: var(--gold2); }
 tr.sub td { border-bottom: .5pt solid var(--gold2); padding: 3.4mm 0 1.6mm; }
 tr.sub td > * { vertical-align: middle; }
 tr.sub img { display: inline-block; width: 15mm; height: 18.75mm; margin-right: 3mm; }
 tr.sub span { font-size: 11pt; letter-spacing: .1em; color: var(--ink); }
 tr.sub em { font: italic 9pt "Cormorant", serif; color: var(--mute); margin-left: 2.5mm; }
-.ed-vi tr.sub em { font: 8pt "Noto Serif CJK JP", serif; font-style: normal; }
+.ed-vi tr.sub em { font: 8pt "Noto Serif CJK JP", "Noto Serif JP", serif; font-style: normal; }
 .note { font-size: 7pt; line-height: 1.55; color: var(--mute); margin: 2.4mm 0 0; text-align: justify; }
 
 ul.compact { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 9mm; }
 ul.compact li { display: flex; align-items: baseline; gap: 1.5mm; padding: 1.2mm 0; break-inside: avoid; font-size: 9pt; }
 ul.compact .cn i { display: block; font: italic 8pt "Cormorant", serif; color: var(--mute); }
-.ed-vi ul.compact .cn i { font: 7pt "Noto Serif CJK JP", serif; }
+.ed-vi ul.compact .cn i { font: 7pt "Noto Serif CJK JP", "Noto Serif JP", serif; }
 ul.compact .dots { flex: 1; border-bottom: .5pt dotted #cdbda5; transform: translateY(-1mm); }
 ul.compact b { font: 600 11pt "Cormorant", serif; white-space: nowrap; }
 ul.compact.big { columns: 1; max-width: 140mm; margin: 6mm auto; }
@@ -110,7 +110,7 @@ ul.compact.big b { font-size: 16pt; color: var(--gold); }
 .set h4 { font: 500 17pt "Cormorant", serif; letter-spacing: .06em; margin: 0; }
 .set p { font-size: 9pt; color: var(--mute); margin: 2mm 0 3mm; }
 .set .sp { font: 600 16pt "Cormorant", serif; color: var(--gold); }
-.set .sum { display: block; font: 400 8pt "Noto Serif CJK JP", serif; color: var(--mute); }
+.set .sum { display: block; font: 400 8pt "Noto Serif CJK JP", "Noto Serif JP", serif; color: var(--mute); }
 
 /* Thông tin cuối */
 .info { display: flex; justify-content: space-between; align-items: center; border-top: .6pt solid var(--gold2); padding-top: 4mm; margin-top: 6mm; font-size: 8pt; color: var(--mute); break-inside: avoid; }
@@ -147,3 +147,19 @@ ul.compact.big b { font-size: 16pt; color: var(--gold); }
 .cat.long header, .cat.long .strip { break-after: avoid; }
 td { padding: 1.55mm 0; }
 .cat { margin-bottom: 5mm; }
+
+/* 21/12/2026: bản chữ Nhật lớn + ngôn ngữ nhỏ (ja-vi, ja) – dòng phụ nhỏ, nhạt hơn dòng chính */
+.d2 { font-size: 6.9pt; color: #9a8f84; margin-top: .3mm; line-height: 1.4; }
+.note2 { font-size: 6.4pt; line-height: 1.5; color: #9a8f84; margin: 1.2mm 0 0; text-align: justify; }
+.opener h2 .h2s { display: block; font: italic 11pt "Cormorant", serif; color: var(--mute); letter-spacing: .04em; margin-top: 1mm; }
+.opener .od2 { font-size: 7.6pt; color: #9a8f84; margin: 1mm 0 0; line-height: 1.45; }
+.cover .cv2, .cover .segs2 { font: italic 11pt "Cormorant", serif; color: var(--mute); letter-spacing: .08em; margin: -4.5mm 0 6mm; }
+.cover .segs2 { margin: 1mm 0 0; font-size: 10pt; }
+.info .i2 { font-size: 7pt; color: #9a8f84; }
+.info .stu { color: var(--gold); font-weight: 600; margin-top: 1mm; }
+.set .d2 { margin: -.6mm 0 1.4mm; }
+.sub-vi .sn, .sub-vi tr.sub em, .sub-vi .cat h3 em, .sub-vi ul.compact .cn i, .sub-vi .d2, .sub-vi .note2,
+.sub-vi .opener h2 .h2s, .sub-vi .od2, .sub-vi .cover .cv2, .sub-vi .cover .segs2, .sub-vi .info .i2 { font-family: "NotoSerifVI", serif; font-style: normal; }
+.sub-vi .sn { font-size: 7.8pt; line-height: 1.3; }
+.sub-vi tr.sub em { font-size: 8pt; }
+.sub-vi .cat h3 em, .sub-vi .opener h2 .h2s { font-size: 9.5pt; }
