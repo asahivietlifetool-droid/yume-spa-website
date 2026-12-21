@@ -4,7 +4,7 @@
    - Thanh chọn nhóm cố định (初回クーポン / ネイル / フェイシャル / ムダ毛ケア / セット, từ 2/12/2026), tự sáng theo nhóm đang xem;
      trong mỗi nhóm có nút nhỏ tới từng mục (ハンド, 定額, 光, キッズ…).
    - Ảnh mẫu từng nhóm vuốt ngang (ảnh minh họa, ghi イメージ).
-   - Hai nút nhỏ ご予算 / お時間: bấm mới mở bảng 2 cột mốc tiền, mốc thời gian (menu-data.js mocs), chọn được cả hai cùng lúc.
+   - Hai nút nhỏ ご予算 / お時間: bấm mới mở bảng nhỏ 2 cột, chỉ có số tiền và số phút (menu-data.js mocs). Chọn đủ hai cột, chạm ra ngoài hay cuộn thì bảng tự đóng; bấm lại số đang chọn để bỏ.
    - Nút WEB予約 + LINE luôn ở đáy bảng.
    - Bản in / PDF vẫn còn (liên kết nhỏ cuối bảng). Ctrl/Cmd + bấm vẫn mở trang menu/ như cũ.
    Điện thoại: bảng trượt từ dưới lên (nút Quay lại của máy cũng đóng bảng). Máy tính: bảng bên phải.
@@ -19,11 +19,11 @@
   var U = M.ui[lang] || M.ui.ja;
   var L = function (o) { return (o && (o[lang] != null ? o[lang] : o.ja)) || ""; };
   var S = ({
-    ja: { title: "メニュー・料金", close: "閉じる", coupon: "初回クーポン", upTo: "{v}まで", any: "指定なし", found: "{n}件", see: "{n}件を見る", book: "WEB予約", line: "LINEでご相談",
+    ja: { title: "メニュー・料金", close: "閉じる", coupon: "初回クーポン", upTo: "{v}まで", book: "WEB予約", line: "LINEでご相談",
           pdf: "印刷用メニュー（PDF）", page: "メニュー・料金ページ", none: "条件に合うメニューはありません", short: { hand: "ハンド", fixed: "定額", custom: "持ち込み", tips: "長さ出し", foot: "フット", care: "ケア", addon: "オプション", off: "付替オフ", offonly: "オフのみ", facial: "フェイシャル", special: "スペシャル", light: "光（部位別）", kids: "キッズ", wax: "WAX", course: "コース・1年", sets: "セット" } },
-    vi: { title: "Bảng giá", close: "Đóng", coupon: "Ưu đãi lần đầu", upTo: "Đến {v}", any: "Bỏ chọn", found: "Có {n} dịch vụ", see: "Xem {n} dịch vụ", book: "Đặt lịch", line: "Nhắn LINE",
+    vi: { title: "Bảng giá", close: "Đóng", coupon: "Ưu đãi lần đầu", upTo: "Đến {v}", book: "Đặt lịch", line: "Nhắn LINE",
           pdf: "Bảng giá để in (PDF)", page: "Trang bảng giá đầy đủ", none: "Không có dịch vụ hợp điều kiện", short: { hand: "Nail tay", fixed: "Mẫu cố định", custom: "Mẫu riêng", tips: "Nối móng", foot: "Nail chân", care: "Chăm sóc", addon: "Tùy chọn", off: "Tháo khi làm mới", offonly: "Chỉ tháo", facial: "Da mặt", special: "Chuyên sâu", light: "Ánh sáng", kids: "Trẻ em", wax: "Wax", course: "Gói", sets: "Combo" } },
-    en: { title: "Menu & prices", close: "Close", coupon: "First visit", upTo: "Up to {v}", any: "Clear", found: "{n} services", see: "Show {n} services", book: "Book online", line: "LINE",
+    en: { title: "Menu & prices", close: "Close", coupon: "First visit", upTo: "Up to {v}", book: "Book online", line: "LINE",
           pdf: "Printable menu (PDF)", page: "Full menu page", none: "No services match", short: { hand: "Hand", fixed: "Set designs", custom: "Custom", tips: "Extensions", foot: "Foot", care: "Care", addon: "Add-ons", off: "Removal", offonly: "Removal only", facial: "Facial", special: "Special", light: "Light-based", kids: "Kids", wax: "Waxing", course: "Courses", sets: "Sets" } }
   })[lang] || null;
   if (!S) return;
@@ -45,11 +45,11 @@
     var p = it.up.split("-"), b = M.cats.filter(function (c) { return c.no === p[0]; })[0].items[p[1] - 1], y = yen(it.price - b.price), m = (it.min || 0) - (b.min || 0);
     return lang === "ja" ? "＋" + y + (m ? "・＋" + m + "分" : "") : y + (m ? (lang === "vi" ? " và " + m + " phút" : " and " + m + " min") : "");
   }
-  // hai cột mốc tiền / mốc thời gian
-  var upTo = function (k, v) { return S.upTo.replace("{v}", k === "yen" ? yen(v) : v + U.min); };
+  // hai cột mốc tiền / mốc thời gian: chỉ ghi số
+  var num = function (k, v) { return k === "yen" ? yen(v) : v + U.min; }, upTo = function (k, v) { return S.upTo.replace("{v}", num(k, v)); };
   function mocCol(k) {
-    return '<div role="group" aria-label="' + esc(L(M.mocs[k].t)) + '"><p>' + esc(L(M.mocs[k].t)) + "</p>" + M.mocs[k].items.map(function (x) {
-      return '<button type="button" class="ms-m" data-k="' + k + '" data-v="' + x.v + '" aria-pressed="false"><b>' + esc(upTo(k, x.v)) + "</b><small>" + esc(L(x.k)) + "</small></button>";
+    return '<div role="group" aria-label="' + esc(L(M.mocs[k].t)) + '">' + M.mocs[k].items.map(function (v) {
+      return '<button type="button" class="ms-m" data-k="' + k + '" data-v="' + v + '" aria-label="' + esc(upTo(k, v)) + '" aria-pressed="false">' + esc(num(k, v)) + "</button>";
     }).join("") + "</div>";
   }
 
@@ -141,9 +141,9 @@
       '<header class="ms-head"><span class="ms-grip" aria-hidden="true"></span><h2 id="ms-title">' + esc(S.title) + '</h2>' +
         '<button type="button" class="ms-x" data-ms-close aria-label="' + esc(S.close) + '">×</button>' +
         '<p class="ms-lead">' + esc(U.lead) + "</p>" +
-        '<div class="ms-filters"><p class="ms-ask" aria-live="polite">' + esc(L(M.mocs.ask)) + "</p>" + ["yen", "min"].map(function (k) {
+        '<div class="ms-filters"><p class="ms-ask">' + esc(L(M.mocs.ask)) + '</p><div class="ms-fs">' + ["yen", "min"].map(function (k) {
           return '<button type="button" class="ms-f" data-f="' + k + '" aria-expanded="false" aria-controls="ms-pop"><span>' + esc(L(M.mocs[k].t)) + "</span></button>"; }).join("") +
-          '<div class="ms-pop" id="ms-pop" hidden><div class="ms-cols">' + mocCol("yen") + mocCol("min") + '</div><p class="ms-pf"><button type="button" class="ms-any">' + esc(S.any) + '</button><button type="button" class="ms-see"></button></p></div></div>' +
+          '<div class="ms-pop" id="ms-pop" hidden>' + mocCol("yen") + mocCol("min") + "</div></div></div>" +
         '<nav class="ms-chips">' + chips.join("") + "</nav></header>" +
       '<div class="ms-body">' + body + "</div>" +
       '<footer class="ms-foot"><a class="ms-book" href="#booking" data-ms-close>' + esc(S.book) + "</a>" +
@@ -191,16 +191,17 @@
     if (g) { var s = wrap.querySelector("#" + g.getAttribute("data-go")); if (s) scroller.scrollTo({ top: s.offsetTop - 4, behavior: "smooth" }); }
     var f = e.target.closest(".ms-f"), m = e.target.closest(".ms-m");
     if (f) popup(pop.hidden);
-    else if (m) { var k = m.getAttribute("data-k"), v = +m.getAttribute("data-v"); sel[k] = sel[k] === v ? null : v; filter(); }
-    else if (e.target.closest(".ms-any")) { sel.yen = sel.min = null; filter(); }
-    else if (e.target.closest(".ms-see") || !e.target.closest(".ms-pop")) popup(false);
+    else if (m) { var k = m.getAttribute("data-k"), v = +m.getAttribute("data-v"); sel[k] = sel[k] === v ? null : v; filter(); if (sel.yen != null && sel.min != null) popup(false); }
+    else if (!e.target.closest(".ms-pop")) popup(false);
   });
+
+  ["touchmove", "wheel"].forEach(function (t) { scroller.addEventListener(t, function () { if (!pop.hidden) popup(false); }, { passive: true }); });
 
   // lọc nhanh: giữ mục khớp mọi bộ lọc đang bật; nhóm không còn mục nào thì ẩn
   function filter() {
     var on = ["yen", "min"].filter(function (k) { return sel[k] != null; }), total = 0;
     wrap.querySelectorAll(".ms-m").forEach(function (b) { b.setAttribute("aria-pressed", String(sel[b.getAttribute("data-k")] === +b.getAttribute("data-v"))); });
-    wrap.querySelectorAll(".ms-f").forEach(function (b) { var k = b.getAttribute("data-f"); b.classList.toggle("is-set", sel[k] != null); b.firstChild.textContent = sel[k] != null ? upTo(k, sel[k]) : L(M.mocs[k].t); });
+    wrap.querySelectorAll(".ms-f").forEach(function (b) { var k = b.getAttribute("data-f"); b.classList.toggle("is-set", sel[k] != null); b.firstChild.textContent = sel[k] != null ? num(k, sel[k]) : L(M.mocs[k].t); });
     wrap.querySelectorAll(".ms-sec").forEach(function (sec) {
       if (sec.classList.contains("ms-coupon") || sec.classList.contains("ms-student") || sec.classList.contains("ms-over")) { sec.hidden = on.length > 0; return; }
       var shown = 0;
@@ -214,8 +215,6 @@
       sec.querySelectorAll('.ms-subchip').forEach(function (b) { var t = wrap.querySelector('#' + b.getAttribute('data-go')); b.hidden = !t || t.hidden; });
     });
     wrap.querySelector(".ms-empty").hidden = total > 0 || on.length === 0;
-    wrap.querySelector(".ms-ask").textContent = on.length ? S.found.replace("{n}", total) : L(M.mocs.ask);
-    wrap.querySelector(".ms-see").textContent = total ? S.see.replace("{n}", total) : S.none;
     if (on.length) scroller.scrollTop = 0;
     wrap.querySelectorAll(".ms-chip").forEach(function (c) { var s = wrap.querySelector("#" + c.getAttribute("data-go")); c.hidden = !s || s.hidden; });
     spy();

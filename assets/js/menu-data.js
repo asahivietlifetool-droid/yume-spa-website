@@ -436,20 +436,8 @@ window.YUME_MENU = {
   // refs = món trong ví dụ (tools/build.mjs tự kiểm: món nào vượt mốc thì báo lỗi).
   mocs: {
     ask: { ja: "今日は、どんなキレイの日に？", vi: "Sẵn sàng cho ngày làm đẹp?", en: "Ready for your beauty day?" },
-    yen: { t: { ja: "ご予算", vi: "Số tiền", en: "Budget" }, items: [
-      { v: 3000, refs: ["C1-6", "C1-4"], k: { ja: "ワキなど、1か所だけ", vi: "Chăm lông 1 vùng: nách, ria mép", en: "One area, such as underarms" } },
-      { v: 6000, refs: ["A1-2", "B1-1"], k: { ja: "ワンカラー、はじめての顔ケア", vi: "Gel một màu, làm mặt lần đầu", en: "One-colour gel, a first facial" } },
-      { v: 9000, refs: ["B1-3", "A2-2"], k: { ja: "毛穴クレンジング、Trendネイル", vi: "Làm sạch lỗ chân lông, nail Trend", en: "Pore cleansing, Trend nails" } },
-      { v: 13000, refs: ["B1-4", "B2-4", "C1-19"], k: { ja: "90分の顔ケア、全身の光ケア", vi: "Da mặt 90 phút, chăm lông toàn thân", en: "90-minute facial, full-body hair care" } },
-      { v: 25000, refs: ["B2-5", "B2-7", "B2-2"], k: { ja: "顔から背中まで、大切な日の前に", vi: "Từ mặt đến lưng, trước ngày quan trọng", en: "Face to back, before a big day" } }
-    ] },
-    min: { t: { ja: "お時間", vi: "Thời gian", en: "Time" }, items: [
-      { v: 30, refs: ["B2-1", "C1-6"], k: { ja: "無料の肌チェック、ワキの光ケア", vi: "Soi da miễn phí, chăm lông nách", en: "Free skin check, underarm care" } },
-      { v: 60, refs: ["A1-2", "B1-3"], k: { ja: "ワンカラー、毛穴クレンジング", vi: "Gel một màu, làm sạch lỗ chân lông", en: "One-colour gel, pore cleansing" } },
-      { v: 90, refs: ["A2-2", "B2-3"], k: { ja: "Trendネイル、じっくり保湿", vi: "Nail Trend, cấp ẩm nhiều lớp", en: "Trend nails, layered moisture" } },
-      { v: 120, refs: ["D-2", "B2-5"], k: { ja: "ネイルと顔のセット、ハリツヤケア", vi: "Combo nail và mặt, da căng bóng", en: "Nail and facial set, glow ritual" } },
-      { v: 180, refs: ["B2-2", "A4-8"], k: { ja: "シグネチャー150分、長さ出しアート", vi: "Gói 150 phút của Yume, nối móng vẽ", en: "150-minute Signature, extensions with art" } }
-    ] }
+    yen: { t: { ja: "ご予算", vi: "Số tiền", en: "Budget" }, items: [6000, 13000, 20000, 50000] },
+    min: { t: { ja: "お時間", vi: "Thời gian", en: "Time" }, items: [40, 60, 90, 120] }
   },
   faceFinder: {
     t: { ja: "いま、いちばん気になるのは？", vi: "Bạn đang lo nhất điều gì?", en: "What bothers you most?" },

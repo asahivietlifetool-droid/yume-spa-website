@@ -37,12 +37,12 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/menu-data.js"), "utf8
 const Y = sandbox.window.YUME;
 const M = sandbox.window.YUME_MENU;
 const MODEL_ON = modelOn(M, TODAY);
-// Mốc tiền / thời gian ở đầu bảng giá (menu-data.js mocs): món nêu làm ví dụ phải thật sự nằm trong mốc
-for (const k of ["yen", "min"]) for (const x of M.mocs[k].items) for (const ref of x.refs) {
-  const [no, n] = ref.split("-"), it = (no === M.sets.no ? M.sets : M.cats.find((c) => c.no === no)).items[n - 1];
-  const v = k === "yen" ? it.price || 0 : it.min || +(/約(\d+)分/.exec(it.d.ja) || [])[1];
-  if (!(v <= x.v)) throw new Error(`mocs ${k} ${x.v}: ${ref} (${v}) vượt mốc`);
-}
+// Mốc tiền / thời gian ở đầu bảng giá (menu-data.js mocs): tăng dần, mốc sau phải mở thêm được món
+for (const k of ["yen", "min"]) M.mocs[k].items.reduce((a, b) => {
+  const f = k === "yen" ? "price" : "min";
+  if (!(b > a) || ![...M.cats.flatMap((c) => c.items), ...M.sets.items].some((it) => it[f] > a && it[f] <= b)) throw new Error(`mocs ${k} ${b}: không có thêm món nào so với mốc ${a}`);
+  return b;
+}, 0);
 // Câu có {up} phải có gói để so
 for (const c of M.cats) c.items.forEach((it, i) => { if (it.diff && /\{up\}/.test(it.diff.ja)) upText(M, "ja", `${c.no}-${i + 1}`, it.up); });
 const template = fs.readFileSync(path.join(ROOT, "src/template.html"), "utf8");
