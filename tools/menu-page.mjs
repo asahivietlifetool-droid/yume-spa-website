@@ -13,6 +13,22 @@ import { modelSection, modelHeadScript } from "./model-campaign.mjs";
 const PHONE = "070-2813-6693";
 const EMAIL = "booking.yumespa.takenotsuka@gmail.com";
 
+// Mức chênh thật giữa hai gói (21/12/2026, giám đốc: "gói cao hơn chút mà thích, như mốc nạp trong game"): "＋¥3,850・＋30分". Không gõ tay ở đâu.
+export function upText(M, lang, ref, up) {
+  const get = (code) => { const [no, k] = code.split("-"), c = M.cats.find((x) => x.no === no); if (!c || !c.items[k - 1]) throw new Error("Không có mã " + code); return c.items[k - 1]; };
+  const a = get(ref), b = get(up), y = a.price - b.price, m = (a.min || 0) - (b.min || 0);
+  if (!(y > 0) || m < 0) throw new Error(`${ref} phải cao hơn ${up}`);
+  const Y = "¥" + y.toLocaleString("en-US");
+  return { ja: `＋${Y}${m ? `・＋${m}分` : ""}`, vi: `${Y}${m ? ` và ${m} phút` : ""}`, en: `${Y}${m ? ` and ${m} min` : ""}` }[lang];
+}
+// câu trong ô chọn gói: "＋¥3,850・＋30分で、…" / "Thêm ¥3,850 và 30 phút: …" / "¥3,850 and 30 min more: …"
+export function stepHtml(M, lang, o, esc) {
+  const k = esc(o.k[lang] != null ? o.k[lang] : o.k.ja);
+  if (!o.up) return k;
+  const x = esc(upText(M, lang, o.ref, o.up));
+  return { ja: `<b>${x}で</b>、${k}`, vi: `<b>Thêm ${x}:</b> ${k}`, en: `<b>${x} more:</b> ${k}` }[lang];
+}
+
 export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_ON, sub }) {
   const here = LANGS.find((l) => l.code === lang);
   const up = sub ? "../../" : "../" + (here.dir ? "../" : "");
@@ -58,9 +74,10 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
   const ptag = (kind) => kind === "illust" ? "" : `<span class="m-ptag${kind ? "" : " is-stock"}">${esc(kind === "nail" ? u.real : kind === "salon" ? u.salon : u.stock)}</span>`;
   // 21/12/2026 (giám đốc: "không cảm thấy sự khác biệt… cứ chung chung"): món da mặt có key + diff trong menu-data.js
   // → câu của khách, thẻ vàng = các bước riêng của gói, một câu khác gói bên cạnh ở đâu, rồi toàn bộ các bước (chữ nhỏ).
-  const facialText = (it) => `<small class="m-say">${esc(L(it.pain))}</small>${l2(it.pain, " m-inc2")}` +
+  const diff = (it, ref, l) => esc(it.diff[l] != null ? it.diff[l] : it.diff.ja).replace("{up}", () => `<b>${esc(upText(M, l, ref, it.up))}</b>`);
+  const facialText = (it, ref) => `<small class="m-say">${esc(L(it.pain))}</small>${l2(it.pain, " m-inc2")}` +
     `<span class="m-keys">${L(it.key).map((k) => `<i>${esc(k)}</i>`).join("")}</span>${S ? `<small class="m-l2 m-inc2">${esc(it.key[S].join(" · "))}</small>` : ""}` +
-    `<small class="m-diff">${esc(L(it.diff))}</small>${l2(it.diff, " m-inc2 m-diff2")}` +
+    `<small class="m-diff">${diff(it, ref, lang)}</small>${S ? `<small class="m-l2 m-inc2 m-diff2">${diff(it, ref, S)}</small>` : ""}` +
     `<small class="m-all">${esc(u.inc)}${lang === "ja" ? "：" : ": "}${esc(L(it.inc))}</small>`;
   const catHtml = (c) => {
     const photos = (c.photos || []).map(([img, cap, kind]) =>
@@ -81,7 +98,7 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
     if (c.view && [...c.view].sort((x, y) => x - y).join() !== c.items.map((_, k) => k).join()) throw new Error(`${c.id}: view phải liệt kê mỗi món đúng 1 lần`);
     const rows = order.filter((i) => !c.items[i].hidden).map((i) => [c.items[i], i]).map(([it, i]) =>
       (it.sub ? `<tr class="m-sub${it.simg ? " has-img" : ""}"><th scope="colgroup" colspan="${cols}">${it.simg ? `<img class="m-subimg" src="${up}assets/img/menu/${it.simg}-360.webp" srcset="${up}assets/img/menu/${it.simg}-360.webp 360w, ${up}assets/img/menu/${it.simg}-720.webp 720w" sizes="110px" width="360" height="450" loading="lazy" decoding="async" alt="">` : ""}<span>${esc(L(it.sub))}${l2(it.sub)}</span></th></tr>` : "") +
-      `<tr id="${c.no}-${i + 1}"${it.star ? ' class="is-star"' : ""}><th scope="row"><span class="m-no">${c.no}-${i + 1}</span>${esc(L(it.n))}${it.star ? ` <span class="m-star">${esc(u.star)}</span>` : ""}${it.isnew ? ` <span class="m-star m-new">NEW</span>` : ""}${S ? l2(it.n, " m-l2n") : it.en2 && lang !== "en" ? `<small class="m-en2">${esc(it.en2)}</small>` : ""}${it.key ? facialText(it) : `${it.pain ? `<small class="m-pain"><b>${esc(u.pain)}</b>${esc(L(it.pain))}</small>${l2(it.pain, " m-inc2")}` : it.d ? `<small>${esc(L(it.d))}</small>${l2(it.d)}` : ""}${it.inc ? `<small class="m-inc"><b>${esc(it.pain ? u.care : u.inc)}</b>${esc(L(it.inc))}</small>${l2(it.inc, " m-inc2")}` : ""}${it.why ? `<small class="m-why"><b>${esc(u.why)}</b>${esc(L(it.why))}</small>${l2(it.why, " m-inc2")}` : ""}`}${c.time && it.min && cc.length ? `<small class="m-tm">${esc(it.min + u.min)}</small>` : ""}</th>` +
+      `<tr id="${c.no}-${i + 1}"${it.star ? ' class="is-star"' : ""}><th scope="row"><span class="m-no">${c.no}-${i + 1}</span>${esc(L(it.n))}${it.star ? ` <span class="m-star">${esc(u.star)}</span>` : ""}${it.isnew ? ` <span class="m-star m-new">NEW</span>` : ""}${S ? l2(it.n, " m-l2n") : it.en2 && lang !== "en" ? `<small class="m-en2">${esc(it.en2)}</small>` : ""}${it.key ? facialText(it, `${c.no}-${i + 1}`) : `${it.pain ? `<small class="m-pain"><b>${esc(u.pain)}</b>${esc(L(it.pain))}</small>${l2(it.pain, " m-inc2")}` : it.d ? `<small>${esc(L(it.d))}</small>${l2(it.d)}` : ""}${it.diff ? `<small class="m-diff">${diff(it, `${c.no}-${i + 1}`, lang)}</small>` : ""}${it.inc ? `<small class="m-inc"><b>${esc(it.pain ? u.care : u.inc)}</b>${esc(L(it.inc))}</small>${l2(it.inc, " m-inc2")}` : ""}${it.why ? `<small class="m-why"><b>${esc(u.why)}</b>${esc(L(it.why))}</small>${l2(it.why, " m-inc2")}` : ""}`}${c.time && it.min && cc.length ? `<small class="m-tm">${esc(it.min + u.min)}</small>` : ""}</th>` +
       (c.time ? `<td class="m-min">${it.min ? esc(it.min + u.min) : "—"}</td>` : "") +
       `<td class="m-price" data-l="${escAttr(it.free ? "" : one(lang))}">${fmtPrice(it)}</td>` +
       cc.map(([k, , n]) => `<td class="m-six" data-l="${escAttr(u[k])}">${it[k] ? `${total(it[k], it.from)}<small>${perLine(it[k], n)}</small>` : "—"}</td>`).join("") + `</tr>`).join("");
@@ -121,7 +138,7 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
     const p = opts.length < 2 ? yen(low) : lang === "ja" ? `${yen(low)}<small>〜</small>` : `<small>${esc(u.from)}</small>${yen(low)}`;
     return `<details name="m-fq"${i ? "" : " open"}><summary><img src="${up}assets/img/menu/${x.img}-360.webp" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="m-find-q"><b>${esc(L(x.tag))}${l2(x.tag)}</b><span>${esc(L(x.q))}</span></span><span class="m-find-from">${p}</span></summary>
         <div><p>${esc(L(x.a))}</p>
-        <ul>${opts.map((o) => `<li><a href="#${o.ref}"><b>${esc(L(o.it.n))}</b><span class="m-find-min">${esc(o.it.min + u.min)}</span><span class="m-find-yen">${yen(o.it.price)}</span><small>${esc(L(o.k))}</small></a></li>`).join("")}</ul></div></details>`;
+        <ul>${opts.map((o) => `<li><a href="#${o.ref}"><b>${esc(L(o.it.n))}</b><span class="m-find-min">${esc(o.it.min + u.min)}</span><span class="m-find-yen">${yen(o.it.price)}</span><small>${stepHtml(M, lang, o, esc)}</small></a></li>`).join("")}</ul></div></details>`;
   }).join("\n      ")}
     </section>`;
   const cats = M.groups.map((g) => {

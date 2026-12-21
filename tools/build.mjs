@@ -12,7 +12,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { menuPage } from "./menu-page.mjs";
+import { menuPage, stepHtml, upText } from "./menu-page.mjs";
 import { newsPages } from "./news-page.mjs";
 import { jstToday, modelOn, modelHeadScript, modelTopbar, modelHero, modelTile, modelSection, modelOffers } from "./model-campaign.mjs";
 
@@ -37,6 +37,14 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/menu-data.js"), "utf8
 const Y = sandbox.window.YUME;
 const M = sandbox.window.YUME_MENU;
 const MODEL_ON = modelOn(M, TODAY);
+// Mốc tiền / thời gian ở đầu bảng giá (menu-data.js mocs): món nêu làm ví dụ phải thật sự nằm trong mốc
+for (const k of ["yen", "min"]) for (const x of M.mocs[k].items) for (const ref of x.refs) {
+  const [no, n] = ref.split("-"), it = (no === M.sets.no ? M.sets : M.cats.find((c) => c.no === no)).items[n - 1];
+  const v = k === "yen" ? it.price || 0 : it.min || +(/約(\d+)分/.exec(it.d.ja) || [])[1];
+  if (!(v <= x.v)) throw new Error(`mocs ${k} ${x.v}: ${ref} (${v}) vượt mốc`);
+}
+// Câu có {up} phải có gói để so
+for (const c of M.cats) c.items.forEach((it, i) => { if (it.diff && /\{up\}/.test(it.diff.ja)) upText(M, "ja", `${c.no}-${i + 1}`, it.up); });
 const template = fs.readFileSync(path.join(ROOT, "src/template.html"), "utf8");
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -142,7 +150,7 @@ function facialMedia(lang) {
     const low = Math.min(...opts.map((o) => o.it.price));
     return `<details name="fm-q"${i ? "" : " open"}><summary><span class="fm-q"><b>${esc(L(x.tag))}</b><small>${esc(L(x.q))}</small></span><span class="fm-from">${opts.length > 1 ? from(low) : yen(low)}</span></summary>
           <div class="fm-a"><p>${esc(L(x.a))}</p>
-          <ul>${opts.map((o) => `<li><a href="menu/#${o.ref}" data-ms-skip><b>${esc(L(o.it.n))}</b><span class="fm-min">${esc(o.it.min + u.min)}</span><span class="fm-yen">${yen(o.it.price)}</span><small>${esc(L(o.k))}</small></a></li>`).join("")}</ul></div></details>`;
+          <ul>${opts.map((o) => `<li><a href="menu/#${o.ref}" data-ms-skip><b>${esc(L(o.it.n))}</b><span class="fm-min">${esc(o.it.min + u.min)}</span><span class="fm-yen">${yen(o.it.price)}</span><small>${stepHtml(M, lang, o, esc)}</small></a></li>`).join("")}</ul></div></details>`;
   }).join("\n        ");
   return `<section class="fm" id="facial" aria-labelledby="fm-title">
     <div class="wrap">

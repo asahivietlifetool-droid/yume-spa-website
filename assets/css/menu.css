@@ -211,6 +211,7 @@ h1, h2 { margin: 0; font-weight: 500; }
 .m-find a b { font-weight: 700; font-size: 1rem; }
 .m-find-min { grid-area: 2 / 2; font-size: .88rem; text-align: right; white-space: nowrap; }
 .m-find-yen { font-weight: 700; font-size: 1.08rem; text-align: right; white-space: nowrap; font-feature-settings: "tnum"; }
+.m-find a small b, .m-table small.m-diff b { font-size: inherit; color: var(--wine); white-space: nowrap; }
 .m-find a small { grid-area: 2 / 1; font-size: .9rem; color: var(--ink-soft); }
 .m-table tbody th small.m-say { margin-top: .3rem; font-size: .96rem; font-weight: 500; color: var(--ink); line-height: 1.55; }
 .m-keys { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0 .35rem; }

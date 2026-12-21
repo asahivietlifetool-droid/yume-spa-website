@@ -4,7 +4,7 @@
    - Thanh chọn nhóm cố định (初回クーポン / ネイル / フェイシャル / ムダ毛ケア / セット, từ 2/12/2026), tự sáng theo nhóm đang xem;
      trong mỗi nhóm có nút nhỏ tới từng mục (ハンド, 定額, 光, キッズ…).
    - Ảnh mẫu từng nhóm vuốt ngang (ảnh minh họa, ghi イメージ).
-   - Lọc nhanh: ¥6,000以下 · 60分以内.
+   - Hai nút nhỏ ご予算 / お時間: bấm mới mở bảng 2 cột mốc tiền, mốc thời gian (menu-data.js mocs), chọn được cả hai cùng lúc.
    - Nút WEB予約 + LINE luôn ở đáy bảng.
    - Bản in / PDF vẫn còn (liên kết nhỏ cuối bảng). Ctrl/Cmd + bấm vẫn mở trang menu/ như cũ.
    Điện thoại: bảng trượt từ dưới lên (nút Quay lại của máy cũng đóng bảng). Máy tính: bảng bên phải.
@@ -19,11 +19,11 @@
   var U = M.ui[lang] || M.ui.ja;
   var L = function (o) { return (o && (o[lang] != null ? o[lang] : o.ja)) || ""; };
   var S = ({
-    ja: { title: "メニュー・料金", close: "閉じる", coupon: "初回クーポン", cheap: "¥6,000以下", quick: "60分以内", all: "すべて", book: "WEB予約", line: "LINEでご相談",
+    ja: { title: "メニュー・料金", close: "閉じる", coupon: "初回クーポン", upTo: "{v}まで", any: "指定なし", found: "{n}件", see: "{n}件を見る", book: "WEB予約", line: "LINEでご相談",
           pdf: "印刷用メニュー（PDF）", page: "メニュー・料金ページ", none: "条件に合うメニューはありません", short: { hand: "ハンド", fixed: "定額", custom: "持ち込み", tips: "長さ出し", foot: "フット", care: "ケア", addon: "オプション", off: "付替オフ", offonly: "オフのみ", facial: "フェイシャル", special: "スペシャル", light: "光（部位別）", kids: "キッズ", wax: "WAX", course: "コース・1年", sets: "セット" } },
-    vi: { title: "Bảng giá", close: "Đóng", coupon: "Ưu đãi lần đầu", cheap: "Dưới ¥6,000", quick: "Trong 60 phút", all: "Tất cả", book: "Đặt lịch", line: "Nhắn LINE",
+    vi: { title: "Bảng giá", close: "Đóng", coupon: "Ưu đãi lần đầu", upTo: "Đến {v}", any: "Bỏ chọn", found: "Có {n} dịch vụ", see: "Xem {n} dịch vụ", book: "Đặt lịch", line: "Nhắn LINE",
           pdf: "Bảng giá để in (PDF)", page: "Trang bảng giá đầy đủ", none: "Không có dịch vụ hợp điều kiện", short: { hand: "Nail tay", fixed: "Mẫu cố định", custom: "Mẫu riêng", tips: "Nối móng", foot: "Nail chân", care: "Chăm sóc", addon: "Tùy chọn", off: "Tháo khi làm mới", offonly: "Chỉ tháo", facial: "Da mặt", special: "Chuyên sâu", light: "Ánh sáng", kids: "Trẻ em", wax: "Wax", course: "Gói", sets: "Combo" } },
-    en: { title: "Menu & prices", close: "Close", coupon: "First visit", cheap: "Under ¥6,000", quick: "60 min or less", all: "All", book: "Book online", line: "LINE",
+    en: { title: "Menu & prices", close: "Close", coupon: "First visit", upTo: "Up to {v}", any: "Clear", found: "{n} services", see: "Show {n} services", book: "Book online", line: "LINE",
           pdf: "Printable menu (PDF)", page: "Full menu page", none: "No services match", short: { hand: "Hand", fixed: "Set designs", custom: "Custom", tips: "Extensions", foot: "Foot", care: "Care", addon: "Add-ons", off: "Removal", offonly: "Removal only", facial: "Facial", special: "Special", light: "Light-based", kids: "Kids", wax: "Waxing", course: "Courses", sets: "Sets" } }
   })[lang] || null;
   if (!S) return;
@@ -40,19 +40,32 @@
   var pdf = BASE + "assets/menu/yume-spa-menu-" + lang + ".pdf";
   var MENU = BASE + (lang === "ja" ? "" : lang + "/") + "menu/";
 
+  // mức chênh thật so với gói it.up: "＋¥3,850・＋30分" (giống upText trong tools/menu-page.mjs)
+  function upText(it) {
+    var p = it.up.split("-"), b = M.cats.filter(function (c) { return c.no === p[0]; })[0].items[p[1] - 1], y = yen(it.price - b.price), m = (it.min || 0) - (b.min || 0);
+    return lang === "ja" ? "＋" + y + (m ? "・＋" + m + "分" : "") : y + (m ? (lang === "vi" ? " và " + m + " phút" : " and " + m + " min") : "");
+  }
+  // hai cột mốc tiền / mốc thời gian
+  var upTo = function (k, v) { return S.upTo.replace("{v}", k === "yen" ? yen(v) : v + U.min); };
+  function mocCol(k) {
+    return '<div role="group" aria-label="' + esc(L(M.mocs[k].t)) + '"><p>' + esc(L(M.mocs[k].t)) + "</p>" + M.mocs[k].items.map(function (x) {
+      return '<button type="button" class="ms-m" data-k="' + k + '" data-v="' + x.v + '" aria-pressed="false"><b>' + esc(upTo(k, x.v)) + "</b><small>" + esc(L(x.k)) + "</small></button>";
+    }).join("") + "</div>";
+  }
+
   // sub: tiêu đề nhóm nhỏ (人気セット, 顔…); c.courses: giá gói (6回/12回/5回) ghi nhỏ dưới giá kèm "1回あたり"
   function row(it, code, c) {
-    var cheap = it.price != null && it.price <= 6000 ? 1 : 0, quick = it.min != null && it.min <= 60 ? 1 : 0;
+    var min = it.min || +((it.d && /約(\d+)分/.exec(it.d.ja || "")) || [])[1] || "";
     var cc = (c && c.courses) || [];
     var courses = cc.map(function (x) { var v = it[x[0]]; return v ? '<small class="ms-six"><span>' + esc(U[x[0]] || "") + "</span> <b>" + yen(v) + (it.from ? "〜" : "") + "</b> <i>" + esc(U.per || "") + " " + yen(Math.round(v / x[2])) + "</i></small>" : ""; }).join("");
-    return (it.sub ? '<li class="ms-subh' + (it.simg ? ' has-img' : '') + '">' + (it.simg ? '<img loading="lazy" decoding="async" width="360" height="450" alt="" src="' + BASE + 'assets/img/menu/' + it.simg + '-360.webp">' : '') + '<span>' + esc(L(it.sub)) + '</span></li>' : '') + '<li class="ms-item' + (cc.length ? " has-c" : "") + '" data-cheap="' + cheap + '" data-quick="' + quick + '">' +
+    return (it.sub ? '<li class="ms-subh' + (it.simg ? ' has-img' : '') + '">' + (it.simg ? '<img loading="lazy" decoding="async" width="360" height="450" alt="" src="' + BASE + 'assets/img/menu/' + it.simg + '-360.webp">' : '') + '<span>' + esc(L(it.sub)) + '</span></li>' : '') + '<li class="ms-item' + (cc.length ? " has-c" : "") + '" data-yen="' + (it.price != null ? it.price : it.free ? 0 : "") + '" data-min="' + min + '">' +
       '<span class="ms-n">' + (code ? '<b class="ms-no">' + esc(code) + '</b>' : '') + (it.star ? '<em class="ms-star">' + esc(U.star) + "</em>" : "") + esc(L(it.n)) +
       (it.isnew ? '<em class="ms-new">NEW</em>' : "") +
       (it.en2 && lang !== "en" ? '<small class="ms-en2">' + esc(it.en2) + "</small>" : "") +
       (it.tag ? '<small class="ms-tagline">' + esc(L(it.tag)) + "</small>" : "") +
       (it.pain ? '<small class="ms-pain">' + esc(L(it.pain)) + "</small>" : "") +
-      (it.diff ? '<small class="ms-diff">' + esc(L(it.diff)) + "</small>" : "") +
-      (it.d && (!it.pain || it.steps) ? '<small>' + esc(L(it.d)) + "</small>" : "") +
+            (it.d && (!it.pain || it.steps) ? '<small>' + esc(L(it.d)) + "</small>" : "") +
+      (it.diff ? '<small class="ms-diff">' + esc(L(it.diff)).replace("{up}", function () { return "<b>" + upText(it) + "</b>"; }) + "</small>" : "") +
       (it.steps ? '<small class="ms-why">' + esc(L(it.why)) + '</small><small><a href="' + MENU + '#program" data-ms-skip>' + esc(S.page) + "</a></small>" : "") + "</span>" +
       (it.min ? '<span class="ms-t">' + it.min + esc(U.min) + "</span>" : '<span class="ms-t"></span>') +
       '<span class="ms-p">' + priceHtml(it) + courses + "</span></li>";
@@ -88,7 +101,7 @@
     body += '<section class="ms-sec ms-model" id="ms-model"><h3>' + esc(L(MC.title)) + "</h3>" +
       '<p class="ms-promo">' + esc(L(MC.periodText)) + '</p><ul class="ms-list">' +
       MC.items.map(function (it, i) {
-        return '<li class="ms-item has-c" data-cheap="' + (it.price <= 6000 ? 1 : 0) + '" data-quick="0"><span class="ms-n"><b class="ms-no">' + esc(MC.no + "-" + (i + 1)) + "</b>" +
+        return '<li class="ms-item has-c" data-yen="' + it.price + '" data-min=""><span class="ms-n"><b class="ms-no">' + esc(MC.no + "-" + (i + 1)) + "</b>" +
           (it.star ? '<em class="ms-star">' + esc(U.rec || U.star) + "</em>" : "") + esc(L(it.s || it.n)) + (it.sd ? "<small>" + esc(L(it.sd)) + "</small>" : "") + "</span>" +
           '<span class="ms-t">' + esc(L(it.dur)) + '</span><span class="ms-p">' + priceHtml(it) + "</span></li>";
       }).join("") + '</ul><p class="ms-note">' + esc([L(MC.scope), L(MC.tipNote)].concat(MC.cond.map(L), [L(MC.book)]).join(" ")) + "</p></section>";
@@ -128,8 +141,9 @@
       '<header class="ms-head"><span class="ms-grip" aria-hidden="true"></span><h2 id="ms-title">' + esc(S.title) + '</h2>' +
         '<button type="button" class="ms-x" data-ms-close aria-label="' + esc(S.close) + '">×</button>' +
         '<p class="ms-lead">' + esc(U.lead) + "</p>" +
-        '<div class="ms-filters" role="group"><button type="button" class="ms-f" data-f="cheap" aria-pressed="false">' + esc(S.cheap) + '</button>' +
-        '<button type="button" class="ms-f" data-f="quick" aria-pressed="false">' + esc(S.quick) + "</button></div>" +
+        '<div class="ms-filters"><p class="ms-ask" aria-live="polite">' + esc(L(M.mocs.ask)) + "</p>" + ["yen", "min"].map(function (k) {
+          return '<button type="button" class="ms-f" data-f="' + k + '" aria-expanded="false" aria-controls="ms-pop"><span>' + esc(L(M.mocs[k].t)) + "</span></button>"; }).join("") +
+          '<div class="ms-pop" id="ms-pop" hidden><div class="ms-cols">' + mocCol("yen") + mocCol("min") + '</div><p class="ms-pf"><button type="button" class="ms-any">' + esc(S.any) + '</button><button type="button" class="ms-see"></button></p></div></div>' +
         '<nav class="ms-chips">' + chips.join("") + "</nav></header>" +
       '<div class="ms-body">' + body + "</div>" +
       '<footer class="ms-foot"><a class="ms-book" href="#booking" data-ms-close>' + esc(S.book) + "</a>" +
@@ -137,6 +151,8 @@
     "</div>";
   document.body.appendChild(wrap);
 
+  var pop = wrap.querySelector(".ms-pop"), sel = { yen: null, min: null };
+  function popup(on) { pop.hidden = !on; wrap.querySelectorAll(".ms-f").forEach(function (b) { b.setAttribute("aria-expanded", String(on)); }); }
   var panel = wrap.querySelector(".ms-panel"), scroller = wrap.querySelector(".ms-body"), lastFocus = null, pushed = false;
 
   function open(target) {
@@ -160,7 +176,7 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   window.addEventListener("popstate", function () { if (!wrap.hidden) { pushed = false; close(true); } });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !wrap.hidden) close(); });
+  document.addEventListener("keydown", function (e) { if (e.key !== "Escape" || wrap.hidden) return; if (!pop.hidden) { popup(false); wrap.querySelector(".ms-f").focus(); } else close(); });
   wrap.addEventListener("click", function (e) {
     var c = e.target.closest("[data-ms-close]");
     if (c) {
@@ -173,30 +189,39 @@
     }
     var g = e.target.closest(".ms-chip, .ms-subchip, .ms-tile");
     if (g) { var s = wrap.querySelector("#" + g.getAttribute("data-go")); if (s) scroller.scrollTo({ top: s.offsetTop - 4, behavior: "smooth" }); }
-    var f = e.target.closest(".ms-f");
-    if (f) { f.setAttribute("aria-pressed", f.getAttribute("aria-pressed") === "true" ? "false" : "true"); filter(); }
+    var f = e.target.closest(".ms-f"), m = e.target.closest(".ms-m");
+    if (f) popup(pop.hidden);
+    else if (m) { var k = m.getAttribute("data-k"), v = +m.getAttribute("data-v"); sel[k] = sel[k] === v ? null : v; filter(); }
+    else if (e.target.closest(".ms-any")) { sel.yen = sel.min = null; filter(); }
+    else if (e.target.closest(".ms-see") || !e.target.closest(".ms-pop")) popup(false);
   });
 
   // lọc nhanh: giữ mục khớp mọi bộ lọc đang bật; nhóm không còn mục nào thì ẩn
   function filter() {
-    var on = Array.prototype.map.call(wrap.querySelectorAll('.ms-f[aria-pressed="true"]'), function (b) { return b.getAttribute("data-f"); });
-    var any = false;
+    var on = ["yen", "min"].filter(function (k) { return sel[k] != null; }), total = 0;
+    wrap.querySelectorAll(".ms-m").forEach(function (b) { b.setAttribute("aria-pressed", String(sel[b.getAttribute("data-k")] === +b.getAttribute("data-v"))); });
+    wrap.querySelectorAll(".ms-f").forEach(function (b) { var k = b.getAttribute("data-f"); b.classList.toggle("is-set", sel[k] != null); b.firstChild.textContent = sel[k] != null ? upTo(k, sel[k]) : L(M.mocs[k].t); });
     wrap.querySelectorAll(".ms-sec").forEach(function (sec) {
       if (sec.classList.contains("ms-coupon") || sec.classList.contains("ms-student") || sec.classList.contains("ms-over")) { sec.hidden = on.length > 0; return; }
       var shown = 0;
       sec.querySelectorAll(".ms-item").forEach(function (li) {
-        var ok = on.every(function (k) { return li.getAttribute("data-" + k) === "1"; });
+        var ok = on.every(function (k) { var v = li.getAttribute("data-" + k); return v !== "" && +v <= sel[k]; });
         li.hidden = !ok; if (ok) shown++;
       });
-      sec.hidden = shown === 0; if (shown) any = true;
+      sec.hidden = shown === 0; total += shown;
       sec.querySelectorAll('.ms-cat').forEach(function (cat) { cat.hidden = !cat.querySelector('.ms-item:not([hidden])'); });
       sec.querySelectorAll('.ms-subh').forEach(function (h) { h.hidden = on.length > 0; });
       sec.querySelectorAll('.ms-subchip').forEach(function (b) { var t = wrap.querySelector('#' + b.getAttribute('data-go')); b.hidden = !t || t.hidden; });
     });
-    wrap.querySelector(".ms-empty").hidden = any || on.length === 0;
+    wrap.querySelector(".ms-empty").hidden = total > 0 || on.length === 0;
+    wrap.querySelector(".ms-ask").textContent = on.length ? S.found.replace("{n}", total) : L(M.mocs.ask);
+    wrap.querySelector(".ms-see").textContent = total ? S.see.replace("{n}", total) : S.none;
+    if (on.length) scroller.scrollTop = 0;
     wrap.querySelectorAll(".ms-chip").forEach(function (c) { var s = wrap.querySelector("#" + c.getAttribute("data-go")); c.hidden = !s || s.hidden; });
     spy();
   }
+
+  filter();
 
   // thanh nhóm tự sáng theo nhóm đang xem
   function spy() {
