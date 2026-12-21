@@ -4,7 +4,7 @@
    - Thanh chọn nhóm cố định (初回クーポン / ネイル / フェイシャル / ムダ毛ケア / セット, từ 2/12/2026), tự sáng theo nhóm đang xem;
      trong mỗi nhóm có nút nhỏ tới từng mục (ハンド, 定額, 光, キッズ…).
    - Ảnh mẫu từng nhóm vuốt ngang (ảnh minh họa, ghi イメージ).
-   - Hai nút nhỏ ご予算 / お時間: bấm mới mở bảng nhỏ 2 cột, chỉ có số tiền và số phút (menu-data.js mocs). Chọn đủ hai cột, chạm ra ngoài hay cuộn thì bảng tự đóng; bấm lại số đang chọn để bỏ.
+   - Câu hỏi 今日は、どんなキレイの日に？ + hiện sẵn trong khung đen 2 hàng mức: số tiền và số phút (menu-data.js mocs), không cần bấm mở (giám đốc 22/12). Bấm một mức để lọc, bấm lại để bỏ.
    - Nút WEB予約 + LINE luôn ở đáy bảng.
    - Bản in / PDF vẫn còn (liên kết nhỏ cuối bảng). Ctrl/Cmd + bấm vẫn mở trang menu/ như cũ.
    Điện thoại: bảng trượt từ dưới lên (nút Quay lại của máy cũng đóng bảng). Máy tính: bảng bên phải.
@@ -48,7 +48,7 @@
   // hai cột mốc tiền / mốc thời gian: chỉ ghi số
   var num = function (k, v) { return k === "yen" ? yen(v) : v + U.min; }, upTo = function (k, v) { return S.upTo.replace("{v}", num(k, v)); };
   function mocCol(k) {
-    return '<div role="group" aria-label="' + esc(L(M.mocs[k].t)) + '">' + M.mocs[k].items.map(function (v) {
+    return '<div class="ms-row" role="group" aria-label="' + esc(L(M.mocs[k].t)) + '">' + M.mocs[k].items.map(function (v) {
       return '<button type="button" class="ms-m" data-k="' + k + '" data-v="' + v + '" aria-label="' + esc(upTo(k, v)) + '" aria-pressed="false">' + esc(num(k, v)) + "</button>";
     }).join("") + "</div>";
   }
@@ -141,9 +141,7 @@
       '<header class="ms-head"><span class="ms-grip" aria-hidden="true"></span><h2 id="ms-title">' + esc(S.title) + '</h2>' +
         '<button type="button" class="ms-x" data-ms-close aria-label="' + esc(S.close) + '">×</button>' +
         '<p class="ms-lead">' + esc(U.lead) + "</p>" +
-        '<div class="ms-filters"><p class="ms-ask">' + esc(L(M.mocs.ask)) + '</p><div class="ms-fs">' + ["yen", "min"].map(function (k) {
-          return '<button type="button" class="ms-f" data-f="' + k + '" aria-expanded="false" aria-controls="ms-pop"><span>' + esc(L(M.mocs[k].t)) + "</span></button>"; }).join("") +
-          '<div class="ms-pop" id="ms-pop" hidden>' + mocCol("yen") + mocCol("min") + "</div></div></div>" +
+        '<div class="ms-filters"><p class="ms-ask">' + esc(L(M.mocs.ask)) + '</p><div class="ms-mocs">' + mocCol("yen") + mocCol("min") + "</div></div>" +
         '<nav class="ms-chips">' + chips.join("") + "</nav></header>" +
       '<div class="ms-body">' + body + "</div>" +
       '<footer class="ms-foot"><a class="ms-book" href="#booking" data-ms-close>' + esc(S.book) + "</a>" +
@@ -151,8 +149,7 @@
     "</div>";
   document.body.appendChild(wrap);
 
-  var pop = wrap.querySelector(".ms-pop"), sel = { yen: null, min: null };
-  function popup(on) { pop.hidden = !on; wrap.querySelectorAll(".ms-f").forEach(function (b) { b.setAttribute("aria-expanded", String(on)); }); }
+  var sel = { yen: null, min: null };
   var panel = wrap.querySelector(".ms-panel"), scroller = wrap.querySelector(".ms-body"), lastFocus = null, pushed = false;
 
   function open(target) {
@@ -176,7 +173,7 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
   window.addEventListener("popstate", function () { if (!wrap.hidden) { pushed = false; close(true); } });
-  document.addEventListener("keydown", function (e) { if (e.key !== "Escape" || wrap.hidden) return; if (!pop.hidden) { popup(false); wrap.querySelector(".ms-f").focus(); } else close(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !wrap.hidden) close(); });
   wrap.addEventListener("click", function (e) {
     var c = e.target.closest("[data-ms-close]");
     if (c) {
@@ -189,19 +186,14 @@
     }
     var g = e.target.closest(".ms-chip, .ms-subchip, .ms-tile");
     if (g) { var s = wrap.querySelector("#" + g.getAttribute("data-go")); if (s) scroller.scrollTo({ top: s.offsetTop - 4, behavior: "smooth" }); }
-    var f = e.target.closest(".ms-f"), m = e.target.closest(".ms-m");
-    if (f) popup(pop.hidden);
-    else if (m) { var k = m.getAttribute("data-k"), v = +m.getAttribute("data-v"); sel[k] = sel[k] === v ? null : v; filter(); if (sel.yen != null && sel.min != null) popup(false); }
-    else if (!e.target.closest(".ms-pop")) popup(false);
+    var m = e.target.closest(".ms-m");
+    if (m) { var k = m.getAttribute("data-k"), v = +m.getAttribute("data-v"); sel[k] = sel[k] === v ? null : v; filter(); }
   });
-
-  ["touchmove", "wheel"].forEach(function (t) { scroller.addEventListener(t, function () { if (!pop.hidden) popup(false); }, { passive: true }); });
 
   // lọc nhanh: giữ mục khớp mọi bộ lọc đang bật; nhóm không còn mục nào thì ẩn
   function filter() {
     var on = ["yen", "min"].filter(function (k) { return sel[k] != null; }), total = 0;
     wrap.querySelectorAll(".ms-m").forEach(function (b) { b.setAttribute("aria-pressed", String(sel[b.getAttribute("data-k")] === +b.getAttribute("data-v"))); });
-    wrap.querySelectorAll(".ms-f").forEach(function (b) { var k = b.getAttribute("data-f"); b.classList.toggle("is-set", sel[k] != null); b.firstChild.textContent = sel[k] != null ? num(k, sel[k]) : L(M.mocs[k].t); });
     wrap.querySelectorAll(".ms-sec").forEach(function (sec) {
       if (sec.classList.contains("ms-coupon") || sec.classList.contains("ms-student") || sec.classList.contains("ms-over")) { sec.hidden = on.length > 0; return; }
       var shown = 0;
