@@ -63,7 +63,9 @@ function rows(cat, ed) {
     }
     const nm = esc(it.n[L]), sn = it.n[S] && it.n[S] !== it.n[L] ? `<span class="sn">${esc(it.n[S])}</span>` : "";
     const badge = it.star ? `<span class="star">${esc(u.star)}</span>` : it.top ? `<span class="star">★</span>` : "";
-    const d = (it.d && it.d[L] ? `<div class="d">${esc(it.d[L])}</div>` : "") + (it.d && it.d[S] && it.d[S] !== it.d[L] ? `<div class="d2">${esc(it.d[S])}</div>` : "");
+    // 21/12/2026: da mặt – in câu お悩み thay mô tả ngắn; プリヴェ in thêm lý do chọn
+    const two = (o, c = "") => (o && o[L] ? `<div class="d${c}">${esc(o[L])}</div>` : "") + (o && o[S] && o[S] !== o[L] ? `<div class="d2">${esc(o[S])}</div>` : "");
+    const d = it.steps ? two(it.pain, " pain") + two(it.why) + two(it.d) : two(it.pain || it.d, it.pain ? " pain" : "");
     const t = cat.time !== false ? `<td class="t">${it.min ? `${it.min}${L === "ja" ? "分" : "′"}` : ""}</td>` : "";
     const cs = courses.map(([k]) => `<td class="p c">${it[k] ? yen(it[k]) : ""}</td>`).join("");
     h += `<tr><td class="n"><div class="nm">${nm}${badge}</div>${sn}${d}</td>${t}<td class="p">${price(it, L, u)}</td>${cs}</tr>`;
