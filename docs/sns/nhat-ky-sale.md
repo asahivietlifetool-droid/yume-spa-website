@@ -56,3 +56,15 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Đã trả lời: 0 bình luận, 0 tin nhắn. Story đã chia sẻ: 0. IG đã dùng: 0 bình luận, 0 thích, 0 theo dõi.
 - `bai-nhan-vien.csv`: chưa có dòng nào (chưa xem được các kênh, không có nghĩa là nhân viên chưa đăng).
 - Việc cần giám đốc: duyệt quyền Chrome trên máy ở nhà cho task; trong lúc chờ, nhờ nhân viên xem hộp thư FB/IG/LINE bằng điện thoại.
+
+## 21/12/2026 tối – đổi kiểu bài, 7 bài da mặt (giám đốc giao)
+- Giám đốc: dừng kiểu bài thẻ chữ và giá, đẩy bài bằng ảnh làm mặt thật, 10 bài gồm 7 mặt 3 móng; bỏ font quê; học fanpage tiệm đẹp Việt ở Nhật. Sau đó: ảnh móng tạm bỏ qua.
+- Đã xem các Trang tiệm Việt đông người theo dõi: ảnh mặt và tay nghề thật to, chữ ngắn không chân, một màu nhấn, logo nhỏ, video có chữ lớn. Không học theo ảnh trước/sau và lời hứa hết mụn.
+- Bài 1 (da khô vì máy sưởi, アクアヴェール): đăng FB 3 Trang 21:41–21:45, Instagram, X. Instagram đăng thêm bài 3 và 5.
+- Đã hẹn FB 3 Trang 22–27/12: video xông hơi, lần đầu 40 phút, video tay thợ, sau giờ làm 60 phút, lỗ chân lông không nặn, ghé soi da. Đọc lại lịch cả 3 Trang: đủ.
+- Google 22, 24, 26/12 10:00: thay ảnh thẻ bằng ảnh thật, viết lại chữ theo menu bản 3.
+- Dừng, không xóa: 15 bài thẻ FB về bản nháp; 15 story thẻ dời sang 15/1/2027.
+- Trả lời 3 bình luận FB 竹ノ塚 và 1 đánh giá Google mới. Hộp thư FB, IG, X, Threads, LINE: không có khách đang chờ.
+- Instagram và Threads đang dùng: @booking.yumespa.takenotsuka. Chưa nối với Trang FB nên Business Suite không hẹn giờ cho Instagram được.
+- Bài nhân viên mới trên Instagram: 2 bài cần giám đốc xem lại nội dung và ảnh (ghi trong bai-nhan-vien.csv, agent không sửa, không ẩn).
+- Không mua quảng cáo.

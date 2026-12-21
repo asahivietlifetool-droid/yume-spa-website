@@ -321,7 +321,8 @@
   "images": [
    "docs/sns/kho-bai/img/en-1222.png"
   ],
-  "notes": "Nguồn: https://minimodel.jp/room/nail/naildesigntrend-2026aw (minimo room, 2026-09-08). Không hứa làm mẫu caro/tweed. | Sửa theo ChatGPT YUME-COPY-07: Giá Magnet/Flash ¥6,050, thời lượng 70 phút và phạm vi Flash chưa được xác nhận; lặp bảng xếp hạng cùng ngày."
+  "notes": "Nguồn: https://minimodel.jp/room/nail/naildesigntrend-2026aw (minimo room, 2026-09-08). Không hứa làm mẫu caro/tweed. | Sửa theo ChatGPT YUME-COPY-07: Giá Magnet/Flash ¥6,050, thời lượng 70 phút và phạm vi Flash chưa được xác nhận; lặp bảng xếp hạng cùng ngày.",
+  "status": "21/12: chuyển về bản nháp, không đăng (thay bằng da-mat-21-27-12.json)"
  },
  {
   "id": "ig-1222-c",
@@ -349,7 +350,8 @@
   "images": [
    "docs/sns/kho-bai/img/vi-1222.png"
   ],
-  "notes": "Nguồn: https://minimodel.jp/room/nail/naildesigntrend-2026aw (minimo room, 2026-09-08). Viết lại cho người Việt, không dịch máy. | Sửa theo ChatGPT YUME-COPY-07: Sai giá và thời lượng Magnet/Flash; dịch nuance thành loang màu nhẹ chưa đầy đủ; lặp toàn bộ bảng xếp hạng cùng ngày."
+  "notes": "Nguồn: https://minimodel.jp/room/nail/naildesigntrend-2026aw (minimo room, 2026-09-08). Viết lại cho người Việt, không dịch máy. | Sửa theo ChatGPT YUME-COPY-07: Sai giá và thời lượng Magnet/Flash; dịch nuance thành loang màu nhẹ chưa đầy đủ; lặp toàn bộ bảng xếp hạng cùng ngày.",
+  "status": "21/12: chuyển về bản nháp, không đăng (thay bằng da-mat-21-27-12.json)"
  },
  {
   "id": "th-1222-2200",
@@ -439,7 +441,8 @@
   "images": [
    "docs/sns/kho-bai/img/en-1223.png"
   ],
-  "notes": "Cho khách Philippines (Noche Buena = bữa tối đêm 24/12, phong tục quen thuộc, không phải tin tức). Vòng màu là hình CSS, ghi 'Colour swatches are for illustration'. | Sửa theo ChatGPT YUME-COPY-07: Cách gọi sis hơi gượng; thời hạn ưu đãi khai trương chưa được xác nhận; cần diễn đạt giờ nhận khách cuối chính xác."
+  "notes": "Cho khách Philippines (Noche Buena = bữa tối đêm 24/12, phong tục quen thuộc, không phải tin tức). Vòng màu là hình CSS, ghi 'Colour swatches are for illustration'. | Sửa theo ChatGPT YUME-COPY-07: Cách gọi sis hơi gượng; thời hạn ưu đãi khai trương chưa được xác nhận; cần diễn đạt giờ nhận khách cuối chính xác.",
+  "status": "21/12: chuyển về bản nháp, không đăng (thay bằng da-mat-21-27-12.json)"
  },
  {
   "id": "ig-1223-c",
@@ -467,7 +470,8 @@
   "images": [
    "docs/sns/kho-bai/img/vi-1223.png"
   ],
-  "notes": "Tên khóa + giá theo menu-data.js (bản vi). Ảnh: assets/img/menu/facial (Unsplash W71jxsXrwyQ). | Sửa theo ChatGPT YUME-COPY-07: Câu không thêm gì vẫn đúng giá này là cam kết tuyệt đối, không phù hợp với bảng giá facial bắt đầu từ."
+  "notes": "Tên khóa + giá theo menu-data.js (bản vi). Ảnh: assets/img/menu/facial (Unsplash W71jxsXrwyQ). | Sửa theo ChatGPT YUME-COPY-07: Câu không thêm gì vẫn đúng giá này là cam kết tuyệt đối, không phù hợp với bảng giá facial bắt đầu từ.",
+  "status": "21/12: chuyển về bản nháp, không đăng (thay bằng da-mat-21-27-12.json)"
  },
  {
   "id": "th-1223-2200",
@@ -557,7 +561,8 @@
   "images": [
    "docs/sns/kho-bai/img/en-1224.png"
   ],
-  "notes": "Giáng sinh không phải ngày nghỉ lễ ở Nhật (danh sách ngày lễ: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html). Gà rán + bánh kem dâu là tập quán phổ biến (không nêu tên hãng). Đèn: https://www.adachikanko.net/5event_2026 – không ghi giờ, không nói tài trợ. | Sửa theo ChatGPT YUME-COPY-07: Trùng nội dung lễ hội ánh sáng với Instagram và bánh Giáng sinh với Threads; most people are at work mang tính khái quát quá rộng."
+  "notes": "Giáng sinh không phải ngày nghỉ lễ ở Nhật (danh sách ngày lễ: https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html). Gà rán + bánh kem dâu là tập quán phổ biến (không nêu tên hãng). Đèn: https://www.adachikanko.net/5event_2026 – không ghi giờ, không nói tài trợ. | Sửa theo ChatGPT YUME-COPY-07: Trùng nội dung lễ hội ánh sáng với Instagram và bánh Giáng sinh với Threads; most people are at work mang tính khái quát quá rộng.",
+  "status": "21/12: chuyển về bản nháp, không đăng (thay bằng da-mat-21-27-12.json)"
  },
  {
   "id": "ig-1224-c",
@@ -587,7 +592,8 @@
   "images": [
    "docs/sns/kho-bai/img/vi-1224.png"
   ],
-  "notes": "ムダ毛ケア: dạng hỏi đáp/giới thiệu nhẹ, không giá, không thời lượng, không tên máy, không 'triệt vĩnh viễn', không hứa kết quả. Dùng 'chăm sóc lông' (không dùng 'triệt lông' vì nghe như vĩnh viễn). CẦN KIỂM trạng thái 準備中 như ghi chú bài IG 22/12. Thẻ chữ. | Sửa theo ChatGPT YUME-COPY-07: Chưa có dữ kiện về cách xác định giá chăm sóc lông theo vùng; câu Yume trả lời hết mang tính cam kết không cần thiết; nên hướng trao đổi riêng qua LINE."
+  "notes": "ムダ毛ケア: dạng hỏi đáp/giới thiệu nhẹ, không giá, không thời lượng, không tên máy, không 'triệt vĩnh viễn', không hứa kết quả. Dùng 'chăm sóc lông' (không dùng 'triệt lông' vì nghe như vĩnh viễn). CẦN KIỂM trạng thái 準備中 như ghi chú bài IG 22/12. Thẻ chữ. | Sửa theo ChatGPT YUME-COPY-07: Chưa có dữ kiện về cách xác định giá chăm sóc lông theo vùng; câu Yume trả lời hết mang tính cam kết không cần thiết; nên hướng trao đổi riêng qua LINE.",
+  "status": "21/12: chuyển về bản nháp, không đăng (thay bằng da-mat-21-27-12.json)"
  },
  {
   "id": "th-1224-2200",
@@ -677,7 +683,8 @@
   "images": [
    "docs/sns/kho-bai/img/en-1225.png"
   ],
-  "notes": "Giá + điều kiện = menu-data.js opening (bản en). Kiểm thời gian khai trương còn hiệu lực. Ảnh: menu/one, magnet, simple (Unsplash)."
+  "notes": "Giá + điều kiện = menu-data.js opening (bản en). Kiểm thời gian khai trương còn hiệu lực. Ảnh: menu/one, magnet, simple (Unsplash).",
+  "status": "21/12: chuyển về bản nháp, không đăng (thay bằng da-mat-21-27-12.json)"
  },
  {
   "id": "ig-1225-c",
@@ -705,7 +712,8 @@
   "images": [
    "docs/sns/kho-bai/img/vi-1225.png"
   ],
-  "notes": "Giá + điều kiện = menu-data.js opening (bản vi). Kiểm thời gian khai trương còn hiệu lực. Ảnh: menu/one, magnet, simple (Unsplash)."
+  "notes": "Giá + điều kiện = menu-data.js opening (bản vi). Kiểm thời gian khai trương còn hiệu lực. Ảnh: menu/one, magnet, simple (Unsplash).",
+  "status": "21/12: chuyển về bản nháp, không đăng (thay bằng da-mat-21-27-12.json)"
  },
  {
   "id": "th-1225-2200",
@@ -798,7 +806,8 @@
   "images": [
    "docs/sns/kho-bai/img/en-1226.png"
   ],
-  "notes": "ムダ毛ケア: mẹo chuẩn bị/sau, không giá, không thời lượng, không tên máy, không 'permanent', không hứa kết quả. Thẻ chữ."
+  "notes": "ムダ毛ケア: mẹo chuẩn bị/sau, không giá, không thời lượng, không tên máy, không 'permanent', không hứa kết quả. Thẻ chữ.",
+  "status": "21/12: chuyển về bản nháp, không đăng (thay bằng da-mat-21-27-12.json)"
  },
  {
   "id": "ig-1226-c",
@@ -826,7 +835,8 @@
   "images": [
    "docs/sns/kho-bai/img/vi-1226.png"
   ],
-  "notes": "Cùng ý với IG carousel 24/12 nhưng viết riêng cho người Việt mới ở Nhật. Kiểm với thợ như ghi chú ig-1224-c. Thẻ chữ."
+  "notes": "Cùng ý với IG carousel 24/12 nhưng viết riêng cho người Việt mới ở Nhật. Kiểm với thợ như ghi chú ig-1224-c. Thẻ chữ.",
+  "status": "21/12: chuyển về bản nháp, không đăng (thay bằng da-mat-21-27-12.json)"
  },
  {
   "id": "th-1226-2200",

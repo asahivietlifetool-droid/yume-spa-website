@@ -9,23 +9,23 @@
  "articles": [
   {
    "slug": "grand-opening",
-   "date": "2026-12-01",
+   "date": "2026-12-19",
    "cat": "news",
    "img": "yume-s-flowers",
    "real": true,
    "title": {
-    "ja": "12月12日ご来店受付開始・12月19日グランドオープンのお知らせ",
-    "vi": "Yume đón khách từ 12/12, khai trương 19/12",
-    "en": "Guests welcome from 12 December, grand opening on the 19th"
+    "ja": "12月19日、竹ノ塚にグランドオープンしました",
+    "vi": "Yume đã khai trương ngày 19/12",
+    "en": "We opened on 19 December"
    },
    "desc": {
-    "ja": "竹ノ塚駅東口から徒歩1分のネイル＆フェイシャルサロンがオープンします。初回限定価格と先着50名様500円引きのご案内です。",
+    "ja": "竹ノ塚駅東口から徒歩1分のネイル＆フェイシャルサロンです。初回限定価格と先着50名様500円引きのご案内です。",
     "vi": "Tiệm nail và chăm sóc da mặt cách ga Takenotsuka cửa Đông 1 phút đi bộ. Giá lần đầu và ưu đãi trừ thêm ¥500 cho 50 khách đầu.",
     "en": "A nail and facial salon 1 minute from Takenotsuka Station East Exit. First-visit prices and ¥500 off for our first 50 guests."
    },
    "body": {
     "ja": [
-     "竹ノ塚駅東口から徒歩1分の場所に、ネイルとフェイシャルケアのサロン「Yume Beauty Spa & Nail」がオープンします。12月12日（土）からご来店いただけます。グランドオープンは12月19日（土）です。",
+     "竹ノ塚駅東口から徒歩1分の場所に、ネイルとフェイシャルケアのサロン「Yume Beauty Spa & Nail」がオープンしました。12月12日（土）からお客様をお迎えし、19日（土）にグランドオープンの日を迎えました。お祝いのお花やメッセージをくださった皆さま、ありがとうございます。",
      { "h": "営業時間" },
      "毎日10:00〜22:00（最終受付20:30）。お仕事帰りにも立ち寄りやすい時間まで営業しています。",
      { "h": "オープン記念の初回限定価格（税込）" },
@@ -35,7 +35,7 @@
      "WEB予約またはLINE（@534zwthb）で承ります。日本語・ベトナム語でご案内します（英語は翻訳ツールを使用して対応いたします）。"
     ],
     "vi": [
-     "Yume Beauty Spa & Nail mở ở ngay cửa Đông ga Takenotsuka, đi bộ 1 phút. Tiệm bắt đầu đón khách từ thứ Bảy 12/12, khai trương chính thức thứ Bảy 19/12.",
+     "Yume Beauty Spa & Nail mở ở ngay cửa Đông ga Takenotsuka, đi bộ 1 phút. Tiệm đón khách từ thứ Bảy 12/12 và đã khai trương thứ Bảy 19/12. Cảm ơn mọi người đã ghé chơi, gửi hoa và lời chúc.",
      { "h": "Giờ mở cửa" },
      "Mỗi ngày 10:00–22:00 (nhận khách cuối 20:30), tan làm ghé vẫn kịp.",
      { "h": "Giá lần đầu dịp khai trương (đã gồm thuế)" },
@@ -45,7 +45,7 @@
      "Đặt lịch online hoặc nhắn LINE @534zwthb. Tụi mình nói tiếng Việt và tiếng Nhật; tiếng Anh thì tụi mình hỗ trợ qua công cụ dịch."
     ],
     "en": [
-     "Yume Beauty Spa & Nail is opening 1 minute's walk from the East Exit of Takenotsuka Station. We start welcoming guests on Saturday 12 December, and the grand opening is on Saturday 19 December.",
+     "Yume Beauty Spa & Nail is now open, 1 minute's walk from the East Exit of Takenotsuka Station. We welcomed our first guests on Saturday 12 December and held our grand opening on Saturday 19 December. Thank you to everyone who came by and sent flowers.",
      { "h": "Opening hours" },
      "Every day, 10:00–22:00 (last entry 20:30), so you can still come in after work.",
      { "h": "Grand opening prices for first visits (tax included)" },

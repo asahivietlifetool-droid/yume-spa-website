@@ -9,10 +9,18 @@ Từ 20/12/2026:
 
 Đã góp ý qua ChatGPT YUME-ENG-01 (20/12): hướng đi đúng; agent không tự bấm thích/theo dõi hàng loạt; chia sẻ story và ghim bài phải được giám đốc cho phép.
 
+## Kiểu bài từ 21/12/2026 (giám đốc) – áp dụng cho cả nhân viên và agent
+- **Dừng hẳn bài kiểu thẻ chữ, bảng giá** (nền be, khung vàng, danh sách giá). Bài phải là ảnh hoặc video thật của quán, ảnh chiếm gần hết khung.
+- Tỷ lệ mỗi 10 bài: **7 da mặt, 3 móng**. Móng tạm dừng tới khi có ảnh mới: nhân viên thấy ảnh móng hiện có chưa đẹp.
+- Chữ trên ảnh: tối đa 2 dòng ngắn, font không chân đậm, màu trắng thêm một chỗ hồng, một ô giá nhỏ. **Không dùng font có chân màu vàng kiểu cũ.**
+- Chữ không che mặt khách. Không ảnh trước/sau, không ảnh dựng máy, không hứa kết quả.
+- 7 bài da mặt 21–27/12 giám đốc giao agent đăng: `docs/sns/kho-bai/da-mat-21-27-12.json`. Ngoài các bài được giao như vậy, agent vẫn không tự viết bài mới.
+- Bài FB không dán link website: mỗi tháng Facebook chỉ cho Trang đăng 8 bài có link (Trang 竹ノ塚 đã hết lượt tới 1/1/2027). Ghi "プロフィールのリンク / link ở trang cá nhân / the link on our page".
+
 ## Quyền hiện tại (giám đốc đổi bằng cách sửa dòng này)
 - Chia sẻ bài nhân viên lên story của tiệm: **ĐÃ CHO PHÉP** (giám đốc 21/12/2026: "Cho phép AI tự chia sẻ story"). Cách làm ở mục "Chia sẻ story" dưới đây.
 - Ghim bài tốt nhất tuần: **CHƯA CHO PHÉP**. Agent chỉ đề xuất, không tự ghim.
-- Bài đã hẹn giờ từ trước 21–26/12 (Threads, FB 3 Trang, X, Google, story): **giám đốc 21/12 cho chạy nốt đến 26/12**, không hủy. Đây là bài cũ của agent, không tính là bài nhân viên (chữ ở `docs/sns/threads/lich-threads.json`, `docs/sns/kho-bai/da-long-19-12.json`, `docs/sns/kho-bai/tuan-20-26-12.json`, `docs/sns/story/stories-3-26-12.json`), nhưng vẫn trả lời bình luận dưới các bài này. Sau 26/12 không còn bài hẹn nào.
+- Bài đã hẹn giờ từ trước 21–26/12 (Threads, FB 3 Trang, X, Google, story): **giám đốc 21/12 cho chạy nốt đến 26/12**. Tối 21/12 giám đốc bảo dừng kiểu thẻ: 15 bài thẻ FB 22–26/12 đã về bản nháp, 15 story thẻ dời sang 15/1/2027, 3 bài Google đổi sang ảnh thật. Bài chữ ở X và Threads vẫn chạy. Đây là bài cũ của agent, không tính là bài nhân viên (chữ ở `docs/sns/threads/lich-threads.json`, `docs/sns/kho-bai/da-long-19-12.json`, `docs/sns/kho-bai/tuan-20-26-12.json`, `docs/sns/story/stories-3-26-12.json`), nhưng vẫn trả lời bình luận dưới các bài này. Sau 26/12 không còn bài hẹn nào.
 
 ## Chia sẻ story (đã cho phép từ 21/12/2026)
 - **Bài được chia sẻ:** bài nhân viên mới, đã qua bước kiểm, không có lỗi. Bài có lỗi thì chờ sửa xong mới chia sẻ. Không chia sẻ lại bài hẹn giờ cũ của agent (đến 26/12 đã có story hẹn sẵn).

@@ -21,6 +21,12 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
 - Không agent nào nhập mật khẩu/OTP, tạo tài khoản, gửi thư thay giám đốc khi chưa được cho phép rõ.
 
 **Việc cho agent máy nhà:** (agent phụ ghi thêm vào đây)
+- **21/12/2026 tối – KIỂM TRA TOÀN BỘ + ĐỔI KIỂU BÀI MẠNG XÃ HỘI.**
+  - **Kiểu bài mới (giám đốc):** dừng bài thẻ chữ và bảng giá, chỉ dùng ảnh, video thật; 7 mặt : 3 móng; không font có chân màu vàng; ảnh móng tạm dừng tới khi có ảnh mới. Quy tắc: `docs/sns/DAY-TUONG-TAC-BAI-NHAN-VIEN.md`. 7 bài da mặt 21–27/12: `docs/sns/kho-bai/da-mat-21-27-12.json` (FB 3 Trang đủ; Instagram còn bài 2, 4, 6, 7).
+  - **Instagram và Threads đang dùng: @booking.yumespa.takenotsuka.** Mọi chỗ bên dưới ghi @yumebeautyspa_takenotsuka là tên cũ, không còn. Chưa nối Trang FB; tiểu sử còn ghi 女性向け光脱毛 trong khi menu đã có C4 cho nam.
+  - **App nhân viên bản 54** đã viết và kiểm xong (repo `yume-staff-app` 744ee1f), **chưa triển khai**, chờ giám đốc nói "Cho triển khai". Bản đang chạy: 53.
+  - **Đối chiếu:** trang đặt lịch Square công khai khớp `menu-data.js` 63/63 món cả giá lẫn phút; bot LINE trả lời /health; bài khai trương trên web đã chuyển sang thì đã mở cửa.
+  - **Lịch chạy tự động của Claude** (các task `yume-*`) kẹt ở bước chờ duyệt quyền từ khoảng 18/12: giám đốc đổi chế độ quyền trong trang của từng task.
 - **21/12/2026 – MENU BẢN 3, giám đốc duyệt toàn bộ ("duyệt tất cả… update lên hết đi").** Nguồn: `assets/js/menu-data.js` (commit 1eaf519). Thay cho mọi giá và quy tắc cũ về da mặt, chăm sóc lông, combo ghi bên dưới.
   - Đổi chính: da mặt có tên mới + 2 món mới (B1), da mặt cao cấp có giá niêm yết (B2, bỏ hẳn "店頭でご案内"), Yume プリヴェ 3–6 tháng (B3), メンズフェイシャル (B4), メンズ光ムダ毛ケア (C4: râu/mặt nhân viên nữ, vùng khác nhân viên nam đặt trước, không VIO/toàn thân), combo Petit Set ¥5,980 và Hand Care Set ¥7,700, フットワンカラー ¥6,600. Gói: da mặt 5回, lông 6回, đều 12％OFF; **bỏ gói 12回 và 1年プラン**. Khách mới đến 25/1/2027: thêm ワンカラー＋フェイシャル40分 ¥8,800, 毛穴クレンジングフェイシャル60分 ¥7,700.
   - **Đã lên:** website 3 thứ tiếng + PDF in 2 bản (Nhật+Việt, Nhật+Anh); app nhân viên (menu tự đồng bộ, 142 mục khớp); Google Dịch vụ (27 mục, đọc lại không còn mục cũ; Google ghi có thể mất tới 1 ngày mới hiện hết); bot LINE (nhánh `claude/line-ai-01`, commit c2157d7, 139 test + 22/22 workerd, bản đang chạy d7aeaab8; bản trước để quay lại: 28e150a7).
