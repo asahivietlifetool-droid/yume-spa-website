@@ -878,6 +878,8 @@ html.ms-open, html.ms-open body { overflow: hidden; }
 .fm-find details[open] summary::after { content: "－"; }
 .fm-find details[open] summary, .fm-find summary:hover { border-left-color: var(--gold); background: var(--paper-warm); }
 .fm-q { flex: 1; }
+.fm-q b { display: block; font-size: 1.12rem; }
+.fm-q small { display: block; font-size: .9rem; font-weight: 500; color: var(--ink-soft); }
 .fm-from { font-size: .95rem; white-space: nowrap; color: var(--wine); }
 .fm-find details[open] .fm-from { display: none; }
 html[lang="ja"] .fm-find, html[lang="ja"] .fm-lead, html[lang="ja"] .fm-step { word-break: auto-phrase; }

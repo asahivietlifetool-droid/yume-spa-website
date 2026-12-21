@@ -21,6 +21,10 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
 - Không agent nào nhập mật khẩu/OTP, tạo tài khoản, gửi thư thay giám đốc khi chưa được cho phép rõ.
 
 **Việc cho agent máy nhà:** (agent phụ ghi thêm vào đây)
+- **21/12/2026 đêm – DA MẶT: CHỌN THEO ĐIỀU KHÁCH LO** (giám đốc: khách quan tâm nhất mụn, nám, nếp nhăn, chân chim, sáng da, căng bóng). `faceFinder` trong `menu-data.js` có thêm `tag` (tên nỗi lo), 10 mục, năm mục đầu là năm nỗi lo trên. Trang chủ và đầu nhóm B của menu dùng chung.
+  - Quy tắc viết: `tag` và `q` nêu nỗi lo bằng lời khách; `a` nói việc tiệm làm trước, giới hạn sau. Không viết là gói nào làm mờ nám, xóa nếp nhăn, đổi màu da, nâng cơ mặt hay xóa vết sau mụn. Căn cứ: 「エステティックの広告表記に関するガイドライン」 của 日本エステティック振興協議会 xếp 「シミ・シワの解消」「小じわ改善」「ニキビの改善」「美白効果」「肝斑除去」 vào cách viết có vấn đề.
+  - Lấy nhân mụn (面皰圧出法, J057-2) nằm trong bảng thủ thuật của phòng khám (医科診療報酬点数表). Web và menu in hướng khách có mụn sưng đỏ hoặc muốn lấy nhân mụn sang 皮膚科. Không đặt tên khác cho việc này trong menu.
+  - ChatGPT soát (YUME-FACE-11), đã tự đối chiếu nguồn. PDF tải về và bản in nhóm B dựng lại.
 - **21/12/2026 tối – KIỂM TRA TOÀN BỘ + ĐỔI KIỂU BÀI MẠNG XÃ HỘI.**
   - **Kiểu bài mới (giám đốc):** dừng bài thẻ chữ và bảng giá, chỉ dùng ảnh, video thật; 7 mặt : 3 móng; không font có chân màu vàng; ảnh móng tạm dừng tới khi có ảnh mới. Quy tắc: `docs/sns/DAY-TUONG-TAC-BAI-NHAN-VIEN.md`. 7 bài da mặt 21–27/12: `docs/sns/kho-bai/da-mat-21-27-12.json` (FB 3 Trang đủ; Instagram còn bài 2, 4, 6, 7).
   - **Instagram và Threads đang dùng: @booking.yumespa.takenotsuka.** Mọi chỗ bên dưới ghi @yumebeautyspa_takenotsuka là tên cũ, không còn. Chưa nối Trang FB; tiểu sử còn ghi 女性向け光脱毛 trong khi menu đã có C4 cho nam.

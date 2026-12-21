@@ -119,7 +119,7 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
     const opts = x.opts.map((o) => ({ ...o, it: byCode(o.ref) }));
     const low = Math.min(...opts.map((o) => o.it.price));
     const p = opts.length < 2 ? yen(low) : lang === "ja" ? `${yen(low)}<small>〜</small>` : `<small>${esc(u.from)}</small>${yen(low)}`;
-    return `<details name="m-fq"${i ? "" : " open"}><summary><img src="${up}assets/img/menu/${x.img}-360.webp" width="360" height="450" loading="lazy" decoding="async" alt=""><b>${esc(L(x.q))}${l2(x.q)}</b><span class="m-find-from">${p}</span></summary>
+    return `<details name="m-fq"${i ? "" : " open"}><summary><img src="${up}assets/img/menu/${x.img}-360.webp" width="360" height="450" loading="lazy" decoding="async" alt=""><span class="m-find-q"><b>${esc(L(x.tag))}${l2(x.tag)}</b><span>${esc(L(x.q))}</span></span><span class="m-find-from">${p}</span></summary>
         <div><p>${esc(L(x.a))}</p>
         <ul>${opts.map((o) => `<li><a href="#${o.ref}"><b>${esc(L(o.it.n))}</b><span class="m-find-min">${esc(o.it.min + u.min)}</span><span class="m-find-yen">${yen(o.it.price)}</span><small>${esc(L(o.k))}</small></a></li>`).join("")}</ul></div></details>`;
   }).join("\n      ")}

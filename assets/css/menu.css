@@ -196,7 +196,9 @@ h1, h2 { margin: 0; font-weight: 500; }
 .m-find details[open] summary::after { content: "－"; }
 .m-find summary:hover, .m-find details[open] summary { background: var(--silk-deep); }
 .m-find summary img { flex: 0 0 72px; width: 72px; height: 72px; object-fit: cover; background: var(--silk-deep); }
-.m-find summary b { flex: 1; font-size: 1.1rem; font-weight: 700; }
+.m-find-q { flex: 1; }
+.m-find-q b { display: block; font-size: 1.2rem; font-weight: 700; }
+.m-find-q > span { display: block; font-size: .94rem; color: var(--ink-soft); }
 .m-find-from { font-weight: 700; color: var(--wine); white-space: nowrap; }
 .m-find-from small { font-size: .8em; font-weight: 500; }
 .m-find details[open] .m-find-from { display: none; }
@@ -217,7 +219,7 @@ h1, h2 { margin: 0; font-weight: 500; }
 .m-table tbody th small.m-all { margin-top: .3rem; font-size: .8rem; line-height: 1.55; color: var(--ink-soft); }
 .m-table tr[id] { scroll-margin-top: 4.4rem; }
 .m-table tr:target { background: var(--silk-deep); box-shadow: -10px 0 0 var(--silk-deep), 10px 0 0 var(--silk-deep); }
-@media (max-width: 640px) { .m-find details > div { padding: .3rem .6rem .8rem; } .m-find summary b { font-size: 1.04rem; } }
+@media (max-width: 640px) { .m-find details > div { padding: .3rem .6rem .8rem; } .m-find-q b { font-size: 1.12rem; } }
 .m-table td { padding: .55rem 0 .55rem .8rem; text-align: right; white-space: nowrap; vertical-align: middle; }
 .m-table tbody tr { border-bottom: 1px solid var(--line); }
 

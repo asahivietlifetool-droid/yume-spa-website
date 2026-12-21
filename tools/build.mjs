@@ -123,7 +123,7 @@ function conceptPoem(lang) {
 }
 
 // Khối フェイシャル trang chủ (19/12/2026 ảnh + video; 21/12/2026 làm lại – giám đốc: "không có tý hấp dẫn… cứ chung chung"):
-// trái = 4 ảnh / video thật có chú thích (soi da → xông hơi → làm tay → mặt nạ), phải = chọn theo câu tả da (menu-data.js faceFinder, mở từng câu).
+// trái = 4 ảnh / video thật có chú thích (soi da → xông hơi → làm tay → mặt nạ), phải = chọn theo điều khách lo (menu-data.js faceFinder: tag + câu khách nói, mở từng câu).
 // Tên, phút, giá lấy từ món gốc. Video không tiếng, chỉ tải và chạy khi cuộn tới, có nút dừng (main.js). Giá "¥…〜" tính từ g-facial.
 function facialMedia(lang) {
   const u = M.ui[lang]; const byId = Object.fromEntries(M.cats.map((c) => [c.id, c]));
@@ -140,7 +140,7 @@ function facialMedia(lang) {
   const finder = F.items.map((x, i) => {
     const opts = x.opts.map((o) => ({ ...o, it: byCode(o.ref) }));
     const low = Math.min(...opts.map((o) => o.it.price));
-    return `<details name="fm-q"${i ? "" : " open"}><summary><span class="fm-q">${esc(L(x.q))}</span><span class="fm-from">${opts.length > 1 ? from(low) : yen(low)}</span></summary>
+    return `<details name="fm-q"${i ? "" : " open"}><summary><span class="fm-q"><b>${esc(L(x.tag))}</b><small>${esc(L(x.q))}</small></span><span class="fm-from">${opts.length > 1 ? from(low) : yen(low)}</span></summary>
           <div class="fm-a"><p>${esc(L(x.a))}</p>
           <ul>${opts.map((o) => `<li><a href="menu/#${o.ref}" data-ms-skip><b>${esc(L(o.it.n))}</b><span class="fm-min">${esc(o.it.min + u.min)}</span><span class="fm-yen">${yen(o.it.price)}</span><small>${esc(L(o.k))}</small></a></li>`).join("")}</ul></div></details>`;
   }).join("\n        ");
