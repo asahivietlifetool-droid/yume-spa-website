@@ -20,11 +20,18 @@ Không sửa tay các tệp `.html`/`.pdf`. Sửa `tools/hop-dong.mjs` rồi ch�
 
 | | Gói | Thời hạn | Trả tiền | Phí hủy giữa chừng |
 |---|---|---|---|---|
-| A | フェイシャル 5回 | 6 tháng | Trả hết khi ký | Không thu |
-| B | 光ムダ毛ケア 6回 (người lớn, bé gái 7–14, nam) | 12 tháng | Trả hết khi ký; trên ¥50,000 chỉ tiền mặt, chuyển khoản | Không thu |
+| A | フェイシャル 5回 | 6 tháng | Trả hết khi ký: tiền mặt, chuyển khoản, thẻ (1 lần) | Không thu |
+| B | 光ムダ毛ケア 6回 (người lớn, bé gái 7–14, nam) | 12 tháng | Trả hết khi ký: như A; trên ¥50,000 chỉ tiền mặt, chuyển khoản | Không thu |
 | C | プリヴェ Crystal / Platinum / Royal | 3 / 4 / 6 tháng | 35% khi ký, 65% sau lần 3 trước lần 4; tiền mặt, chuyển khoản | Trước lần 4: không thu. Từ lần 4: số thấp hơn giữa ¥20,000 và 10% phần còn lại |
 
-Luật chỉ bắt buộc với gói **trên 1 tháng và trên ¥50,000**. Vì dùng chung một mẫu, gói nhỏ hơn cũng được hủy trong 8 ngày và dừng giữa chừng.
+**Hủy trong 8 ngày** (giám đốc chốt 21/12/2026): chỉ cho hợp đồng **trên 1 tháng và trên ¥50,000**: gói C và gói B trên ¥50,000. Từ ¥50,000 trở xuống không có quyền này. **Dừng giữa chừng** thì gói nào cũng được.
+
+Hai trường hợp gói nhỏ vẫn được hủy 8 ngày theo luật, nhân viên phải nhớ:
+
+- **Bán chung nhiều gói** (chào như một liệu trình, hoặc phải mua cả hai mới có ưu đãi) và tổng trên ¥50,000: tính là một hợp đồng lớn. Không tách hóa đơn để né luật.
+- **Chặn khách ngoài đường rồi dẫn về tiệm**, hoặc nhắn tin/gọi mời đến mà giấu là sẽ chào gói, hoặc nhắn khách mới "chỉ bạn mới có giá đặc biệt này": thành 訪問販売. Phát tờ rơi ở ga và mời ngay trước cửa tiệm thì **không** sao. Mời soi da miễn phí thì nói luôn là có giới thiệu gói.
+
+**Không nhận QR và tiền điện tử cho gói nhiều buổi** (Airペイ加盟店規約 Điều 29 và 特約 QR). Thẻ chỉ dùng cho gói từ ¥50,000 trở xuống, trả 1 lần; nếu khách hủy khi chưa làm buổi nào thì hủy toàn bộ giao dịch thẻ.
 
 ## Cách in
 
@@ -34,7 +41,7 @@ In màu, **100% (Actual size)**, không chọn "Fit to page" (chữ nhỏ hơn 8
 
 1. Đưa 概要書面, ghi ngày giao, tên khách, tên người giải thích. Đọc cùng khách phần khung đỏ, thời hạn, cách trả tiền.
 2. Khách quyết định rồi mới điền 契約書面: đánh dấu **một** gói; món hoặc vùng; số phút; giá gói và đơn giá (A: giá gói ÷ 5, B: giá gói ÷ 6, bỏ lẻ dưới ¥1; C in sẵn); tổng tiền; ngày bắt đầu – ngày hết hạn; cách trả.
-3. Ghi tên nhân viên ký và ngày giao 契約書面. Khách ký, ký thêm ô 受領の確認. Ngày khách nhận 契約書面 là **ngày 1** của 8 ngày.
+3. Ghi tên nhân viên ký và ngày giao 契約書面. Khách ký, ký thêm ô 受領の確認. Với hợp đồng trên ¥50,000, ngày khách nhận 契約書面 là **ngày 1** của 8 ngày.
 4. Khách dưới 18 tuổi: cha mẹ hoặc người giám hộ đứng tên và ký; đánh dấu ô đồng ý. Dưới 15 tuổi: lần nào cũng phải đi cùng. Gói nhiều buổi không cần giấy đồng ý riêng nữa; làm lẻ từng lần thì vẫn cần.
 5. Gia hạn: ghi ngày mới, lý do, tên người phụ trách vào ô 延長したとき trên cả hai bản.
 
@@ -55,7 +62,7 @@ Bản của tiệm giữ nơi khóa được, **7 năm**. Không chụp vào nh�
 1. Viết tay tên 代表社員; nếu trụ sở đăng ký khác địa chỉ tiệm thì điền thêm.
 2. Nhờ 行政書士 / 消費生活センター đọc bản in. Hỏi thêm: phí hủy của C theo trần Điều 49; câu hết hạn (特約 2); câu 抗弁の接続 khi khách trả thẻ.
 3. **Luật Điều 45**: gói thu trên ¥50,000 trước buổi đầu (Platinum, Royal, gói lông trên ¥50,000) thì phải có sẵn 貸借対照表, 損益計算書, 事業報告書 cho khách xem khi yêu cầu. Công ty chưa hết năm tài chính đầu: hỏi 行政書士 / kế toán.
-4. Có áp dụng quyền hủy 8 ngày cho cả gói từ ¥50,000 trở xuống không (mẫu đang ghi **có**; luật không bắt buộc).
+4. Hỏi Airペイ: 特約 QR có ghi 脱毛 trong danh sách không được thu bằng QR; triệt lông **từng lần** có nhận PayPay… được không? Chưa hỏi xong thì nhận tiền mặt hoặc thẻ cho triệt lông.
 5. Muốn gửi giấy bằng email phải có thủ tục xin đồng ý riêng (Điều 42 khoản 4). Mẫu này là giấy in.
 
 ## Nguồn đã đọc
@@ -65,4 +72,6 @@ Bản của tiệm giữ nơi khóa được, **7 năm**. Không chụp vào nh�
 - 施行規則 Điều 92–94 (các mục bắt buộc, khung đỏ chữ đỏ, từ 8pt): https://laws.e-gov.go.jp/law/351M50000400089
 - 消費者契約法 Điều 9–11: https://laws.e-gov.go.jp/law/412AC0000000061
 - 消費者庁 逐条解説 Điều 11: 特商法49条2項 thuộc danh sách quy định riêng liên quan tới Điều 9 khoản 1 mục 1: https://www.caa.go.jp/policies/policy/consumer_system/consumer_contract_act/annotations/
+- 消費者庁 逐条解説 特商法 Điều 41 (hợp đồng "一体") và Điều 2 (キャッチセールス, phát tờ rơi không thuộc diện): https://www.no-trouble.caa.go.jp/pdf/20240319la03_08.pdf , https://www.no-trouble.caa.go.jp/pdf/20240319la03_02.pdf
+- Airペイ加盟店規約 Điều 29, QR決済に関する特約: https://cdn.p.recruit.co.jp/terms/ary-t-1004/index.html
 - 割賦販売法 Điều 2 (trả 2 lần không phải bán trả góp): https://laws.e-gov.go.jp/law/336AC0000000159

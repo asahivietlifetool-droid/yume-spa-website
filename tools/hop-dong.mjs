@@ -50,7 +50,12 @@ function render(second) {
 
   const priveContent = (p) => p.st.map((s) => `${s.it.n.ja} ${s.it.min}分×${s.x}回`).join("、");
 
-  const coolingOff = `<ol>
+  // Giám đốc 21/12/2026: hủy 8 ngày CHỈ cho gói luật bắt buộc. Ghi theo số tiền, không theo tên gói: gói bán chung bị cộng tiền
+  // (消費者庁 逐条解説 第41条), khách bị chặn ngoài đường dẫn về tiệm thì gói nhỏ cũng được hủy (第2条1項2号).
+  const coolingOff = `<p><b>${T("対象は、提供期間が1か月を超え、契約総額（税込）が5万円を超えるエステ契約です。一体として契約する複数のコースは合計額で判断します。5万円以下の契約は対象外です（訪問販売など、法令で認められる場合を除きます）。",
+      "Áp dụng cho hợp đồng dài hơn 1 tháng và tổng tiền trên ¥50,000 (gồm thuế). Nhiều gói ký chung thì tính tổng. Từ ¥50,000 trở xuống không áp dụng, trừ khi luật cho phép.",
+      "Applies to contracts over 1 month and over ¥50,000 in total (tax included). Courses contracted together count as one total. It does not apply to ¥50,000 or less, except where the law allows it.")}</b></p>
+  <ol>
     <li>${T("ご契約者は、契約書面を受け取った日から起算して8日を経過するまで（受け取った日を1日目として8日以内）は、書面または電磁的記録（電子メール等）により、理由を問わずこの契約を解除（クーリング・オフ）できます。例：1月10日に受け取った場合は1月17日まで。",
       "Trong 8 ngày (ngày nhận 契約書面 là ngày 1), khách được hủy hợp đồng bằng giấy hoặc email, không cần lý do. Ví dụ nhận ngày 10/1 thì hủy được đến hết 17/1.",
       "Within 8 days (the day you receive the contract document is day 1) you may cancel in writing or by email, for any reason. Example: received on 10 January, you may cancel until 17 January.")}</li>
@@ -64,7 +69,7 @@ function render(second) {
     <p>${T(`通知の送り先：${ADDR}　合同会社朝日越南ライフ（${SHOP}）宛／電子メールの場合は ${MAIL}`, "Gửi thông báo tới địa chỉ hoặc email trên.", "Send the notice to the address or email above.")}</p>`;
 
   const cancel = `<ol>
-    <li>${T("契約書面を受け取った日から起算して8日（クーリング・オフの期間が延びたときはその期間）を経過した後は、理由を問わず、将来に向かってこの契約を解除（中途解約）できます。", "Sau 8 ngày, khách vẫn được dừng hợp đồng cho các buổi còn lại, không cần lý do.", "After the 8 days you may still end the contract for the remaining visits, for any reason.")}</li>
+    <li>${T("すべてのコースは、有効期間内であれば、理由を問わず、将来に向かって解除（中途解約）できます（クーリング・オフの対象となる契約は、その期間が過ぎた後）。", "Gói nào cũng được dừng cho các buổi còn lại khi còn hạn, không cần lý do (gói được hủy 8 ngày: sau khi hết 8 ngày).", "You may end any course for the remaining visits within the term, for any reason (for contracts with cooling-off, after that period).")}</li>
     <li>${T("特定商取引法の対象となる契約について、当店が請求できる額の上限（これに法定利率による遅延損害金を加えた額）は、施術開始前は2万円、施術開始後は「提供済みの施術の対価」と「2万円または契約残額の10％のいずれか低い額」の合計です。", "Mức tối đa luật cho phép tiệm thu (cộng tiền lãi chậm trả theo luật): chưa làm buổi nào thì ¥20,000; đã làm thì tiền các buổi đã làm cộng số thấp hơn giữa ¥20,000 và 10% phần còn lại.", "The legal maximum we may charge (plus statutory late interest): ¥20,000 before the first visit; after that, the price of visits received plus the lower of ¥20,000 or 10% of the remaining contract value.")}</li>
     <li>${T("<b>当店の取扱い（特約）</b>：A・Bのコースは解約手数料をいただきません。Cのプログラムは、第4回の施術開始前まで解約手数料をいただきません。第4回の施術開始後は、「2万円」と「契約残額の10％」のいずれか低い額（1円未満切捨て）を解約手数料とします。", "<b>Cách tính của tiệm</b>: gói A, B không thu phí hủy. Gói C không thu phí nếu dừng trước khi bắt đầu lần thứ 4; từ lần thứ 4 thu số thấp hơn giữa ¥20,000 và 10% phần còn lại.", "<b>Our terms</b>: no cancellation fee for A and B. For C, no fee if you stop before the 4th visit begins; after that, the lower of ¥20,000 or 10% of the remaining contract value.")}</li>
     <li>${T("精算：「提供済みの施術の対価」は、契約書面に記載した各施術の契約単価を、実際に提供した施術の分だけ合計した額です。「契約残額」は、コース代金から提供済みの施術の対価を引いた額です。お支払い済みの額から、提供済みの施術の対価と解約手数料を引いた額を、速やかにご返金します（現金・振込、またはご利用の決済の取消し。費用は当店負担）。お支払い済みの額が不足するときは、差額をお支払いいただきます。", "Quyết toán: tiền các buổi đã làm = cộng đơn giá ghi trong hợp đồng của từng buổi đã làm. Tiệm hoàn số tiền đã nhận trừ tiền các buổi đã làm và phí hủy (nếu có), sớm nhất có thể. Nếu số đã trả chưa đủ, khách trả phần thiếu.", "Settlement: visits received are the sum of the contract unit prices of the visits actually given. We promptly refund what you have paid, less visits received and the fee (if any). If the amount paid is not enough, you pay the difference.")}</li></ol>`;
@@ -87,9 +92,10 @@ function render(second) {
   const hozen = T("<b>前受金の保全措置：なし。</b>お預かりしたコース代金について、銀行保証・信託などの措置は講じていません。", "<b>Biện pháp bảo đảm tiền trả trước: không có</b> (không có bảo lãnh ngân hàng hay ủy thác).", "<b>Protection of advance payments: none</b> (no bank guarantee or trust).");
   const kanren = T("<b>購入が必要な商品（関連商品）：なし。</b>", "<b>Sản phẩm bắt buộc mua: không có.</b>", "<b>Goods you must buy: none.</b>");
 
-  const pays = T("A・B：ご契約時に全額。総額5万円以下は現金・クレジットカード・電子マネー・QRコード決済・銀行振込、5万円を超える場合は現金・銀行振込。<br>C：ご契約時に35％、第3回の施術後・第4回の施術前までに残りの65％。現金・銀行振込。",
-    "A, B: trả hết khi ký. Tổng từ ¥50,000 trở xuống: tiền mặt, thẻ, ví điện tử, mã QR, chuyển khoản; trên ¥50,000: tiền mặt, chuyển khoản. C: 35% khi ký, 65% sau lần 3 trước lần 4, tiền mặt hoặc chuyển khoản.",
-    "A, B: in full at signing. Up to ¥50,000: cash, card, e-money, QR payment or bank transfer; over ¥50,000: cash or bank transfer. C: 35% at signing, 65% after the 3rd and before the 4th visit, by cash or bank transfer.");
+  // Airペイ加盟店規約 第29条・QR決済特約 (đọc 21/12/2026): gói > ¥50,000 không quẹt thẻ; gói nhỏ quẹt thẻ được vì ≤ 1 năm, có điều khoản dừng và hoàn đủ khi chưa làm; QR không dùng cho gói nhiều buổi.
+  const pays = T("A・B：ご契約時に全額。総額5万円以下は現金・銀行振込・クレジットカード（一括払い）、5万円を超える場合は現金・銀行振込。電子マネー・QRコード決済はご利用いただけません。<br>C：ご契約時に35％、第3回の施術後・第4回の施術前までに残りの65％。現金・銀行振込。",
+    "A, B: trả hết khi ký. Tổng từ ¥50,000 trở xuống: tiền mặt, chuyển khoản, thẻ tín dụng (trả 1 lần); trên ¥50,000: tiền mặt, chuyển khoản. Không nhận tiền điện tử, mã QR. C: 35% khi ký, 65% sau lần 3 trước lần 4, tiền mặt hoặc chuyển khoản.",
+    "A, B: in full at signing. Up to ¥50,000: cash, bank transfer or credit card (one payment); over ¥50,000: cash or bank transfer. No e-money or QR payment. C: 35% at signing, 65% after the 3rd and before the 4th visit, by cash or bank transfer.");
 
   const readRed = (ja, vi, en) => `<div class="red read"><b>${T(ja, vi, en)}</b></div>`;
   const ref = S ? `<p class="note" lang="${S}">${S === "vi" ? "Bản tiếng Nhật là bản chính; chữ tiếng Việt để tham khảo." : "The Japanese text is the official version; the English is for reference."}</p>` : "";
@@ -97,9 +103,9 @@ function render(second) {
   const gaiyo = `<section class="doc gaiyo">
   <div class="topline"><span>${I("交付日", "Ngày giao", "Date given")}：${ymd}</span><span>${I("お客様", "Khách", "Customer")}：${f("m")}様</span><span>${I("説明担当者", "Người giải thích", "Explained by")}：${f("m")}</span></div>
   <h1>${I("コース契約の概要書面", "Bản tóm tắt trước khi ký", "Summary before signing")}</h1>
-  <p class="sub">特定商取引に関する法律第42条第1項にもとづき、ご契約の前にお渡しします。</p>
+  <p class="sub">ご契約の前にお渡しします。特定継続的役務提供契約に当たる場合は、特定商取引法第42条第1項にもとづく書面です。</p>
   ${readRed("ご契約の前に、この書面の内容を十分にお読みください。", "Hãy đọc kỹ giấy này trước khi ký.", "Please read this document carefully before you sign.")}
-  <p>${T("期間が1か月を超え、総額が5万円を超えるコースは、特定商取引法の「特定継続的役務提供（エステティック）」に当たります。当店では5万円以下のコースにも、この書面と同じ条件（クーリング・オフ、中途解約）を適用します。", "Gói dài hơn 1 tháng và trên ¥50,000 thuộc Luật giao dịch thương mại đặc định. Gói từ ¥50,000 trở xuống tiệm cũng áp dụng cùng điều kiện hủy.", "Courses over 1 month and over ¥50,000 fall under the Act on Specified Commercial Transactions. We apply the same cancellation terms to smaller courses too.")}</p>
+  <p>${T("期間が1か月を超え、総額が5万円を超えるコースは、特定商取引法の「特定継続的役務提供（エステティック）」に当たり、クーリング・オフの対象です。中途解約はすべてのコースでできます。", "Gói dài hơn 1 tháng và trên ¥50,000 thuộc Luật giao dịch thương mại đặc định. Quyền hủy trong 8 ngày chỉ dành cho các gói này; dừng giữa chừng thì gói nào cũng được.", "Courses over 1 month and over ¥50,000 fall under the Act on Specified Commercial Transactions. Cooling-off applies to these courses; any course can be ended early.")}</p>
   ${ref}
   ${h2(1, "事業者", "Bên cung cấp", "Service provider")}${company}
   ${h2(2, "役務の内容・提供期間・金額（税込）", "Dịch vụ · thời hạn · giá (đã gồm thuế)", "Services, term and price (tax included)")}
@@ -132,7 +138,7 @@ function render(second) {
   const keiyaku = `<section class="doc keiyaku">
   <div class="topline"><span>${cb}${I("お客様控え", "Bản của khách", "Customer copy")}　${cb}${I("店舗控え", "Bản của tiệm", "Shop copy")}</span><span>${I("契約番号", "Số hợp đồng", "Contract no.")}：${f("m")}</span></div>
   <h1>${I("コース契約書（契約書面）", "Hợp đồng gói dịch vụ", "Course contract")}</h1>
-  <p class="sub">特定商取引に関する法律第42条第2項にもとづき、ご契約の締結後すぐにお渡しします。</p>
+  <p class="sub">ご契約の締結後、遅滞なくお渡しします。特定継続的役務提供契約に当たる場合は、特定商取引法第42条第2項にもとづく書面です。</p>
   ${readRed("この書面の内容を十分にお読みください。", "Hãy đọc kỹ giấy này.", "Please read this document carefully.")}
   ${ref}
   ${h2(1, "契約日・担当者", "Ngày ký · người phụ trách", "Contract date and staff")}
@@ -156,7 +162,7 @@ function render(second) {
   <p class="note">${T("契約単価は1円未満を切り捨てます。A・Bはコース代金÷回数、Cは単品料金×コース代金÷単品合計です。切り捨てた端数は最終回の対価に含みます。施術は当店で、ご予約のうえ行います。施術を行う者の資格等に関する特約はありません。", "Đơn giá bỏ phần lẻ dưới ¥1 (phần lẻ tính vào buổi cuối). A, B: giá gói ÷ số lần. C: giá lẻ × giá gói ÷ tổng giá lẻ. Làm tại tiệm theo lịch hẹn. Không có thỏa thuận riêng về bằng cấp người làm.", "Unit prices are rounded down to ¥1; the remainder is included in the last visit. A, B: price ÷ visits. C: single price × course price ÷ total of single prices. Visits are at our shop by appointment. No special agreement on staff qualifications.")}</p>
   ${h2(5, "お支払いの時期・方法", "Khi nào trả, trả bằng gì", "Payment")}
   <table class="kv"><colgroup><col style="width:19%"><col><col style="width:37%"></colgroup>
-    <tr><th>${I("ご契約時", "Khi ký", "At signing")}</th><td class="h">¥${f("m")}（${ymd}）</td><td>${cb}${I("現金", "tiền mặt", "cash")} ${cb}${I("銀行振込", "chuyển khoản", "transfer")} ${cb}${I("カード等", "thẻ, ví", "card etc.")}（${I("5万円以下のA・Bのみ", "chỉ A, B ≤ ¥50,000", "A, B up to ¥50,000")}）</td></tr>
+    <tr><th>${I("ご契約時", "Khi ký", "At signing")}</th><td class="h">¥${f("m")}（${ymd}）</td><td>${cb}${I("現金", "tiền mặt", "cash")} ${cb}${I("銀行振込", "chuyển khoản", "transfer")} ${cb}${I("クレジットカード", "thẻ", "card")}（${I("5万円以下のA・Bのみ", "chỉ A, B ≤ ¥50,000", "A, B up to ¥50,000")}）</td></tr>
     <tr><th>${I("Cの残金", "Phần còn lại (C)", "Balance (C)")}</th><td class="h">¥${f("m")}（${I("第3回の施術後・第4回の施術前まで", "sau lần 3, trước lần 4", "after 3rd, before 4th visit")}）</td><td>${cb}${I("現金", "tiền mặt", "cash")} ${cb}${I("銀行振込", "chuyển khoản", "transfer")}　${I("受領日", "ngày nhận", "received")} ${f("s")}/${f("s")}</td></tr></table>
   ${h2(6, "提供期間（有効期間）", "Thời hạn", "Term")}
   <table class="kv"><colgroup><col style="width:19%"><col></colgroup>
@@ -218,6 +224,7 @@ h1 .i2{font-size:10pt}
 .sign td{height:12mm;vertical-align:middle}
 .note{font-size:8.1pt;color:#333}
 .keep{break-inside:avoid}
+body:not(.two) .keiyaku{line-height:1.26}body:not(.two) .keiyaku h2{margin-top:1mm}body:not(.two) .keiyaku td.h{height:5.6mm}
 .two .gaiyo{line-height:1.25}.two .gaiyo .l2{line-height:1.15}.two .gaiyo .red,.two .gaiyo h2{margin-top:1mm}
 @media screen and (max-width:600px){.doc{padding:14px;margin:0 0 12px}}
 </style></head><body class="${S ? "two" : "one"}">
