@@ -118,3 +118,4 @@ Chỉ cắt khung và chỉnh sáng nhẹ, không sửa da hay dáng người. K
 | `video/yume-facial-hand-540.mp4` | Thao tác tay khi chăm sóc da, không tiếng | Khối フェイシャルケア |
 
 Không dùng: ảnh ghép 4 khung (trùng ảnh trên), ảnh có bảng tên người tặng hoa chưa cắt.
+- `assets/img/menu/yume-f-{mask,steam,towel,hand}-*.webp` (21/12/2026): ảnh thật chụp tại quán khi làm da mặt, khách đã đồng ý; cắt 4:5, chỉ chỉnh sáng nhẹ.

@@ -56,6 +56,12 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
 
   // Nhãn trên ảnh (18/12/2026): "nail" = 当店施術例, "salon" = 店内, "illust" = hình vẽ (chú thích đã ghi), không ghi = ảnh minh họa → イメージ
   const ptag = (kind) => kind === "illust" ? "" : `<span class="m-ptag${kind ? "" : " is-stock"}">${esc(kind === "nail" ? u.real : kind === "salon" ? u.salon : u.stock)}</span>`;
+  // 21/12/2026 (giám đốc: "không cảm thấy sự khác biệt… cứ chung chung"): món da mặt có key + diff trong menu-data.js
+  // → câu của khách, thẻ vàng = các bước riêng của gói, một câu khác gói bên cạnh ở đâu, rồi toàn bộ các bước (chữ nhỏ).
+  const facialText = (it) => `<small class="m-say">${esc(L(it.pain))}</small>${l2(it.pain, " m-inc2")}` +
+    `<span class="m-keys">${L(it.key).map((k) => `<i>${esc(k)}</i>`).join("")}</span>${S ? `<small class="m-l2 m-inc2">${esc(it.key[S].join(" · "))}</small>` : ""}` +
+    `<small class="m-diff">${esc(L(it.diff))}</small>${l2(it.diff, " m-inc2 m-diff2")}` +
+    `<small class="m-all">${esc(u.inc)}${lang === "ja" ? "：" : ": "}${esc(L(it.inc))}</small>`;
   const catHtml = (c) => {
     const photos = (c.photos || []).map(([img, cap, kind]) =>
       `<figure><img src="${up}assets/img/menu/${img}-360.webp" srcset="${up}assets/img/menu/${img}-360.webp 360w, ${up}assets/img/menu/${img}-720.webp 720w" sizes="(max-width: 640px) 42vw, 170px" width="360" height="450" loading="lazy" decoding="async" alt="${escAttr(L(cap))}">${ptag(kind)}<figcaption>${esc(L(cap))}</figcaption></figure>`).join("");
@@ -75,7 +81,7 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
     if (c.view && [...c.view].sort((x, y) => x - y).join() !== c.items.map((_, k) => k).join()) throw new Error(`${c.id}: view phải liệt kê mỗi món đúng 1 lần`);
     const rows = order.filter((i) => !c.items[i].hidden).map((i) => [c.items[i], i]).map(([it, i]) =>
       (it.sub ? `<tr class="m-sub${it.simg ? " has-img" : ""}"><th scope="colgroup" colspan="${cols}">${it.simg ? `<img class="m-subimg" src="${up}assets/img/menu/${it.simg}-360.webp" srcset="${up}assets/img/menu/${it.simg}-360.webp 360w, ${up}assets/img/menu/${it.simg}-720.webp 720w" sizes="110px" width="360" height="450" loading="lazy" decoding="async" alt="">` : ""}<span>${esc(L(it.sub))}${l2(it.sub)}</span></th></tr>` : "") +
-      `<tr${it.star ? ' class="is-star"' : ""}><th scope="row"><span class="m-no">${c.no}-${i + 1}</span>${esc(L(it.n))}${it.star ? ` <span class="m-star">${esc(u.star)}</span>` : ""}${it.isnew ? ` <span class="m-star m-new">NEW</span>` : ""}${S ? l2(it.n, " m-l2n") : it.en2 && lang !== "en" ? `<small class="m-en2">${esc(it.en2)}</small>` : ""}${it.pain ? `<small class="m-pain"><b>${esc(u.pain)}</b>${esc(L(it.pain))}</small>${l2(it.pain, " m-inc2")}` : it.d ? `<small>${esc(L(it.d))}</small>${l2(it.d)}` : ""}${it.inc ? `<small class="m-inc"><b>${esc(it.pain ? u.care : u.inc)}</b>${esc(L(it.inc))}</small>${l2(it.inc, " m-inc2")}` : ""}${it.why ? `<small class="m-why"><b>${esc(u.why)}</b>${esc(L(it.why))}</small>${l2(it.why, " m-inc2")}` : ""}${c.time && it.min && cc.length ? `<small class="m-tm">${esc(it.min + u.min)}</small>` : ""}</th>` +
+      `<tr id="${c.no}-${i + 1}"${it.star ? ' class="is-star"' : ""}><th scope="row"><span class="m-no">${c.no}-${i + 1}</span>${esc(L(it.n))}${it.star ? ` <span class="m-star">${esc(u.star)}</span>` : ""}${it.isnew ? ` <span class="m-star m-new">NEW</span>` : ""}${S ? l2(it.n, " m-l2n") : it.en2 && lang !== "en" ? `<small class="m-en2">${esc(it.en2)}</small>` : ""}${it.key ? facialText(it) : `${it.pain ? `<small class="m-pain"><b>${esc(u.pain)}</b>${esc(L(it.pain))}</small>${l2(it.pain, " m-inc2")}` : it.d ? `<small>${esc(L(it.d))}</small>${l2(it.d)}` : ""}${it.inc ? `<small class="m-inc"><b>${esc(it.pain ? u.care : u.inc)}</b>${esc(L(it.inc))}</small>${l2(it.inc, " m-inc2")}` : ""}${it.why ? `<small class="m-why"><b>${esc(u.why)}</b>${esc(L(it.why))}</small>${l2(it.why, " m-inc2")}` : ""}`}${c.time && it.min && cc.length ? `<small class="m-tm">${esc(it.min + u.min)}</small>` : ""}</th>` +
       (c.time ? `<td class="m-min">${it.min ? esc(it.min + u.min) : "—"}</td>` : "") +
       `<td class="m-price" data-l="${escAttr(it.free ? "" : one(lang))}">${fmtPrice(it)}</td>` +
       cc.map(([k, , n]) => `<td class="m-six" data-l="${escAttr(u[k])}">${it[k] ? `${total(it[k], it.from)}<small>${perLine(it[k], n)}</small>` : "—"}</td>`).join("") + `</tr>`).join("");
@@ -100,12 +106,24 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
     return `<section class="m-cat${c.compact ? " is-compact" : ""}${side ? " is-side" : ""}${cc.length ? " has-six" : ""}${cc.length > 1 ? " has-six2" : ""}${!isProg && c.items.some((it) => it.pain) ? " is-long" : ""}" id="${c.id}" aria-labelledby="${c.id}-h">
       <header class="m-sec-head"><p class="m-en"><b>${c.no}</b></p><h3 id="${c.id}-h">${esc(L(c.t))}${l2(c.t)}</h3></header>
       ${c.lead ? `<p class="m-lead2 m-catlead">${br(L(c.lead))}</p>${p2(c.lead, " m-catlead")}` : ""}
-      ${c.guide ? `<div class="m-guide"><p class="m-guide-h">${esc(L(c.guideT))}</p><ul>${c.guide.map((g) => `<li><b>${esc(L(g.q))}</b><span>${esc(L(g.a))}</span></li>`).join("")}</ul></div>` : ""}
       ${photos ? `<div class="m-photos">${photos}</div>` : ""}
       <div class="m-body">${isProg ? prog : `<table class="m-table"><thead><tr><th scope="col"></th>${c.time ? `<th scope="col" class="m-min-h">${esc(u.time)}${S ? `<small class="m-l2">${esc(u2.time)}</small>` : ""}</th>` : ""}<th scope="col">${esc(one(lang))}${S ? `<small class="m-l2">${esc(one(S))}</small>` : ""}</th>${cc.map(([k]) => `<th scope="col">${esc(u[k])}${S ? `<small class="m-l2">${esc(u2[k])}</small>` : ""}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table>`}
       ${c.note ? `<p class="m-note">${br(L(c.note))}</p>${p2(c.note, " m-note")}` : ""}</div>
     </section>`;
   };
+  // Chọn gói theo câu tả da (menu-data.js faceFinder), đứng đầu nhóm B: mỗi gói ghi điều chỉ gói đó có, bấm là tới đúng dòng giá
+  const F = M.faceFinder;
+  const finder = `<section class="m-find" id="face-finder" aria-labelledby="face-finder-h"><h3 id="face-finder-h">${esc(L(F.t))}${l2(F.t)}</h3>
+      <p class="m-find-lead">${esc(L(F.lead))}${l2(F.lead)}</p>
+      ${F.items.map((x, i) => {
+    const opts = x.opts.map((o) => ({ ...o, it: byCode(o.ref) }));
+    const low = Math.min(...opts.map((o) => o.it.price));
+    const p = opts.length < 2 ? yen(low) : lang === "ja" ? `${yen(low)}<small>〜</small>` : `<small>${esc(u.from)}</small>${yen(low)}`;
+    return `<details name="m-fq"${i ? "" : " open"}><summary><img src="${up}assets/img/menu/${x.img}-360.webp" width="360" height="450" loading="lazy" decoding="async" alt=""><b>${esc(L(x.q))}${l2(x.q)}</b><span class="m-find-from">${p}</span></summary>
+        <div><p>${esc(L(x.a))}</p>
+        <ul>${opts.map((o) => `<li><a href="#${o.ref}"><b>${esc(L(o.it.n))}</b><span class="m-find-min">${esc(o.it.min + u.min)}</span><span class="m-find-yen">${yen(o.it.price)}</span><small>${esc(L(o.k))}</small></a></li>`).join("")}</ul></div></details>`;
+  }).join("\n      ")}
+    </section>`;
   const cats = M.groups.map((g) => {
     const list = g.cats.map((id) => byId[id]).filter(Boolean);
     const sub = list.length > 1 ? `<nav class="m-toc" aria-label="${escAttr(L(g.t))}">${list.map((c) =>
@@ -113,7 +131,7 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
     return `<section class="m-group" id="${g.id}" aria-labelledby="${g.id}-h">
       <header class="m-group-head"><span class="m-gkey" aria-hidden="true">${g.key}</span><div><h2 id="${g.id}-h">${esc(L(g.t))}${l2(g.t)}</h2></div></header>
       ${g.promo ? `<p class="m-promo">${br(L(g.promo))}</p>${p2(g.promo)}` : ""}
-      ${sub}
+      ${sub}${g.id === "g-facial" ? "\n      " + finder : ""}
 ${list.map(catHtml).join("\n")}
     </section>`;
   }).join("\n");

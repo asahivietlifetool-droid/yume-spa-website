@@ -122,30 +122,47 @@ function conceptPoem(lang) {
     (rest ? `\n        <details class="concept-more"><summary>${esc(t(lang, "concept.more"))}</summary><p class="concept-poem">${esc(rest)}</p></details>` : "");
 }
 
-// Khối ảnh + video chăm sóc da mặt của quán (giám đốc 19/12/2026). Video không tiếng, chỉ tải và chạy khi cuộn tới,
-// có nút dừng (main.js); người dùng chọn giảm chuyển động thì không tự chạy. Giá "¥…〜" tính từ menu-data.js (g-facial).
+// Khối フェイシャル trang chủ (19/12/2026 ảnh + video; 21/12/2026 làm lại – giám đốc: "không có tý hấp dẫn… cứ chung chung"):
+// trái = 4 ảnh / video thật có chú thích (soi da → xông hơi → làm tay → mặt nạ), phải = chọn theo câu tả da (menu-data.js faceFinder, mở từng câu).
+// Tên, phút, giá lấy từ món gốc. Video không tiếng, chỉ tải và chạy khi cuộn tới, có nút dừng (main.js). Giá "¥…〜" tính từ g-facial.
 function facialMedia(lang) {
   const u = M.ui[lang]; const byId = Object.fromEntries(M.cats.map((c) => [c.id, c]));
+  const L = (o) => (o && (o[lang] != null ? o[lang] : o.ja)) || "";
+  const byCode = (code) => { const [no, k] = code.split("-"), x = M.cats.find((c) => c.no === no); if (!x || !x.items[k - 1]) throw new Error("Không có mã " + code); return x.items[k - 1]; };
   const g = M.groups.find((x) => x.id === "g-facial");
   const min = Math.min(...(g.from || g.cats).flatMap((id) => byId[id] ? byId[id].items : []).filter((it) => it.price && !it.soon).map((it) => it.price));
-  const price = lang === "ja" ? `${yen(min)}<small>〜</small>` : `<small>${esc(u.from)}</small>${yen(min)}`;
-  const img = (name, alt) => `<img src="assets/img/menu/${name}-360.webp" srcset="assets/img/menu/${name}-360.webp 360w, assets/img/menu/${name}-720.webp 720w" sizes="(max-width: 760px) 46vw, 320px" width="360" height="450" loading="lazy" decoding="async" alt="${escAttr(alt)}">`;
-  const video = (name) => `<li class="fm-video"><video muted loop playsinline preload="none" poster="assets/video/${name}-poster-540.webp" width="540" height="720" aria-label="${escAttr(t(lang, "fm.cap"))}"><source src="assets/video/${name}-540.mp4" type="video/mp4"></video>` +
-    `<button type="button" class="fm-toggle" data-play="${escAttr(t(lang, "fm.play"))}" data-pause="${escAttr(t(lang, "fm.pause"))}" aria-label="${escAttr(t(lang, "fm.play"))}" hidden></button></li>`;
+  const from = (n) => lang === "ja" ? `${yen(n)}<small>〜</small>` : `<small>${esc(u.from)}</small>${yen(n)}`;
+  const cap = (k) => `<p class="fm-step"><b>${esc(t(lang, "fm." + k))}</b><span>${esc(t(lang, `fm.${k}b`))}</span></p>`;
+  const img = (name, k) => `<li><img src="assets/img/menu/${name}-360.webp" srcset="assets/img/menu/${name}-360.webp 360w, assets/img/menu/${name}-720.webp 720w" sizes="(max-width: 760px) 46vw, 270px" width="360" height="450" loading="lazy" decoding="async" alt="${escAttr(t(lang, "fm." + k))}">${cap(k)}</li>`;
+  const video = (name, k) => `<li class="fm-video"><div><video muted loop playsinline preload="none" poster="assets/video/${name}-poster-540.webp" width="540" height="720" aria-label="${escAttr(t(lang, "fm." + k))}"><source src="assets/video/${name}-540.mp4" type="video/mp4"></video>` +
+    `<button type="button" class="fm-toggle" data-play="${escAttr(t(lang, "fm.play"))}" data-pause="${escAttr(t(lang, "fm.pause"))}" aria-label="${escAttr(t(lang, "fm.play"))}" hidden></button></div>${cap(k)}</li>`;
+  const F = M.faceFinder;
+  const finder = F.items.map((x, i) => {
+    const opts = x.opts.map((o) => ({ ...o, it: byCode(o.ref) }));
+    const low = Math.min(...opts.map((o) => o.it.price));
+    return `<details name="fm-q"${i ? "" : " open"}><summary><span class="fm-q">${esc(L(x.q))}</span><span class="fm-from">${opts.length > 1 ? from(low) : yen(low)}</span></summary>
+          <div class="fm-a"><p>${esc(L(x.a))}</p>
+          <ul>${opts.map((o) => `<li><a href="menu/#${o.ref}"><b>${esc(L(o.it.n))}</b><span class="fm-min">${esc(o.it.min + u.min)}</span><span class="fm-yen">${yen(o.it.price)}</span><small>${esc(L(o.k))}</small></a></li>`).join("")}</ul></div></details>`;
+  }).join("\n        ");
   return `<section class="fm" id="facial" aria-labelledby="fm-title">
     <div class="wrap">
       <div class="fm-head">
-        <div><h2 class="h-bar" id="fm-title">${esc(t(lang, "fm.title"))} <span class="fm-price">${price}</span></h2></div>
+        <h2 class="h-bar" id="fm-title">${esc(t(lang, "fm.title"))} <span class="fm-price">${from(min)}</span></h2>
         <p class="fm-lead">${esc(t(lang, "fm.lead"))}</p>
-        <a class="fm-more" href="menu/#g-facial">${esc(t(lang, "fm.more"))}</a>
       </div>
-      <ul class="fm-media">
-        ${video("yume-facial")}
-        <li>${img("yume-s-glow", t(lang, "fm.cap"))}</li>
-        <li>${img("yume-s-mask", t(lang, "fm.cap"))}</li>
-        ${video("yume-facial-hand")}
-      </ul>
-      <p class="fm-cap">${esc(t(lang, "fm.cap"))}</p>
+      <div class="fm-two">
+      <ol class="fm-media">
+        ${img("yume-s-scope", "s1")}
+        ${video("yume-facial", "s2")}
+        ${video("yume-facial-hand", "s3")}
+        ${img("yume-f-mask", "s4")}
+      </ol>
+      <div class="fm-find">
+        <h3>${esc(L(F.t))}</h3>
+        ${finder}
+        <p class="fm-go"><a class="btn btn-dark" href="#booking">${esc(t(lang, "cta.web"))}</a><a class="fm-more" href="menu/#g-facial">${esc(t(lang, "fm.more"))}</a></p>
+      </div>
+      </div>
     </div>
   </section>`;
 }
