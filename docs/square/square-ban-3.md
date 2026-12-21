@@ -18,3 +18,19 @@ Nguồn giá, tên, thời gian: `assets/js/menu-data.js`. Tệp này chỉ ghi 
 - Da mặt (B1, B2, B4): 【こんな方に】→【内容】→【このコースについて】→【5回コース】→【ご確認ください】. Chữ lấy từ `pain`, `inc`, `why` trong `menu-data.js`; đổi ở đó thì đổi luôn trên Square.
 - Lông (C1, C2, C4): giới thiệu →【料金】→【ご来店の前に】→【初めての方へ】→【お受けできない方・ご相談いただきたい方】→【ご確認ください】. Giữ đủ các câu bắt buộc.
 - Không sửa giá, thời gian, tên khi đổi mô tả. Không bấm 削除.
+
+## Ảnh nhóm mặt (thêm 21/12/2026)
+
+Ảnh vuông 1000 px, cắt từ ảnh thật của quán. Cuối mô tả mỗi món ghi đúng ảnh chụp gì.
+
+| Ảnh | Món | Câu cuối mô tả |
+|---|---|---|
+| Chăm mặt có hơi nước | B1-1 (ảnh phòng giữ làm ảnh phụ), B2-4, B2-10 | フェイシャルケアの様子 |
+| Tay chăm da mặt | B1-7, B2-7 | フェイシャルケアの様子 |
+| Mặt sau khi dưỡng ẩm | B1-4 (ảnh phòng giữ làm ảnh phụ), B2-5 | フェイシャルケアの様子 |
+| Đắp mặt nạ | B1-2 (có từ trước), B2-3 | フェイシャルケアの様子 |
+| Nhân viên đang làm | B1-6, B2-9 | 施術の様子 |
+| Máy soi da | B1-3 (ảnh phòng giữ làm ảnh phụ), B2-1, B4-2 | 肌チェック機器 |
+| Phòng, giường | B2-2, B2-6, B2-8, B4-1, B4-3 | 施術ルーム |
+
+Món nam dùng ảnh phòng và máy vì quán chưa có ảnh khách nam. Nhóm C (ムダ毛ケア) chưa có ảnh thật nên để ô chữ, không dùng ảnh mẫu.
