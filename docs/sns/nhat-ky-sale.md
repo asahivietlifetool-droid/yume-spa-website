@@ -49,3 +49,10 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Bài đã hẹn giờ từ trước còn chạy 21–26/12 (theo nhật ký: FB 竹ノ塚 15:00 mỗi ngày, Google 22/24/26, Threads 12:00 mỗi ngày, FB VI/EN, X, story) → hỏi giám đốc hủy hay để chạy nốt.
 - 21/12: giám đốc chọn "Để chạy nốt đến 26/12" → giữ nguyên các bài đã hẹn 21–26/12, không hủy; task coi đó là bài cũ của agent, không phải bài nhân viên.
 - 21/12: giám đốc "Cho phép AI tự chia sẻ story" → task chia sẻ mỗi bài nhân viên (đã qua kiểm) 1 lần lên story của tài khoản đã đăng, ≤3 story/tài khoản/ngày; ghim bài vẫn chưa cho phép.
+
+## 21/12/2026 – lượt 11:30
+- **Chưa làm được phần trên Chrome:** quyền thao tác Chrome bị từ chối ở trình duyệt đang chọn; chuyển sang Chrome khác thì yêu cầu duyệt không có người bấm trong 5 phút → dừng, không thử lại.
+- Vì vậy chưa kiểm: hộp thư Meta, X, Threads, TikTok, Google; bài nhân viên mới; bình luận; số liệu; người đang hỏi tiệm. Không rõ có tin khách đang chờ hay không.
+- Đã trả lời: 0 bình luận, 0 tin nhắn. Story đã chia sẻ: 0. IG đã dùng: 0 bình luận, 0 thích, 0 theo dõi.
+- `bai-nhan-vien.csv`: chưa có dòng nào (chưa xem được các kênh, không có nghĩa là nhân viên chưa đăng).
+- Việc cần giám đốc: duyệt quyền Chrome trên máy ở nhà cho task; trong lúc chờ, nhờ nhân viên xem hộp thư FB/IG/LINE bằng điện thoại.
