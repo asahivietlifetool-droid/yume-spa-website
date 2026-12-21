@@ -46,7 +46,7 @@ Từ 20/12/2026:
    - Hỏi giá hay lịch → trả lời bằng `menu-data.js` + LINE @534zwthb / website.
    - Việc ngoài quyền (tình trạng da, dị ứng, khiếu nại, hủy lịch) → mời nhắn LINE, ghi cho giám đốc.
    - Bình luận rác/quảng cáo → không trả lời, ghi lại; không tự ẩn/xóa.
-4. **Hộp thư và đánh giá:** tin nhắn Meta Business Suite, X, Threads, TikTok, đánh giá và câu hỏi Google – trả lời như trước (`SALE-TU-DONG.md` mục "Trả lời khách").
+4. **Hộp thư và đánh giá:** tin nhắn Meta Business Suite, X, Threads, TikTok, đánh giá và câu hỏi Google (**giám đốc 21/12: đánh giá Google trả lời bằng tiếng Nhật**, kể cả khách viết tiếng khác; です・ます, mỗi câu một khác, bám điều khách viết, không hứa kết quả, không nhắc chuyện riêng, không nhận dịch vụ tiệm không có; đánh giá của người trong tiệm hoặc nội dung không khớp ngày mở tiệm thì báo giám đốc, không trả lời) – phần còn lại như trước (`SALE-TU-DONG.md` mục "Trả lời khách").
 5. **Đo số liệu** mỗi bài sau 24 giờ, 72 giờ, 7 ngày:
    - Số liệu: lượt xem/tiếp cận, thích, bình luận, lưu, chia sẻ; video thì tỷ lệ xem hết nếu Insights có.
    - Chỉ đọc Insights chính thức, ghi vào CSV.
