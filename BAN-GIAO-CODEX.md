@@ -28,7 +28,7 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
 - **21/12/2026 tối – KIỂM TRA TOÀN BỘ + ĐỔI KIỂU BÀI MẠNG XÃ HỘI.**
   - **Kiểu bài mới (giám đốc):** dừng bài thẻ chữ và bảng giá, chỉ dùng ảnh, video thật; 7 mặt : 3 móng; không font có chân màu vàng; ảnh móng tạm dừng tới khi có ảnh mới. Quy tắc: `docs/sns/DAY-TUONG-TAC-BAI-NHAN-VIEN.md`. 7 bài da mặt 21–27/12: `docs/sns/kho-bai/da-mat-21-27-12.json` (FB 3 Trang đủ; Instagram còn bài 2, 4, 6, 7).
   - **Instagram và Threads đang dùng: @booking.yumespa.takenotsuka.** Mọi chỗ bên dưới ghi @yumebeautyspa_takenotsuka là tên cũ, không còn. Chưa nối Trang FB; tiểu sử còn ghi 女性向け光脱毛 trong khi menu đã có C4 cho nam.
-  - **App nhân viên bản 54** đã viết và kiểm xong (repo `yume-staff-app` 744ee1f), **chưa triển khai**, chờ giám đốc nói "Cho triển khai". Bản đang chạy: 53.
+  - **App nhân viên bản 54 đang chạy** từ 22/12/2026 08:22 (giám đốc "Ok xong thì cho triển khai bản 54"): gói và cách trả tiền theo menu bản 3, ra ca sau 0 giờ, tab TongThang, doanh thu tháng và cả năm. Chi tiết: `docs/04_LICH_SU_PHIEN_BAN.md` của repo `yume-staff-app`.
   - **Đối chiếu:** trang đặt lịch Square công khai khớp `menu-data.js` 63/63 món cả giá lẫn phút; bot LINE trả lời /health; bài khai trương trên web đã chuyển sang thì đã mở cửa.
   - **Lịch chạy tự động của Claude** (các task `yume-*`) kẹt ở bước chờ duyệt quyền từ khoảng 18/12: giám đốc đổi chế độ quyền trong trang của từng task.
 - **21/12/2026 – MENU BẢN 3, giám đốc duyệt toàn bộ ("duyệt tất cả… update lên hết đi").** Nguồn: `assets/js/menu-data.js` (commit 1eaf519). Thay cho mọi giá và quy tắc cũ về da mặt, chăm sóc lông, combo ghi bên dưới.
