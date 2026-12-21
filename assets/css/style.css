@@ -727,6 +727,7 @@ html.ms-open, html.ms-open body { overflow: hidden; }
 @media (max-width: 1400px) and (min-width: 961px) { .nav a:not(.nav-main) { display: none; } }
 .top .brand { flex-shrink: 0; }
 .nav-book, .lang button { white-space: nowrap; }
+@media (max-width: 375px) { .top { gap: .35rem; padding-inline: .7rem; } .top .brand { font-size: .95rem; } .top .brand img { width: 28px; } .lang { gap: 0; } .lang button { font-size: .75rem; padding-inline: .26rem; } }
 .nav .nav-model { color: var(--wine); }
 .nav .nav-line { color: #05702F; }
 @media (max-width: 960px) and (min-width: 761px) {
