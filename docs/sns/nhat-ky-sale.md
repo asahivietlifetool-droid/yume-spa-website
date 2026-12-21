@@ -69,3 +69,4 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Bài nhân viên mới trên Instagram: 2 bài cần giám đốc xem lại nội dung và ảnh (ghi trong bai-nhan-vien.csv, agent không sửa, không ẩn).
 - Không mua quảng cáo.
 - Giám đốc cho ẩn bài ngoài menu của ngày 21/12: đã lưu trữ (không xóa) trên Instagram và Threads, kiểm lại không còn hiện.
+- Kiểm lại theo yêu cầu giám đốc: bài và ảnh cũ trên FB 3 Trang, Instagram, Threads, X, Google còn nguyên. Quy tắc: "tạm dừng ảnh móng" là không đăng mới, giữ nguyên bài cũ.
