@@ -16,6 +16,7 @@ Nguồn giá, tên, thời gian: `assets/js/menu-data.js`. Tệp này chỉ ghi 
 - Trang khách chỉ hiện khoảng 2 dòng đầu, nên dòng đầu phải nói ngay món đó là gì hoặc hợp với ai.
 - Móng: dòng 1 = nội dung món + 「※写真は当店の施術例です。」, sau đó là phần bao gồm, rồi dặn báo gel cũ.
 - Da mặt (B1, B2, B4): 【こんな方に】→【内容】→【このコースについて】→【5回コース】→【ご確認ください】. Chữ lấy từ `pain`, `inc`, `why` trong `menu-data.js`; đổi ở đó thì đổi luôn trên Square.
+- Từ 22/12: gói xây tiếp trên gói khác thì 【このコースについて】 ghi thêm "＋¥…・＋…分で" được gì (B1-2, B1-4, B2-3, B2-4, B2-5, B2-8, B4-2; B1-3 chỉ sang B2-4). Đổi giá hay phút thì phải sửa các câu này. Không nhắc chuyện nặn hay "không nặn" ở món nào.
 - Lông (C1, C2, C4): giới thiệu →【料金】→【ご来店の前に】→【初めての方へ】→【お受けできない方・ご相談いただきたい方】→【ご確認ください】. Giữ đủ các câu bắt buộc.
 - Không sửa giá, thời gian, tên khi đổi mô tả. Không bấm 削除.
 
