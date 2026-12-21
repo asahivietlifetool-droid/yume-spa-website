@@ -122,9 +122,9 @@ export const KB = {
     "en": "Facial collection"
    },
    "note": {
-    "ja": "※時間は目安です。初回はカウンセリングの時間が加わります。\n※5回コースは単品料金の12％OFF・6か月有効です。120分コースは「B3 プリヴェ」でご利用いただけます。\n※器具で毛穴を押し出す施術は行いません。\n※医療行為ではありません。感じ方には個人差があります。",
-    "vi": "※ Thời gian là ước tính; lần đầu thêm thời gian tư vấn.\n※ Gói 5 lần giảm 12% so với giá lẻ, dùng trong 6 tháng. Liệu trình 120 phút làm nhiều lần: xem B3 Privé.\n※ Không nặn mụn bằng dụng cụ.\n※ Không phải dịch vụ y tế; cảm nhận mỗi người khác nhau.",
-    "en": "* Times are approximate; first visits include extra counselling time.\n* 5-visit courses are 12% off the single price and valid for 6 months. For repeat 120-min visits, see B3 Privé.\n* No extraction tools are used.\n* Not a medical treatment; results feel different for everyone."
+    "ja": "※時間は目安です。初回はカウンセリングの時間が加わります。\n※5回コースは単品料金の12％OFF・6か月有効です。120分コースは「B3 プリヴェ」でご利用いただけます。\n※5回コースは、PayPayなどのQRコード決済・電子マネーではお支払いいただけません。\n※赤く腫れて痛むニキビは、先に皮膚科へご相談ください。\n※医療行為ではありません。感じ方には個人差があります。",
+    "vi": "※ Thời gian là ước tính; lần đầu thêm thời gian tư vấn.\n※ Gói 5 lần giảm 12% so với giá lẻ, dùng trong 6 tháng. Liệu trình 120 phút làm nhiều lần: xem B3 Privé.\n※ Gói 5 lần không nhận PayPay, ví QR khác và tiền điện tử (Suica, iD…).\n※ Mụn đang sưng đỏ, đau: nên khám da liễu (皮膚科) trước.\n※ Không phải dịch vụ y tế; cảm nhận mỗi người khác nhau.",
+    "en": "* Times are approximate; first visits include extra counselling time.\n* 5-visit courses are 12% off the single price and valid for 6 months. For repeat 120-min visits, see B3 Privé.\n* 5-visit courses cannot be paid by PayPay, other QR payments or e-money.\n* If acne is red, swollen and sore, please see a dermatologist first.\n* Not a medical treatment; results feel different for everyone."
    },
    "hasTime": true
   },
@@ -137,9 +137,9 @@ export const KB = {
     "en": "Premium ritual collection"
    },
    "note": {
-    "ja": "※初回は無料のスコープ肌チェックから。150分コースの最終受付は19:00です。\n※続けて通う方は「B3 プリヴェ」（12％OFF）をどうぞ。\n※器具で毛穴を押し出す施術や、医療機器を使う施術は行いません。\n※医療行為ではありません。感じ方には個人差があります。",
-    "vi": "※ Lần đầu bắt đầu bằng soi da miễn phí. Liệu trình 150 phút nhận khách cuối lúc 19:00.\n※ Muốn làm đều đặn: chọn B3 Privé (giảm 12%).\n※ Không nặn mụn bằng dụng cụ, không dùng thiết bị y tế.\n※ Không phải dịch vụ y tế; cảm nhận mỗi người khác nhau.",
-    "en": "* First visits start with a free scope skin check. Last booking for the 150-min course is 19:00.\n* Coming regularly? B3 Privé is 12% off.\n* No extraction tools or medical devices are used.\n* Not a medical treatment; results feel different for everyone."
+    "ja": "※初回は無料のスコープ肌チェックから。150分コースの最終受付は19:00です。\n※続けて通う方は「B3 プリヴェ」（12％OFF）をどうぞ。\n※医療機器を使う施術は行いません。赤く腫れて痛むニキビは、先に皮膚科へご相談ください。\n※医療行為ではありません。感じ方には個人差があります。",
+    "vi": "※ Lần đầu bắt đầu bằng soi da miễn phí. Liệu trình 150 phút nhận khách cuối lúc 19:00.\n※ Muốn làm đều đặn: chọn B3 Privé (giảm 12%).\n※ Không dùng thiết bị y tế. Mụn đang sưng đỏ, đau: nên khám da liễu (皮膚科) trước.\n※ Không phải dịch vụ y tế; cảm nhận mỗi người khác nhau.",
+    "en": "* First visits start with a free scope skin check. Last booking for the 150-min course is 19:00.\n* Coming regularly? B3 Privé is 12% off.\n* No medical devices are used. If acne is red, swollen and sore, please see a dermatologist first.\n* Not a medical treatment; results feel different for everyone."
    },
    "hasTime": true
   },
@@ -152,9 +152,9 @@ export const KB = {
     "en": "Yume Privé (3–6 month intensive programs)"
    },
    "note": {
-    "ja": "※有効期間内に全回をご利用ください（ご本人様のみ・1日1回）。順番は肌の状態に合わせてご相談します。\n※ご予約の空き状況に応じて、複数回分の事前予約も可能です。\n※安心ステップ払い：ご契約時に35％、3回目のご利用後に残りの65％。3回目までにおやめになる場合は、解約手数料なしでご利用分のみご精算します。\n※お支払いは現金・銀行振込のみです。特定商取引法にもとづく書面をお渡しします（クーリング・オフ・中途解約ができます）。\n※医療行為ではありません。感じ方には個人差があります。",
-    "vi": "※ Dùng hết các lần trong thời hạn (chỉ người ký, mỗi ngày 1 lần). Thứ tự các buổi tùy tình trạng da, tiệm trao đổi cùng bạn.\n※ Có thể đặt trước nhiều buổi một lúc, tùy lịch còn trống.\n※ Trả 2 bước: 35% khi ký, 65% sau lần thứ 3. Dừng trước khi xong lần thứ 3 thì không mất phí hủy, chỉ tính các lần đã dùng.\n※ Chỉ nhận tiền mặt hoặc chuyển khoản. Có hợp đồng giấy theo 特定商取引法 (được cooling-off và hủy giữa chừng).\n※ Không phải dịch vụ y tế; cảm nhận mỗi người khác nhau.",
-    "en": "* Use all visits within the term (holder only, once a day). We plan the order with you based on your skin.\n* You can book several visits ahead, subject to availability.\n* Two-step payment: 35% when you sign, 65% after your 3rd visit. Stop before then and there is no cancellation fee; you pay only for visits used.\n* Cash or bank transfer only. Written terms under the Specified Commercial Transactions Act (cooling-off and mid-term cancellation apply).\n* Not a medical treatment; results feel different for everyone."
+    "ja": "※有効期間内に全回をご利用ください（ご本人様のみ・1日1回）。順番は肌の状態に合わせてご相談します。\n※ご予約の空き状況に応じて、複数回分の事前予約も可能です。\n※安心ステップ払い：ご契約時に35％、3回目のご利用後、4回目の前までに残りの65％。4回目の前までにおやめになる場合は、解約手数料なしでご利用分のみご精算します。\n※お支払いは現金・銀行振込のみです。特定商取引法にもとづく書面をお渡しします（クーリング・オフ・中途解約ができます）。\n※医療行為ではありません。感じ方には個人差があります。",
+    "vi": "※ Dùng hết các lần trong thời hạn (chỉ người ký, mỗi ngày 1 lần). Thứ tự các buổi tùy tình trạng da, tiệm trao đổi cùng bạn.\n※ Có thể đặt trước nhiều buổi một lúc, tùy lịch còn trống.\n※ Trả 2 bước: 35% khi ký, 65% sau lần thứ 3 (trước lần thứ 4). Dừng trước lần thứ 4 thì không mất phí hủy, chỉ tính các lần đã dùng.\n※ Chỉ nhận tiền mặt hoặc chuyển khoản. Có hợp đồng giấy đúng luật Nhật (được cooling-off và hủy giữa chừng).\n※ Không phải dịch vụ y tế; cảm nhận mỗi người khác nhau.",
+    "en": "* Use all visits within the term (holder only, once a day). We plan the order with you based on your skin.\n* You can book several visits ahead, subject to availability.\n* Two-step payment: 35% when you sign, 65% after your 3rd visit (before the 4th). Stop before the 4th visit and there is no cancellation fee; you pay only for visits used.\n* Cash or bank transfer only. Written terms under the Specified Commercial Transactions Act (cooling-off and mid-term cancellation apply).\n* Not a medical treatment; results feel different for everyone."
    },
    "hasTime": false
   },
@@ -167,9 +167,9 @@ export const KB = {
     "en": "Men's facials"
    },
    "note": {
-    "ja": "※時間は目安です。初回はカウンセリングの時間が加わります。\n※5回コースは単品料金の12％OFF・6か月有効です。\n※器具で毛穴を押し出す施術は行いません。\n※医療行為ではありません。感じ方には個人差があります。",
-    "vi": "※ Thời gian là ước tính; lần đầu thêm thời gian tư vấn.\n※ Gói 5 lần giảm 12% so với giá lẻ, dùng trong 6 tháng.\n※ Không nặn mụn bằng dụng cụ.\n※ Không phải dịch vụ y tế; cảm nhận mỗi người khác nhau.",
-    "en": "* Times are approximate; first visits include extra counselling time.\n* 5-visit courses are 12% off the single price and valid for 6 months.\n* No extraction tools are used.\n* Not a medical treatment; results feel different for everyone."
+    "ja": "※時間は目安です。初回はカウンセリングの時間が加わります。\n※5回コースは単品料金の12％OFF・6か月有効です。\n※5回コースは、PayPayなどのQRコード決済・電子マネーではお支払いいただけません。\n※赤く腫れて痛むニキビは、先に皮膚科へご相談ください。\n※医療行為ではありません。感じ方には個人差があります。",
+    "vi": "※ Thời gian là ước tính; lần đầu thêm thời gian tư vấn.\n※ Gói 5 lần giảm 12% so với giá lẻ, dùng trong 6 tháng.\n※ Gói 5 lần không nhận PayPay, ví QR khác và tiền điện tử (Suica, iD…).\n※ Mụn đang sưng đỏ, đau: nên khám da liễu (皮膚科) trước.\n※ Không phải dịch vụ y tế; cảm nhận mỗi người khác nhau.",
+    "en": "* Times are approximate; first visits include extra counselling time.\n* 5-visit courses are 12% off the single price and valid for 6 months.\n* 5-visit courses cannot be paid by PayPay, other QR payments or e-money.\n* If acne is red, swollen and sore, please see a dermatologist first.\n* Not a medical treatment; results feel different for everyone."
    },
    "hasTime": true
   },
@@ -182,9 +182,9 @@ export const KB = {
     "en": "Light-based hair care"
    },
    "note": {
-    "ja": "※医療行為ではなく、ムダ毛を目立ちにくくする美容ケアです。仕上がりには個人差があります。\n※部位は左右セットです。初回はカウンセリングのため15分ほど長くなります。\n※前日までにシェービングをお願いします（背中・うなじはお手伝いします）。眉・目のまわりは行いません。\n※妊娠中・授乳中の方はご利用いただけません。日焼け直後・肌に炎症がある・お薬を服用中の方はご相談ください。\n※VIOは16歳以上（生理中はお控えください）。18歳未満の方は保護者の同意書が必要です。\n※6回コースは単品料金の12％OFF・12か月有効です。未使用分は返金できます。人気セットは毎回12％OFFです。\n※総額5万円を超えるコースは、書面をお渡しし、現金・銀行振込でのお支払いとなります。",
-    "vi": "※ Không phải dịch vụ y tế; giúp lông bớt rõ. Kết quả mỗi người khác nhau.\n※ Các vùng tính cả hai bên. Lần đầu lâu hơn khoảng 15 phút để tư vấn.\n※ Vui lòng cạo trước 1 ngày (lưng, gáy tiệm hỗ trợ). Không làm vùng lông mày, quanh mắt.\n※ Không nhận khách đang mang thai, cho con bú. Da vừa cháy nắng, đang viêm, đang dùng thuốc: vui lòng hỏi trước.\n※ VIO từ 16 tuổi (không làm khi đang kỳ kinh). Dưới 18 tuổi cần giấy đồng ý của phụ huynh.\n※ Gói 6 lần giảm 12% so với giá lẻ, dùng trong 12 tháng. Lần chưa dùng được hoàn tiền. Set phổ biến giảm 12% mỗi lần.\n※ Gói trên ¥50,000 có hợp đồng giấy, thanh toán tiền mặt hoặc chuyển khoản.",
-    "en": "* Not a medical treatment; it makes hair less noticeable. Results vary.\n* Areas include both sides. First visits take about 15 minutes longer for counselling.\n* Please shave the day before (we help with the back and nape). We do not treat brows or around the eyes.\n* Not available during pregnancy or breastfeeding. Ask us first if you are sunburnt, have inflamed skin or take medication.\n* VIO is for ages 16 and up (not during your period). Under-18s need a parent's consent form.\n* 6-visit courses are 12% off the single price (valid 12 months). Unused visits are refundable. Popular sets are 12% off every visit.\n* Courses over ¥50,000 come with a written contract and are paid in cash or by bank transfer."
+    "ja": "※医療行為ではなく、ムダ毛を目立ちにくくする美容ケアです。仕上がりには個人差があります。\n※部位は左右セットです。初回はカウンセリングのため15分ほど長くなります。\n※前日までにシェービングをお願いします（背中・うなじはお手伝いします）。眉・目のまわりは行いません。\n※妊娠中・授乳中の方はご利用いただけません。日焼け直後・肌に炎症がある・お薬を服用中の方はご相談ください。\n※VIOは16歳以上（生理中はお控えください）。18歳未満の方は保護者の同意書が必要です。\n※6回コースは単品料金の12％OFF・12か月有効です。有効期間内のお申し出で、未使用分をご返金します。人気セットは毎回12％OFFです。\n※6回コースは、PayPayなどのQRコード決済・電子マネーではお支払いいただけません。\n※総額5万円を超えるコースは、書面をお渡しし、現金・銀行振込でのお支払いとなります。",
+    "vi": "※ Không phải dịch vụ y tế; giúp lông bớt rõ. Kết quả mỗi người khác nhau.\n※ Các vùng tính cả hai bên. Lần đầu lâu hơn khoảng 15 phút để tư vấn.\n※ Vui lòng cạo trước 1 ngày (lưng, gáy tiệm hỗ trợ). Không làm vùng lông mày, quanh mắt.\n※ Không nhận khách đang mang thai, cho con bú. Da vừa cháy nắng, đang viêm, đang dùng thuốc: vui lòng hỏi trước.\n※ VIO từ 16 tuổi (không làm khi đang kỳ kinh). Dưới 18 tuổi cần giấy đồng ý của phụ huynh.\n※ Gói 6 lần giảm 12% so với giá lẻ, dùng trong 12 tháng. Báo dừng trong thời hạn thì được hoàn tiền các lần chưa dùng. Set phổ biến giảm 12% mỗi lần.\n※ Gói 6 lần không nhận PayPay, ví QR khác và tiền điện tử (Suica, iD…).\n※ Gói trên ¥50,000 có hợp đồng giấy, thanh toán tiền mặt hoặc chuyển khoản.",
+    "en": "* Not a medical treatment; it makes hair less noticeable. Results vary.\n* Areas include both sides. First visits take about 15 minutes longer for counselling.\n* Please shave the day before (we help with the back and nape). We do not treat brows or around the eyes.\n* Not available during pregnancy or breastfeeding. Ask us first if you are sunburnt, have inflamed skin or take medication.\n* VIO is for ages 16 and up (not during your period). Under-18s need a parent's consent form.\n* 6-visit courses are 12% off the single price (valid 12 months). Tell us within the term and unused visits are refunded. Popular sets are 12% off every visit.\n* 6-visit courses cannot be paid by PayPay, other QR payments or e-money.\n* Courses over ¥50,000 come with a written contract and are paid in cash or by bank transfer."
    },
    "hasTime": true
   },
@@ -197,9 +197,9 @@ export const KB = {
     "en": "Kids' light-based hair care (under 15)"
    },
    "note": {
-    "ja": "※7歳以上15歳未満の女の子が対象です。腕・脚・胸（お腹）からお選びいただけます。\n※毎回保護者の方の同伴と、初回に同意書が必要です（コースのご契約は保護者の方）。\n※お子さまご本人が希望する場合のみ、弱めの設定で痛みを確認しながら行います。顔・ワキ・VIOは行いません。\n※成長とともに毛が増えることがあり、回数が多く必要になる場合があります。\n※15〜17歳の方は大人のメニュー（C1）をご利用いただけます。\n※医療行為ではなく、ムダ毛を目立ちにくくする美容ケアです。仕上がりには個人差があります。",
-    "vi": "※ Dành cho bé gái từ 7 đến dưới 15 tuổi: tay, chân, ngực (bụng).\n※ Mỗi lần cần phụ huynh đi cùng; lần đầu ký giấy đồng ý (phụ huynh ký gói).\n※ Chỉ làm khi bé muốn, mức nhẹ và hỏi cảm giác từng chút. Không làm mặt, nách, VIO.\n※ Lông có thể mọc thêm khi lớn, nên có thể cần nhiều lần hơn.\n※ Từ 15 đến 17 tuổi dùng menu người lớn (C1).\n※ Không phải dịch vụ y tế; giúp lông bớt rõ. Kết quả mỗi người khác nhau.",
-    "en": "* For girls aged 7 to 14: arms, legs, chest (stomach).\n* A parent must come every time and sign a consent form on the first visit (parents sign for courses).\n* Only if your child wants it, on a gentle setting, checking comfort as we go. No face, underarms or VIO.\n* Hair can increase as children grow, so more visits may be needed.\n* Ages 15–17 use the adult menu (C1).\n* Not a medical treatment; it makes hair less noticeable. Results vary."
+    "ja": "※7歳以上15歳未満の女の子が対象です。腕・脚・胸（お腹）からお選びいただけます。\n※毎回保護者の方の同伴と、初回に同意書が必要です（コースのご契約は保護者の方）。\n※お子さまご本人が希望する場合のみ、弱めの設定で痛みを確認しながら行います。顔・ワキ・VIOは行いません。\n※成長とともに毛が増えることがあり、回数が多く必要になる場合があります。\n※15〜17歳の方は大人のメニュー（C1）をご利用いただけます。\n※6回コースは、PayPayなどのQRコード決済・電子マネーではお支払いいただけません。\n※医療行為ではなく、ムダ毛を目立ちにくくする美容ケアです。仕上がりには個人差があります。",
+    "vi": "※ Dành cho bé gái từ 7 đến dưới 15 tuổi: tay, chân, ngực (bụng).\n※ Mỗi lần cần phụ huynh đi cùng; lần đầu ký giấy đồng ý (phụ huynh ký gói).\n※ Chỉ làm khi bé muốn, mức nhẹ và hỏi cảm giác từng chút. Không làm mặt, nách, VIO.\n※ Lông có thể mọc thêm khi lớn, nên có thể cần nhiều lần hơn.\n※ Từ 15 đến 17 tuổi dùng menu người lớn (C1).\n※ Gói 6 lần không nhận PayPay, ví QR khác và tiền điện tử (Suica, iD…).\n※ Không phải dịch vụ y tế; giúp lông bớt rõ. Kết quả mỗi người khác nhau.",
+    "en": "* For girls aged 7 to 14: arms, legs, chest (stomach).\n* A parent must come every time and sign a consent form on the first visit (parents sign for courses).\n* Only if your child wants it, on a gentle setting, checking comfort as we go. No face, underarms or VIO.\n* Hair can increase as children grow, so more visits may be needed.\n* Ages 15–17 use the adult menu (C1).\n* 6-visit courses cannot be paid by PayPay, other QR payments or e-money.\n* Not a medical treatment; it makes hair less noticeable. Results vary."
    },
    "hasTime": true
   },
@@ -212,9 +212,9 @@ export const KB = {
     "en": "Men's light-based hair care"
    },
    "note": {
-    "ja": "※医療行為ではなく、ムダ毛を目立ちにくくする美容ケアです。仕上がりには個人差があります。\n※部位は左右セットです。初回はカウンセリングのため15分ほど長くなります。\n※前日までにシェービングをお願いします（背中・うなじはお手伝いします）。眉・目のまわりは行いません。\n※日焼け直後・肌に炎症がある・お薬を服用中の方はご相談ください。18歳未満の方は保護者の同意書が必要です。\n※6回コースは単品料金の12％OFF・12か月有効です。未使用分は返金できます。\n※総額5万円を超えるコースは、書面をお渡しし、現金・銀行振込でのお支払いとなります。",
-    "vi": "※ Không phải dịch vụ y tế; giúp lông bớt rõ. Kết quả mỗi người khác nhau.\n※ Các vùng tính cả hai bên. Lần đầu lâu hơn khoảng 15 phút để tư vấn.\n※ Vui lòng cạo trước 1 ngày (lưng, gáy tiệm hỗ trợ). Không làm vùng lông mày, quanh mắt.\n※ Da vừa cháy nắng, đang viêm, đang dùng thuốc: vui lòng hỏi trước. Dưới 18 tuổi cần giấy đồng ý của phụ huynh.\n※ Gói 6 lần giảm 12% so với giá lẻ, dùng trong 12 tháng. Lần chưa dùng được hoàn tiền.\n※ Gói trên ¥50,000 có hợp đồng giấy, thanh toán tiền mặt hoặc chuyển khoản.",
-    "en": "* Not a medical treatment; it makes hair less noticeable. Results vary.\n* Areas include both sides. First visits take about 15 minutes longer for counselling.\n* Please shave the day before (we help with the back and nape). We do not treat brows or around the eyes.\n* Ask us first if you are sunburnt, have inflamed skin or take medication. Under-18s need a parent's consent form.\n* 6-visit courses are 12% off the single price (valid 12 months). Unused visits are refundable.\n* Courses over ¥50,000 come with a written contract and are paid in cash or by bank transfer."
+    "ja": "※医療行為ではなく、ムダ毛を目立ちにくくする美容ケアです。仕上がりには個人差があります。\n※部位は左右セットです。初回はカウンセリングのため15分ほど長くなります。\n※前日までにシェービングをお願いします（背中・うなじはお手伝いします）。眉・目のまわりは行いません。\n※日焼け直後・肌に炎症がある・お薬を服用中の方はご相談ください。18歳未満の方は保護者の同意書が必要です。\n※6回コースは単品料金の12％OFF・12か月有効です。有効期間内のお申し出で、未使用分をご返金します。\n※6回コースは、PayPayなどのQRコード決済・電子マネーではお支払いいただけません。\n※総額5万円を超えるコースは、書面をお渡しし、現金・銀行振込でのお支払いとなります。",
+    "vi": "※ Không phải dịch vụ y tế; giúp lông bớt rõ. Kết quả mỗi người khác nhau.\n※ Các vùng tính cả hai bên. Lần đầu lâu hơn khoảng 15 phút để tư vấn.\n※ Vui lòng cạo trước 1 ngày (lưng, gáy tiệm hỗ trợ). Không làm vùng lông mày, quanh mắt.\n※ Da vừa cháy nắng, đang viêm, đang dùng thuốc: vui lòng hỏi trước. Dưới 18 tuổi cần giấy đồng ý của phụ huynh.\n※ Gói 6 lần giảm 12% so với giá lẻ, dùng trong 12 tháng. Báo dừng trong thời hạn thì được hoàn tiền các lần chưa dùng.\n※ Gói 6 lần không nhận PayPay, ví QR khác và tiền điện tử (Suica, iD…).\n※ Gói trên ¥50,000 có hợp đồng giấy, thanh toán tiền mặt hoặc chuyển khoản.",
+    "en": "* Not a medical treatment; it makes hair less noticeable. Results vary.\n* Areas include both sides. First visits take about 15 minutes longer for counselling.\n* Please shave the day before (we help with the back and nape). We do not treat brows or around the eyes.\n* Ask us first if you are sunburnt, have inflamed skin or take medication. Under-18s need a parent's consent form.\n* 6-visit courses are 12% off the single price (valid 12 months). Tell us within the term and unused visits are refunded.\n* 6-visit courses cannot be paid by PayPay, other QR payments or e-money.\n* Courses over ¥50,000 come with a written contract and are paid in cash or by bank transfer."
    },
    "hasTime": true
   }

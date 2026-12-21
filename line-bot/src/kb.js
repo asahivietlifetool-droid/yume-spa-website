@@ -86,6 +86,8 @@ export function allowedTimes() {
 
 // Nhóm có lưu ý trùng nhóm khác → câu ngắn cho lời dặn AI (rẻ token); khách vẫn nhận toàn văn từ menu-data.js.
 const AI_NOTE = {
+  facial: "Times are approximate; first visits add counselling time. 5-visit courses: 12% off, valid 6 months, not payable by PayPay, other QR payments or e-money. For repeat 120-min visits see B3. Red, swollen, sore acne: see a dermatologist first. Not medical; results vary.",
+  special: "First visits start with a free scope skin check. Last booking for the 150-min course is 19:00. Coming regularly: B3 Privé, 12% off. No medical devices. Red, swollen, sore acne: see a dermatologist first. Not medical; results vary.",
   light: "For women. Not medical; makes hair less noticeable, results vary. Areas include both sides; first visits take about 15 min longer. Shave at home the day before. No brows or eye area. Not during pregnancy or breastfeeding. VIO: ages 16+, not during periods. Under 18: parent's consent form. 6-visit course: 12% off, valid 12 months. Over ¥50,000: written contract, cash or bank transfer.",
   kids: "Girls aged 7 to 14 only. A parent must come every time and sign a consent form. No face, underarms or VIO. 6-visit course: 12% off. Not medical; results vary.",
   program: "Holder only, once a day. Pay 35% when signing and 65% after the 3rd visit, cash or bank transfer only. Written contract with cooling-off. Not medical; results vary.",
