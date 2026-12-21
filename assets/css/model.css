@@ -39,7 +39,7 @@ html:not(.model-off) .js-model-alt { display: none !important; }
 .model-no { display: inline-block; margin-right: .45rem; font-family: var(--body); font-size: .82rem; font-weight: 600; letter-spacing: .02em; color: #6F4D10; }
 .model-star .model-no { color: var(--gold2); }
 
-.model-cond { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .3rem; font-size: .85rem; line-height: 1.7; color: #3F3833; }
+.model-cond { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .6rem; font-size: .88rem; line-height: 1.7; color: #3F3833; }
 .model-cond li { position: relative; padding-left: 1.1em; }
 .model-cond li::before { content: "・"; position: absolute; left: 0; }
 .model-cond a { color: inherit; text-underline-offset: 3px; }

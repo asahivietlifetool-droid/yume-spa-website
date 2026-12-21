@@ -884,3 +884,10 @@ html.ms-open, html.ms-open body { overflow: hidden; }
 .nb { white-space: nowrap; }
 .svc-group .d2 .nb { display: inline-block; }
 .point-list span { text-wrap: balance; }
+
+/* Điện thoại: chú thích ảnh lớn nằm dưới ảnh, không đè lên móng (21/12/2026) */
+@media (max-width: 760px) {
+  .hero-photo.is-wide { aspect-ratio: auto; background: #fff; }
+  .hero-photo.is-wide img { position: static; height: auto; aspect-ratio: 1016 / 827; display: block; }
+  .hero-photo.is-wide .hero-real { position: static; display: block; max-width: none; padding: .55rem 1.25rem .7rem; font-size: .8rem; line-height: 1.6; color: var(--ink-soft); }
+}

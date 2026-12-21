@@ -38,7 +38,7 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
   const coupon = `<section class="m-coupon" id="coupon" aria-labelledby="coupon-h">
       <header class="m-sec-head"><h2 id="coupon-h">${esc(L(M.opening.t))}${l2(M.opening.t)}</h2></header>
       <ul class="m-coupons">${M.opening.items.map((it) =>
-        `<li><span class="m-tag">${esc(u.coupon)}</span><span class="m-cn">${esc(L(it.n))}${l2(it.n)}</span><span class="m-cp">${yen(it.price)}</span></li>`).join("")}</ul>
+        `<li><span class="m-cn">${esc(L(it.n))}${l2(it.n)}</span><span class="m-cp">${yen(it.price)}</span></li>`).join("")}</ul>
       <p class="m-cond">${br(L(M.opening.cond))}</p>${p2(M.opening.cond, " m-cond")}
     </section>`;
   // Học sinh giảm 15% (giám đốc 21/12/2026) – khối riêng ngay dưới ưu đãi khai trương

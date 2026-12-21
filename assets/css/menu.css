@@ -63,7 +63,7 @@ h1, h2 { margin: 0; font-weight: 500; }
 .m-coupon { margin: 1.6rem 0 1.2rem; padding: 1.1rem 1.2rem 1rem; border: 1px solid var(--gold); border-radius: 10px; background: #fff; }
 .m-coupon .m-sec-head { padding-left: 1rem; }
 .m-coupons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .45rem 1.4rem; }
-.m-coupons li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .55rem; padding: .35rem 0; border-bottom: 1px dotted var(--line); }
+.m-coupons li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .55rem; padding: .35rem 0; border-bottom: 1px dotted var(--line); }
 .m-tag { font-size: .8rem; font-weight: 500; color: #fff; background: #1F1F1F; border-radius: 0; padding: .1rem .4rem; white-space: nowrap; }
 .m-cn { font-size: 1rem; font-weight: 700; line-height: 1.4; }
 .m-cn .m-l2 { font-weight: 400; }

@@ -107,7 +107,7 @@
   });
   chips.push('<button type="button" class="ms-chip ms-chip-coupon" data-go="ms-coupon">' + esc(S.coupon) + "</button>");
   body += '<section class="ms-sec ms-coupon" id="ms-coupon"><h3>' + esc(L(M.opening.t)) + '</h3><ul class="ms-cards">' +
-    M.opening.items.map(function (it) { return '<li><span class="ms-tag">' + esc(U.coupon) + "</span><b>" + esc(L(it.n)) + "</b><strong>" + yen(it.price) + "</strong></li>"; }).join("") +
+    M.opening.items.map(function (it) { return "<li><b>" + esc(L(it.n)) + "</b><strong>" + yen(it.price) + "</strong></li>"; }).join("") +
     '</ul><p class="ms-note">' + esc(L(M.opening.cond)).replace(/\n/g, "<br>") + "</p></section>";
   // 21/12/2026: 学割 15% (học sinh đến hết cấp 3), ẩn khi bật bộ lọc như khối ưu đãi
   if (M.student) body += '<section class="ms-sec ms-student"><h3>' + esc(L(M.student.t)) + '</h3><p class="ms-note">' + esc(L(M.student.cond)).replace(/\n/g, "<br>") + "</p></section>";
