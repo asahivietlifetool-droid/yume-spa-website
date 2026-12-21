@@ -52,7 +52,7 @@ test("UX2 Lông: hỏi một vùng → trả đúng vùng đó + điều kiện 
   assert.match(t, /両ワキ ¥1,650/);
   assert.doesNotMatch(t, /全身|顔|うなじ/); // không đổ cả bảng 20 dòng
   assert.ok(t.split("\n").filter((l) => l.startsWith("・")).length <= 4);
-  assert.match(t, /女性のお客様のみ/);
+  assert.match(t, /女性のお客様向け/);
   assert.match(t, /医療行為ではなく/);
   assert.match(t, /シェービング/);
   assert.match(t, /16歳以上/); // gói có VIO → ghi điều kiện tuổi
@@ -67,17 +67,43 @@ test("UX2 Lông: hỏi một vùng → trả đúng vùng đó + điều kiện 
   assert.match(textOf(await send(h, "UX2e", "How much is underarm hair removal?")), /¥1,650/);
 });
 
-test("UX3 Nam hỏi triệt lông → báo chỉ nhận nữ, mời nail/facial (không đổ bảng giá lông)", async () => {
+test("UX3 Nam hỏi triệt lông → bảng riêng cho nam C4 + ai làm + không nhận VIO / toàn thân (menu bản 3, 21/12/2026)", async () => {
   const h = harness();
   for (const [u, q, re] of [
-    ["UX3j", "メンズ脱毛はできますか", /女性のお客様のみ[\s\S]*ネイル[\s\S]*フェイシャル/],
-    ["UX3e", "Men hair removal?", /women only[\s\S]*nails[\s\S]*facials/],
+    ["UX3j", "メンズ脱毛はできますか", /両ワキ ¥2,200[\s\S]*女性スタッフ[\s\S]*男性スタッフ[\s\S]*VIO・全身は承っておりません/],
+    ["UX3e", "Men hair removal?", /Both underarms: ¥2,200[\s\S]*female staff[\s\S]*male staff[\s\S]*do not offer men's VIO or full body/],
   ]) {
     const ms = await send(h, u, q);
     assert.match(textOf(ms), re, q);
     assert.doesNotMatch(textOf(ms), /¥1,650/);
-    assert.ok(qrOf(ms).includes("a=cat&c=hand") && qrOf(ms).includes("a=cat&c=facial"));
+    assert.ok(qrOf(ms).includes("a=note&c=menlight") && qrOf(ms).includes("a=cat&c=mens"));
   }
+});
+
+test("UX3b Menu bản 3 (giám đốc duyệt 21/12/2026): da mặt nam, combo, Privé, gói 6回/5回; không còn gói 12 lần / 1年プラン / 店頭でご案内", async () => {
+  const h = harness();
+  for (const [u, q, re] of [
+    ["M1", "メンズフェイシャルはいくらですか", /メンズ ベーシックフェイシャル[\s\S]*¥6,050/],
+    ["M2", "Chăm sóc da mặt cho nam giá bao nhiêu?", /¥6,050[\s\S]*¥9,350/],
+    ["M3", "Petit Set はいくら", /¥5,980/],
+    ["M4", "ネイルとフェイシャルのセットはありますか", /Petit Set[\s\S]*¥5,980|¥11,000[\s\S]*¥5,980/],
+    ["M5", "6回コースはありますか？", /12％OFF[\s\S]*5回コース[\s\S]*¥24,200[\s\S]*6回コース[\s\S]*両ワキ/],
+    ["M6", "Có gói 6 lần không?", /giảm 12%/],
+    ["M7", "Yume プリヴェについて教えてください", /¥99,000[\s\S]*¥176,000[\s\S]*¥258,000[\s\S]*35％/],
+    ["M8", "1年プランはありますか", /プリヴェ[\s\S]*¥99,000/],
+    ["M9", "うるおいベーシックフェイシャルの料金", /¥5,500/],
+    ["M10", "How much is the Aqua Veil Moisture Facial?", /¥7,700/],
+    ["M11", "毛穴クレンジングフェイシャルはいくら", /¥8,800[\s\S]*¥7,700/],
+    ["M12", "リチュアルの料金", /¥24,200/],
+  ]) {
+    const t = textOf(await send(h, u, q));
+    assert.match(t, re, q);
+    assert.doesNotMatch(t, /12回|12 lần|12-visit|店頭でご案内|tư vấn tại tiệm/, q);
+  }
+  // bấm nút: mọi nhóm mới trả được cả bảng lẫn lưu ý
+  for (const c of ["special", "program", "mens", "menlight", "set"]) assert.match(textOf(await tapMsgs(h, "M20", `a=cat&c=${c}`)), /¥/, c);
+  for (const c of ["special", "program", "mens", "menlight"]) assert.ok(textOf(await tapMsgs(h, "M21", `a=note&c=${c}`)).length > 40, c);
+  assert.match(textOf(await tapMsgs(h, "M22", "a=courses")), /5回コース/);
 });
 
 test("UX4 Sửa định tuyến sai: 営業時間 → giờ mở cửa; 'nhận thẻ' → thanh toán; 'openings' không bị hiểu là còn chỗ", () => {

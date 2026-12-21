@@ -56,7 +56,7 @@ function allAnswers() {
         for (const c of [...KB.cats.map((c) => c.id), "set"]) out.push({ lang, name, msgs: fn({ ...base, lang, cat: c }) });
       } else if (name === "note") {
         // Nút 注意事項 (YUME-LINE-UX-01): toàn văn lưu ý của nhóm da mặt / lông / trẻ em
-        for (const c of ["light", "kids", "facial"]) out.push({ lang, name, msgs: fn({ ...base, lang, noteCat: c }) });
+        for (const c of ["light", "kids", "facial", "special", "program", "mens", "menlight"]) out.push({ lang, name, msgs: fn({ ...base, lang, noteCat: c }) });
       } else {
         for (const now of [base.now, Date.parse("2026-12-20T14:00:00Z")]) out.push({ lang, name, msgs: fn({ ...base, now, lang, flags: { foot: true, custom: true } }) });
       }

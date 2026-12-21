@@ -50,6 +50,8 @@ export function buildKb(M) {
         d: pick(it.d),
         min: it.min ?? null,
         price: it.price ?? null,
+        ...(it.five ? { five: it.five } : {}), // giá 5回コース (da mặt)
+        ...(it.six ? { six: it.six } : {}), // giá 6回コース (chăm sóc lông)
         from: !!it.from,
         free: !!it.free,
         soon: !!it.soon,

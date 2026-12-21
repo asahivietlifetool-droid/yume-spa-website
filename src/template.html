@@ -16,13 +16,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&family=Noto+Sans+JP:wght@400;500&family=Noto+Sans:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/model.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": ["NailSalon", "BeautySalon"],
     "@id": "https://yumebeautyspa.com/#salon",
     "name": "Yume Beauty Spa & Nail",
-    "alternateName": ["ユメ ビューティースパ＆ネイル", "Yume Beauty Spa & Nail 竹ノ塚"],
+    "alternateName": ["Yume Spa", "ユメスパ", "ユメ ビューティースパ＆ネイル", "Yume Beauty Spa & Nail 竹ノ塚"],
     "image": "__BASE__assets/img/logo.png",
     "logo": "https://yumebeautyspa.com/assets/img/icon-512.png",
     "sameAs": [
@@ -46,7 +47,7 @@
       "postalCode": "121-0813",
       "addressRegion": "東京都",
       "addressLocality": "足立区",
-      "streetAddress": "竹の塚1丁目29-11 アーバンステージ",
+      "streetAddress": "竹の塚1丁目29-11 アーバンステージ 1階",
       "addressCountry": "JP"
     },
     "geo": { "@type": "GeoCoordinates", "latitude": 35.7929113, "longitude": 139.7912284 },
@@ -62,7 +63,7 @@
     "telephone": "+81-70-2813-6693",
     "email": "booking.yumespa.takenotsuka@gmail.com",
     "priceRange": "¥¥",
-    "paymentAccepted": "現金, クレジットカード, PayPay, au PAY",
+    "paymentAccepted": "現金, クレジットカード（VISA, Mastercard, JCB, AMEX, 銀聯）, 交通系IC, iD, QUICPay+, Apple Pay, PayPay, 楽天ペイ, d払い, au PAY, WeChat Pay, J-Coin Pay",
     "knowsLanguage": ["ja", "vi"]
   }
   </script>
@@ -71,21 +72,23 @@
 
 <a class="skip" href="#menu" data-i18n="skip">メニューへ移動</a>
 
-<a class="topbar" href="menu/#coupon" data-i18n="topbar">12月19日 GRAND OPEN｜初回限定 ワンカラー ¥4,500・定額デザイン ¥5,500〜</a>
+<!--MODEL_TOPBAR-->
+<a class="topbar js-model-alt" href="menu/#coupon" data-i18n="topbar">12月19日 GRAND OPEN｜初回限定 ワンカラー ¥4,500・定額デザイン ¥5,500〜</a>
 
 <header class="top" id="top">
   <a class="brand" href="#top" aria-label="Yume Beauty Spa &amp; Nail">
     <img src="assets/img/icon-gold.svg" alt="" width="34" height="30">
     <span>Yume Beauty Spa &amp; Nail</span>
   </a>
-  <nav class="nav" aria-label="Site">
-    <a href="#concept" data-i18n="nav.concept">コンセプト</a>
-    <a href="#menu" data-i18n="nav.menu">メニュー</a>
+  <!-- Menu chính (giám đốc 18/12/2026: "mở ra thấy ngay, dễ bấm"). Máy tính: đủ mục; máy tính bảng: chỉ .nav-main; điện thoại: thanh dưới (.quickbar). -->
+  <nav class="nav" aria-label="Main">
+    <a class="nav-main" href="menu/" data-i18n="nav.price">メニュー・料金</a>
+    <a class="nav-main nav-model js-model" href="#model" data-i18n="nav.model">ネイルモデル</a>
     <a href="#gallery" data-i18n="nav.gallery" hidden>ギャラリー</a>
-    <a href="#flow" data-i18n="nav.flow">ご来店の流れ</a>
-    <a href="#access" data-i18n="nav.access">アクセス</a>
+    <a class="nav-main" href="#access" data-i18n="nav.access">アクセス</a>
     <a href="#faq" data-i18n="nav.faq">よくある質問</a>
     <a href="news/" data-i18n="nav.news">美容コラム</a>
+    <a class="nav-main nav-line js-line" href="#" target="_blank" rel="noopener" data-i18n="nav.line" hidden>LINE予約</a>
   </nav>
   <a class="btn btn-dark nav-book" href="#booking" data-i18n="cta.web">WEB予約</a>
   <div class="lang" role="group" aria-label="Language">
@@ -104,23 +107,33 @@
       <h1 id="hero-title" class="reveal-title" data-i18n="hero.title">夢のような、ひとときを。</h1>
       <p class="hero-lead" data-i18n="hero.lead">竹ノ塚駅から徒歩1分。ネイルとフェイシャルケアのサロンです。</p>
       <p class="hero-open" data-i18n="hero.open">2026年12月オープン</p>
-      <div class="hero-actions">
+      <!--MODEL_HERO-->
+      <!-- 4 nút lớn (giám đốc 19/12/2026): WEB予約 · メニュー・料金 · LINE · Googleマップ; lưới 2×2 -->
+      <div class="hero-actions hero-actions-4">
         <a class="btn btn-dark" id="cta-line" href="#booking" data-i18n="cta.web">WEB予約</a>
-        <a class="btn btn-line-dark" href="https://www.google.com/maps?cid=10276560440520517902" target="_blank" rel="noopener" data-i18n="cta.map">Googleマップ</a>
-        <a class="btn btn-line-dark js-line" href="#" target="_blank" rel="noopener" data-i18n="cta.line" hidden>LINEで相談</a>
+        <a class="btn btn-line-dark hero-menu" href="menu/" data-i18n="nav.price">メニュー・料金</a>
+        <a class="btn btn-line-dark js-line" href="#" target="_blank" rel="noopener" data-i18n="cta.line" hidden>LINEでご相談</a>
         <a class="btn btn-line-dark js-tel" href="tel:+817028136693" data-i18n="cta.tel">電話する</a>
+        <a class="btn btn-line-dark hero-map" href="https://www.google.com/maps?cid=10276560440520517902" target="_blank" rel="noopener" data-i18n="cta.map">Googleマップ</a>
       </div>
       <dl class="hero-quick">
-        <div><dt data-i18n="quick.where">竹ノ塚駅 徒歩1分</dt><dd data-i18n="quick.addr">東京都足立区竹の塚1-29-11 アーバンステージ</dd></div>
+        <div><dt data-i18n="quick.where">竹ノ塚駅 徒歩1分</dt><dd data-i18n="quick.addr">東京都足立区竹の塚1-29-11 アーバンステージ 1階</dd></div>
         <div><dt data-i18n="quick.hours">10:00 – 22:00</dt><dd data-i18n="quick.hoursv">最終受付 20:30・当面は無休</dd></div>
+        <div class="hq-park"><dt data-i18n="quick.park">駐輪場あり</dt><dd data-i18n="quick.parkv">広めの駐輪場・向かいにコインパーキング</dd></div>
       </dl>
     </div>
-    <figure class="hero-photo">
-      <img src="assets/img/photos/hero-1200.webp" srcset="assets/img/photos/hero-720.webp 720w, assets/img/photos/hero-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 55vw" width="1200" height="1500" fetchpriority="high" decoding="async" alt="" data-i18n-alt="photos.a1">
-      <a class="hero-badge" href="menu/#coupon"><span data-i18n="badge.tag">初回限定</span><em data-i18n="badge.name">ワンカラー</em><strong>¥4,500<small>〜</small></strong><small data-i18n="badge.note">ご新規様・税込</small></a>
-      <figcaption>Image</figcaption>
+    <figure class="hero-photo is-wide">
+      <!-- Ảnh thật của quán (móng quán làm). 19/12/2026 khuya giám đốc gửi bản chỉnh lấp lánh + viền vàng quanh bảng logo: "Trông nó sẽ lộng lẫy hơn".
+           Nhãn ghi rõ ảnh có hiệu ứng trang trí (ChatGPT YUME-UI-47 vòng 3, 景品表示法 – 優良誤認). Ảnh ngang (1016×827): điện thoại giữ đúng tỉ lệ ảnh để không cắt mất đầu móng hai bên (style.css, .hero-photo.is-wide).
+           Không đặt nhãn giá lên ảnh: ảnh có đá/parts (tính thêm) – giá Nail Model nằm ở ô .hero-model bên trái (ChatGPT YUME-OPEN-02, 有利誤認). -->
+      <img src="assets/img/photos/yume-hero-gold-1016.webp" srcset="assets/img/photos/yume-hero-gold-720.webp 720w, assets/img/photos/yume-hero-gold-1016.webp 1016w" sizes="(max-width: 760px) 100vw, 55vw" width="1016" height="827" fetchpriority="high" decoding="async" alt="" data-i18n-alt="photos.a1">
+      <span class="hero-real" data-i18n="hero.photo">当店施術例・画像は装飾効果を加えています・料金はデザインにより異なります</span>
     </figure>
   </section>
+
+  <!-- Menu chính ngay dưới ảnh lớn + mục ネイルモデル (dựng từ menu-data.js trong tools/build.mjs) -->
+  <!--MAIN_MENU-->
+  <!--MODEL_SECTION-->
 
   <!-- 4 điểm mạnh -->
   <section class="points" aria-label="Yume">
@@ -132,21 +145,37 @@
     </ul>
   </section>
 
-  <!-- 3 dịch vụ chính có ảnh lớn -->
-  <section class="section services" id="services" aria-labelledby="services-title">
-    <div class="wrap">
-      <p class="eyebrow" aria-hidden="true">Service</p>
-      <h2 id="services-title" data-i18n="sv.title">メニューから選ぶ</h2>
-      <!-- 3 nhóm A/B/C (2/12/2026 khuya, giám đốc: "vào chủ yếu chỉ hiển thị móng"): mở bảng menu trượt đúng nhóm; giá "¥…〜" điền lúc dựng từ menu-data.js -->
-      <ul class="sv-list">
-        <li><a href="menu/#g-nail"><img src="assets/img/menu/one-720.webp" width="720" height="900" loading="lazy" decoding="async" alt=""><span class="sv-body"><em>A · Nail</em><b data-i18n="sv.nail">ネイル</b><span data-i18n="sv.nail.d">ハンド・フット・長さ出し・定額デザイン</span><strong>__SVFROM_g-nail__</strong></span></a></li>
-        <li><a href="menu/#g-facial"><img src="assets/img/menu/facial-mask-720.webp" width="720" height="900" loading="lazy" decoding="async" alt=""><span class="sv-body"><em>B · Facial</em><b data-i18n="sv.facial">フェイシャル</b><span data-i18n="sv.facial.d">無料スコープ肌チェック・保湿・毛穴ケア</span><strong>__SVFROM_g-facial__</strong></span></a></li>
-        <li><a href="menu/#g-hair"><img src="assets/img/menu/hair-set-720.webp" width="720" height="900" loading="lazy" decoding="async" alt=""><span class="sv-body"><em>C · Hair care</em><b data-i18n="sv.hair">ムダ毛ケア</b><span data-i18n="sv.hair.d">光（部位別・全身）・キッズ・6回／12回コース</span><strong>__SVFROM_g-hair__</strong></span></a></li>
-      </ul>
+  <!-- Dải móng quán làm, kéo ngang (ảnh thật, 18/12/2026; thứ tự xen kẽ màu). Nguồn: assets/img/photos/CREDITS.md -->
+  <section class="designs" aria-labelledby="designs-title">
+    <div class="wrap ds-head">
+      <p class="eyebrow" aria-hidden="true">Design</p>
+      <h2 id="designs-title" data-i18n="ds.title">当店施術例</h2>
+      <p class="note" data-i18n="ds.note">当店で施術したネイルのデザイン例です。料金は使用するパーツやデザインにより異なります。</p>
     </div>
+    <ul class="ds-strip">
+        <li><img src="assets/img/menu/yume-n-bordeaux-360.webp" srcset="assets/img/menu/yume-n-bordeaux-360.webp 360w, assets/img/menu/yume-n-bordeaux-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Bordeaux & mirror" data-i18n-alt="ds.c1"><span data-i18n="ds.c1">Bordeaux & mirror</span></li>
+        <li><img src="assets/img/menu/yume-n-xmas-360.webp" srcset="assets/img/menu/yume-n-xmas-360.webp 360w, assets/img/menu/yume-n-xmas-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Christmas art" data-i18n-alt="ds.c2"><span data-i18n="ds.c2">Christmas art</span></li>
+        <li><img src="assets/img/menu/yume-n-yellow-360.webp" srcset="assets/img/menu/yume-n-yellow-360.webp 360w, assets/img/menu/yume-n-yellow-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Short · yellow" data-i18n-alt="ds.c3"><span data-i18n="ds.c3">Short · yellow</span></li>
+        <li><img src="assets/img/menu/yume-n-pink-360.webp" srcset="assets/img/menu/yume-n-pink-360.webp 360w, assets/img/menu/yume-n-pink-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Sheer pink" data-i18n-alt="ds.c4"><span data-i18n="ds.c4">Sheer pink</span></li>
+        <li><img src="assets/img/menu/yume-n-gradient-360.webp" srcset="assets/img/menu/yume-n-gradient-360.webp 360w, assets/img/menu/yume-n-gradient-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Pink gradient" data-i18n-alt="ds.c5"><span data-i18n="ds.c5">Pink gradient</span></li>
+        <li><img src="assets/img/menu/yume-n-beige-360.webp" srcset="assets/img/menu/yume-n-beige-360.webp 360w, assets/img/menu/yume-n-beige-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Nude beige" data-i18n-alt="ds.c6"><span data-i18n="ds.c6">Nude beige</span></li>
+        <li><img src="assets/img/menu/yume-n-pearl-360.webp" srcset="assets/img/menu/yume-n-pearl-360.webp 360w, assets/img/menu/yume-n-pearl-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="White pearl" data-i18n-alt="ds.c7"><span data-i18n="ds.c7">White pearl</span></li>
+        <li><img src="assets/img/menu/yume-n-iceblue-360.webp" srcset="assets/img/menu/yume-n-iceblue-360.webp 360w, assets/img/menu/yume-n-iceblue-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Ice blue & stars" data-i18n-alt="ds.c8"><span data-i18n="ds.c8">Ice blue & stars</span></li>
+        <li><img src="assets/img/menu/yume-n-blue-360.webp" srcset="assets/img/menu/yume-n-blue-360.webp 360w, assets/img/menu/yume-n-blue-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Blue gradient" data-i18n-alt="ds.c9"><span data-i18n="ds.c9">Blue gradient</span></li>
+        <li><img src="assets/img/menu/yume-n-autumn-360.webp" srcset="assets/img/menu/yume-n-autumn-360.webp 360w, assets/img/menu/yume-n-autumn-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Autumn colours" data-i18n-alt="ds.c10"><span data-i18n="ds.c10">Autumn colours</span></li>
+        <li><img src="assets/img/menu/yume-n-milky-360.webp" srcset="assets/img/menu/yume-n-milky-360.webp 360w, assets/img/menu/yume-n-milky-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Milky lace" data-i18n-alt="ds.c11"><span data-i18n="ds.c11">Milky lace</span></li>
+        <li><img src="assets/img/menu/yume-n-sheer-360.webp" srcset="assets/img/menu/yume-n-sheer-360.webp 360w, assets/img/menu/yume-n-sheer-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Sheer mauve" data-i18n-alt="ds.c12"><span data-i18n="ds.c12">Sheer mauve</span></li>
+        <li><img src="assets/img/menu/yume-n-natural-360.webp" srcset="assets/img/menu/yume-n-natural-360.webp 360w, assets/img/menu/yume-n-natural-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Natural pink" data-i18n-alt="ds.c13"><span data-i18n="ds.c13">Natural pink</span></li>
+        <li><img src="assets/img/menu/yume-n-foot-360.webp" srcset="assets/img/menu/yume-n-foot-360.webp 360w, assets/img/menu/yume-n-foot-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Foot gel" data-i18n-alt="ds.c14"><span data-i18n="ds.c14">Foot gel</span></li>
+    </ul>
   </section>
 
-  <section class="section concept" id="concept" aria-labelledby="concept-title">
+  <!-- Ảnh + video chăm sóc da mặt của quán (giám đốc 19/12/2026; build.mjs dựng từ i18n fm.* + giá từ menu-data.js) -->
+  <!--FACIAL_MEDIA-->
+
+  <!-- Concept (19/12/2026 gọn lại, đặt sau mẫu nail và khối フェイシャル – giám đốc: "quá tốn diện tích"; ChatGPT YUME-OPEN-02):
+       câu dẫn + đoạn thơ đầu, phần còn lại trong 「続きを読む」 (build.mjs dựng từ concept.body); 3 giá trị một hàng; 2 ảnh thấp. -->
+  <section class="section concept concept-sm" id="concept" aria-labelledby="concept-title">
     <div class="wrap two">
       <div class="col-title">
         <p class="eyebrow" aria-hidden="true">Concept</p>
@@ -154,46 +183,22 @@
       </div>
       <div class="col-body">
         <p class="big" data-i18n="concept.lead">美しさに、夢という魔法を。</p>
-        <p class="concept-poem" data-i18n="concept.body">扉を開けたその瞬間から、あなただけの特別な物語が始まります。</p>
-        <ul class="values">
+        <!--CONCEPT_POEM-->
+        <ul class="values values-row">
           <li><strong data-i18n="concept.v1">清潔</strong><span data-i18n="concept.v1b">器具は毎回消毒。タオルはお客様ごとに交換します。</span></li>
           <li><strong data-i18n="concept.v2">ていねい</strong><span data-i18n="concept.v2b">予約枠に余裕をとり、急がず、仕上がりを大切にします。</span></li>
           <li><strong data-i18n="concept.v3">自然な美しさ</strong><span data-i18n="concept.v3b">お仕事の制約に合わせた、控えめで上品な仕上がりも得意です。</span></li>
         </ul>
       </div>
     </div>
-    <!-- Ảnh minh họa Unsplash (từ 28/11/2026) – không phải ảnh tại quán. Nguồn: assets/img/photos/CREDITS.md. Ảnh chụp tại quán thì đưa vào mục Gallery. -->
-    <div class="wrap photo-wrap">
-      <ul class="space-band">
-        <li><figure><img src="assets/img/photos/handcare-1400.webp" srcset="assets/img/photos/handcare-700.webp 700w, assets/img/photos/handcare-1400.webp 1400w" sizes="(max-width: 720px) 92vw, 540px" width="1400" height="933" loading="lazy" decoding="async" alt="" data-i18n-alt="photos.a5"><figcaption data-i18n="photos.c5"></figcaption></figure></li>
-        <li><figure><img src="assets/img/photos/tools-1400.webp" srcset="assets/img/photos/tools-700.webp 700w, assets/img/photos/tools-1400.webp 1400w" sizes="(max-width: 720px) 92vw, 540px" width="1400" height="933" loading="lazy" decoding="async" alt="" data-i18n-alt="photos.a6"><figcaption data-i18n="photos.c6"></figcaption></figure></li>
+    <div class="wrap photo-wrap photo-wrap-sm">
+      <ul class="space-band space-band-sm">
+        <li><figure><img src="assets/img/photos/yume-colors-700.webp" srcset="assets/img/photos/yume-colors-700.webp 700w, assets/img/photos/yume-colors-1400.webp 1400w" sizes="(max-width: 720px) 46vw, 540px" width="1400" height="933" loading="lazy" decoding="async" alt="" data-i18n-alt="photos.a5"><figcaption data-i18n="photos.c5"></figcaption></figure></li>
+        <li><figure><img src="assets/img/photos/yume-lounge-700.webp" srcset="assets/img/photos/yume-lounge-700.webp 700w, assets/img/photos/yume-lounge-1400.webp 1400w" sizes="(max-width: 720px) 46vw, 540px" width="1400" height="933" loading="lazy" decoding="async" alt="" data-i18n-alt="photos.a6"><figcaption data-i18n="photos.c6"></figcaption></figure></li>
       </ul>
-      <p class="note small photo-note" data-i18n="photos.note">写真はイメージです。当店で撮影した写真は、ギャラリーに順次掲載します。</p>
     </div>
   </section>
 
-  <!-- Dải mẫu thiết kế kéo ngang (ảnh minh họa Unsplash, ghi イメージ) -->
-  <section class="designs" aria-labelledby="designs-title">
-    <div class="wrap ds-head">
-      <p class="eyebrow" aria-hidden="true">Design</p>
-      <h2 id="designs-title" data-i18n="ds.title">デザインサンプル</h2>
-      <p class="note" data-i18n="ds.note">写真はイメージです。店頭のサンプルからお選びいただけます。</p>
-    </div>
-    <ul class="ds-strip">
-        <li><img src="assets/img/menu/one-360.webp" srcset="assets/img/menu/one-360.webp 360w, assets/img/menu/one-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="One colour"><span>One colour</span></li>
-        <li><img src="assets/img/menu/french-360.webp" srcset="assets/img/menu/french-360.webp 360w, assets/img/menu/french-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="French"><span>French</span></li>
-        <li><img src="assets/img/menu/magnet-360.webp" srcset="assets/img/menu/magnet-360.webp 360w, assets/img/menu/magnet-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Magnet"><span>Magnet</span></li>
-        <li><img src="assets/img/menu/gradient-360.webp" srcset="assets/img/menu/gradient-360.webp 360w, assets/img/menu/gradient-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Gradient"><span>Gradient</span></li>
-        <li><img src="assets/img/menu/glitter-360.webp" srcset="assets/img/menu/glitter-360.webp 360w, assets/img/menu/glitter-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Glitter"><span>Glitter</span></li>
-        <li><img src="assets/img/menu/simple-360.webp" srcset="assets/img/menu/simple-360.webp 360w, assets/img/menu/simple-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Simple"><span>Simple</span></li>
-        <li><img src="assets/img/menu/trend-360.webp" srcset="assets/img/menu/trend-360.webp 360w, assets/img/menu/trend-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Trend"><span>Trend</span></li>
-        <li><img src="assets/img/menu/premium-360.webp" srcset="assets/img/menu/premium-360.webp 360w, assets/img/menu/premium-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Premium"><span>Premium</span></li>
-        <li><img src="assets/img/menu/mirror-360.webp" srcset="assets/img/menu/mirror-360.webp 360w, assets/img/menu/mirror-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Aurora"><span>Aurora</span></li>
-        <li><img src="assets/img/menu/tips-360.webp" srcset="assets/img/menu/tips-360.webp 360w, assets/img/menu/tips-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Extension"><span>Extension</span></li>
-        <li><img src="assets/img/menu/foot-art-360.webp" srcset="assets/img/menu/foot-art-360.webp 360w, assets/img/menu/foot-art-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Foot art"><span>Foot art</span></li>
-        <li><img src="assets/img/menu/care-360.webp" srcset="assets/img/menu/care-360.webp 360w, assets/img/menu/care-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Nail care"><span>Nail care</span></li>
-    </ul>
-  </section>
   <section class="section menu" id="menu" aria-labelledby="menu-title">
     <div class="wrap">
       <div class="menu-head">
@@ -254,8 +259,8 @@
     <div class="cta-inner">
       <p class="eyebrow" aria-hidden="true">Reservation</p>
       <h2 id="cta-title" data-i18n="cta.title">ご予約はWEBで24時間受付中</h2>
-      <p data-i18n="cta.sub">12月12日分からご予約いただけます。お電話でも承ります。</p>
-      <div class="cta-actions"><a class="btn btn-white" href="#booking" data-i18n="cta.web">WEB予約</a><a class="btn btn-line-white js-line" href="#" target="_blank" rel="noopener" data-i18n="cta.line" hidden>LINEで相談</a><a class="btn btn-line-white js-tel" href="tel:+817028136693" data-i18n="cta.tel">電話する</a></div>
+      <p data-i18n="cta.sub">毎日10:00〜22:00営業（最終受付20:30）。LINEでも承ります。</p>
+      <div class="cta-actions"><a class="btn btn-white" href="#booking" data-i18n="cta.web">WEB予約</a><a class="btn btn-line-white js-line" href="#" target="_blank" rel="noopener" data-i18n="cta.line" hidden>LINEでご相談</a><a class="btn btn-line-white js-tel" href="tel:+817028136693" data-i18n="cta.tel">電話する</a></div>
     </div>
   </section>
   <!-- Đặt lịch: lịch Square nhúng ngay trong trang -->
@@ -280,7 +285,7 @@
             <li data-i18n="bk.s3">お名前・電話番号を入力して送信</li>
             <li data-i18n="bk.s4">当店が確認後、確定メールが届きます</li>
           </ol>
-          <p class="note" data-i18n="bk.note">12月12日分からご予約いただけます。変更・キャンセルはお電話でも承ります。</p>
+          <p class="note" data-i18n="bk.note">変更・キャンセルはLINE・お電話で承ります。</p>
           <p><a class="btn btn-line-dark bk-open" href="https://book.squareup.com/appointments/69awg5w0exe62m/location/LK15VJNH9TBDG/services" target="_blank" rel="noopener" data-i18n="bk.open">予約ページを別画面で開く</a></p>
           <div class="bk-linebox js-line-box" hidden>
             <p class="bk-label" data-i18n="bk.line">LINEでのご予約・ご相談</p>
@@ -320,6 +325,7 @@
           <div><dt data-i18n="access.closed">定休日</dt><dd data-i18n="access.closedv">準備中</dd></div>
           <div><dt data-i18n="access.lang">対応言語</dt><dd data-i18n="access.langv">日本語・ベトナム語・英語</dd></div>
         </dl>
+        <figure class="access-photo"><img src="assets/img/photos/yume-front-1280.webp" srcset="assets/img/photos/yume-front-700.webp 700w, assets/img/photos/yume-front-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 576px" width="1280" height="853" loading="lazy" decoding="async" alt="" data-i18n-alt="access.photoalt"><figcaption data-i18n="access.photo">店舗外観（夜）</figcaption></figure>
         <div class="map" id="map" aria-label="Map">
           <p data-i18n="access.map">地図は住所確定後に掲載します。</p>
         </div>
@@ -341,6 +347,7 @@
         <details><summary data-i18n="faq.q3">ネイルのオフだけでもできますか？</summary><p data-i18n="faq.a3">できます。他店で付けたジェルのオフもご相談ください。</p></details>
         <details><summary data-i18n="faq.q4">妊娠中・持病がある場合は？</summary><p data-i18n="faq.a4">ご予約時にお知らせください。内容によってはお受けできないメニューがあります。医師にご相談のうえご利用ください。</p></details>
         <details><summary data-i18n="faq.q5">支払い方法は？</summary><p data-i18n="faq.a5">現金のほか、キャッシュレス決済を準備中です。</p></details>
+        <details><summary data-i18n="faq.q6">駐車場・駐輪場はありますか？</summary><p data-i18n="faq.a6">広めの駐輪場がございます。お店の向かいにコインパーキング（有料）がございます。</p></details>
       </div>
     </div>
   </section>
@@ -348,11 +355,14 @@
 </main>
 
 <!-- Thanh nút cố định dưới màn hình điện thoại -->
+<!-- Thanh menu cố định dưới màn hình điện thoại (18/12/2026, góp ý ChatGPT YUME-OPEN-01): 4 mục, nút cao ≥48px, không popup.
+     Hết hạn ネイルモデル thì ô モデル tự ẩn và ô WEB予約 (.js-model-alt) hiện thay. -->
 <nav class="quickbar" aria-label="Quick links">
-  <a class="qb-book" href="#booking" data-i18n="cta.web">WEB予約</a>
-  <a href="https://www.google.com/maps?cid=10276560440520517902" target="_blank" rel="noopener" data-i18n="qb.map">地図</a>
-  <a class="qb-line js-line" href="#" target="_blank" rel="noopener" hidden>LINE</a>
-  <a class="js-tel" href="tel:+817028136693" data-i18n="qb.tel">電話</a>
+  <a class="qb-menu" href="menu/" data-i18n="qb.menu">メニュー</a>
+  <a class="qb-model js-model" href="#model" data-i18n="qb.model">モデル</a>
+  <a class="qb-book js-model-alt" href="#booking" data-i18n="cta.web">WEB予約</a>
+  <a href="#access" data-i18n="qb.access">アクセス</a>
+  <a class="qb-line js-line" href="#" target="_blank" rel="noopener" data-i18n="qb.line" hidden>LINE予約</a>
 </nav>
 
 <footer class="foot">

@@ -101,7 +101,7 @@ test("10 Giá tháo gel khi làm bộ mới – tiếng Nhật", async () => {
   const h = harness();
   const r = await h.say("U10", "他店のジェルの付け替えオフはいくらですか？");
   assert.match(r, /他店ソフトジェル付替オフ ¥1,650/);
-  assert.match(r, /ご新規様ソフトジェル付替オフ 無料/);
+  assert.match(r, /ご新規様ソフトジェル付け替えオフ 無料/);
   assert.match(r, /合計金額をご確認/); // nhắc xác nhận nội dung + tổng giá trước khi làm
 });
 
@@ -118,7 +118,7 @@ test("12 Nối 10 móng + một màu (VI) = ¥11,000, không cộng phí nối h
   const h = harness();
   const r = await h.say("U12", "nối 10 móng + sơn 1 màu bao nhiêu?");
   assert.match(r, /¥11,000/);
-  assert.match(r, /không tính phí nối hai lần/);
+  assert.match(r, /Đã gồm 10 móng tip cỡ M/);
   assert.doesNotMatch(r, /¥16,500/); // 11,000 + 5,500 = sai
   assert.match(r, /¥9,900/); // giá lần đầu đã duyệt
 });
@@ -127,7 +127,7 @@ test("13 10 nail extensions with one colour (EN) = ¥11,000, never charged twice
   const h = harness();
   const r = await h.say("U13", "price for 10 nail extensions with one colour?");
   assert.match(r, /¥11,000/);
-  assert.match(r, /never charged twice/);
+  assert.match(r, /Includes 10 standard M-size tips/);
   assert.doesNotMatch(r, /¥16,500/);
 });
 

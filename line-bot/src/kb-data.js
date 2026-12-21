@@ -29,7 +29,7 @@ export const KB = {
    "note": {
     "ja": "店内のサンプルからお選びいただけます。カラー変更は無料、規定外のパーツは別料金となります。",
     "vi": "Chọn từ bảng mẫu tại tiệm. Đổi màu miễn phí; đá, phụ kiện ngoài mẫu tính thêm.",
-    "en": "Choose from our in-salon samples. Colour changes are free; parts outside the sample are extra."
+    "en": "Choose from our in-salon samples. Colour changes are free; parts outside our samples are extra."
    },
    "hasTime": true
   },
@@ -57,9 +57,9 @@ export const KB = {
     "en": "Gel tip extensions"
    },
    "note": {
-    "ja": "標準Mサイズのチップ10本分を含みます。長さ出し料金を重複してご請求することはございません。",
-    "vi": "Đã gồm 10 móng tip cỡ M tiêu chuẩn; không tính phí nối hai lần.",
-    "en": "Includes 10 standard M-size tips; the extension fee is never charged twice."
+    "ja": "標準Mサイズのチップ10本分を含みます。",
+    "vi": "Đã gồm 10 móng tip cỡ M tiêu chuẩn.",
+    "en": "Includes 10 standard M-size tips."
    },
    "hasTime": true
   },
@@ -117,14 +117,14 @@ export const KB = {
    "id": "facial",
    "no": "B1",
    "t": {
-    "ja": "フェイシャル",
-    "vi": "Chăm sóc da mặt",
-    "en": "Facial care"
+    "ja": "フェイシャルコレクション",
+    "vi": "Bộ sưu tập chăm sóc da mặt",
+    "en": "Facial collection"
    },
    "note": {
-    "ja": "ご来店時はまず無料のスコープ肌チェックで、肌の状態を一緒に確認します。表示価格は基本コースの税込料金で、オプションなしでも表示価格でご利用いただけます。オプション追加をご希望の場合は、施術前に内容と追加料金をご案内し、ご同意をいただいてから施術いたします。5回コース（5回を4回分の料金・購入日から6か月有効）は表の料金です。そのほかの回数券・コースはご希望の方にのみ、カウンセリングでお肌の状態とご希望をうかがったうえで、内容・総額・有効期限・解約条件を店頭で書面にてご案内します（ご購入は任意で、1回ずつのお支払いも可能です）。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。",
-    "vi": "Khi đến tiệm, bạn được soi da miễn phí trước để cùng xem tình trạng da. Giá hiển thị là giá gói cơ bản đã gồm thuế, không thêm gì vẫn đúng giá này. Nếu bạn muốn thêm tùy chọn, chúng tôi báo rõ nội dung và phụ phí trước, bạn đồng ý rồi mới làm. Gói 5 lần (5 lần trả giá 4 lần, dùng trong 6 tháng từ ngày mua) có giá ở bảng. Các gói khác chỉ giới thiệu khi bạn muốn: sau khi tư vấn về da và mong muốn của bạn, chúng tôi đưa giấy ghi rõ nội dung, tổng tiền, thời hạn và điều kiện hủy ngay tại quán (mua hay không tùy bạn, trả từng buổi cũng được). Yume Beauty Spa & Nail là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế.",
-    "en": "Every visit starts with a free scope skin check so we can look at your skin together. Prices shown are for the basic course, tax included, and you can have the basic course at that price. If you would like add-ons, we explain them and the extra cost first and start only once you agree. The 5-visit course (5 visits for the price of 4, valid for 6 months from purchase) is priced in the table. Other multi-visit courses are offered only if you ask: after a counselling session about your skin and what you would like, we explain the content, total price, validity and cancellation terms in writing at the salon (buying one is optional, and you can always pay per visit). Yume Beauty Spa & Nail is a relaxation and beauty salon. We do not provide medical treatment."
+    "ja": "※時間は目安です。初回はカウンセリングの時間が加わります。\n※5回コースは単品料金の12％OFF・6か月有効です。120分コースは「B3 プリヴェ」でご利用いただけます。\n※器具で毛穴を押し出す施術は行いません。\n※医療行為ではありません。感じ方には個人差があります。",
+    "vi": "※ Thời gian là ước tính; lần đầu thêm thời gian tư vấn.\n※ Gói 5 lần giảm 12% so với giá lẻ, dùng trong 6 tháng. Liệu trình 120 phút làm nhiều lần: xem B3 Privé.\n※ Không nặn mụn bằng dụng cụ.\n※ Không phải dịch vụ y tế; cảm nhận mỗi người khác nhau.",
+    "en": "* Times are approximate; first visits include extra counselling time.\n* 5-visit courses are 12% off the single price and valid for 6 months. For repeat 120-min visits, see B3 Privé.\n* No extraction tools are used.\n* Not a medical treatment; results feel different for everyone."
    },
    "hasTime": true
   },
@@ -132,14 +132,44 @@ export const KB = {
    "id": "special",
    "no": "B2",
    "t": {
-    "ja": "スペシャルケアコース",
-    "vi": "Liệu trình chăm sóc chuyên sâu",
-    "en": "Special care courses"
+    "ja": "プレミアムリチュアル・コレクション",
+    "vi": "Liệu trình chuyên sâu cao cấp",
+    "en": "Premium ritual collection"
    },
    "note": {
-    "ja": "スペシャルケアコースは、ご来店時の無料スコープ肌チェックとカウンセリングで肌の状態とご希望をうかがってから、内容・回数・料金・有効期限を店頭で書面にてご案内します（その日に決めなくても大丈夫です。1回ずつのご利用も可能です）。時間は目安です。当店はリラクゼーションと美容を目的としたサロンで、医療行為は行っておりません。仕上がりには個人差があります。",
-    "vi": "Với các liệu trình chuyên sâu, khi đến tiệm bạn được soi da trực tiếp và tư vấn miễn phí; sau khi xem tình trạng da và mong muốn của bạn, tiệm đưa giấy ghi rõ nội dung, số buổi, giá và thời hạn ngay tại quán (không cần quyết trong ngày, làm từng buổi cũng được). Thời gian là ước tính. Yume là salon thư giãn và làm đẹp, không thực hiện hoạt động y tế. Kết quả mỗi người một khác.",
-    "en": "For our special care courses, we start with a free scope skin check and counselling at the salon. After looking at your skin and hearing what you would like, we explain the content, number of visits, price and validity in writing (no need to decide on the day, and single visits are fine). Times are approximate. We are a relaxation and beauty salon and do not provide medical treatment. Results vary."
+    "ja": "※初回は無料のスコープ肌チェックから。150分コースの最終受付は19:00です。\n※続けて通う方は「B3 プリヴェ」（12％OFF）をどうぞ。\n※器具で毛穴を押し出す施術や、医療機器を使う施術は行いません。\n※医療行為ではありません。感じ方には個人差があります。",
+    "vi": "※ Lần đầu bắt đầu bằng soi da miễn phí. Liệu trình 150 phút nhận khách cuối lúc 19:00.\n※ Muốn làm đều đặn: chọn B3 Privé (giảm 12%).\n※ Không nặn mụn bằng dụng cụ, không dùng thiết bị y tế.\n※ Không phải dịch vụ y tế; cảm nhận mỗi người khác nhau.",
+    "en": "* First visits start with a free scope skin check. Last booking for the 150-min course is 19:00.\n* Coming regularly? B3 Privé is 12% off.\n* No extraction tools or medical devices are used.\n* Not a medical treatment; results feel different for everyone."
+   },
+   "hasTime": true
+  },
+  {
+   "id": "program",
+   "no": "B3",
+   "t": {
+    "ja": "Yume プリヴェ（3〜6か月の集中プログラム）",
+    "vi": "Yume Privé (chương trình tập trung 3–6 tháng)",
+    "en": "Yume Privé (3–6 month intensive programs)"
+   },
+   "note": {
+    "ja": "※有効期間内に全回をご利用ください（ご本人様のみ・1日1回）。順番は肌の状態に合わせてご相談します。\n※ご予約の空き状況に応じて、複数回分の事前予約も可能です。\n※安心ステップ払い：ご契約時に35％、3回目のご利用後に残りの65％。3回目までにおやめになる場合は、解約手数料なしでご利用分のみご精算します。\n※お支払いは現金・銀行振込のみです。特定商取引法にもとづく書面をお渡しします（クーリング・オフ・中途解約ができます）。\n※医療行為ではありません。感じ方には個人差があります。",
+    "vi": "※ Dùng hết các lần trong thời hạn (chỉ người ký, mỗi ngày 1 lần). Thứ tự các buổi tùy tình trạng da, tiệm trao đổi cùng bạn.\n※ Có thể đặt trước nhiều buổi một lúc, tùy lịch còn trống.\n※ Trả 2 bước: 35% khi ký, 65% sau lần thứ 3. Dừng trước khi xong lần thứ 3 thì không mất phí hủy, chỉ tính các lần đã dùng.\n※ Chỉ nhận tiền mặt hoặc chuyển khoản. Có hợp đồng giấy theo 特定商取引法 (được cooling-off và hủy giữa chừng).\n※ Không phải dịch vụ y tế; cảm nhận mỗi người khác nhau.",
+    "en": "* Use all visits within the term (holder only, once a day). We plan the order with you based on your skin.\n* You can book several visits ahead, subject to availability.\n* Two-step payment: 35% when you sign, 65% after your 3rd visit. Stop before then and there is no cancellation fee; you pay only for visits used.\n* Cash or bank transfer only. Written terms under the Specified Commercial Transactions Act (cooling-off and mid-term cancellation apply).\n* Not a medical treatment; results feel different for everyone."
+   },
+   "hasTime": false
+  },
+  {
+   "id": "mens",
+   "no": "B4",
+   "t": {
+    "ja": "メンズフェイシャル",
+    "vi": "Chăm sóc da mặt cho nam",
+    "en": "Men's facials"
+   },
+   "note": {
+    "ja": "※時間は目安です。初回はカウンセリングの時間が加わります。\n※5回コースは単品料金の12％OFF・6か月有効です。\n※器具で毛穴を押し出す施術は行いません。\n※医療行為ではありません。感じ方には個人差があります。",
+    "vi": "※ Thời gian là ước tính; lần đầu thêm thời gian tư vấn.\n※ Gói 5 lần giảm 12% so với giá lẻ, dùng trong 6 tháng.\n※ Không nặn mụn bằng dụng cụ.\n※ Không phải dịch vụ y tế; cảm nhận mỗi người khác nhau.",
+    "en": "* Times are approximate; first visits include extra counselling time.\n* 5-visit courses are 12% off the single price and valid for 6 months.\n* No extraction tools are used.\n* Not a medical treatment; results feel different for everyone."
    },
    "hasTime": true
   },
@@ -152,9 +182,9 @@ export const KB = {
     "en": "Light-based hair care"
    },
    "note": {
-    "ja": "医療行為ではなく、ムダ毛を目立ちにくくする（除毛・減毛）ための美容ケアです。仕上がりには個人差があり、毛が生えなくなることをお約束するものではありません。部位はすべて左右セット、時間は施術の目安です（初回はカウンセリングと肌チェックで約15分多くいただきます）。6回コースは6回を5回分の料金で購入日から12か月有効、12回コースは12回を9回分の料金で購入日から24か月有効です（くわしくは「C3 ムダ毛ケア コース・1年プラン」をご覧ください）。前日までにご自宅でシェービングをお願いします（手の届きにくい背中・うなじは無料でお手伝いします）。眉・目のまわりは施術できません。妊娠中・授乳中の方はお受けできません。日焼け直後の方、肌に炎症のある方、光に反応しやすいお薬を服用中の方は事前にご相談ください。生理中のVIOはお休みです。V・I・Oライン、VIOは16歳以上です。18歳未満の方は保護者の同意書が必要です。ムダ毛ケアは現在、女性のお客様のみ承っております。施術後に赤みやかゆみが続く場合はご連絡ください。",
-    "vi": "Đây là chăm sóc làm đẹp giúp lông thưa và mờ đi, không phải hoạt động y tế. Kết quả mỗi người một khác, không cam kết lông sẽ không mọc lại. Mọi vùng đều tính cả hai bên; thời gian là ước tính (lần đầu thêm khoảng 15 phút tư vấn và kiểm tra da). Gói 6 lần: 6 lần trả giá 5 lần, dùng trong 12 tháng; gói 12 lần: 12 lần trả giá 9 lần, dùng trong 24 tháng, tính từ ngày mua (xem mục C3 \"Gói chăm sóc lông\"). Vui lòng cạo lông ở nhà trước ngày hẹn (lưng, gáy khó tự cạo thì nhân viên hỗ trợ miễn phí). Không làm lông mày và vùng quanh mắt. Không nhận khách đang mang thai hoặc cho con bú. Nếu da vừa cháy nắng, đang viêm, hoặc đang uống thuốc nhạy cảm với ánh sáng, hãy hỏi trước. Không làm vùng kín trong kỳ kinh. Vùng kín (V, I, O, VIO) từ 16 tuổi. Dưới 18 tuổi cần giấy đồng ý của phụ huynh. Hiện tiệm chỉ nhận khách nữ cho dịch vụ chăm sóc lông. Nếu sau khi làm da đỏ hoặc ngứa kéo dài, hãy liên hệ tiệm.",
-    "en": "A beauty treatment that makes unwanted hair less noticeable (hair reduction). It is not medical treatment. Results vary from person to person, and we cannot promise that hair will stop growing. Every area covers both sides; times are approximate (allow about 15 extra minutes on your first visit for counselling and a skin check). A 6-visit course gives you 6 visits for the price of 5, valid for 12 months; a 12-visit course gives you 12 visits for the price of 9, valid for 24 months, both from purchase (see C3 \"Hair care courses & 1-year plan\"). Please shave at home the day before (we help with your back and the nape of your neck, free of charge). We do not treat eyebrows or the area around the eyes. We cannot treat you while pregnant or breastfeeding. Please ask first if you have fresh sunburn, inflamed skin, or take medicine that makes skin sensitive to light. No bikini-area care during your period. Bikini areas (V, I, O and VIO) are for guests aged 16 and over. Guests under 18 need a parent's or guardian's written consent. We currently offer hair care for women only. Contact us if redness or itching continues after your visit."
+    "ja": "※医療行為ではなく、ムダ毛を目立ちにくくする美容ケアです。仕上がりには個人差があります。\n※部位は左右セットです。初回はカウンセリングのため15分ほど長くなります。\n※前日までにシェービングをお願いします（背中・うなじはお手伝いします）。眉・目のまわりは行いません。\n※妊娠中・授乳中の方はご利用いただけません。日焼け直後・肌に炎症がある・お薬を服用中の方はご相談ください。\n※VIOは16歳以上（生理中はお控えください）。18歳未満の方は保護者の同意書が必要です。\n※6回コースは単品料金の12％OFF・12か月有効です。未使用分は返金できます。人気セットは毎回12％OFFです。\n※総額5万円を超えるコースは、書面をお渡しし、現金・銀行振込でのお支払いとなります。",
+    "vi": "※ Không phải dịch vụ y tế; giúp lông bớt rõ. Kết quả mỗi người khác nhau.\n※ Các vùng tính cả hai bên. Lần đầu lâu hơn khoảng 15 phút để tư vấn.\n※ Vui lòng cạo trước 1 ngày (lưng, gáy tiệm hỗ trợ). Không làm vùng lông mày, quanh mắt.\n※ Không nhận khách đang mang thai, cho con bú. Da vừa cháy nắng, đang viêm, đang dùng thuốc: vui lòng hỏi trước.\n※ VIO từ 16 tuổi (không làm khi đang kỳ kinh). Dưới 18 tuổi cần giấy đồng ý của phụ huynh.\n※ Gói 6 lần giảm 12% so với giá lẻ, dùng trong 12 tháng. Lần chưa dùng được hoàn tiền. Set phổ biến giảm 12% mỗi lần.\n※ Gói trên ¥50,000 có hợp đồng giấy, thanh toán tiền mặt hoặc chuyển khoản.",
+    "en": "* Not a medical treatment; it makes hair less noticeable. Results vary.\n* Areas include both sides. First visits take about 15 minutes longer for counselling.\n* Please shave the day before (we help with the back and nape). We do not treat brows or around the eyes.\n* Not available during pregnancy or breastfeeding. Ask us first if you are sunburnt, have inflamed skin or take medication.\n* VIO is for ages 16 and up (not during your period). Under-18s need a parent's consent form.\n* 6-visit courses are 12% off the single price (valid 12 months). Unused visits are refundable. Popular sets are 12% off every visit.\n* Courses over ¥50,000 come with a written contract and are paid in cash or by bank transfer."
    },
    "hasTime": true
   },
@@ -167,26 +197,26 @@ export const KB = {
     "en": "Kids' light-based hair care (under 15)"
    },
    "note": {
-    "ja": "15歳未満（7歳以上）の女の子が対象です。腕・脚・胸（お腹）の3部位からお選びいただけます（組み合わせも可能です）。料金は大人の同じ部位より¥1,500低く設定しています。毎回保護者の方の同伴と、初回に保護者の同意書が必要です（コースのご契約は保護者の方となります）。お子さまご本人が希望している場合のみ、弱めの設定で痛みを確認しながら行い、初回は小さな範囲で肌の反応を確認します。顔・ワキ・VIOは行いません。日焼け・ニキビ・肌荒れの部分は避けます。成長とともに毛が濃くなったり増えたりすることがあり、回数が多く必要になる場合があります。医療行為ではなく、仕上がりには個人差があります。15〜17歳の方は大人のメニュー（C1）をご利用いただけます（保護者の同意書が必要です）。",
-    "vi": "Dành cho bé gái dưới 15 tuổi (từ 7 tuổi). Chọn trong 3 vùng: tay, chân, ngực + bụng (chọn nhiều vùng cũng được). Giá thấp hơn cùng vùng của người lớn ¥1,500. Mỗi lần đều cần phụ huynh đi cùng; lần đầu phụ huynh ký giấy đồng ý (gói do phụ huynh đứng tên). Chỉ làm khi chính bé muốn: máy để mức nhẹ, vừa làm vừa hỏi bé có đau không, lần đầu thử một vùng nhỏ để xem da. Không làm mặt, nách, vùng kín cho bé. Tránh chỗ da cháy nắng, có mụn hoặc đang kích ứng. Khi lớn lên, lông có thể dày và nhiều thêm, nên có thể cần thêm buổi. Không phải hoạt động y tế; kết quả mỗi người một khác. Từ 15 đến 17 tuổi dùng menu người lớn (C1), cần giấy đồng ý của phụ huynh.",
-    "en": "For girls under 15 (aged 7 and over). Choose from three areas: arms, legs and chest (with stomach), alone or combined. Prices are ¥1,500 lower than the same area for adults. A parent or guardian must come to every visit and sign a consent form on the first visit (courses are contracted by the parent or guardian). We go ahead only if your child wants it: we use a gentle setting, check for discomfort as we go, and test a small area first. No face, underarm or bikini-area care for children. We avoid sunburned skin, acne and irritated areas. Hair can become thicker or grow back as children get older, so more visits may be needed. This is not medical treatment, and results vary. Guests aged 15–17 can use the adult menu (C1) with a parent's or guardian's written consent."
+    "ja": "※7歳以上15歳未満の女の子が対象です。腕・脚・胸（お腹）からお選びいただけます。\n※毎回保護者の方の同伴と、初回に同意書が必要です（コースのご契約は保護者の方）。\n※お子さまご本人が希望する場合のみ、弱めの設定で痛みを確認しながら行います。顔・ワキ・VIOは行いません。\n※成長とともに毛が増えることがあり、回数が多く必要になる場合があります。\n※15〜17歳の方は大人のメニュー（C1）をご利用いただけます。\n※医療行為ではなく、ムダ毛を目立ちにくくする美容ケアです。仕上がりには個人差があります。",
+    "vi": "※ Dành cho bé gái từ 7 đến dưới 15 tuổi: tay, chân, ngực (bụng).\n※ Mỗi lần cần phụ huynh đi cùng; lần đầu ký giấy đồng ý (phụ huynh ký gói).\n※ Chỉ làm khi bé muốn, mức nhẹ và hỏi cảm giác từng chút. Không làm mặt, nách, VIO.\n※ Lông có thể mọc thêm khi lớn, nên có thể cần nhiều lần hơn.\n※ Từ 15 đến 17 tuổi dùng menu người lớn (C1).\n※ Không phải dịch vụ y tế; giúp lông bớt rõ. Kết quả mỗi người khác nhau.",
+    "en": "* For girls aged 7 to 14: arms, legs, chest (stomach).\n* A parent must come every time and sign a consent form on the first visit (parents sign for courses).\n* Only if your child wants it, on a gentle setting, checking comfort as we go. No face, underarms or VIO.\n* Hair can increase as children grow, so more visits may be needed.\n* Ages 15–17 use the adult menu (C1).\n* Not a medical treatment; it makes hair less noticeable. Results vary."
    },
    "hasTime": true
   },
   {
-   "id": "course",
-   "no": "C3",
+   "id": "menlight",
+   "no": "C4",
    "t": {
-    "ja": "ムダ毛ケア コース・1年プラン",
-    "vi": "Gói chăm sóc lông",
-    "en": "Hair care courses & 1-year plan"
+    "ja": "メンズ光ムダ毛ケア",
+    "vi": "Chăm sóc lông bằng ánh sáng cho nam",
+    "en": "Men's light-based hair care"
    },
    "note": {
-    "ja": "光ムダ毛ケア・キッズは各部位の表の料金で、6回コース（6回を5回分の料金・12か月有効）と12回コース（12回を9回分の料金・24か月有効）をご用意しています。フェイシャルの5回コース（5回を4回分の料金・6か月有効）はフェイシャルの表をご覧ください。コース・プランは購入日から有効期限内、ご本人様のみご利用いただけます。妊娠や体調などでご来店が難しくなった場合は、期限の延長をご相談ください。未使用分は「1回あたりの料金×残り回数」でご返金します。総額5万円を超えるコース・プランは、特定商取引法にもとづく書面をお渡しし、8日間のクーリング・オフと中途解約に対応します。ご購入はカウンセリングのあと、内容・総額・有効期限・返金条件を書面でご確認いただいてからとなります（ご購入は任意で、1回ずつのお支払いも可能です）。",
-    "vi": "Chăm sóc lông (cả của bé): gói 6 lần (6 lần trả giá 5 lần, dùng 12 tháng) và gói 12 lần (12 lần trả giá 9 lần, dùng 24 tháng), giá ở từng bảng. Da mặt: gói 5 lần (5 lần trả giá 4 lần, dùng 6 tháng) ở bảng da mặt. Gói chỉ người mua dùng, trong thời hạn tính từ ngày mua. Nếu mang thai hay sức khỏe không cho phép đến tiệm, hãy hỏi để gia hạn. Phần chưa dùng được hoàn tiền theo \"giá mỗi lần × số lần còn lại\". Gói trên ¥50,000 có giấy tờ theo luật 特定商取引法, được hủy không lý do trong 8 ngày và được dừng giữa chừng. Chỉ mua sau buổi tư vấn và khi bạn đã xem giấy ghi rõ nội dung, tổng tiền, thời hạn và điều kiện hoàn tiền (mua hay không tùy bạn, trả từng lần cũng được).",
-    "en": "Light-based hair care (including kids) has 6-visit courses (6 for the price of 5, valid 12 months) and 12-visit courses (12 for the price of 9, valid 24 months), priced in each table. Facials have a 5-visit course (5 for the price of 4, valid 6 months) in the facial table. Courses and plans can only be used by the buyer, within the validity period from the date of purchase. If pregnancy or your health makes visits difficult, ask us about extending the period. Unused visits are refunded at the per-visit price times the visits left. For courses and plans over ¥50,000 we give you the documents required by the Specified Commercial Transactions Act, with an 8-day cooling-off period and mid-term cancellation. You buy only after counselling and after reading the content, total price, validity and refund terms in writing (buying is optional, and you can always pay per visit)."
+    "ja": "※医療行為ではなく、ムダ毛を目立ちにくくする美容ケアです。仕上がりには個人差があります。\n※部位は左右セットです。初回はカウンセリングのため15分ほど長くなります。\n※前日までにシェービングをお願いします（背中・うなじはお手伝いします）。眉・目のまわりは行いません。\n※日焼け直後・肌に炎症がある・お薬を服用中の方はご相談ください。18歳未満の方は保護者の同意書が必要です。\n※6回コースは単品料金の12％OFF・12か月有効です。未使用分は返金できます。\n※総額5万円を超えるコースは、書面をお渡しし、現金・銀行振込でのお支払いとなります。",
+    "vi": "※ Không phải dịch vụ y tế; giúp lông bớt rõ. Kết quả mỗi người khác nhau.\n※ Các vùng tính cả hai bên. Lần đầu lâu hơn khoảng 15 phút để tư vấn.\n※ Vui lòng cạo trước 1 ngày (lưng, gáy tiệm hỗ trợ). Không làm vùng lông mày, quanh mắt.\n※ Da vừa cháy nắng, đang viêm, đang dùng thuốc: vui lòng hỏi trước. Dưới 18 tuổi cần giấy đồng ý của phụ huynh.\n※ Gói 6 lần giảm 12% so với giá lẻ, dùng trong 12 tháng. Lần chưa dùng được hoàn tiền.\n※ Gói trên ¥50,000 có hợp đồng giấy, thanh toán tiền mặt hoặc chuyển khoản.",
+    "en": "* Not a medical treatment; it makes hair less noticeable. Results vary.\n* Areas include both sides. First visits take about 15 minutes longer for counselling.\n* Please shave the day before (we help with the back and nape). We do not treat brows or around the eyes.\n* Ask us first if you are sunburnt, have inflamed skin or take medication. Under-18s need a parent's consent form.\n* 6-visit courses are 12% off the single price (valid 12 months). Unused visits are refundable.\n* Courses over ¥50,000 come with a written contract and are paid in cash or by bank transfer."
    },
-   "hasTime": false
+   "hasTime": true
   }
  ],
  "items": [
@@ -482,7 +512,7 @@ export const KB = {
    "code": "A4-1",
    "cat": "tips",
    "n": {
-    "ja": "ワンカラー・ラメグラ",
+    "ja": "ワンカラー・ラメグラデーション",
     "vi": "Một màu · ombre nhũ",
     "en": "One colour · glitter gradient"
    },
@@ -623,7 +653,7 @@ export const KB = {
     "en": "Foot, one colour"
    },
    "min": 60,
-   "price": 6050,
+   "price": 6600,
    "from": false,
    "free": false,
    "soon": false,
@@ -1162,7 +1192,7 @@ export const KB = {
    "code": "A7-17",
    "cat": "addon",
    "n": {
-    "ja": "パラジェル変更（導入後）",
+    "ja": "パラジェルへの変更（導入準備中）",
     "vi": "Đổi sang Paragel (khi tiệm có)",
     "en": "Switch to Paragel (once available)"
    },
@@ -1179,7 +1209,7 @@ export const KB = {
    "code": "A8-1",
    "cat": "off",
    "n": {
-    "ja": "ご新規様ソフトジェル付替オフ",
+    "ja": "ご新規様ソフトジェル付け替えオフ",
     "vi": "Khách mới: tháo gel mềm khi làm bộ mới",
     "en": "First visit: soft gel removal with a new set"
    },
@@ -1196,7 +1226,7 @@ export const KB = {
    "code": "A8-2",
    "cat": "off",
    "n": {
-    "ja": "自店ハンドオフ（4週間以内）",
+    "ja": "当店ハンドジェルのオフ（4週間以内）",
     "vi": "Tháo gel tay làm tại Yume (trong 4 tuần)",
     "en": "Yume hand gel (within 4 weeks)"
    },
@@ -1213,7 +1243,7 @@ export const KB = {
    "code": "A8-3",
    "cat": "off",
    "n": {
-    "ja": "自店ハンドオフ（4週間超）",
+    "ja": "当店ハンドジェルのオフ（4週間以降）",
     "vi": "Tháo gel tay làm tại Yume (sau 4 tuần)",
     "en": "Yume hand gel (after 4 weeks)"
    },
@@ -1281,7 +1311,7 @@ export const KB = {
    "code": "A8-7",
    "cat": "off",
    "n": {
-    "ja": "自店フット付替オフ（6週間以内）",
+    "ja": "当店フットジェルの付け替えオフ（6週間以内）",
     "vi": "Tháo gel chân làm tại Yume (trong 6 tuần)",
     "en": "Yume foot gel (within 6 weeks)"
    },
@@ -1298,7 +1328,7 @@ export const KB = {
    "code": "A8-8",
    "cat": "off",
    "n": {
-    "ja": "自店フット付替オフ（6週間超）",
+    "ja": "当店フットジェルの付け替えオフ（6週間以降）",
     "vi": "Tháo gel chân làm tại Yume (sau 6 tuần)",
     "en": "Yume foot gel (after 6 weeks)"
    },
@@ -1349,7 +1379,7 @@ export const KB = {
    "code": "A9-1",
    "cat": "offonly",
    "n": {
-    "ja": "自店ソフトジェル",
+    "ja": "当店のソフトジェル",
     "vi": "Gel mềm làm tại Yume",
     "en": "Soft gel done at Yume"
    },
@@ -1383,7 +1413,7 @@ export const KB = {
    "code": "A9-3",
    "cat": "offonly",
    "n": {
-    "ja": "自店チップ長さ出し",
+    "ja": "当店のチップ長さ出し",
     "vi": "Móng nối tip làm tại Yume",
     "en": "Tip extensions done at Yume"
    },
@@ -1434,7 +1464,7 @@ export const KB = {
    "code": "A9-6",
    "cat": "offonly",
    "n": {
-    "ja": "自店フットオフ",
+    "ja": "当店のフットジェル",
     "vi": "Gel chân làm tại Yume",
     "en": "Foot gel done at Yume"
    },
@@ -1468,18 +1498,19 @@ export const KB = {
    "code": "B1-1",
    "cat": "facial",
    "n": {
-    "ja": "ベーシック保湿フェイシャル",
-    "vi": "Facial dưỡng ẩm cơ bản",
-    "en": "Basic moisturising facial"
+    "ja": "うるおいベーシックフェイシャル",
+    "vi": "Chăm sóc da cấp ẩm cơ bản",
+    "en": "Pure Moist Facial"
    },
    "d": {
-    "ja": "クレンジングと保湿パックの基本のケア",
-    "vi": "Làm sạch và đắp mặt nạ dưỡng ẩm cơ bản",
-    "en": "Cleansing and a moisturising pack"
+    "ja": "肌チェック・基本のクレンジング・保湿パック",
+    "vi": "Soi da · làm sạch cơ bản · mặt nạ cấp ẩm",
+    "en": "Skin check · basic cleanse · moisture pack"
    },
    "min": 40,
    "price": 5500,
-   "from": true,
+   "five": 24200,
+   "from": false,
    "free": false,
    "soon": false,
    "ask": false,
@@ -1490,18 +1521,19 @@ export const KB = {
    "code": "B1-2",
    "cat": "facial",
    "n": {
-    "ja": "うるおいマスクコース",
-    "vi": "Facial mặt nạ dưỡng ẩm",
-    "en": "Hydrating mask course"
+    "ja": "アクアヴェール 集中保湿フェイシャル",
+    "vi": "Cấp ẩm chuyên sâu Aqua Veil",
+    "en": "Aqua Veil Moisture Facial"
    },
    "d": {
-    "ja": "保湿マスクで、肌にうるおいを与えます",
-    "vi": "Mặt nạ dưỡng ẩm, cấp ẩm cho da",
-    "en": "A hydrating mask that gives skin moisture"
+    "ja": "Wクレンジング・美容液・集中保湿マスク",
+    "vi": "Làm sạch 2 bước · tinh chất · mặt nạ cấp ẩm chuyên sâu",
+    "en": "Double cleanse · serum · intensive hydrating mask"
    },
    "min": 60,
    "price": 7700,
-   "from": true,
+   "five": 33850,
+   "from": false,
    "free": false,
    "soon": false,
    "ask": false,
@@ -1512,18 +1544,19 @@ export const KB = {
    "code": "B1-3",
    "cat": "facial",
    "n": {
-    "ja": "毛穴クレンジングコース",
-    "vi": "Facial làm sạch lỗ chân lông",
-    "en": "Pore cleansing course"
+    "ja": "クリスタル 毛穴クレンジングフェイシャル",
+    "vi": "Làm sạch lỗ chân lông Crystal",
+    "en": "Crystal Pore Cleanse Facial"
    },
    "d": {
-    "ja": "毛穴まわりの汚れをやさしく落とし、肌を整えます",
-    "vi": "Làm sạch nhẹ nhàng bụi bẩn quanh lỗ chân lông",
-    "en": "Gently lifts dirt around the pores"
+    "ja": "スチーム・毛穴クレンジング・引き締めパック",
+    "vi": "Xông hơi · làm sạch lỗ chân lông · mặt nạ làm săn da",
+    "en": "Steam · pore cleansing · firming pack"
    },
    "min": 60,
    "price": 8800,
-   "from": true,
+   "five": 38700,
+   "from": false,
    "free": false,
    "soon": false,
    "ask": false,
@@ -1534,18 +1567,19 @@ export const KB = {
    "code": "B1-4",
    "cat": "facial",
    "n": {
-    "ja": "プレミアムフェイシャル",
-    "vi": "Facial cao cấp",
-    "en": "Premium facial"
+    "ja": "ルミエール ハリツヤ贅沢フェイシャル",
+    "vi": "Chăm sóc da căng bóng cao cấp Lumière",
+    "en": "Lumière Premium Facial"
    },
    "d": {
-    "ja": "時間をかけた保湿ケアで、肌にハリとツヤを与えます",
-    "vi": "Dưỡng ẩm kỹ, cho da căng và có độ bóng",
-    "en": "Unhurried moisturising care that gives skin firmness and a healthy glow"
+    "ja": "美容液ケア・デコルテのハンドトリートメント・プレミアム保湿マスク",
+    "vi": "Tinh chất · thư giãn vùng ngực trên bằng tay · mặt nạ cao cấp",
+    "en": "Serum care · décolleté hand treatment · premium mask"
    },
    "min": 90,
    "price": 11000,
-   "from": true,
+   "five": 48400,
+   "from": false,
    "free": false,
    "soon": false,
    "ask": false,
@@ -1569,6 +1603,51 @@ export const KB = {
    "star": false
   },
   {
+   "id": "facial.6",
+   "code": "B1-6",
+   "cat": "facial",
+   "n": {
+    "ja": "アロマリラックス フェイス＆首肩ケア",
+    "vi": "Thư giãn hương thơm cho mặt, cổ và vai",
+    "en": "Aroma Serenity Face & Shoulder"
+   },
+   "d": {
+    "ja": "アロマスチーム・顔と首肩のハンドトリートメント・シートマスク",
+    "vi": "Xông hơi tinh dầu · thư giãn mặt, cổ, vai bằng tay · mặt nạ giấy",
+    "en": "Aroma steam · face, neck and shoulder hand treatment · sheet mask"
+   },
+   "min": 60,
+   "price": 8000,
+   "five": 35200,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "facial.7",
+   "code": "B1-7",
+   "cat": "facial",
+   "n": {
+    "ja": "プレステージ 毛穴＆アロマ トータルフェイシャル",
+    "vi": "Chăm sóc toàn diện: lỗ chân lông và hương thơm",
+    "en": "Prestige Pore & Aroma Ritual"
+   },
+   "d": {
+    "ja": "毛穴クレンジング・アロマ・顔から肩までのトータルケア",
+    "vi": "Làm sạch lỗ chân lông · hương thơm · chăm sóc từ mặt đến vai",
+    "en": "Pore cleansing · aroma · face-to-shoulder care"
+   },
+   "min": 120,
+   "price": 16000,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
    "id": "special.1",
    "code": "B2-1",
    "cat": "special",
@@ -1578,9 +1657,9 @@ export const KB = {
     "en": "Scope skin check & counselling"
    },
    "d": {
-    "ja": "拡大スコープで肌の状態を画面に映し、一緒に確認しながら、お手入れ方法とコースをご提案します",
-    "vi": "Soi da bằng kính phóng đại, xem cùng bạn trên màn hình, rồi gợi ý cách chăm sóc và liệu trình",
-    "en": "We show your skin on screen with a magnifying scope, look at it together and suggest care and courses"
+    "ja": "肌の状態を画面で一緒に確認し、お手入れとコースをご提案します",
+    "vi": "Cùng xem da trên màn hình, tiệm gợi ý cách chăm sóc và liệu trình",
+    "en": "We look at your skin on screen together and suggest care and a course"
    },
    "min": 20,
    "price": null,
@@ -1595,21 +1674,21 @@ export const KB = {
    "code": "B2-2",
    "cat": "special",
    "n": {
-    "ja": "Yume シグネチャーフェイシャル",
-    "vi": "Yume Signature Facial (liệu trình da đầy đủ)",
-    "en": "Yume Signature Facial"
+    "ja": "Yume シグネチャー・リチュアル",
+    "vi": "Liệu trình đặc trưng của Yume",
+    "en": "Yume Signature Ritual"
    },
    "d": {
-    "ja": "肌チェックの結果に合わせて、クレンジング・パック・ハンドトリートメントを組み合わせる当店のフルコース",
-    "vi": "Liệu trình đầy đủ của Yume: làm sạch, đắp mặt nạ, thư giãn bằng tay theo kết quả soi da",
-    "en": "Our full course: cleansing, packs and a hand treatment chosen from your skin check"
+    "ja": "当店の最上位・顔からデコルテ・背中まで・特別な日の前に",
+    "vi": "Cao cấp nhất của Yume · mặt, cổ ngực, lưng · trước ngày quan trọng",
+    "en": "Our top course · face, décolleté and back · before a big day"
    },
-   "min": 120,
-   "price": null,
+   "min": 150,
+   "price": 24200,
    "from": false,
    "free": false,
    "soon": false,
-   "ask": true,
+   "ask": false,
    "star": false
   },
   {
@@ -1618,20 +1697,20 @@ export const KB = {
    "cat": "special",
    "n": {
     "ja": "プラチナ・ハイドレーション",
-    "vi": "Platinum Hydration (cấp ẩm chuyên sâu)",
+    "vi": "Cấp ẩm chuyên sâu Platinum",
     "en": "Platinum Hydration"
    },
    "d": {
-    "ja": "保湿パックを重ねて、肌にうるおいを与える集中保湿コース",
-    "vi": "Đắp nhiều lớp mặt nạ, cấp ẩm chuyên sâu cho da khô",
-    "en": "Layered moisturising packs that give skin plenty of moisture"
+    "ja": "乾燥・つっぱり・うるおい",
+    "vi": "Da khô · căng rít · cấp ẩm",
+    "en": "Dryness · tightness · moisture"
    },
    "min": 90,
-   "price": null,
+   "price": 11550,
    "from": false,
    "free": false,
    "soon": false,
-   "ask": true,
+   "ask": false,
    "star": false
   },
   {
@@ -1640,20 +1719,20 @@ export const KB = {
    "cat": "special",
    "n": {
     "ja": "ダイヤモンド・ポアクリア",
-    "vi": "Diamond Pore Clear (làm sạch lỗ chân lông)",
+    "vi": "Làm sạch lỗ chân lông Diamond",
     "en": "Diamond Pore Clear"
    },
    "d": {
-    "ja": "毛穴まわりの汚れを丁寧に落とし、肌を整えるクレンジングコース",
-    "vi": "Làm sạch kỹ quanh lỗ chân lông, cho da gọn gàng",
-    "en": "Careful cleansing around the pores that leaves skin smooth"
+    "ja": "毛穴の黒ずみ・皮脂・ざらつき",
+    "vi": "Lỗ chân lông sẫm màu · dầu nhờn · da sần",
+    "en": "Dark pores · excess oil · rough feel"
    },
    "min": 90,
-   "price": null,
+   "price": 12650,
    "from": false,
    "free": false,
    "soon": false,
-   "ask": true,
+   "ask": false,
    "star": false
   },
   {
@@ -1661,21 +1740,21 @@ export const KB = {
    "code": "B2-5",
    "cat": "special",
    "n": {
-    "ja": "ロイヤル・ハリツヤケア",
-    "vi": "Royal Firm & Glow (dưỡng da căng, bóng)",
-    "en": "Royal Firm & Glow"
+    "ja": "グレース・ハリツヤリチュアル",
+    "vi": "Liệu trình căng bóng Grace",
+    "en": "Grace Firm & Glow Ritual"
    },
    "d": {
-    "ja": "時間をかけた保湿ケアで、肌にハリとツヤを与えるコース",
-    "vi": "Dưỡng ẩm kỹ, cho da căng và có độ bóng",
-    "en": "Unhurried moisturising care that gives skin firmness and a healthy glow"
+    "ja": "ハリ・ツヤ・デコルテまで",
+    "vi": "Căng mịn · bóng khỏe · đến cổ ngực",
+    "en": "Firmness · glow · down to the décolleté"
    },
    "min": 120,
-   "price": null,
+   "price": 18700,
    "from": false,
    "free": false,
    "soon": false,
-   "ask": true,
+   "ask": false,
    "star": false
   },
   {
@@ -1683,21 +1762,21 @@ export const KB = {
    "code": "B2-6",
    "cat": "special",
    "n": {
-    "ja": "デコルテ＆バックケア",
-    "vi": "Décolleté & Back Care (cổ, ngực trên và lưng)",
-    "en": "Décolleté & Back Care"
+    "ja": "シルク・デコルテ＆バック",
+    "vi": "Chăm sóc cổ, ngực trên và lưng",
+    "en": "Silk Décolleté & Back"
    },
    "d": {
-    "ja": "首・デコルテ・背中のクレンジングと保湿",
-    "vi": "Làm sạch và dưỡng ẩm cổ, ngực trên và lưng",
-    "en": "Cleansing and moisturising for the neck, décolleté and back"
+    "ja": "首・デコルテ・背中",
+    "vi": "Cổ · ngực trên · lưng",
+    "en": "Neck · décolleté · back"
    },
    "min": 60,
-   "price": null,
+   "price": 7700,
    "from": false,
    "free": false,
    "soon": false,
-   "ask": true,
+   "ask": false,
    "star": false
   },
   {
@@ -1705,21 +1784,21 @@ export const KB = {
    "code": "B2-7",
    "cat": "special",
    "n": {
-    "ja": "ブライダル・ビューティーコース",
-    "vi": "Bridal Beauty Course (gói cô dâu)",
-    "en": "Bridal Beauty Course"
+    "ja": "ブライダル・グロウリチュアル",
+    "vi": "Liệu trình cô dâu Bridal Glow",
+    "en": "Bridal Glow Ritual"
    },
    "d": {
-    "ja": "挙式・前撮りの日に合わせて、フェイシャル・デコルテ・ネイル・ムダ毛ケアを組み合わせるプラン",
-    "vi": "Kết hợp chăm sóc da mặt, cổ vai, nail và chăm sóc lông theo ngày cưới, ngày chụp ảnh",
-    "en": "Facial, décolleté, nails and hair care planned around your wedding or photo day"
+    "ja": "挙式・前撮りの前に・顔・デコルテ・背中",
+    "vi": "Trước lễ cưới, chụp ảnh cưới · mặt, cổ ngực, lưng",
+    "en": "Before the wedding or photo shoot · face, décolleté, back"
    },
-   "min": null,
-   "price": null,
+   "min": 120,
+   "price": 20900,
    "from": false,
    "free": false,
    "soon": false,
-   "ask": true,
+   "ask": false,
    "star": false
   },
   {
@@ -1727,21 +1806,200 @@ export const KB = {
    "code": "B2-8",
    "cat": "special",
    "n": {
-    "ja": "メンズ・プレミアムフェイシャル",
-    "vi": "Men's Premium Facial (da mặt cho nam)",
-    "en": "Men's Premium Facial"
+    "ja": "ジェントルマン・プレミアムフェイシャル",
+    "vi": "Chăm sóc da cao cấp cho nam",
+    "en": "Gentleman Premium Facial"
    },
    "d": {
-    "ja": "皮脂や毛穴の汚れが気になる方向けのクレンジングと保湿",
-    "vi": "Làm sạch và dưỡng ẩm cho da nhiều dầu, lỗ chân lông dễ bám bẩn",
-    "en": "Cleansing and moisturising for oily skin and clogged-looking pores"
+    "ja": "皮脂・毛穴・ヒゲ剃り後の乾燥",
+    "vi": "Dầu nhờn · lỗ chân lông · khô da sau cạo râu",
+    "en": "Oil · pores · dryness after shaving"
    },
    "min": 90,
-   "price": null,
+   "price": 13200,
    "from": false,
    "free": false,
    "soon": false,
-   "ask": true,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "special.9",
+   "code": "B2-9",
+   "cat": "special",
+   "n": {
+    "ja": "ルミナス・ブライトリチュアル",
+    "vi": "Liệu trình cho làn da rạng rỡ",
+    "en": "Luminous Bright Ritual"
+   },
+   "d": {
+    "ja": "古い角質・乾燥によるくすみ・うるおい",
+    "vi": "Tế bào sừng cũ · da xỉn do khô · cấp ẩm",
+    "en": "Dead skin cells · dullness from dryness · moisture"
+   },
+   "min": 90,
+   "price": 13750,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "special.10",
+   "code": "B2-10",
+   "cat": "special",
+   "n": {
+    "ja": "クリアテクスチャー・リチュアル",
+    "vi": "Liệu trình chăm sóc bề mặt da",
+    "en": "Clear Texture Ritual"
+   },
+   "d": {
+    "ja": "キメ・ザラつき・ニキビ跡が気になる肌",
+    "vi": "Bề mặt da · da sần · vết sau mụn",
+    "en": "Texture · roughness · post-blemish marks"
+   },
+   "min": 90,
+   "price": 14850,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "program.1",
+   "code": "B3-1",
+   "cat": "program",
+   "n": {
+    "ja": "クリスタル・プリヴェ（3か月）",
+    "vi": "Chương trình chăm sóc Crystal (3 tháng)",
+    "en": "Crystal Privé (3 months)"
+   },
+   "d": {
+    "ja": "3か月・全9回｜単品合計 ¥112,750｜12％OFF",
+    "vi": "3 tháng · 9 lần｜Tổng giá lẻ ¥112,750｜giảm 12%",
+    "en": "3 months · 9 visits｜¥112,750 if booked singly｜12% off"
+   },
+   "min": null,
+   "price": 99000,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "program.2",
+   "code": "B3-2",
+   "cat": "program",
+   "n": {
+    "ja": "プラチナ・プリヴェ（4か月）",
+    "vi": "Chương trình chăm sóc Platinum (4 tháng)",
+    "en": "Platinum Privé (4 months)"
+   },
+   "d": {
+    "ja": "4か月・全11回｜単品合計 ¥200,300｜12％OFF",
+    "vi": "4 tháng · 11 lần｜Tổng giá lẻ ¥200,300｜giảm 12%",
+    "en": "4 months · 11 visits｜¥200,300 if booked singly｜12% off"
+   },
+   "min": null,
+   "price": 176000,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "program.3",
+   "code": "B3-3",
+   "cat": "program",
+   "n": {
+    "ja": "ロイヤル・プリヴェ（6か月）",
+    "vi": "Chương trình chăm sóc đặc quyền Royal (6 tháng)",
+    "en": "Royal Privé (6 months)"
+   },
+   "d": {
+    "ja": "6か月・全13回｜単品合計 ¥293,700｜12％OFF",
+    "vi": "6 tháng · 13 lần｜Tổng giá lẻ ¥293,700｜giảm 12%",
+    "en": "6 months · 13 visits｜¥293,700 if booked singly｜12% off"
+   },
+   "min": null,
+   "price": 258000,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "mens.1",
+   "code": "B4-1",
+   "cat": "mens",
+   "n": {
+    "ja": "メンズ ベーシックフェイシャル",
+    "vi": "Chăm sóc da mặt cơ bản cho nam",
+    "en": "Men's Basic Facial"
+   },
+   "d": {
+    "ja": "すっきりクレンジング・うるおい・清潔感のある印象",
+    "vi": "Làm sạch thoáng · dưỡng ẩm · vẻ ngoài sạch sẽ",
+    "en": "Fresh cleanse · hydration · a clean, groomed look"
+   },
+   "min": 40,
+   "price": 6050,
+   "five": 26600,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "mens.2",
+   "code": "B4-2",
+   "cat": "mens",
+   "n": {
+    "ja": "メンズ 毛穴ディープクレンジング",
+    "vi": "Làm sạch sâu lỗ chân lông cho nam",
+    "en": "Men's Deep Pore Cleansing"
+   },
+   "d": {
+    "ja": "毛穴汚れ・余分な皮脂・すっきり感",
+    "vi": "Bụi bẩn lỗ chân lông · dầu thừa · cảm giác sạch thoáng",
+    "en": "Pore dirt · excess oil · a fresh feel"
+   },
+   "min": 60,
+   "price": 9350,
+   "five": 41100,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "mens.3",
+   "code": "B4-3",
+   "cat": "mens",
+   "n": {
+    "ja": "メンズ リラックス フェイス＆首肩ケア",
+    "vi": "Thư giãn mặt, cổ và vai cho nam",
+    "en": "Men's Relaxing Face & Shoulder"
+   },
+   "d": {
+    "ja": "アロマの香り・顔と首肩のハンドトリートメント・リフレッシュ",
+    "vi": "Hương thơm · thư giãn mặt, cổ, vai bằng tay · thư thái",
+    "en": "Aroma · face, neck and shoulder hand treatment · a refreshing break"
+   },
+   "min": 60,
+   "price": 8550,
+   "five": 37600,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
    "star": false
   },
   {
@@ -1759,7 +2017,7 @@ export const KB = {
     "en": "¥3,850 if booked separately"
    },
    "min": 25,
-   "price": 3300,
+   "price": 3380,
    "from": false,
    "free": false,
    "soon": false,
@@ -1776,12 +2034,12 @@ export const KB = {
     "en": "Underarms + VIO"
    },
    "d": {
-    "ja": "単品合計 ¥7,150",
-    "vi": "Mua lẻ ¥7,150",
-    "en": "¥7,150 if booked separately"
+    "ja": "単品合計 ¥6,600",
+    "vi": "Mua lẻ ¥6,600",
+    "en": "¥6,600 if booked separately"
    },
    "min": 50,
-   "price": 6600,
+   "price": 5800,
    "from": false,
    "free": false,
    "soon": false,
@@ -1803,7 +2061,7 @@ export const KB = {
     "en": "¥9,900 if booked separately"
    },
    "min": 60,
-   "price": 8800,
+   "price": 8710,
    "from": false,
    "free": false,
    "soon": false,
@@ -1821,11 +2079,12 @@ export const KB = {
    },
    "d": {
     "ja": "鼻下・あご・ほほ・おでこから1か所",
-    "vi": "Mép, cằm, má hoặc trán (1 vùng)",
+    "vi": "Ria mép (trên môi), cằm, má hoặc trán (1 vùng)",
     "en": "Upper lip, chin, cheeks or forehead (one)"
    },
    "min": 15,
    "price": 2200,
+   "six": 11580,
    "from": false,
    "free": false,
    "soon": false,
@@ -1843,6 +2102,7 @@ export const KB = {
    },
    "min": 30,
    "price": 4400,
+   "six": 23220,
    "from": false,
    "free": false,
    "soon": false,
@@ -1860,6 +2120,7 @@ export const KB = {
    },
    "min": 15,
    "price": 1650,
+   "six": 8700,
    "from": false,
    "free": false,
    "soon": false,
@@ -1877,6 +2138,7 @@ export const KB = {
    },
    "min": 15,
    "price": 2200,
+   "six": 11580,
    "from": false,
    "free": false,
    "soon": false,
@@ -1894,6 +2156,7 @@ export const KB = {
    },
    "min": 15,
    "price": 2200,
+   "six": 11580,
    "from": false,
    "free": false,
    "soon": false,
@@ -1911,6 +2174,7 @@ export const KB = {
    },
    "min": 15,
    "price": 2200,
+   "six": 11580,
    "from": false,
    "free": false,
    "soon": false,
@@ -1927,7 +2191,8 @@ export const KB = {
     "en": "VIO (full bikini area)"
    },
    "min": 40,
-   "price": 5500,
+   "price": 4950,
+   "six": 26100,
    "from": false,
    "free": false,
    "soon": false,
@@ -1940,7 +2205,7 @@ export const KB = {
    "cat": "light",
    "n": {
     "ja": "ひじ下",
-    "vi": "½ tay dưới",
+    "vi": "Cẳng tay (dưới khuỷu)",
     "en": "Forearms"
    },
    "d": {
@@ -1950,6 +2215,7 @@ export const KB = {
    },
    "min": 20,
    "price": 2750,
+   "six": 14520,
    "from": false,
    "free": false,
    "soon": false,
@@ -1972,6 +2238,7 @@ export const KB = {
    },
    "min": 25,
    "price": 4400,
+   "six": 23220,
    "from": false,
    "free": false,
    "soon": false,
@@ -1984,7 +2251,7 @@ export const KB = {
    "cat": "light",
    "n": {
     "ja": "ひざ下",
-    "vi": "½ chân dưới",
+    "vi": "Cẳng chân (dưới gối)",
     "en": "Lower legs"
    },
    "d": {
@@ -1994,6 +2261,7 @@ export const KB = {
    },
    "min": 20,
    "price": 3300,
+   "six": 17400,
    "from": false,
    "free": false,
    "soon": false,
@@ -2016,6 +2284,7 @@ export const KB = {
    },
    "min": 35,
    "price": 5500,
+   "six": 29040,
    "from": false,
    "free": false,
    "soon": false,
@@ -2033,6 +2302,7 @@ export const KB = {
    },
    "min": 15,
    "price": 2200,
+   "six": 11580,
    "from": false,
    "free": false,
    "soon": false,
@@ -2050,6 +2320,7 @@ export const KB = {
    },
    "min": 20,
    "price": 3300,
+   "six": 17400,
    "from": false,
    "free": false,
    "soon": false,
@@ -2067,6 +2338,7 @@ export const KB = {
    },
    "min": 25,
    "price": 4400,
+   "six": 23220,
    "from": false,
    "free": false,
    "soon": false,
@@ -2084,6 +2356,7 @@ export const KB = {
    },
    "min": 15,
    "price": 3300,
+   "six": 17400,
    "from": false,
    "free": false,
    "soon": false,
@@ -2095,12 +2368,13 @@ export const KB = {
    "code": "C1-19",
    "cat": "light",
    "n": {
-    "ja": "全身（顔・VIOなし）",
+    "ja": "全身（顔・VIO除く）",
     "vi": "Toàn thân (không mặt, không VIO)",
     "en": "Full body (without face and VIO)"
    },
    "min": 90,
-   "price": 14300,
+   "price": 12100,
+   "six": 63840,
    "from": false,
    "free": false,
    "soon": false,
@@ -2112,12 +2386,35 @@ export const KB = {
    "code": "C1-20",
    "cat": "light",
    "n": {
-    "ja": "全身（顔・VIOあり）",
+    "ja": "全身（顔・VIO込み）",
     "vi": "Toàn thân (có mặt và VIO)",
     "en": "Full body (with face and VIO)"
    },
    "min": 120,
-   "price": 17600,
+   "price": 15400,
+   "six": 81300,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "light.21",
+   "code": "C1-21",
+   "cat": "light",
+   "n": {
+    "ja": "両ワキ＋ひじ下＋ひざ下",
+    "vi": "Nách + cẳng tay + cẳng chân",
+    "en": "Underarms + forearms + lower legs"
+   },
+   "d": {
+    "ja": "単品合計 ¥7,700",
+    "vi": "Mua lẻ ¥7,700",
+    "en": "¥7,700 if booked separately"
+   },
+   "min": 55,
+   "price": 6770,
    "from": false,
    "free": false,
    "soon": false,
@@ -2140,6 +2437,7 @@ export const KB = {
    },
    "min": 20,
    "price": 2900,
+   "six": 15300,
    "from": false,
    "free": false,
    "soon": false,
@@ -2162,6 +2460,7 @@ export const KB = {
    },
    "min": 30,
    "price": 4000,
+   "six": 21120,
    "from": false,
    "free": false,
    "soon": false,
@@ -2184,6 +2483,7 @@ export const KB = {
    },
    "min": 15,
    "price": 1800,
+   "six": 9480,
    "from": false,
    "free": false,
    "soon": false,
@@ -2191,91 +2491,208 @@ export const KB = {
    "star": false
   },
   {
-   "id": "course.1",
-   "code": "C3-1",
-   "cat": "course",
+   "id": "menlight.1",
+   "code": "C4-1",
+   "cat": "menlight",
    "n": {
-    "ja": "1年プラン",
-    "vi": "Gói đặc biệt 1 năm",
-    "en": "1-year plan"
+    "ja": "ヒゲ・顔 1か所",
+    "vi": "Râu / mặt 1 vùng",
+    "en": "Beard / face, one area"
    },
    "d": {
-    "ja": "1年間、同じ部位を続けて通っていただく特別プラン。回数・料金・お支払い方法は店頭で書面にてご案内します",
-    "vi": "Làm cùng một vùng đều đặn trong 1 năm. Số buổi, giá và cách trả: tư vấn tại quán, có giấy ghi rõ",
-    "en": "A special plan for regular visits to the same area over a year. Visits, price and payment are explained in writing at the salon"
+    "ja": "鼻下・あご・ほほ・おでこから1か所",
+    "vi": "Ria mép (trên môi), cằm, má hoặc trán (1 vùng)",
+    "en": "Upper lip, chin, cheeks or forehead (one)"
    },
-   "min": null,
-   "price": null,
+   "min": 15,
+   "price": 2750,
+   "six": 14520,
    "from": false,
    "free": false,
    "soon": false,
-   "ask": true,
+   "ask": false,
    "star": false
   },
   {
-   "id": "course.2",
-   "code": "C3-2",
-   "cat": "course",
+   "id": "menlight.2",
+   "code": "C4-2",
+   "cat": "menlight",
    "n": {
-    "ja": "ハイジニーナ・プレミアム（VIO・1年）",
-    "vi": "Hygienic Premium (gói vùng kín 1 năm)",
-    "en": "Hygienic Premium (VIO, 1 year)"
+    "ja": "顔全体（ヒゲを含む）",
+    "vi": "Toàn mặt (gồm râu)",
+    "en": "Full face (including beard)"
    },
-   "d": {
-    "ja": "VIOを1年間続けて通っていただく特別プラン（16歳以上）",
-    "vi": "Gói đặc biệt làm vùng kín đều đặn trong 1 năm (từ 16 tuổi)",
-    "en": "A special plan for regular VIO care over a year (aged 16 and over)"
-   },
-   "min": null,
-   "price": null,
+   "min": 30,
+   "price": 4950,
+   "six": 26100,
    "from": false,
    "free": false,
    "soon": false,
-   "ask": true,
+   "ask": false,
    "star": false
   },
   {
-   "id": "course.3",
-   "code": "C3-3",
-   "cat": "course",
+   "id": "menlight.3",
+   "code": "C4-3",
+   "cat": "menlight",
    "n": {
-    "ja": "全身ラグジュアリープラン（顔・VIO込み・1年）",
-    "vi": "Luxury toàn thân (gồm mặt và VIO, 1 năm)",
-    "en": "Full-body Luxury Plan (with face and VIO, 1 year)"
+    "ja": "両ワキ",
+    "vi": "Hai nách",
+    "en": "Both underarms"
    },
-   "d": {
-    "ja": "全身・顔・VIOを1年間続けて通っていただく最上位プラン",
-    "vi": "Gói cao nhất: toàn thân, mặt và vùng kín đều đặn trong 1 năm",
-    "en": "Our top plan: full body, face and VIO over a year"
-   },
-   "min": null,
-   "price": null,
+   "min": 15,
+   "price": 2200,
+   "six": 11580,
    "from": false,
    "free": false,
    "soon": false,
-   "ask": true,
+   "ask": false,
    "star": false
   },
   {
-   "id": "course.4",
-   "code": "C3-4",
-   "cat": "course",
+   "id": "menlight.4",
+   "code": "C4-4",
+   "cat": "menlight",
    "n": {
-    "ja": "ブライダル・ムダ毛ケア",
-    "vi": "Chăm sóc lông cho cô dâu",
-    "en": "Bridal hair care"
+    "ja": "ひじ下",
+    "vi": "Cẳng tay (dưới khuỷu)",
+    "en": "Forearms"
    },
    "d": {
-    "ja": "挙式・前撮りの日程に合わせて、背中・うなじ・腕などを計画的にお手入れ",
-    "vi": "Lên lịch chăm sóc lưng, gáy, tay… theo ngày cưới, ngày chụp ảnh",
-    "en": "Back, nape, arms and more, planned around your wedding or photo day"
+    "ja": "手の甲・指を含む",
+    "vi": "Gồm mu bàn tay và ngón",
+    "en": "Includes backs of hands and fingers"
    },
-   "min": null,
-   "price": null,
+   "min": 20,
+   "price": 3300,
+   "six": 17400,
    "from": false,
    "free": false,
    "soon": false,
-   "ask": true,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "menlight.5",
+   "code": "C4-5",
+   "cat": "menlight",
+   "n": {
+    "ja": "全腕",
+    "vi": "Cả tay",
+    "en": "Full arms"
+   },
+   "d": {
+    "ja": "ひじ上〜指先",
+    "vi": "Từ bắp tay đến đầu ngón",
+    "en": "Upper arms to fingertips"
+   },
+   "min": 25,
+   "price": 4950,
+   "six": 26100,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "menlight.6",
+   "code": "C4-6",
+   "cat": "menlight",
+   "n": {
+    "ja": "ひざ下",
+    "vi": "Cẳng chân (dưới gối)",
+    "en": "Lower legs"
+   },
+   "d": {
+    "ja": "足の甲・指を含む",
+    "vi": "Gồm mu bàn chân và ngón",
+    "en": "Includes tops of feet and toes"
+   },
+   "min": 20,
+   "price": 3850,
+   "six": 20280,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "menlight.7",
+   "code": "C4-7",
+   "cat": "menlight",
+   "n": {
+    "ja": "全脚",
+    "vi": "Cả chân",
+    "en": "Full legs"
+   },
+   "d": {
+    "ja": "太もも〜指先",
+    "vi": "Từ đùi đến đầu ngón",
+    "en": "Thighs to toes"
+   },
+   "min": 35,
+   "price": 6050,
+   "six": 31920,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "menlight.8",
+   "code": "C4-8",
+   "cat": "menlight",
+   "n": {
+    "ja": "うなじ",
+    "vi": "Gáy",
+    "en": "Nape"
+   },
+   "min": 15,
+   "price": 2750,
+   "six": 14520,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "menlight.9",
+   "code": "C4-9",
+   "cat": "menlight",
+   "n": {
+    "ja": "胸・お腹",
+    "vi": "Ngực + bụng",
+    "en": "Chest + stomach"
+   },
+   "min": 20,
+   "price": 3850,
+   "six": 20280,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
+   "star": false
+  },
+  {
+   "id": "menlight.10",
+   "code": "C4-10",
+   "cat": "menlight",
+   "n": {
+    "ja": "背中（上・下）",
+    "vi": "Cả lưng",
+    "en": "Full back"
+   },
+   "min": 25,
+   "price": 4950,
+   "six": 26100,
+   "from": false,
+   "free": false,
+   "soon": false,
+   "ask": false,
    "star": false
   }
  ],
@@ -2289,9 +2706,9 @@ export const KB = {
     "en": "Hand & Foot Set"
    },
    "d": {
-    "ja": "ハンド＋フット ワンカラー",
-    "vi": "Gel một màu tay + chân",
-    "en": "Hand and foot, one colour"
+    "ja": "ハンド＋フット ワンカラー（約120分）",
+    "vi": "Gel một màu tay + chân (khoảng 120 phút)",
+    "en": "Hand and foot, one colour (about 120 min)"
    },
    "price": 11000,
    "ask": false
@@ -2305,28 +2722,28 @@ export const KB = {
     "en": "Beauty Set"
    },
    "d": {
-    "ja": "ハンドワンカラー＋ベーシックフェイシャル",
-    "vi": "Gel tay một màu + facial dưỡng ẩm cơ bản",
-    "en": "Hand one colour + basic moisturising facial"
+    "ja": "ハンドワンカラー＋うるおいベーシックフェイシャル（約100分）",
+    "vi": "Gel tay một màu + chăm sóc da cấp ẩm cơ bản (khoảng 100 phút)",
+    "en": "Hand one colour + Pure Moist Facial (about 100 min)"
    },
-   "price": null,
-   "ask": true
+   "price": 9900,
+   "ask": false
   },
   {
    "id": "set.3",
    "cat": "set",
    "n": {
     "ja": "Luxury Set",
-    "vi": "Luxury Set (mẫu Trend + mặt nạ dưỡng ẩm)",
+    "vi": "Luxury Set (mẫu Trend + cấp ẩm chuyên sâu)",
     "en": "Luxury Set"
    },
    "d": {
-    "ja": "定額Trend＋うるおいフェイシャル",
-    "vi": "Mẫu cố định Trend + facial mặt nạ dưỡng ẩm",
-    "en": "Set design Trend + hydrating mask facial"
+    "ja": "定額Trend＋アクアヴェール 集中保湿フェイシャル（約150分）",
+    "vi": "Mẫu cố định Trend + cấp ẩm chuyên sâu Aqua Veil (khoảng 150 phút)",
+    "en": "Set design Trend + Aqua Veil Moisture Facial (about 150 min)"
    },
-   "price": null,
-   "ask": true
+   "price": 13750,
+   "ask": false
   },
   {
    "id": "set.4",
@@ -2337,12 +2754,44 @@ export const KB = {
     "en": "Yume Special Set"
    },
    "d": {
-    "ja": "ハンド＋フット ワンカラー＋ベーシックフェイシャル",
-    "vi": "Gel một màu tay + chân + facial dưỡng ẩm cơ bản",
-    "en": "Hand and foot one colour + basic moisturising facial"
+    "ja": "ハンド＋フット ワンカラー＋うるおいベーシックフェイシャル（約160分）",
+    "vi": "Gel một màu tay + chân + chăm sóc da cấp ẩm cơ bản (khoảng 160 phút)",
+    "en": "Hand and foot one colour + Pure Moist Facial (about 160 min)"
    },
-   "price": null,
-   "ask": true
+   "price": 15400,
+   "ask": false
+  },
+  {
+   "id": "set.5",
+   "cat": "set",
+   "n": {
+    "ja": "Petit Set",
+    "vi": "Petit Set (da mặt + dũa móng)",
+    "en": "Petit Set"
+   },
+   "d": {
+    "ja": "うるおいベーシックフェイシャル＋爪の長さ・形整え（約50分・ジェルなし）",
+    "vi": "Chăm sóc da cấp ẩm cơ bản + cắt dũa móng tay (khoảng 50 phút, không sơn gel)",
+    "en": "Pure Moist Facial + nail length and shape (about 50 min, no gel)"
+   },
+   "price": 5980,
+   "ask": false
+  },
+  {
+   "id": "set.6",
+   "cat": "set",
+   "n": {
+    "ja": "Hand Care Set",
+    "vi": "Hand Care Set (da mặt + chăm sóc móng tay)",
+    "en": "Hand Care Set"
+   },
+   "d": {
+    "ja": "うるおいベーシックフェイシャル＋ハンドネイルケア（約70分・ジェルなし）",
+    "vi": "Chăm sóc da cấp ẩm cơ bản + gói chăm sóc móng tay (khoảng 70 phút, không sơn gel)",
+    "en": "Pure Moist Facial + hand nail care (about 70 min, no gel)"
+   },
+   "price": 7700,
+   "ask": false
   }
  ],
  "setsTitle": {
@@ -2357,15 +2806,15 @@ export const KB = {
    "en": "Grand opening offers for first visits"
   },
   "cond": {
-   "ja": "ご新規様のみ・お一人様1回限り・税込。ご新規様のソフトジェル付替オフは無料です。さらに先着50名様（12月12日以降のご来店順）は、初回限定価格を含むすべてのメニューから500円引きいたします。この2つ以外の割引との併用はいたしかねます。先着50名様の500円引きは、minimo（ミニモ）・Nailie（ネイリー）からのご予約には適用されません。期間は2027年1月25日（月）までのオープン記念期間です（先着枠の残数はこのページにてお知らせいたします）。",
-   "vi": "Chỉ cho khách lần đầu, mỗi người 1 lần, giá đã gồm thuế. Khách mới được tháo gel mềm miễn phí khi làm bộ mới. Thêm nữa, 50 khách đầu tiên (tính theo thứ tự đến tiệm từ 12/12) được giảm thêm ¥500 cho mọi dịch vụ, kể cả giá lần đầu. Không áp dụng cùng ưu đãi nào khác ngoài hai ưu đãi này. Giảm ¥500 cho 50 khách đầu không áp dụng cho lịch đặt qua minimo hay Nailie. Áp dụng trong thời gian khai trương đến hết 25/1/2027 (số suất còn lại sẽ báo trên trang này).",
-   "en": "First visits only, once per person, tax included. Soft gel removal is free for first-time guests getting a new set. On top of that, our first 50 guests (in order of visit from 12 December) get a further ¥500 off any service, including first-visit prices. No other offers can be combined with these two. The ¥500 first-50 discount does not apply to bookings made through minimo or Nailie. Valid during our opening period until 25 January 2027 (remaining places will be posted on this page)."
+   "ja": "※ご新規様のみ・お一人様1回限り・税込。ソフトジェルの付け替えオフは無料です。\n※先着50名様（12月12日以降のご来店順）は、初回限定価格を含むすべてのメニューから500円引き（minimo・Nailieからのご予約は対象外）。\n※ほかの割引との併用はできません。2027年1月25日（月）まで。",
+   "vi": "※ Chỉ khách mới, mỗi người 1 lần, đã gồm thuế. Tháo gel mềm khi làm mới miễn phí.\n※ 50 khách đầu tiên (tính từ 12/12) được giảm thêm ¥500 cho mọi dịch vụ, kể cả giá lần đầu (không áp dụng khi đặt qua minimo, Nailie).\n※ Không cộng với ưu đãi khác. Đến hết 25/1/2027 (thứ Hai).",
+   "en": "* New customers only, once per person, tax included. Soft-gel removal is free with a new set.\n* The first 50 customers (counted from 12 Dec) get ¥500 off any menu, including first-visit prices (not for bookings via minimo or Nailie).\n* Not combined with other discounts. Until Mon 25 Jan 2027."
   },
   "items": [
    {
     "id": "open.1",
     "n": {
-     "ja": "ワンカラー・ラメグラ",
+     "ja": "ワンカラー・ラメグラデーション",
      "vi": "Gel một màu · ombre nhũ",
      "en": "One colour · glitter gradient"
     },
@@ -2419,11 +2868,20 @@ export const KB = {
    {
     "id": "open.7",
     "n": {
-     "ja": "光ムダ毛ケア VIO",
-     "vi": "Chăm sóc lông bằng ánh sáng · VIO",
-     "en": "Light-based hair care · VIO"
+     "ja": "ワンカラー＋フェイシャル40分",
+     "vi": "Gel tay một màu + da mặt 40 phút",
+     "en": "One colour + 40-minute facial"
     },
-    "price": 4950
+    "price": 8800
+   },
+   {
+    "id": "open.8",
+    "n": {
+     "ja": "毛穴クレンジングフェイシャル60分",
+     "vi": "Da mặt làm sạch lỗ chân lông 60 phút",
+     "en": "Pore cleanse facial, 60 min"
+    },
+    "price": 7700
    }
   ]
  },

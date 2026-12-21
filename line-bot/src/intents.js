@@ -137,10 +137,10 @@ const W = {
     "pahaba", "pahabain", "extension po",
   ],
   foot: ["フット", "足", "ペディ", "foot", "feet", "toe", "toes", "pedicure", "mong chan", "nail chan", "son chan", "gel chan", "lam chan", "paa", "kuko sa paa"],
-  facial: ["フェイシャル", "顔", "エステ", "facial", "face", "da mat", "cham soc da", "mukha", "skin care", "skincare"],
+  facial: ["フェイシャル", "顔", "エステ", "アクアヴェール", "ルミエール", "アロマリラックス", "プレステージ", "facial", "face", "aqua veil", "lumiere", "da mat", "cham soc da", "mukha", "skin care", "skincare"],
   care: ["ネイルケア", "甘皮", "ハンドケア", "nail care", "cuticle", "cham soc mong", "manicure", "da quanh mong"],
   addon: ["オプション", "追加", "パーツ", "ストーン", "3D", "add on", "addon", "add-on", "option", "options", "parts", "stone", "stones", "rhinestone", "da dinh", "dinh da", "phu kien", "tuy chon", "extra"],
-  sets: ["セットメニュー", "ハンド&フット", "ハンド＆フット", "ハンドとフット", "combo", "set menu", "hand & foot", "hand and foot", "hand foot set", "beauty set", "luxury set", "special set", "tay va chan", "tay chan"],
+  sets: ["セットメニュー", "ハンド&フット", "ハンド＆フット", "ハンドとフット", "combo", "set menu", "hand & foot", "hand and foot", "hand foot set", "beauty set", "luxury set", "special set", "petit set", "プチセット", "hand care set", "ハンドケアセット", "ネイルとフェイシャル", "ネイル＋フェイシャル", "ネイル+フェイシャル", "nail and facial", "nails and facial", "nail + facial", "tay va chan", "tay chan"],
   fixed: ["定額", "set design", "fixed design", "mau co dinh", "mau san", "シンプル", "トレンド", "simple", "trend"],
   custom: ["持ち込み", "持込", "own design", "my own design", "bring my", "bring a design", "mau rieng", "mau mang den", "mang mau", "anh mau", "sariling design", "custom"],
   nail: ["ネイル", "ジェル", "nail", "nails", "gel", "mong tay", "lam mong", "lam nail", "kuko"],
@@ -158,15 +158,18 @@ const W = {
   bigtoe: ["親指", "big toe", "mong cai"],
   footcare: ["フットケア", "foot care", "cham soc mong chan"],
   callus: ["角質", "callus", "da chai"],
-  basicFacial: ["ベーシック", "保湿", "basic", "moisturising", "moisturizing", "duong am", "co ban"],
-  maskFacial: ["うるおい", "マスク", "mask", "hydrating", "mat na"],
+  basicFacial: ["ベーシック", "basic", "pure moist", "co ban"],
+  maskFacial: ["保湿", "マスク", "アクアヴェール", "mask", "hydrating", "moisturising", "moisturizing", "aqua veil", "mat na", "duong am", "cap am"],
   poreFacial: ["毛穴", "クレンジング", "pore", "pores", "cleansing", "lo chan long"],
+  luxFacial: ["ルミエール", "ハリツヤ", "lumiere"],
+  aromaFacial: ["アロマ", "aroma", "tinh dau", "huong thom"],
+  totalFacial: ["プレステージ", "トータル", "prestige"],
   cuticle: ["甘皮", "cuticle", "da quanh mong"],
   shape: ["長さ・形", "形整え", "shape", "shaping", "tao dang", "cat mong"],
   careset: ["ケアセット", "care set", "goi cham soc"],
   // --- Nhóm B2 / C của menu bản 2 (giám đốc 2/12): soi da miễn phí, liệu trình chuyên sâu, chăm sóc lông bằng ánh sáng, trẻ em, gói 1 năm ---
   scope: ["スコープ", "肌チェック", "肌診断", "肌分析", "soi da", "kiem tra da", "skin check", "skin scope", "skin analysis", "skin test"],
-  special: ["スペシャルケア", "シグネチャー", "special care", "signature facial", "lieu trinh cham soc", "cham soc chuyen sau", "cham soc da chuyen sau"],
+  special: ["スペシャルケア", "シグネチャー", "リチュアル", "ritual", "special care", "lieu trinh cao cap", "signature facial", "lieu trinh cham soc", "cham soc chuyen sau", "cham soc da chuyen sau"],
   light: [
     "ムダ毛", "むだ毛", "脱毛", "ワキ", "わき", "脇", "VIO", "Vライン", "Iライン", "Oライン", "ひざ下", "ひじ下", "うなじ", "背中の毛",
     "triet long", "tay long", "cham soc long", "lam long", "long nach", "long chan", "long tay",
@@ -174,7 +177,9 @@ const W = {
     "kili kili", "kilikili", "pagtanggal ng buhok", "buhok sa katawan", "buhok sa kili kili",
   ],
   kids: ["子ども", "子供", "こども", "お子さ", "小学生", "中学生", "娘", "tre em", "tre con", "cho be", "be gai", "con gai", "con toi", "kid", "kids", "child", "children", "daughter", "bata", "anak"],
-  course: ["1年プラン", "年間プラン", "ハイジニーナ", "全身ラグジュアリー", "1 year plan", "one year plan", "year plan", "goi 1 nam", "goi mot nam", "hygienina"],
+  course: ["1年プラン", "年間プラン", "集中プログラム", "プリヴェ", "3か月", "4か月", "6か月", "1 year plan", "one year plan", "year plan", "prive", "intensive program", "goi 1 nam", "goi mot nam", "goi 3 thang", "goi 4 thang", "goi 6 thang", "lieu trinh 3 thang", "lieu trinh 6 thang"],
+  // Gói nhiều lần: 5回 (da mặt) / 6回 (chăm sóc lông) – giá lấy từ menu-data.js (five / six)
+  multi: ["回コース", "コース料金", "回数券", "goi 5 lan", "goi 6 lan", "goi nhieu lan", "mua goi", "visit course", "visit courses", "5 visits", "6 visits", "multi visit", "package", "packages"],
   // --- Kiểu câu hỏi ---
   price: ["いくら", "料金", "値段", "価格", "費用", "金額", "円", "how much", "price", "cost", "costs", "fee", "gia", "bao nhieu tien", "bao nhieu", "bnhieu", "magkano", "presyo", "halaga"],
   duration: ["何分", "何時間", "どのくらい", "どれくらい", "どれぐらい", "どのぐらい", "所要", "時間かか", "時間がかか", "かかります", "how long", "how many minutes", "minutes", "duration", "bao lau", "may tieng", "bao nhieu phut", "mat bao lau", "lau khong", "gaano katagal", "ilang oras", "ilang minuto", "tagal"],
@@ -273,14 +278,19 @@ export function findItems(a) {
     return out;
   }
   if (has(a, "sets")) {
-    if (hasAny(a, ["beauty set"])) add("set.2");
+    if (hasAny(a, ["petit set", "プチセット"])) add("set.5");
+    else if (hasAny(a, ["hand care set", "ハンドケアセット"])) add("set.6");
+    else if (hasAny(a, ["beauty set"])) add("set.2");
     else if (hasAny(a, ["luxury set"])) add("set.3");
     else if (hasAny(a, ["special set"])) add("set.4");
     else if (hasAny(a, ["ハンド&フット", "ハンド＆フット", "ハンドとフット", "hand & foot", "hand and foot", "hand foot set", "tay va chan", "tay chan"])) add("set.1");
     return out;
   }
   if (isFacial) {
-    if (has(a, "premium")) add("facial.4");
+    if (has(a, "mens")) return out; // da mặt cho nam → cả bảng B4
+    if (has(a, "premium") || has(a, "luxFacial")) add("facial.4");
+    if (has(a, "aromaFacial")) add("facial.6");
+    if (has(a, "totalFacial")) add("facial.7");
     if (has(a, "poreFacial")) add("facial.3");
     if (has(a, "maskFacial")) add("facial.2");
     if (has(a, "basicFacial")) add("facial.1");
@@ -357,10 +367,10 @@ export function findCategory(a) {
   // (không đoán "tôi dẫn con theo được không" là hỏi menu trẻ em).
   const light = has(a, "light");
   if (hasAny(a, ["キッズ"]) || (light && isKids(a))) return "kids";
-  if (has(a, "course")) return "course";
+  if (has(a, "course")) return "program"; // Yume プリヴェ 3–6 tháng (menu bản 3, 21/12/2026; gói 1 năm C3 đã bỏ)
   if (light) return "light";
   if (has(a, "special")) return "special";
-  if (has(a, "facial")) return "facial";
+  if (has(a, "facial")) return has(a, "mens") ? "mens" : "facial";
   if (has(a, "tips")) return "tips";
   if (has(a, "foot")) return "foot";
   if (has(a, "custom")) return "custom";
@@ -375,7 +385,7 @@ function isShort(a, n = 20) {
 }
 
 // Nhóm dịch vụ → chủ đề. Set 2–4 có cả móng lẫn facial → không gắn.
-const CAT_TOPIC = { hand: "nail", fixed: "nail", custom: "nail", tips: "nail", foot: "nail", care: "nail", addon: "nail", off: "nail", offonly: "nail", facial: "skin" };
+const CAT_TOPIC = { hand: "nail", fixed: "nail", custom: "nail", tips: "nail", foot: "nail", care: "nail", addon: "nail", off: "nail", offonly: "nail", facial: "skin", special: "skin", mens: "skin", program: "skin" };
 const ITEM_TOPIC = { "set.1": "nail" };
 
 /**
@@ -432,8 +442,11 @@ function routeIntent(text, opts = {}) {
   if (has(a, "repair")) return r("repair");
   if (has(a, "nailCondition")) return r("nailCondition");
 
-  // Nam hỏi chăm sóc lông (C): hiện chỉ nhận khách nữ → trả lời thẳng, không lẫn sang nail nam (YUME-LINE-UX-01)
+  // Nam hỏi chăm sóc lông: bảng C4 riêng cho nam (giám đốc duyệt 21/12/2026), không lẫn sang nail nam
   if (has(a, "light") && has(a, "mens")) return r("lightMen");
+
+  // Gói nhiều lần (6回 / 5回): trả điều kiện + giá gói; hỏi rõ プリヴェ thì vào bảng B3 bên dưới
+  if (has(a, "multi") && !has(a, "course") && !has(a, "cancel")) return r("courseInfo");
 
   const items = findItems(a);
   const catId = items.length ? null : findCategory(a);

@@ -27,7 +27,7 @@ Giám đốc giao 1/12 tối: đăng ngay từ hôm nay trên mọi nền tảng
 ## Nhóm Facebook
 | Nhóm | Thành viên | Nội quy về quảng cáo | Trạng thái |
 |---|---|---|---|
-| Hội Người Việt Tại ADACHI TOKYO (groups/3714717078606213) | 6,4K, ~30 bài/ngày | Không ghi cấm; quán địa phương (Phở Việt Quán Takenotsuka) đăng giới thiệu | Đã vào, **đã đăng 1/12** |
+| Hội Người Việt Tại ADACHI TOKYO (groups/3714717078606213) | 6,4K, ~30 bài/ngày | Không ghi cấm; quán địa phương (Phở Việt Quán Takenotsuka) đăng giới thiệu | Đã vào, **đã đăng 1/12, 7/12 (tuyển mẫu móng)** |
 | Cộng đồng người Việt tại Adachi -Tokyo (groups/3214293165268736) | 4,2K | Chưa thấy nội quy | Đã vào – đăng 2/12 |
 | Cộng Đồng Người Việt Tại Soka- Saitama (groups/1406584410072137) | 53K | Không có nội quy ghi | Đã vào – đăng 3/12 |
 | Cộng đồng người việt tại koshigaya (groups/326026382470057) | 46K | Không có nội quy ghi | Đã vào – đăng 4/12 |
@@ -36,6 +36,18 @@ Giám đốc giao 1/12 tối: đăng ngay từ hôm nay trên mọi nền tảng
 | 足立区いいねっ!! (groups/adachiku.iine) | 22K | Chưa xem | Vai Trang JA, xem nội quy trước |
 | 北区・足立区 なんでも宣伝グループ (groups/317969706705264) | 131 | Nhóm dành cho quảng cáo | Vai Trang JA |
 | 女性で繋がる❤️〜美と健康と癒し〜 (groups/742973749060850) | 18K | Chưa xem | Vai Trang JA |
+
+| **Philippines (vai Trang EN "Yume Beauty Spa & Nail Tokyo", thêm 7/12)** | | | |
+| Japan Filipinos Community (groups/690140611777703) | 145K, 90+ bài/ngày | Chưa xem | Xin vào, đọc nội quy |
+| Pinoy in Japan (groups/964530770950263) | 62K | Chưa xem | Xin vào, đọc nội quy |
+| Filipinos in Japan (groups/filipinocommunityjapan) | ? | Chưa xem | Xin vào, đọc nội quy |
+| PINOY/JAPANESE IN KANAGAWA, SAITAMA, IBARAKI, CHIBA AND TOKYO (groups/180584319088762) | 580 | Chưa xem | Xem sau |
+| **Người Hoa (vai Trang EN, chữ 简体/繁體, thêm 7/12)** | | | |
+| 日本华人 / 日本の中国人 / CHINESE PEOPLE IN JAPAN (groups/1366018410411815) | 44K, 20+ bài/ngày | Chưa xem | Xin vào, đọc nội quy |
+| 日本东京华人总会 (groups/1100229819987464) | 28K | Chưa xem | Xin vào, đọc nội quy |
+| 在日本华人交流会群 (groups/756281411624919) | 39K | Chưa xem | Xem sau |
+| 在日台湾人（在日台灣人） (groups/169672283456) | 79K | Chưa xem | Chữ 繁體; xin vào, đọc nội quy |
+| 日本华人商家｜在日创业者交流社群 (groups/1063879436040145) | ? | Nhóm cho tiệm của người Hoa | Xem sau |
 
 Quy tắc: mỗi ngày tối đa 1 bài vào 1 nhóm, nội dung khác nhau (không dán y hệt), nói rõ là tiệm, không bình luận dạo dưới bài người khác để quảng cáo; chỉ trả lời khi có người hỏi tìm tiệm nail/da mặt quanh 竹ノ塚. Nhóm cấm quảng cáo thì không đăng.
 

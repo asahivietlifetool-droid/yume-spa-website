@@ -7,7 +7,7 @@ import path from "node:path";
 
 const UI = {
   ja: { title: "美容コラム", lead: "ネイルと手元のケアのコツ、サロンからのお知らせをお届けします。", home: "ホーム", back: "トップページへ",
-        all: "記事一覧", photo: "※写真はイメージです", cta: "ご予約・ご相談", web: "WEB予約", line: "LINEで相談", menu: "メニュー・料金を見る",
+        all: "記事一覧", photo: "※写真はイメージです", cta: "ご予約・ご相談", web: "WEB予約", line: "LINEでご相談", menu: "メニュー・料金を見る",
         more: "ほかの記事", read: "続きを読む", hours: "竹ノ塚駅東口 徒歩1分｜毎日10:00〜22:00（最終受付20:30）" },
   vi: { title: "Tin làm đẹp", lead: "Mẹo chăm sóc móng và đôi tay, cùng tin mới từ tiệm Yume.", home: "Trang chủ", back: "Về trang chủ",
         all: "Tất cả bài viết", photo: "Ảnh minh họa", cta: "Đặt lịch · Hỏi đáp", web: "Đặt lịch online", line: "Nhắn LINE", menu: "Xem bảng giá",

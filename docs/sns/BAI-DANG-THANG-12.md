@@ -27,7 +27,7 @@ Tên tài khoản là gợi ý; nếu đã có người dùng thì thêm `_offic
 ## Lịch đăng
 Giờ đăng: JA 12:00, EN 19:00, VI 21:00 (giờ Nhật). Facebook hẹn giờ qua Meta Business Suite; Instagram cùng lịch khi đã nối với trang Facebook; X đăng tay hoặc hẹn giờ nếu tài khoản cho phép.
 
-### 1 — 2/12 · Giới thiệu quán · ảnh `photos/salon-1400.webp`
+### 1 — 2/12 · Giới thiệu quán · ảnh `photos/yume-room-1600.webp` (ảnh thật; salon-1400 là ảnh mạng đã xóa 19/12)
 **JA**
 竹ノ塚駅の東口を出て、歩いて1分ほどの場所にネイルとフェイシャルのサロンを開きます。
 12月12日からご予約を承り、12月19日にオープンいたします。営業は10時から22時まで（最終受付20時30分）です。
@@ -175,7 +175,7 @@ Còn 2 ngày nữa là Yume khai trương (19/12). Ai muốn làm móng đón T�
 Two days until our grand opening on 19 December. Planning nails for the holidays? Book early to get the time you want.
 (photo for illustration)
 
-### 9 — 19/12 · Grand open · ảnh `photos/salon-1400.webp`
+### 9 — 19/12 · Grand open · ảnh `photos/yume-room-1600.webp` (ảnh thật; salon-1400 là ảnh mạng đã xóa 19/12)
 **JA**
 本日、Yume Beauty Spa & Nail がグランドオープンいたしました。
 竹ノ塚駅東口から徒歩1分、10時から22時まで営業しております。皆様のお越しをお待ちしております。

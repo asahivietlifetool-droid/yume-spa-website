@@ -3,6 +3,7 @@
 Tài khoản Threads đăng nhập bằng Instagram @yumebeautyspa_takenotsuka (giám đốc đăng nhập 2/12/2026). Hồ sơ: tiểu sử tiếng Nhật (giờ mở cửa, nhận khách cuối 20:30, LINE @534zwthb) và link https://yumebeautyspa.com/ (link LINE không lưu được trên web).
 
 ## Giới hạn
+- **Threads từ 9/12/2026 (giám đốc duyệt):** tối đa **1 bài/ngày**, **không để link trong bài** (ghi "ご予約はプロフィールのリンクから。LINE @534zwthb"). 7–8/12 Threads gỡ 4 bài vì spam ("actions at high volume") khi lịch có 3–4 bài/ngày kèm 2 link; cả bài không link cũng bị gỡ → số lượng là nguyên nhân chính. Đã gửi Request review cả 4 bài ngày 9/12.
 - Threads chỉ cho hẹn **tối đa 25 bài cùng lúc** ("You can schedule up to 25 threads").
 - Vì vậy lịch nằm ở `lich-threads.json` (63 bài, 2–26/12) với `trang_thai`. Task `yume-threads-nap-lich` chạy mỗi tối 22:40 để nạp thêm bài vào chỗ trống, rồi commit tệp này.
 

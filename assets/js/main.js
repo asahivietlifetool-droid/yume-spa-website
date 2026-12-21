@@ -155,3 +155,28 @@
     box.addEventListener("click", function (e) { if (!e.target.closest("a")) window.open(LINE, "_blank", "noopener"); });
   });
 })();
+
+// Video chăm sóc da mặt (19/12/2026): không tiếng, chỉ tải và chạy khi cuộn tới, dừng khi ra khỏi màn hình;
+// nút dừng/phát (WCAG 2.2.2); người dùng chọn giảm chuyển động thì không tự chạy.
+(function () {
+  var v = document.querySelector(".fm-video video"), btn = document.querySelector(".fm-toggle");
+  if (!v || !btn) return;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var held = reduce, seen = false;
+  function show() {
+    var paused = v.paused;
+    btn.classList.toggle("is-paused", paused);
+    btn.setAttribute("aria-label", btn.getAttribute(paused ? "data-play" : "data-pause"));
+  }
+  function play() { var p = v.play(); if (p && p.catch) p.catch(function () { show(); }); }
+  v.addEventListener("play", show); v.addEventListener("pause", show);
+  btn.hidden = false; show();
+  btn.addEventListener("click", function () { if (v.paused) { held = false; play(); } else { held = true; v.pause(); } });
+  if (!("IntersectionObserver" in window)) { if (!held) play(); return; }
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { seen = true; if (!held) play(); }
+      else if (seen && !v.paused) { v.pause(); }
+    });
+  }, { threshold: 0.35 }).observe(v);
+})();

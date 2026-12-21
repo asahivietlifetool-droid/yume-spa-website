@@ -8,7 +8,9 @@
    - Nút WEB予約 + LINE luôn ở đáy bảng.
    - Bản in / PDF vẫn còn (liên kết nhỏ cuối bảng). Ctrl/Cmd + bấm vẫn mở trang menu/ như cũ.
    Điện thoại: bảng trượt từ dưới lên (nút Quay lại của máy cũng đóng bảng). Máy tính: bảng bên phải.
-   Dữ liệu: assets/js/menu-data.js (nguồn giá duy nhất) – không nhập giá ở đây. */
+   Dữ liệu: assets/js/menu-data.js (nguồn giá duy nhất) – không nhập giá ở đây.
+   21/12/2026 (giám đốc: "ấn vào menu nó hiện màn bé lắm"): máy tính mở bảng lớn giữa màn hình, chữ/ảnh to hơn, mục xếp 2 cột;
+   theo c.view (thứ tự hiển thị theo bậc 40/60/90/120 phút, mã món giữ nguyên), nhãn NEW, tên tiếng Anh nhỏ (en2). */
 (function () {
   var M = window.YUME_MENU, Y = window.YUME;
   if (!M) return;
@@ -17,8 +19,8 @@
   var U = M.ui[lang] || M.ui.ja;
   var L = function (o) { return (o && (o[lang] != null ? o[lang] : o.ja)) || ""; };
   var S = ({
-    ja: { title: "メニュー・料金", close: "閉じる", coupon: "初回クーポン", cheap: "¥6,000以下", quick: "60分以内", all: "すべて", book: "WEB予約", line: "LINEで相談",
-          pdf: "印刷用メニュー（PDF）", page: "全メニューページ", none: "条件に合うメニューはありません", short: { hand: "ハンド", fixed: "定額", custom: "持ち込み", tips: "長さ出し", foot: "フット", care: "ケア", addon: "オプション", off: "付替オフ", offonly: "オフのみ", facial: "フェイシャル", special: "スペシャル", light: "光（部位別）", kids: "キッズ", wax: "WAX", course: "コース・1年", sets: "セット" } },
+    ja: { title: "メニュー・料金", close: "閉じる", coupon: "初回クーポン", cheap: "¥6,000以下", quick: "60分以内", all: "すべて", book: "WEB予約", line: "LINEでご相談",
+          pdf: "印刷用メニュー（PDF）", page: "メニュー・料金ページ", none: "条件に合うメニューはありません", short: { hand: "ハンド", fixed: "定額", custom: "持ち込み", tips: "長さ出し", foot: "フット", care: "ケア", addon: "オプション", off: "付替オフ", offonly: "オフのみ", facial: "フェイシャル", special: "スペシャル", light: "光（部位別）", kids: "キッズ", wax: "WAX", course: "コース・1年", sets: "セット" } },
     vi: { title: "Bảng giá", close: "Đóng", coupon: "Ưu đãi lần đầu", cheap: "Dưới ¥6,000", quick: "Trong 60 phút", all: "Tất cả", book: "Đặt lịch", line: "Nhắn LINE",
           pdf: "Bảng giá để in (PDF)", page: "Trang bảng giá đầy đủ", none: "Không có dịch vụ hợp điều kiện", short: { hand: "Nail tay", fixed: "Mẫu cố định", custom: "Mẫu riêng", tips: "Nối móng", foot: "Nail chân", care: "Chăm sóc", addon: "Tùy chọn", off: "Tháo khi làm mới", offonly: "Chỉ tháo", facial: "Da mặt", special: "Chuyên sâu", light: "Ánh sáng", kids: "Trẻ em", wax: "Wax", course: "Gói", sets: "Combo" } },
     en: { title: "Menu & prices", close: "Close", coupon: "First visit", cheap: "Under ¥6,000", quick: "60 min or less", all: "All", book: "Book online", line: "LINE",
@@ -44,6 +46,8 @@
     var courses = cc.map(function (x) { var v = it[x[0]]; return v ? '<small class="ms-six">' + esc(U[x[0]] || "") + " " + yen(v) + (it.from ? "〜" : "") + " · " + esc(U.per || "") + " " + yen(Math.round(v / x[2])) + "</small>" : ""; }).join("");
     return (it.sub ? '<li class="ms-subh' + (it.simg ? ' has-img' : '') + '">' + (it.simg ? '<img loading="lazy" decoding="async" width="360" height="450" alt="" src="' + BASE + 'assets/img/menu/' + it.simg + '-360.webp">' : '') + '<span>' + esc(L(it.sub)) + '</span></li>' : '') + '<li class="ms-item" data-cheap="' + cheap + '" data-quick="' + quick + '">' +
       '<span class="ms-n">' + (code ? '<b class="ms-no">' + esc(code) + '</b>' : '') + (it.star ? '<em class="ms-star">' + esc(U.star) + "</em>" : "") + esc(L(it.n)) +
+      (it.isnew ? '<em class="ms-new">NEW</em>' : "") +
+      (it.en2 && lang !== "en" ? '<small class="ms-en2">' + esc(it.en2) + "</small>" : "") +
       (it.d ? '<small>' + esc(L(it.d)) + "</small>" : "") + "</span>" +
       (it.min ? '<span class="ms-t">' + it.min + esc(U.min) + "</span>" : '<span class="ms-t"></span>') +
       '<span class="ms-p">' + priceHtml(it) + courses + "</span></li>";
@@ -71,6 +75,19 @@
     return '<li><button type="button" class="ms-tile grp-' + (g.key || "x").toLowerCase() + '" data-go="ms-' + g.id + '"><b>' + esc(g.key || "") + '</b><span class="ms-tt">' + esc(L(g.t)) + "</span>" +
       (from ? '<span class="ms-tf">' + yen(from) + "〜</span>" : "") + '<small>' + esc(L(g.d)) + "</small></button></li>";
   }).join("") + "</ul></section>";
+  // 18/12/2026: mục 期間限定 ネイルモデル (menu-data.js, cat "model", không thuộc nhóm A/B/C) ở đầu bảng – chỉ khi còn hạn
+  // (class "model-off" trên <html> do script đầu trang đặt khi quá menu-data.js period[1]).
+  var MC = M.cats.filter(function (c) { return c.campaign && c.id === "model"; })[0];
+  if (MC && !document.documentElement.classList.contains("model-off")) {
+    chips.push('<button type="button" class="ms-chip ms-chip-model" data-go="ms-model">' + esc(L(MC.t)) + "</button>");
+    body += '<section class="ms-sec ms-model" id="ms-model"><p class="ms-en">' + esc(MC.en) + "</p><h3>" + esc(L(MC.title)) + "</h3>" +
+      '<p class="ms-promo">' + esc(L(MC.periodText)) + '</p><ul class="ms-list">' +
+      MC.items.map(function (it, i) {
+        return '<li class="ms-item" data-cheap="' + (it.price <= 6000 ? 1 : 0) + '" data-quick="0"><span class="ms-n"><b class="ms-no">' + esc(MC.no + "-" + (i + 1)) + "</b>" +
+          (it.star ? '<em class="ms-star">' + esc(U.rec || U.star) + "</em>" : "") + esc(L(it.s || it.n)) + (it.sd ? "<small>" + esc(L(it.sd)) + "</small>" : "") + "</span>" +
+          '<span class="ms-t">' + esc(L(it.dur)) + '</span><span class="ms-p">' + priceHtml(it) + "</span></li>";
+      }).join("") + '</ul><p class="ms-note">' + esc([L(MC.scope), L(MC.tipNote)].concat(MC.cond.map(L), [L(MC.book)]).join(" ")) + "</p></section>";
+  }
   groups.forEach(function (g) {
     var list = g.cats.map(function (id) { return byId[id]; }).filter(Boolean);
     chips.push('<button type="button" class="ms-chip" data-go="ms-' + g.id + '">' + (g.key ? g.key + ' ' : '') + esc(L(g.t)) + "</button>");
@@ -81,16 +98,18 @@
       (g.promo ? '<p class="ms-promo">' + esc(L(g.promo)) + "</p>" : "") + sub +
       list.map(function (c) {
         return '<div class="ms-cat" id="ms-' + c.id + '">' + (list.length > 1 ? "<h4>" + esc((c.no ? c.no + " " : "") + L(c.t)) + "</h4>" : "") + photos(c) +
-          '<ul class="ms-list">' + c.items.map(function (it, i) { return row(it, c.no ? c.no + '-' + (i + 1) : '', c); }).join("") + "</ul>" + (c.note ? '<p class="ms-note">' + esc(L(c.note)) + "</p>" : "") + "</div>";
+          '<ul class="ms-list">' + (c.view || c.items.map(function (_, k) { return k; })).filter(function (i) { return !c.items[i].hidden; }).map(function (i) { return row(c.items[i], c.no ? c.no + '-' + (i + 1) : '', c); }).join("") + "</ul>" + (c.note ? '<p class="ms-note">' + esc(L(c.note)).replace(/\n/g, "<br>") + "</p>" : "") + "</div>";
       }).join("") + "</section>";
   });
   chips.push('<button type="button" class="ms-chip ms-chip-coupon" data-go="ms-coupon">' + esc(S.coupon) + "</button>");
   body += '<section class="ms-sec ms-coupon" id="ms-coupon"><p class="ms-en">' + esc(M.opening.en) + '</p><h3>' + esc(L(M.opening.t)) + '</h3><ul class="ms-cards">' +
     M.opening.items.map(function (it) { return '<li><span class="ms-tag">' + esc(U.coupon) + "</span><b>" + esc(L(it.n)) + "</b><strong>" + yen(it.price) + "</strong></li>"; }).join("") +
-    '</ul><p class="ms-note">' + esc(L(M.opening.cond)) + "</p></section>";
+    '</ul><p class="ms-note">' + esc(L(M.opening.cond)).replace(/\n/g, "<br>") + "</p></section>";
+  // 21/12/2026: 学割 15% (học sinh đến hết cấp 3), ẩn khi bật bộ lọc như khối ưu đãi
+  if (M.student) body += '<section class="ms-sec ms-student"><p class="ms-en">' + esc(M.student.en) + '</p><h3>' + esc(L(M.student.t)) + '</h3><p class="ms-note">' + esc(L(M.student.cond)).replace(/\n/g, "<br>") + "</p></section>";
   chips.push('<button type="button" class="ms-chip" data-go="ms-sets">' + esc((M.sets.no ? M.sets.no + " " : "") + S.short.sets) + "</button>");
   body += '<section class="ms-sec" id="ms-sets"><p class="ms-en">' + esc(M.sets.en) + "</p><h3>" + esc(L(M.sets.t)) + '</h3><ul class="ms-list">' +
-    M.sets.items.map(function (it, i) { return row(it, M.sets.no ? M.sets.no + "-" + (i + 1) : ""); }).join("") + '</ul><p class="ms-note">' + esc(L(M.sets.note)) + "</p></section>" +
+    (M.sets.view || M.sets.items.map(function (_, k) { return k; })).map(function (i) { var it = M.sets.items[i]; return row(it, M.sets.no ? M.sets.no + "-" + (i + 1) : ""); }).join("") + '</ul><p class="ms-note">' + esc(L(M.sets.note)) + "</p></section>" +
     '<p class="ms-empty" hidden>' + esc(S.none) + "</p>" +
     '<p class="ms-photo-note">' + esc(U.photo) + "</p>" +
     '<p class="ms-links"><a href="' + pdf + '" target="_blank" rel="noopener">' + esc(S.pdf) + '</a> · <a href="' + BASE + 'menu/" data-ms-skip>' + esc(S.page) + "</a></p>";
@@ -158,7 +177,7 @@
     var on = Array.prototype.map.call(wrap.querySelectorAll('.ms-f[aria-pressed="true"]'), function (b) { return b.getAttribute("data-f"); });
     var any = false;
     wrap.querySelectorAll(".ms-sec").forEach(function (sec) {
-      if (sec.classList.contains("ms-coupon") || sec.classList.contains("ms-over")) { sec.hidden = on.length > 0; return; }
+      if (sec.classList.contains("ms-coupon") || sec.classList.contains("ms-student") || sec.classList.contains("ms-over")) { sec.hidden = on.length > 0; return; }
       var shown = 0;
       sec.querySelectorAll(".ms-item").forEach(function (li) {
         var ok = on.every(function (k) { return li.getAttribute("data-" + k) === "1"; });

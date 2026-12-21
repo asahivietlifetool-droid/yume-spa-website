@@ -63,7 +63,7 @@ export function lastStart(min) {
 /** Mọi mức giá có trong dữ liệu (dùng để kiểm câu trả lời của AI không tự bịa giá). */
 export function allowedPrices() {
   const base = new Set();
-  for (const it of KB.items) if (it.price) base.add(it.price);
+  for (const it of KB.items) for (const p of [it.price, it.five, it.six]) if (p) base.add(p);
   for (const s of KB.sets) if (s.price) base.add(s.price);
   for (const o of KB.opening.items) base.add(o.price);
   base.add(500); // 先着50名様 500円引き (menu-data.js › opening.cond)
@@ -84,6 +84,15 @@ export function allowedTimes() {
   return s;
 }
 
+// Nhóm có lưu ý trùng nhóm khác → câu ngắn cho lời dặn AI (rẻ token); khách vẫn nhận toàn văn từ menu-data.js.
+const AI_NOTE = {
+  light: "For women. Not medical; makes hair less noticeable, results vary. Areas include both sides; first visits take about 15 min longer. Shave at home the day before. No brows or eye area. Not during pregnancy or breastfeeding. VIO: ages 16+, not during periods. Under 18: parent's consent form. 6-visit course: 12% off, valid 12 months. Over ¥50,000: written contract, cash or bank transfer.",
+  kids: "Girls aged 7 to 14 only. A parent must come every time and sign a consent form. No face, underarms or VIO. 6-visit course: 12% off. Not medical; results vary.",
+  program: "Holder only, once a day. Pay 35% when signing and 65% after the 3rd visit, cash or bank transfer only. Written contract with cooling-off. Not medical; results vary.",
+  mens: "Same conditions as B1.",
+  menlight: "Same conditions as C1. Beard and face are done by female staff; other areas by male staff, booking in advance required. Men's VIO and full body are not offered.",
+};
+
 /**
  * Bản tóm tắt dữ liệu cho AI – gọn (tên Nhật + Anh, giá, phút) để rẻ token; cố định giữa các lần gọi → cache được.
  * Giờ nhận cuối không ghi từng dòng (AI có quy tắc + ví dụ trong lời dặn).
@@ -92,11 +101,12 @@ export function kbText() {
   const lines = [];
   for (const c of KB.cats) {
     // mã mục (A1, C1…): khách gửi mã dịch vụ <mục>-<thứ tự> (C1-6 = món thứ 6 của C1); mã khớp hẳn được intents.js tra trước khi hỏi AI
-    lines.push(`\n## ${c.no ? c.no + " " : ""}${c.t.ja} / ${c.t.en}${c.note ? ` (${c.note.en})` : ""}`);
+    const note = AI_NOTE[c.id] ?? c.note?.en;
+    lines.push(`\n## ${c.no ? c.no + " " : ""}${c.t.ja} / ${c.t.en}${note ? ` (${note})` : ""}`);
     for (const it of itemsOf(c.id)) {
       const price = it.soon ? "not available yet" : it.free ? "free" : it.ask ? "price at salon" : `${yen(it.price)}${it.from ? "+" : ""}`;
       const dur = it.min ? ` ${it.min}min` : "";
-      const desc = it.d && !it.ask ? ` (${it.d.en})` : ""; // liệu trình giá tại quán: bỏ mô tả cho gọn lời dặn
+      const desc = it.d && !it.ask && !/if booked separately/.test(it.d.en) ? ` (${it.d.en})` : ""; // liệu trình giá tại quán: bỏ mô tả cho gọn lời dặn
       lines.push(`- ${it.n.ja} / ${it.n.en}${desc}: ${price}${dur}`);
     }
   }

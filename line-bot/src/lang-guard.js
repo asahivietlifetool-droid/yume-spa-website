@@ -14,6 +14,7 @@ const NEUTRAL = [
   /https?:\/\/\S+/g,
   /Yume Beauty Spa & Nail/gi,
   /Googleマップ|Google Maps|PayPay|Instagram|Anthropic|Square|LINE|WEB予約|WEB|Yume/g,
+  /Lumière|décolleté|Privé/gi, // tên liệu trình (chữ Pháp trong bản tiếng Anh của menu)
   /\b[A-D]\d?-\d+\b/g, // mã dịch vụ
   /¥\s?[\d,]+〜?/g,
   /\d+/g,

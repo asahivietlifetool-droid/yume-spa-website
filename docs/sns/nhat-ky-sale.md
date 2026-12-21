@@ -1,0 +1,51 @@
+# Nhật ký sale tự động
+
+Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghiệp/trang tin; khách cá nhân ghi "khách (IG)" – repo công khai, không ghi tên, số điện thoại, nội dung riêng của khách.
+
+## 7/12/2026
+- Hộp thư: 1 tin IG chào bán "đăng báo miễn phí" (情熱サロン) → không trả lời. 2 bình luận FB là biểu tượng cảm xúc của người quen → không cần trả lời.
+- Instagram: bình luận + thích + theo dõi tavetalina_01 (quán pizza/pasta 竹ノ塚), takenotsuka_takemap (竹マップ, trang ẩm thực 竹ノ塚), yoshi.zushi (sushi 南花畑); bình luận + thích + theo dõi adachi.localy (trang tin 足立区 17K).
+- Nhắn IG cho adachi.localy báo tin mở tiệm (xem bảng truyền thông).
+- Phát hiện: 12/12 17:00–20:00 có chợ Giáng sinh ở たけのつカー＆パーク, ngay ngày tiệm nhận khách.
+- Gửi thông tin mở tiệm qua mẫu 情報提供 của たけトピ (trang tin 竹の塚, chuyên mục 開店・閉店); theo dõi @taketopi_info trên X.
+- Nhóm FB "Hội Người Việt Tại ADACHI TOKYO" (vai Trang YUME SPA): đăng bài tuyển mẫu móng ¥2,990 + ảnh mm-vi-1; sau đó trả Facebook về vai Trang 竹ノ塚.
+- X: tìm "竹ノ塚" phần lớn là bài pachinko → không tương tác. Đặt task `yume-sale-moi-ngay` 11:30 mỗi ngày.
+- Giám đốc 7/12 tối: gấp đôi mức tương tác (10 bình luận, 30 thích, 10 theo dõi/ngày) → task đổi thành 2 lượt 11:30 + 19:30; thêm cách thu hút khách/website vào SALE-TU-DONG.md.
+- Thử "bắt người đang tìm tiệm" trên X (竹ノ塚 ネイル, 足立区 ネイル おすすめ): không có ai hỏi trong 7 ngày gần đây → không trả lời gì.
+- Đã dùng hôm nay: 4 bình luận, 4 thích, 5 theo dõi trên IG.
+- Giám đốc 7/12: tệp khách chính Nhật – Việt – Philippines – Trung Quốc + khách du lịch → thêm bảng tệp khách vào SALE-TU-DONG.md; tìm được 4 nhóm FB Philippines + 5 nhóm người Hoa, ghi vào KE-HOACH-1-TUAN.md (chưa xin vào).
+- Giám đốc 7/12: không cần trang tiếng Trung trên website → bỏ đề xuất; khách Trung dùng bản JA/EN, trả lời tin nhắn bằng tiếng Trung.
+- Giám đốc 7/12: task tự tìm khách tiềm năng + quảng cáo miễn phí trước (story mỗi tối, nhóm FB 2 bài/ngày khác tệp, bài Threads/X theo dịp, Google, trang tin); quảng cáo trả phí chỉ đề xuất từ 21/12. Danh sách khách tiềm năng để trên máy, ngoài repo.
+- Giám đốc 7/12: tiệm ở tầng 1 mặt tiền; thanh toán tiền mặt/thẻ/PayPay/Airペイ; ưu đãi khai trương đến hết 25/1/2027 → cập nhật website, menu và ấn phẩm in. Ấn phẩm in bỏ dòng ngôn ngữ phục vụ ("Nhân viên nói tiếng Việt", 言語) theo ý giám đốc.
+- Giám đốc 7/12 tối: ấn phẩm in ghi giá "chỉ từ", ghi rõ chỉ là một phần menu, đánh mạnh soi da miễn phí, 19/12 ghi to còn 12/12 ghi nhỏ ở góc → làm bản YUME-PRINT-03 (đã qua ChatGPT YUME-PRINT-02: CONDITIONAL GO, đã sửa) và phiếu đặt in tiếng Việt `print/an-pham/00-Phieu-dat-in/00-Phieu-dat-in.pdf`.
+- Giám đốc 8/12: làm cả minimo và Nailie ("cần khách biết và tới quán"). Đã soạn bộ đăng ký `docs/sns/nen-tang/minimo-nailie-bo-dang-ky.md`; chờ thợ tạo tài khoản trong app, giám đốc nhập ngân hàng Nailie.
+- 8/12: giám đốc báo đã đăng ký xong 2 tài khoản (minimo + Nailie) bằng Gmail quán. Tiếp: điền hồ sơ, menu theo `docs/sns/nen-tang/minimo-nailie-bo-dang-ky.md`, ảnh thật, chờ duyệt; agent kiểm trang công khai khi được duyệt.
+
+## 8/12/2026 tối
+- Giám đốc gửi 12 ảnh móng thật (Drive "Ảnh móng làm quảng cáo của quán") để làm tư liệu đăng bài. Đã cắt 4:5, bỏ phần mặt → `docs/sns/kho-bai/anh-that/`. Dựng 27 thẻ "12.19 GRAND OPEN" + đếm ngược (ja/vi/en) → `docs/sns/kho-bai/img/at-*.png` (`render-anh-that.mjs`).
+- Lịch đăng tự động 9–17/12, 15:00 mỗi ngày, IG + FB 3 Trang + Threads + X: `docs/sns/kho-bai/anh-that-0917.json`; task `yume-anh-that-15h`.
+- Kiểm 8/12: lượt sale tối 7/12 hỏng ngay khi chạy (không làm gì); nhật ký nạp Threads không có mục nào sau 2/12 dù bài 9/12 trở đi còn "cho" → cần xem task `yume-threads-nap-lich`.
+- 8/12 ~23:45 – giám đốc: "làm với tất cả các nền tảng nhanh và tuyển mẫu về cho quán". Đã đăng ngay bài tuyển mẫu móng ¥2,990 (12/12–16/12, LINE "モデル希望") kèm thẻ mm-*-1 + 2 ảnh móng thật (n04, n02): IG + FB 竹ノ塚 (ja), FB YUME SPA (vi), FB EN (en), X, Threads (chủ đề 竹ノ塚ネイル). Bấm "Để sau" ở gợi ý quảng cáo. Nhóm FB chưa đăng: Facebook đang ở tài khoản cá nhân, không phải vai Trang → để lượt sale.
+- Threads hiện 4 mục "Post removed" ngày 7/12 (Threads gỡ bài) – cần xem lý do trong Threads → Account → Account status.
+- 8/12 khuya (lượt làm tay theo lệnh giám đốc "kéo khách về"): đăng tin (story) 2 ảnh – thẻ tuyển mẫu mm-*-1 + thẻ ảnh thật at-09 – lên IG + FB 竹ノ塚 (ja), FB YUME SPA (vi), FB EN (en); tin FB gắn link vuốt lên về website (utm_medium=story, utm_campaign=tuyen-mau). Đạt mục tiêu tuần "1 tin IG".
+- Hộp thư MBS: không có tin khách; bình luận FB là sticker của người quen → không trả lời.
+- Instagram: bình luận + thích + theo dõi nagasakijigemon (quán 長崎じげもん亭 mới mở 9/12, 伊興本町), chao._bake (bánh ngọt bán ở 竹ノ塚シェアぞう 10–12/12), yasaigyoza_roikunchi (餃子 mang về, mới mở ở 保木間); bình luận + thích + theo dõi share_zo (シェアぞう, không gian chung ga 竹ノ塚, 1,6K); theo dõi take_7marche (竹の塚⑦マルシェ, chợ thứ Bảy tuần 4 hằng tháng – ý tưởng: xin đặt quầy soi da/nail mini). Tiệm bánh Philippines secondkitchen.tokyo (bán ở シェアぞう) – bài mới nhất từ 2025 nên chưa tương tác.
+- Lưu ý kỹ thuật IG: trong hộp xem bài, nút Follow vẫn hiện "Follow" sau khi bấm (hiển thị chậm) → kiểm ở trang hồ sơ, đừng bấm lại.
+- X: tìm 竹ノ塚 + ネイル/フェイシャル/エステ/美容 (mới nhất) – không ai hỏi tìm tiệm. Thông báo X: không có khách.
+- Threads – QUAN TRỌNG: 4 bài bị gỡ (7/12 21:36, 8/12 17:05, 19:33, 21:34 giờ Nhật), lý do "We don't allow people to take actions at high volume that might bother others" (spam). Bài bị gỡ là bài hẹn giờ trong lich-threads.json (vd. bài A/B フレンチ・マグネット, có 2 link web + LINE). Lịch Threads đang 2–4 bài/ngày, bài nào cũng 2 link. Đã đổi kênh Threads trong anh-that-0917.json thành bo-qua để task 15h không đăng thêm. Đề xuất giám đốc: giảm Threads còn ≤1 bài/ngày, bỏ link trong bài (để link ở hồ sơ), xóa bớt bài đang hẹn; có thể bấm "Request review" (còn 179 ngày) trong Threads → Settings → Account status.
+- Đã dùng hôm nay (8/12): 4 bình luận, 4 thích, 5 theo dõi trên IG.
+
+## 9/12/2026 khuya
+- Giám đốc duyệt sửa Threads ("ok làm thế đi"): xóa bản hẹn 08a cũ (có link); lịch còn 1 bài/ngày 9–26/12, bỏ link trong bài (ghi "ご予約はプロフィールのリンクから。LINE @534zwthb"), 21 bài khác → bo-qua; đã hẹn lại 18 bài trên Threads (kiểm trong Drafts: 18 bài, 0 link). Gửi Request review 4 bài bị gỡ – cả 4 đang "In review".
+- Bài r3 (không link) cũng bị gỡ → nguyên nhân chính là đăng nhiều bài/ngày. Quy tắc mới ghi vào SALE-TU-DONG.md và threads/HEN-GIO-THREADS.md: Threads ≤1 bài/ngày, không link; lượt sale không đăng thêm Threads đến 26/12.
+- Ghi nhận: Threads mới có 1 người theo dõi, 30 ngày 56 lượt xem → kênh nhỏ, ưu tiên IG/FB/Google.
+
+## 20/12/2026 khuya – đổi cách làm (giám đốc)
+- Giám đốc: "Không đăng bài tự động lên các nền tảng nữa mà hãy giúp đẩy tương tác các bài mà nhân viên tôi sẽ đăng kể từ hôm nay."
+- Tạm dừng task `yume-threads-nap-lich` (nạp lịch Threads) và `yume-anh-that-15h` (đăng ảnh 15:00).
+- Task `yume-sale-moi-ngay`: bỏ bước đăng bài nhóm FB, story, Threads/X theo dịp, Google 2 bài/tuần, bài 美容コラム + chia sẻ link; thêm tìm – kiểm – trả lời bình luận – đo số liệu bài nhân viên; chạy 11:30, 15:30, 21:30.
+- X: không tự bấm thích nữa (ChatGPT YUME-ENG-01: luật X cấm tự động thích).
+- Quy trình mới: `docs/sns/DAY-TUONG-TAC-BAI-NHAN-VIEN.md`. Chia sẻ story / ghim bài: chờ giám đốc cho phép.
+- Bài đã hẹn giờ từ trước còn chạy 21–26/12 (theo nhật ký: FB 竹ノ塚 15:00 mỗi ngày, Google 22/24/26, Threads 12:00 mỗi ngày, FB VI/EN, X, story) → hỏi giám đốc hủy hay để chạy nốt.
+- 21/12: giám đốc chọn "Để chạy nốt đến 26/12" → giữ nguyên các bài đã hẹn 21–26/12, không hủy; task coi đó là bài cũ của agent, không phải bài nhân viên.
+- 21/12: giám đốc "Cho phép AI tự chia sẻ story" → task chia sẻ mỗi bài nhân viên (đã qua kiểm) 1 lần lên story của tài khoản đã đăng, ≤3 story/tài khoản/ngày; ghim bài vẫn chưa cho phép.

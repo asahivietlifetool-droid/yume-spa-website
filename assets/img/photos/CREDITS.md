@@ -1,3 +1,43 @@
+# Nguồn ảnh
+
+## Ảnh tự chụp tại quán – 自店撮影 (từ 18/12/2026, giám đốc: "thay ảnh bằng ảnh của quán")
+Nguồn: thư mục ảnh của quán trên máy giám đốc (`01_Hinh_anh_tai_quan`, `02_Mau_nail_quan_lam`; tệp gốc KHÔNG đưa vào repo). Đã chuyển WebP, **xóa toàn bộ EXIF/GPS**, cắt bỏ mặt người; chọn 1 ảnh tốt nhất trong các ảnh gần giống nhau.
+**19/12/2026 giám đốc cho dùng** ảnh + video trong `12_Anh_Lam_Da_Mat` ("Ảnh làm mặt cho khách và Video cũng có mà. Tận dụng đăng lên đi cả google map lẫn web"): video đã bỏ tiếng (nhạc nền có thể có bản quyền) và siêu dữ liệu, ảnh xóa EXIF. Thư mục `08_Phieu_dong_y_khach` chưa có phiếu đồng ý – ChatGPT YUME-OPEN-02 khuyên lưu phiếu đồng ý của khách (và nhân viên trong video); khách không đồng ý thì gỡ khỏi web và Google. Không có ảnh trước/sau.
+Trên trang: ảnh móng ghi 「当店施術例」 kèm câu 「デザイン例です。使用するパーツやデザインにより料金が異なります。」; ảnh trong quán ghi 「店内」. Ảnh cây thông Noel chỉ dùng ở Gallery (`space-salon`) – **thay sau Tết**; ảnh chính đầu trang không có cây thông.
+
+| Tệp | Ảnh gốc (đầu tên tệp) | Chỗ dùng |
+|---|---|---|
+| `photos/yume-hero-gold-720/1016` | Giám đốc gửi qua trò chuyện 19/12/2026 khuya: cùng bộ móng hồng thạch loang đầu nhũ bạc cầm bảng logo, bản đã chỉnh lấp lánh + viền vàng (móng thật quán làm; chỉ đổi sang WebP, xóa metadata, không cắt) | Ảnh lớn đầu trang chủ từ 19/12/2026 khuya – giám đốc: "Trông nó sẽ lộng lẫy hơn" |
+| `photos/yume-hero-jelly-720/1200` | 02 · 957157086… (hồng thạch loang, đầu nhũ bạc, cầm bảng logo; cắt 4:5, chỉ chỉnh sáng/cân bằng trắng nhẹ) | Ảnh lớn đầu trang chủ 19/12/2026 tối (vài giờ, giữ lại) – giám đốc chọn ("ảnh này đẹp") |
+| `photos/yume-hero-stone-720/1200` | 02 · 22d5178c (nude, viền vàng, đính đá + bảng logo; cắt 4:5) | Ảnh lớn đầu trang chủ 19/12/2026 (vài giờ, giữ lại) |
+| `photos/yume-hero-720/1200` | 02 · 957157085… (French trắng đính đá + bảng logo) | Ảnh lớn đầu trang chủ đến 18/12/2026 (giữ lại, không còn dùng trên trang chủ) |
+| `menu/yume-n-french` | cùng ảnh trên | A1 ハンドネイル「フレンチ」; app nhân viên (A1-7) |
+| `menu/yume-n-stone` | 02 · 22d5178c | A3「フレンチ×ストーン」 (ô A ネイル trang chủ đổi sang `yume-n-french` từ 19/12 vì ảnh này đã lên ảnh lớn) |
+| `menu/yume-n-gradient` | 02 · 128937fb | A1「カラーグラデーション」; dải 当店施術例 |
+| `menu/yume-n-yellow` | 02 · 3144165e | A1「ワンカラー＋マグネット」; dải 当店施術例 |
+| `menu/yume-n-autumn` | 02 · ac31e700 | A2「マルチカラー」; dải |
+| `menu/yume-n-pink` | 02 · 2561a148 | A2「ピンク×シルバー」; dải |
+| `menu/yume-n-beige` | 02 · 9d00f400 | A2「ベージュ×オーロラ」; dải |
+| `menu/yume-n-xmas` | 02 · 3cfda279 | A3「クリスマスアート」; dải |
+| `menu/yume-n-bordeaux` | 02 · 957157129… | A3「ボルドー×ミラー」; dải |
+| `menu/yume-n-foot` | 02 · 958084120… | A5 フットネイル; dải |
+| `menu/yume-n-pearl` | 02 · 02b7d14a (đã cắt bỏ môi/cằm) | dải 当店施術例 |
+| `menu/yume-n-iceblue` | 02 · fa4afe2d (đã cắt bỏ cằm đeo khẩu trang) | dải |
+| `menu/yume-n-blue`, `-milky`, `-sheer`, `-natural` | 02 · 379a772a, 7ca64528, 957157086…, ec0435db | dải |
+| `menu/yume-s-scope` | 01 · 4c331b0f (cắt phần máy soi da, bỏ cây thông) | Ô B フェイシャル; B2 |
+| `menu/yume-s-facial` | 01 · 97b85d95 (giường + hoa hồng) | B1 フェイシャル |
+| `menu/yume-s-mask-360/720` | 12 · 957157579… (khách nằm, mặt nạ, bảng logo; cắt 4:5) | Khối フェイシャルケア trang chủ (19/12/2026) |
+| `../video/yume-facial-540.mp4` + `yume-facial-poster-540.webp` | 12 · video AQNtBSsv… (12,8 giây, xông hơi, nhân viên đeo khẩu trang; bỏ tiếng, 540×720) | Khối フェイシャルケア trang chủ (19/12/2026) |
+| `menu/yume-s-room` | 01 · 957979072… (phòng + máy) | Ô C ムダ毛ケア; C1 |
+| `photos/yume-room-800/1600` | 01 · 42a46890 (phòng chăm sóc da: giường, hoa hồng, kệ sơn gel phía sau; cắt 16:9) | Nền dải đặt lịch (RESERVATION) từ 19/12/2026 – thay ảnh mạng `salon-1400` (giám đốc: "không phải quán tôi") |
+| `photos/yume-colors-700/1400` | 01 · 958206939… (bảng màu gel) | Mục コンセプト |
+| `photos/yume-lounge-700/1400` | 01 · b70dd44a (sofa chờ) | Mục コンセプト |
+| `photos/yume-front-700/1280` | 01 · ảnh mặt tiền buổi tối (đầu người trong cửa kính đã làm mờ) | Mục アクセス |
+| `gallery/space-salon` | 01 · 957156849… (toàn cảnh, **có cây thông**) | Gallery |
+| `gallery/space-lounge` | 01 · 428e7590 (góc chờ, hoa lan) | Gallery |
+
+Ảnh minh họa Unsplash/Pexels bên dưới **không còn hiện trên trang chủ và trang menu** từ 18/12/2026 (trừ hình vẽ `kids-map`); tệp vẫn giữ vì trang 美容コラム (news), ấn phẩm in và kho bài SNS còn dùng – ở đó vẫn ghi イメージ.
+
 # Nguồn ảnh minh họa
 
 Từ 28/11/2026 sáu ảnh trang chủ trong thư mục này là **ảnh chụp thật lấy từ Unsplash**, giấy phép Unsplash (dùng miễn phí, kể cả kinh doanh, không bắt buộc ghi tên): https://unsplash.com/license. Chỉ chọn ảnh "Free" (không phải Unsplash+), không có mặt người nhận ra được, không có nhãn hiệu rõ. Giám đốc đồng ý tải ngày 28/11/2026. Ảnh AI (Canva) cũ đã thay.
@@ -62,3 +102,5 @@ Nguồn: **Pexels**, giấy phép Pexels (https://www.pexels.com/license/): dùn
 | `kids-map` | C2 キッズ – **hình vẽ** do Claude dựng (SVG), không có ảnh trẻ em | – |
 
 Ảnh `facial` cũ (chai lọ) vẫn giữ vì app nội bộ dùng cho ô dịch vụ.
+
+19/12/2026: 16 ảnh `menu/yume-n-*` được chỉnh sáng + cân bằng trắng nhẹ (giám đốc: ảnh phải sáng, sang, trẻ trung). Chỉ chỉnh độ sáng/màu nền, không đổi màu sơn, không làm mịn da, không ghép (ChatGPT YUME-OPEN-02: 「写真は美しく、施術例はありのままに。」). Dải 当店施術例 xếp lại: ảnh sáng có bảng logo lên đầu.

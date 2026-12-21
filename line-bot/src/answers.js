@@ -24,48 +24,37 @@ export function srcHash(s) {
 }
 export const TL_NOTES = {
   hand: { src: "218fc94e", tl: "Kasama na ang basic na pag-aalaga ng cuticle at paghubog ng kuko." },
-  fixed: { src: "5ce999da", tl: "Pumili mula sa mga sample sa salon. Libre ang pagpapalit ng kulay; may dagdag na bayad ang parts na wala sa sample." },
+  fixed: { src: "4404e94a", tl: "Pumili mula sa mga sample sa salon. Libre ang pagpapalit ng kulay; may dagdag na bayad ang parts na wala sa sample." },
   custom: { src: "af698a50", tl: "Ang special art, malalaking parts at 3D art ay bibigyan muna ng presyo bago magsimula." },
-  tips: { src: "e14d9be4", tl: "Kasama na ang 10 standard na M-size na tip; hindi kailanman sisingilin nang dalawang beses ang extension fee." },
-  facial: {
-    src: "82552405",
-    tl: "Sa bawat bisita, nagsisimula kami sa libreng scope skin check para sabay nating makita ang inyong balat. Ang nakalistang presyo ay para sa basic course, kasama na ang buwis, at makukuha ninyo ang basic course sa presyong iyon. Kung gusto ninyo ng dagdag na option, ipapaliwanag muna namin ito at ang dagdag na bayad, at magsisimula lang kami kapag pumayag kayo. Ang 5-visit course (5 bisita sa presyo ng 4, valid nang 6 na buwan mula sa pagbili) ay nasa listahan ng presyo. Ang ibang course na maraming bisita ay iniaalok lang kapag hiniling ninyo: pagkatapos ng counselling, ipapaliwanag namin nang nakasulat ang nilalaman, kabuuang presyo, validity at kondisyon ng pagkansela (hindi kailangang bumili, at puwede palaging magbayad bawat bisita). Ang Yume Beauty Spa & Nail ay salon para sa relaxation at kagandahan. Hindi kami nagbibigay ng medikal na serbisyo.",
-  },
-  special: {
-    src: "8bc81f9c",
-    tl: "Para sa aming special care courses, nagsisimula kami sa libreng scope skin check at counselling sa salon. Pagkatapos tingnan ang inyong balat at pakinggan ang gusto ninyo, ipapaliwanag namin nang nakasulat ang nilalaman, bilang ng bisita, presyo at validity (hindi kailangang magdesisyon sa araw na iyon, at puwede ang isang bisita lang). Tinatayang oras lang ang nakasulat. Salon kami para sa relaxation at kagandahan at hindi kami nagbibigay ng medikal na serbisyo. Iba-iba ang resulta.",
-  },
-  light: {
-    src: "835e5a38",
-    tl: "Beauty care ito para hindi gaanong mapansin ang hindi gustong buhok (hair reduction). Hindi ito medikal na serbisyo. Iba-iba ang resulta sa bawat tao, at hindi namin maipapangako na titigil ang pagtubo ng buhok. Kasama sa bawat area ang magkabilang gilid; tinatayang oras lang ang nakasulat (maglaan ng mga 15 minutong dagdag sa unang bisita para sa counselling at skin check). Ang 6-visit course ay 6 na bisita sa presyo ng 5, valid nang 12 buwan; ang 12-visit course ay 12 bisita sa presyo ng 9, valid nang 24 na buwan, parehong mula sa pagbili (tingnan ang C3). Pakiahit po sa bahay isang araw bago ang bisita (tutulungan namin kayo sa likod at batok nang libre). Hindi namin ginagawa ang kilay at ang paligid ng mata. Hindi puwede habang buntis o nagpapasuso. Magtanong muna kung may bagong sunburn, namamagang balat, o umiinom ng gamot na nagpapasensitibo ng balat sa liwanag. Walang bikini-area care habang may regla. Ang bikini areas (V, I, O at VIO) ay para sa edad 16 pataas. Kailangan ng nakasulat na pahintulot ng magulang o guardian kung wala pang 18 taong gulang. Para sa babae lang ang hair care sa ngayon. Makipag-ugnayan po sa amin kung may pamumula o pangangati pa rin pagkatapos ng bisita.",
-  },
-  kids: {
-    src: "ef2bd471",
-    tl: "Para sa batang babae na wala pang 15 taong gulang (7 taon pataas). Pumili mula sa tatlong area: braso, binti at dibdib (kasama ang tiyan), isa-isa o pinagsama. ¥1,500 na mas mababa ang presyo kaysa sa parehong area para sa adult. Kailangang kasama ang magulang o guardian sa bawat bisita at pipirma sa consent form sa unang bisita (ang magulang o guardian ang kokontrata ng course). Itutuloy lang namin kung gusto ito ng bata: mahinang setting ang gamit namin, tinitingnan namin kung may hindi komportable habang ginagawa, at sinusubukan muna sa maliit na area. Walang mukha, kili-kili o bikini-area care para sa mga bata. Iniiwasan namin ang balat na may sunburn, tigyawat o iritasyon. Puwedeng kumapal o tumubo ulit ang buhok habang lumalaki ang bata, kaya maaaring kailanganin ng mas maraming bisita. Hindi ito medikal na serbisyo, at iba-iba ang resulta. Ang edad 15–17 ay puwedeng gumamit ng adult menu (C1) kung may nakasulat na pahintulot ng magulang o guardian.",
-  },
-  course: {
-    src: "d7312ca4",
-    tl: "Ang light-based hair care (kasama ang para sa bata) ay may 6-visit course (6 na bisita sa presyo ng 5, valid nang 12 buwan) at 12-visit course (12 sa presyo ng 9, valid nang 24 na buwan); nasa bawat listahan ang presyo. Ang facial ay may 5-visit course (5 sa presyo ng 4, valid nang 6 na buwan) sa listahan ng facial. Ang bumili lang ang puwedeng gumamit ng course at plan, sa loob ng validity mula sa araw ng pagbili. Kung mahirap pumunta dahil sa pagbubuntis o kalusugan, magtanong po tungkol sa pag-extend ng panahon. Ibinabalik ang bayad para sa hindi nagamit na bisita: presyo bawat bisita na pinarami sa natitirang bisita. Para sa course at plan na higit sa ¥50,000, bibigyan namin kayo ng mga dokumentong kailangan ayon sa batas ng Japan para sa ganitong kontrata (Specified Commercial Transactions Act), na may 8 araw na cooling-off at puwedeng kanselahin sa gitna ng kontrata. Bibili lang kayo pagkatapos ng counselling at pagkatapos basahin nang nakasulat ang nilalaman, kabuuang presyo, validity at kondisyon ng refund (hindi kailangang bumili, at puwede palaging magbayad bawat bisita).",
-  },
+  tips: { src: "568eb5d9", tl: "Kasama na ang 10 standard na M-size na tip." },
+  facial: { src: "fbc19896", tl: "* Tinatayang oras lang ang nakasulat; may dagdag na oras para sa counselling sa unang bisita.\n* Ang 5-visit course ay 12% na mas mababa kaysa sa presyo ng bawat bisita, valid nang 6 na buwan. Para sa paulit-ulit na 120 minuto, tingnan ang B3 Yume Privé.\n* Hindi kami gumagamit ng pantulak o pantusok sa pores.\n* Hindi ito medikal na serbisyo; iba-iba ang pakiramdam ng bawat tao." },
+  special: { src: "734205c1", tl: "* Sa unang bisita, nagsisimula kami sa libreng scope skin check. Ang huling booking para sa 150 minuto ay 19:00.\n* Kung regular kayong pupunta, ang B3 Yume Privé ay 12% na mas mababa.\n* Hindi kami gumagamit ng pantulak sa pores o ng medikal na kagamitan.\n* Hindi ito medikal na serbisyo; iba-iba ang pakiramdam ng bawat tao." },
+  program: { src: "85185c5b", tl: "* Gamitin ang lahat ng bisita sa loob ng panahon ng kontrata (ang pumirma lang, isang beses bawat araw). Pag-uusapan natin ang pagkakasunod-sunod ayon sa inyong balat.\n* Puwedeng mag-book nang maaga para sa ilang bisita, depende sa bakanteng oras.\n* Dalawang hakbang na bayad: 35% sa pagpirma, 65% pagkatapos ng ika-3 bisita. Kung titigil kayo bago matapos ang ika-3 bisita, walang cancellation fee; babayaran lang ang nagamit na bisita.\n* Cash o bank transfer lang. May nakasulat na kontrata ayon sa batas ng Japan (puwede ang cooling-off at pagkansela sa gitna ng kontrata).\n* Hindi ito medikal na serbisyo; iba-iba ang pakiramdam ng bawat tao." },
+  mens: { src: "2a255022", tl: "* Tinatayang oras lang ang nakasulat; may dagdag na oras para sa counselling sa unang bisita.\n* Ang 5-visit course ay 12% na mas mababa kaysa sa presyo ng bawat bisita, valid nang 6 na buwan.\n* Hindi kami gumagamit ng pantulak o pantusok sa pores.\n* Hindi ito medikal na serbisyo; iba-iba ang pakiramdam ng bawat tao." },
+  light: { src: "3f377d25", tl: "* Hindi ito medikal na serbisyo; tumutulong ito para hindi gaanong mapansin ang buhok. Iba-iba ang resulta.\n* Kasama sa bawat area ang magkabilang gilid. Mga 15 minutong mas mahaba ang unang bisita para sa counselling.\n* Pakiahit po isang araw bago ang bisita (tutulungan namin kayo sa likod at batok). Hindi namin ginagawa ang kilay at ang paligid ng mata.\n* Hindi puwede habang buntis o nagpapasuso. Magtanong muna kung may sunburn, namamagang balat, o umiinom ng gamot.\n* Ang VIO ay para sa edad 16 pataas (hindi habang may regla). Kailangan ng pahintulot ng magulang kung wala pang 18.\n* Ang 6-visit course ay 12% na mas mababa kaysa sa presyo ng bawat bisita (valid nang 12 buwan). Ibinabalik ang bayad para sa hindi nagamit na bisita. Ang mga popular na set ay 12% na mas mababa sa bawat bisita.\n* Ang course na higit sa ¥50,000 ay may nakasulat na kontrata at binabayaran nang cash o bank transfer." },
+  kids: { src: "72e091b7", tl: "* Para sa batang babae na 7 hanggang 14 na taong gulang: braso, binti, dibdib (at tiyan).\n* Kailangang kasama ang magulang sa bawat bisita at pipirma sa consent form sa unang bisita (ang magulang ang pipirma para sa course).\n* Gagawin lang kung gusto ng bata, sa mahinang setting, at tinitingnan namin kung komportable siya. Walang mukha, kili-kili o VIO.\n* Puwedeng dumami ang buhok habang lumalaki ang bata, kaya maaaring kailanganin ng mas maraming bisita.\n* Ang edad 15–17 ay gagamit ng adult menu (C1).\n* Hindi ito medikal na serbisyo; tumutulong ito para hindi gaanong mapansin ang buhok. Iba-iba ang resulta." },
+  menlight: { src: "0fe0a035", tl: "* Hindi ito medikal na serbisyo; tumutulong ito para hindi gaanong mapansin ang buhok. Iba-iba ang resulta.\n* Kasama sa bawat area ang magkabilang gilid. Mga 15 minutong mas mahaba ang unang bisita para sa counselling.\n* Pakiahit po isang araw bago ang bisita (tutulungan namin kayo sa likod at batok). Hindi namin ginagawa ang kilay at ang paligid ng mata.\n* Magtanong muna kung may sunburn, namamagang balat, o umiinom ng gamot. Kailangan ng pahintulot ng magulang kung wala pang 18.\n* Ang 6-visit course ay 12% na mas mababa kaysa sa presyo ng bawat bisita (valid nang 12 buwan). Ibinabalik ang bayad para sa hindi nagamit na bisita.\n* Ang course na higit sa ¥50,000 ay may nakasulat na kontrata at binabayaran nang cash o bank transfer." },
 };
 export const TL_DESC = {
   "fixed.1": { src: "f8ca64e4", tl: "mga 2 kuko na may art; simple at bagay sa opisina" },
   "fixed.2": { src: "9dd01881", tl: "mga 4–6 kuko na may art; Korean style, pang-season" },
   "fixed.3": { src: "fb4c15f7", tl: "mga 6–10 kuko na may art; pang-bridal, wanghong style" },
-  "set.1": { src: "20b98dbf", tl: "kamay at paa, one colour" },
-  "set.2": { src: "9d90594c", tl: "one colour sa kamay + basic moisturising facial" },
-  "set.3": { src: "bb27c359", tl: "set design na Trend + hydrating mask facial" },
-  "set.4": { src: "c5f3c591", tl: "one colour sa kamay at paa + basic moisturising facial" },
+  "set.1": { src: "340e7900", tl: "kamay at paa, one colour (mga 120 minuto)" },
+  "set.2": { src: "e07a7dae", tl: "one colour sa kamay + Pure Moist Facial (mga 100 minuto)" },
+  "set.3": { src: "4e5614b5", tl: "set design na Trend + Aqua Veil Moisture Facial (mga 150 minuto)" },
+  "set.4": { src: "0f2e0589", tl: "one colour sa kamay at paa + Pure Moist Facial (mga 160 minuto)" },
+  "set.5": { src: "79d0a138", tl: "Pure Moist Facial + paghubog ng kuko (mga 50 minuto, walang gel)" },
+  "set.6": { src: "e55a3582", tl: "Pure Moist Facial + pag-aalaga ng kuko sa kamay (mga 70 minuto, walang gel)" },
 };
-// Điều kiện ưu đãi khai trương (menu-data.js › opening.cond.en, bản 18/12/2026)
+// Điều kiện ưu đãi khai trương (menu-data.js › opening.cond.en, bản 21/12/2026)
 export const OPENING_COND_TL = {
-  src: "93acdcd3",
-  tl: "Para lang po sa unang bisita, isang beses bawat tao, kasama na ang buwis. Libre ang pagtanggal ng soft gel para sa bagong bisita na magpapagawa ng bagong set. Dagdag pa rito, ang unang 50 bisita (ayon sa pagkakasunod ng pagdating simula Disyembre 12) ay may karagdagang ¥500 na bawas sa anumang serbisyo, kasama ang first-visit na presyo. Hindi ito maisasabay sa ibang alok maliban sa dalawang ito. Hindi kasama sa ¥500 na bawas para sa unang 50 bisita ang mga booking sa minimo o Nailie. Valid hanggang Enero 25, 2027, ang panahon ng aming opening (ang natitirang puwesto ay ipapaalam sa menu page ng aming website).",
+  src: "52591b68",
+  tl: "* Para lang po sa unang bisita, isang beses bawat tao, kasama na ang buwis. Libre ang pagtanggal ng soft gel kapag magpapagawa ng bagong set.\n* Ang unang 50 bisita (bilang simula Disyembre 12) ay may ¥500 na bawas sa anumang serbisyo, kasama ang first-visit na presyo (hindi kasama ang booking sa minimo o Nailie).\n* Hindi maisasabay sa ibang diskuwento. Hanggang Lunes, Enero 25, 2027.",
 };
 // Bản dịch cũ (menu đã đổi): câu chung, vẫn giữ câu "không phải dịch vụ y tế, kết quả tùy người" cho nhóm da / lông.
 const TL_STALE = "Para sa buong detalye at kondisyon, tingnan po ang menu page o magtanong sa staff.";
 const TL_STALE_CARE = "Salon kami para sa relaxation at kagandahan; hindi kami nagbibigay ng medikal na serbisyo, at iba-iba ang resulta sa bawat tao.";
-const CARE_CATS = new Set(["facial", "special", "light", "kids", "course"]);
+const CARE_CATS = new Set(["facial", "special", "program", "mens", "light", "kids", "menlight"]);
 /** Bản dịch Tagalog còn khớp câu tiếng Anh hiện tại của menu không. */
 export const tlFresh = (entry, en) => !!entry && !!en && entry.src === srcHash(en);
 const noteOf = (c, lang) => {
@@ -77,10 +66,11 @@ const noteOf = (c, lang) => {
 };
 const descOf = (it, lang) => {
   if (!it.d) return "";
-  if (lang === "ja") return `（${it.d.ja}）`;
+  // Tên hoặc mô tả đã có ngoặc → không lồng thêm ngoặc
+  if (lang === "ja") return /）/.test(it.n.ja + it.d.ja) ? `｜${it.d.ja}：` : `（${it.d.ja}）`;
   // Tagalog: chỉ mô tả đã dịch và còn khớp menu; không chèn câu tiếng Anh
   if (lang === "tl") return tlFresh(TL_DESC[it.id], it.d.en) ? ` (${TL_DESC[it.id].tl})` : "";
-  return ` (${it.d[lang]})`;
+  return /\)/.test(nameOf(it, lang) + it.d[lang]) ? ` – ${it.d[lang]}` : ` (${it.d[lang]})`;
 };
 const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => (v[k] ?? ""));
 const join = (...parts) => parts.flat().filter((p) => p !== null && p !== undefined && p !== "").join("\n");
@@ -127,6 +117,12 @@ const QR = {
   cFacial: { label: { ja: "フェイシャル", vi: "Da mặt", en: "Facials", tl: "Facial" }, data: "a=cat&c=facial" },
   cLight: { label: { ja: "ムダ毛ケア", vi: "Chăm sóc lông", en: "Body hair care", tl: "Hair care" }, data: "a=cat&c=light" },
   cKids: { label: { ja: "キッズ", vi: "Cho bé", en: "Kids", tl: "Kids" }, data: "a=cat&c=kids" },
+  cSet: { label: { ja: "お得なセット", vi: "Combo", en: "Set menus", tl: "Set menus" }, data: "a=cat&c=set" },
+  cSpecial: { label: { ja: "プレミアム", vi: "Da mặt cao cấp", en: "Premium facials", tl: "Premium facials" }, data: "a=cat&c=special" },
+  cProgram: { label: { ja: "Yume プリヴェ", vi: "Yume Privé", en: "Yume Privé", tl: "Yume Privé" }, data: "a=cat&c=program" },
+  cMens: { label: { ja: "メンズフェイシャル", vi: "Da mặt cho nam", en: "Men's facials", tl: "Men's facials" }, data: "a=cat&c=mens" },
+  cMenlight: { label: { ja: "メンズムダ毛ケア", vi: "Lông cho nam", en: "Men's hair care", tl: "Men's hair care" }, data: "a=cat&c=menlight" },
+  courses: { label: { ja: "回数コース", vi: "Gói nhiều lần", en: "Visit courses", tl: "Visit courses" }, data: "a=courses" },
 };
 export const QR_LABELS = QR;
 
@@ -145,7 +141,7 @@ function quickReply(ctx, keys) {
 
 const DEFAULT_QR = ["menu", "book", "access", "hours", "staff"];
 // Câu menu: nút theo nhóm (trả bảng nhóm trong chat), link web để cuối (LINE cho tối đa 13 nút)
-const MENU_QR = ["cHand", "cFixed", "cTips", "cFoot", "cFacial", "cLight", "cKids", "offer", "off", "book", "staff", "web"];
+const MENU_QR = ["cHand", "cFixed", "cTips", "cFoot", "cFacial", "cSet", "cLight", "cKids", "offer", "off", "book", "staff", "web"];
 
 function msg(ctx, text, keys = DEFAULT_QR) {
   const m = { type: "text", text: text.slice(0, 4900) };
@@ -232,10 +228,10 @@ const T = {
 // "注意事項" (postback a=note). Không nhắc giá gói ở đây → điều kiện gói hiện đầy đủ khi khách hỏi gói (nhóm course / special).
 const SHORT_NOTE = {
   light: {
-    ja: "ムダ毛ケアは現在、女性のお客様のみ承っております。医療行為ではなく、仕上がりには個人差があり、毛が生えなくなることをお約束するものではありません。前日までにご自宅でシェービングをお願いします。",
-    vi: "Hiện tiệm chỉ nhận khách nữ cho dịch vụ chăm sóc lông. Đây không phải hoạt động y tế, kết quả mỗi người một khác, không cam kết lông sẽ không mọc lại. Bạn vui lòng cạo lông ở nhà trước ngày hẹn.",
-    en: "Body hair care is for women only at the moment. It is not a medical service, results vary from person to person, and we can't promise the hair will stop growing. Please shave at home the day before.",
-    tl: "Para sa babae lang po ang hair care sa ngayon. Hindi ito medikal na serbisyo, iba-iba ang resulta sa bawat tao, at hindi namin maipapangako na titigil ang pagtubo ng buhok. Pakiahit po sa bahay isang araw bago ang bisita.",
+    ja: "女性のお客様向けのメニューです（男性のお客様は「メンズムダ毛ケア」をご覧ください）。医療行為ではなく、仕上がりには個人差があり、毛が生えなくなることをお約束するものではありません。前日までにご自宅でシェービングをお願いします。",
+    vi: "Bảng này dành cho khách nữ (khách nam xem \"Lông cho nam\"). Đây không phải hoạt động y tế, kết quả mỗi người một khác, không cam kết lông sẽ không mọc lại. Bạn vui lòng cạo lông ở nhà trước ngày hẹn.",
+    en: "This menu is for women (men, please see \"Men's hair care\"). It is not a medical service, results vary from person to person, and we can't promise the hair will stop growing. Please shave at home the day before.",
+    tl: "Para sa babae po ang menu na ito (para sa lalaki, tingnan ang \"Men's hair care\"). Hindi ito medikal na serbisyo, iba-iba ang resulta sa bawat tao, at hindi namin maipapangako na titigil ang pagtubo ng buhok. Pakiahit po sa bahay isang araw bago ang bisita.",
   },
   kids: {
     ja: "15歳未満（7歳以上）の女の子が対象です。毎回保護者の方の同伴と、初回に保護者の同意書が必要です。医療行為ではなく、仕上がりには個人差があります。",
@@ -244,10 +240,34 @@ const SHORT_NOTE = {
     tl: "Para sa batang babae na 7 hanggang 14 na taong gulang. Kailangang kasama ang magulang o guardian sa bawat bisita at pipirma sa consent form sa unang bisita. Hindi ito medikal na serbisyo, at iba-iba ang resulta.",
   },
   facial: {
-    ja: "ご来店時はまず無料のスコープ肌チェックから始めます。表示価格は基本コースの税込料金です（オプションは施術前に内容と料金をご案内し、ご同意をいただいてから行います）。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。",
-    vi: "Khi đến tiệm, bạn được soi da miễn phí trước. Giá trên là giá gói cơ bản đã gồm thuế (tùy chọn thêm sẽ được báo nội dung và giá trước, bạn đồng ý rồi mới làm). Yume Beauty Spa & Nail là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế.",
-    en: "Every visit starts with a free scope skin check. Prices are for the basic course, tax included (any add-ons and their cost are explained first and only done if you agree). Yume Beauty Spa & Nail is a relaxation and beauty salon. We do not provide medical treatment.",
-    tl: "Sa bawat bisita, nagsisimula kami sa libreng scope skin check. Ang presyo ay para sa basic course, kasama ang buwis (ipapaliwanag muna ang dagdag na option at bayad, at gagawin lang kapag pumayag kayo). Ang Yume Beauty Spa & Nail ay salon para sa relaxation at kagandahan. Hindi kami nagbibigay ng medikal na serbisyo.",
+    ja: "ご来店時はまず無料のスコープ肌チェックから始めます。器具で毛穴を押し出す施術は行いません。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。",
+    vi: "Khi đến tiệm, bạn được soi da miễn phí trước. Tiệm không nặn mụn bằng dụng cụ. Yume Beauty Spa & Nail là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế.",
+    en: "Every visit starts with a free scope skin check. No extraction tools are used. Yume Beauty Spa & Nail is a relaxation and beauty salon. We do not provide medical treatment.",
+    tl: "Sa bawat bisita, nagsisimula kami sa libreng scope skin check. Hindi kami gumagamit ng pantulak o pantusok sa pores. Ang Yume Beauty Spa & Nail ay salon para sa relaxation at kagandahan. Hindi kami nagbibigay ng medikal na serbisyo.",
+  },
+  special: {
+    ja: "ご来店時はまず無料のスコープ肌チェックから始めます。器具で毛穴を押し出す施術は行いません。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。",
+    vi: "Khi đến tiệm, bạn được soi da miễn phí trước. Tiệm không nặn mụn bằng dụng cụ. Yume Beauty Spa & Nail là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế.",
+    en: "Every visit starts with a free scope skin check. No extraction tools are used. Yume Beauty Spa & Nail is a relaxation and beauty salon. We do not provide medical treatment.",
+    tl: "Sa bawat bisita, nagsisimula kami sa libreng scope skin check. Hindi kami gumagamit ng pantulak o pantusok sa pores. Ang Yume Beauty Spa & Nail ay salon para sa relaxation at kagandahan. Hindi kami nagbibigay ng medikal na serbisyo.",
+  },
+  mens: {
+    ja: "ご来店時はまず無料のスコープ肌チェックから始めます。器具で毛穴を押し出す施術は行いません。当店はリラクゼーションと美容を目的としたサロンです。医療行為は行っておりません。",
+    vi: "Khi đến tiệm, bạn được soi da miễn phí trước. Tiệm không nặn mụn bằng dụng cụ. Yume Beauty Spa & Nail là salon thư giãn và làm đẹp, không thực hiện các hoạt động y tế.",
+    en: "Every visit starts with a free scope skin check. No extraction tools are used. Yume Beauty Spa & Nail is a relaxation and beauty salon. We do not provide medical treatment.",
+    tl: "Sa bawat bisita, nagsisimula kami sa libreng scope skin check. Hindi kami gumagamit ng pantulak o pantusok sa pores. Ang Yume Beauty Spa & Nail ay salon para sa relaxation at kagandahan. Hindi kami nagbibigay ng medikal na serbisyo.",
+  },
+  program: {
+    ja: "単品料金の合計から12％OFFの集中プログラムです。安心ステップ払い：ご契約時に35％、3回目のご利用後に残りの65％（現金・銀行振込のみ）。特定商取引法にもとづく書面をお渡しします（クーリング・オフ・中途解約ができます）。医療行為ではありません。感じ方には個人差があります。まずは無料のスコープ肌チェックでご相談ください。",
+    vi: "Chương trình tập trung, giảm 12% so với tổng giá lẻ. Trả 2 bước: 35% khi ký, 65% sau lần thứ 3 (chỉ nhận tiền mặt hoặc chuyển khoản). Có hợp đồng giấy, được hủy theo luật Nhật. Không phải dịch vụ y tế, cảm nhận mỗi người khác nhau. Bạn có thể đến soi da miễn phí để được tư vấn trước.",
+    en: "Intensive programs at 12% off the single prices combined. Two-step payment: 35% when you sign, 65% after your 3rd visit (cash or bank transfer only). You receive written terms, with cooling-off and mid-term cancellation under Japanese law. Not a medical treatment; results feel different for everyone. Start with a free scope skin check to talk it over.",
+    tl: "Intensive program na 12% na mas mababa kaysa sa kabuuang presyo ng bawat bisita. Dalawang hakbang na bayad: 35% sa pagpirma, 65% pagkatapos ng ika-3 bisita (cash o bank transfer lang). May nakasulat na kontrata, at puwedeng magkansela ayon sa batas ng Japan. Hindi ito medikal na serbisyo; iba-iba ang pakiramdam ng bawat tao. Magsimula po sa libreng scope skin check para makapag-usap muna.",
+  },
+  menlight: {
+    ja: "ヒゲ・顔は女性スタッフ、顔以外は男性スタッフが担当します（顔以外は事前予約制）。男性のVIO・全身は承っておりません。医療行為ではなく、仕上がりには個人差があります。前日までにご自宅でシェービングをお願いします。",
+    vi: "Râu và mặt do nhân viên nữ làm; các vùng khác do nhân viên nam làm, cần đặt trước. Chưa nhận VIO và toàn thân cho nam. Đây không phải hoạt động y tế, kết quả mỗi người một khác. Bạn vui lòng cạo ở nhà trước ngày hẹn.",
+    en: "Beard and face are done by female staff; other areas by male staff, so please book in advance. We do not offer men's VIO or full body. It is not a medical service, and results vary. Please shave at home the day before.",
+    tl: "Babaeng staff ang gagawa sa balbas at mukha; lalaking staff sa ibang area, kaya mag-book po nang maaga. Walang VIO at full body para sa lalaki. Hindi ito medikal na serbisyo, at iba-iba ang resulta. Pakiahit po sa bahay isang araw bago ang bisita.",
   },
 };
 // Vùng kín: điều kiện tuổi / kỳ kinh là điều kiện được làm hay không → luôn hiện khi câu trả lời có V / I / O / VIO
@@ -257,6 +277,16 @@ const VIO_NOTE = {
   vi: "Vùng kín (V, I, O, VIO) từ 16 tuổi trở lên, không làm trong kỳ kinh.",
   en: "Bikini areas (V, I, O, VIO) are for ages 16 and over, and not during your period.",
   tl: "Ang bikini areas (V, I, O, VIO) ay para sa edad 16 pataas, at hindi habang may regla.",
+};
+// Nút dưới bảng da mặt / chăm sóc lông: đi tiếp sang nhóm gần nhất (menu bản 3, 21/12/2026)
+const CARE_QR = {
+  facial: ["note", "courses", "cSpecial", "cProgram", "cMens", "cSet", "offer", "book", "menu", "staff"],
+  special: ["note", "cFacial", "cProgram", "book", "menu", "staff"],
+  program: ["note", "cFacial", "cSpecial", "menu", "staff"],
+  mens: ["note", "courses", "cMenlight", "book", "menu", "staff"],
+  light: ["note", "courses", "cMenlight", "cKids", "book", "menu", "staff"],
+  menlight: ["note", "courses", "cMens", "menu", "staff"],
+  kids: ["note", "courses", "cLight", "book", "menu", "staff"],
 };
 /** Nhóm có lưu ý ngắn + nút 注意事項 (toàn văn). */
 export const hasShortNote = (c) => !!SHORT_NOTE[c];
@@ -273,7 +303,7 @@ const sizesLine = (lang) => {
 };
 
 // Dịch vụ ↔ giá lần đầu (menu-data.js › opening)
-const OPENING_FOR = { "hand.2": "open.1", "hand.3": "open.1", "hand.4": "open.2", "fixed.1": "open.3", "fixed.2": "open.4", "tips.1": "open.5", "foot.1": "open.6" };
+const OPENING_FOR = { "hand.2": "open.1", "hand.3": "open.1", "hand.4": "open.2", "fixed.1": "open.3", "fixed.2": "open.4", "tips.1": "open.5", "foot.1": "open.6", "facial.1": "open.7", "set.2": "open.7", "facial.3": "open.8" };
 const openingItem = (id) => KB.opening.items.find((o) => o.id === OPENING_FOR[id]);
 
 function minPrice(catId) {
@@ -374,9 +404,11 @@ export const A = {
     const intro = { ja: "メニューと料金の一部です（税込）。", vi: "Một số dịch vụ và giá (đã gồm thuế):", en: "Some of our services and prices (tax included):", tl: "Ilan sa aming serbisyo at presyo (kasama ang buwis):" };
     const from = (p) => ({ ja: `${yen(p)}〜`, vi: `từ ${yen(p)}`, en: `from ${yen(p)}`, tl: `mula ${yen(p)}` })[lang];
     // Menu bản 2 (giám đốc 2/12): nail, da mặt và chăm sóc lông (cả trẻ em dưới 15) ngang nhau
-    const lines = ["hand", "fixed", "tips", "foot", "care", "facial", "light", "kids"].map((c) =>
+    const lines = ["hand", "fixed", "tips", "foot", "care", "facial", "mens", "light", "menlight", "kids"].map((c) =>
       lang === "ja" ? `・${catName(c, lang)} ${from(minPrice(c))}` : `- ${catName(c, lang)}: ${from(minPrice(c))}`
     );
+    const setMin = yen(Math.min(...KB.sets.map((s) => s.price)));
+    lines.push({ ja: `・ネイル＋フェイシャルなどのセット ${setMin}〜`, vi: `- Combo da mặt + móng: từ ${setMin}`, en: `- Facial + nail set menus: from ${setMin}`, tl: `- Set menu na facial + nails: mula ${setMin}` }[lang]);
     const o = KB.opening.items[0];
     const offer = {
       ja: `初めてご来店のお客様には、初回限定メニューもございます（例：「${o.n.ja}」${yen(o.price)}・税込）。`,
@@ -411,7 +443,7 @@ export const A = {
     // YUME-LINE-UX-01: không tự thêm link đặt lịch (đã có nút WEB予約); lưu ý dài của da mặt / lông → câu ngắn + nút 注意事項
     if (hasShortNote(c)) {
       const vio = c === "light" ? L(VIO_NOTE, lang) : "";
-      return msg({ ...ctx, noteCat: c }, join(head, lines, L(SHORT_NOTE[c], lang), vio, extra), ["note", "book", "menu", "staff"]);
+      return msg({ ...ctx, noteCat: c }, join(head, lines, L(SHORT_NOTE[c], lang), vio, extra), CARE_QR[c] || ["note", "book", "menu", "staff"]);
     }
     return msg(ctx, join(head, lines, noteOf(c, lang), extra), c === "tips" ? ["offer", "off", "book", "staff"] : DEFAULT_QR);
   },
@@ -420,25 +452,38 @@ export const A = {
   note(ctx) {
     const c = ctx.noteCat;
     const head = { ja: `${catName(c, "ja")}の注意事項`, vi: `Lưu ý – ${catName(c, "vi")}`, en: `Notes – ${catName(c, "en")}`, tl: `Paalala – ${catName(c, "en")}` }[ctx.lang] ?? "";
-    const back = { light: "cLight", kids: "cKids", facial: "cFacial" }[c] || "menu";
+    const back = { light: "cLight", kids: "cKids", facial: "cFacial", special: "cSpecial", program: "cProgram", mens: "cMens", menlight: "cMenlight" }[c] || "menu";
     return msg(ctx, join(head, noteOf(c, ctx.lang)), [back, "book", "staff"]);
   },
 
-  /** Nam hỏi chăm sóc lông: hiện chỉ nhận khách nữ; nam vẫn làm nail và da mặt được (ai.js cùng nội dung). */
+  /** Nam hỏi chăm sóc lông: bảng riêng cho nam C4 (giám đốc duyệt 21/12/2026; ai.js cùng nội dung). */
   lightMen(ctx) {
-    return msg(ctx, L({
-      ja: "光ムダ毛ケアは、現在女性のお客様のみ承っております。男性のお客様には、ネイル（メンズジェルネイル・メンズネイルケアなど）とフェイシャルをご利用いただけます。",
-      vi: "Hiện tiệm chỉ nhận khách nữ cho dịch vụ chăm sóc lông bằng ánh sáng. Khách nam vẫn có thể làm nail (gel nail nam, chăm sóc móng nam...) và chăm sóc da mặt ạ.",
-      en: "Light-based body hair care is for women only at the moment. Men are welcome for nails (men's gel nails, men's nail care and more) and facials.",
-      tl: "Para sa babae lang po ang light-based hair care sa ngayon. Welcome po ang mga lalaki para sa nails (men's gel nails, men's nail care at iba pa) at facial.",
-    }, ctx.lang), ["cHand", "cFacial", "menu", "staff"]);
+    return A.category({ ...ctx, cat: "menlight" });
+  },
+
+  /** Gói nhiều lần: 5回 da mặt, 6回 chăm sóc lông (12% OFF, menu bản 3 – 21/12/2026). Giá gói lấy từ menu-data.js. */
+  courseInfo(ctx) {
+    const lang = ctx.lang;
+    const row = (it, p) => (lang === "ja" ? `・${nameOf(it, lang)} ${yen(p)}` : `- ${nameOf(it, lang)}: ${yen(p)}`);
+    const face = KB.items.filter((i) => i.five).map((i) => row(i, i.five));
+    const hair = ["light.6", "light.10", "light.13", "light.19", "light.20"].map(item).filter((i) => i.six).map((i) => row(i, i.six));
+    const head = L({ ja: "回数コースは、単品料金の12％OFFです（税込）。", vi: "Gói nhiều lần giảm 12% so với giá lẻ (đã gồm thuế).", en: "Visit courses are 12% off the single price (tax included).", tl: "Ang visit course ay 12% na mas mababa kaysa sa presyo ng bawat bisita (kasama ang buwis)." }, lang);
+    const h1 = L({ ja: "フェイシャル 5回コース（6か月有効）", vi: "Da mặt, gói 5 lần (dùng trong 6 tháng):", en: "Facials, 5 visits (valid 6 months):", tl: "Facial, 5 bisita (valid nang 6 na buwan):" }, lang);
+    const h2 = L({ ja: "光ムダ毛ケア 6回コース（12か月有効・一例）", vi: "Chăm sóc lông, gói 6 lần (dùng trong 12 tháng, một số vùng):", en: "Light-based hair care, 6 visits (valid 12 months, examples):", tl: "Light-based hair care, 6 bisita (valid nang 12 buwan, ilang halimbawa):" }, lang);
+    const end = L({
+      ja: "総額5万円を超えるコースは書面をお渡しし、現金・銀行振込でのお支払いとなります。1回ずつのご利用もできます。",
+      vi: "Gói trên ¥50,000 có hợp đồng giấy, thanh toán tiền mặt hoặc chuyển khoản. Bạn vẫn có thể làm từng lần.",
+      en: "Courses over ¥50,000 come with a written contract and are paid in cash or by bank transfer. Single visits are always fine.",
+      tl: "Ang course na higit sa ¥50,000 ay may nakasulat na kontrata at binabayaran nang cash o bank transfer. Puwede rin pong isang bisita lang.",
+    }, lang);
+    return msg(ctx, join(head, h1, face, h2, hair, end), ["cFacial", "cLight", "cProgram", "menu", "staff"]);
   },
 
   sets(ctx) {
     const lang = ctx.lang;
     const head = `${L(KB.setsTitle, lang === "tl" ? "en" : lang)}${lang === "ja" ? "（税込）" : TAX[lang] + ":"}`;
     const lines = KB.sets.map((s) => line(s, lang, false));
-    return msg(ctx, join(head, lines));
+    return msg(ctx, join(head, lines), ["cFacial", "cHand", "offer", "book", "menu", "staff"]);
   },
 
   service(ctx) {
@@ -489,7 +534,7 @@ export const A = {
     if (isFoot) parts.push(fill(L(T.footOnline, lang), { phone: FACTS.phone }));
     if (isCustom) parts.push(L(T.customOnline, lang));
     // YUME-LINE-UX-01: không tự thêm dòng link đặt lịch – khách muốn đặt thì bấm nút WEB予約
-    const qr = short ? ["note", "book", "menu", "staff"] : its.some((i) => OPENING_FOR[i.id]) ? ["offer", "off", "book", "staff"] : DEFAULT_QR;
+    const qr = short ? ["note", ...(its.some((i) => OPENING_FOR[i.id]) ? ["offer"] : []), "book", "menu", "staff"] : its.some((i) => OPENING_FOR[i.id]) ? ["offer", "off", "book", "staff"] : DEFAULT_QR;
     return msg(short ? { ...ctx, noteCat: first.cat } : ctx, join(parts), qr);
   },
 

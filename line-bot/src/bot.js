@@ -26,7 +26,7 @@ const BUTTON_TEXTS = new Set([
 const POSTBACK_INTENT = {
   menu: "menu", book: "booking", access: "access", hours: "hours", handoff: "handoff", resume: "resume",
   nail: "consultNail", facial: "consultFacial", consult: "consult", opening: "opening", off: "off", cat: "category",
-  aic: "aiConsent", note: "note", availreq: "availCheck",
+  aic: "aiConsent", note: "note", availreq: "availCheck", courses: "courseInfo",
 };
 // Nhóm hợp lệ cho nút postback a=cat&c=… (bảng nhóm trong chat, YUME-LINE-UX-01)
 const CAT_IDS = new Set(KB.cats.map((c) => c.id));
