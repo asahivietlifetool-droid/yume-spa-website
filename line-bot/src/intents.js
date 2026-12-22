@@ -436,7 +436,7 @@ function routeIntent(text, opts = {}) {
   if (has(a, "late")) return r("late");
   if (has(a, "cancel")) return r("cancel");
   // 期間限定 ネイルモデル募集 (A10): chỉ trong hạn (campaign.js, hạn đọc từ menu-data.js). Đứng sau xin gặp nhân viên / hủy /
-  // đến trễ / hỏi ngôn ngữ, trước giá – thời gian – còn chỗ (câu "載せ放題はいくら？" là hỏi đợt làm mẫu, không phải giá thường).
+  // đến trễ / hỏi ngôn ngữ, trước giá – thời gian – còn chỗ (câu "のせ放題はいくら？" là hỏi đợt làm mẫu, không phải giá thường).
   // Sau hạn bỏ qua dòng này → định tuyến như trước.
   if (modelAsked(a) && modelActive(opts.now)) return r("model");
   // "1 lần là xong?" / mấy lần / chuẩn bị gì, kiêng gì (guide.js, 23/12/2026). Đứng trước bảng gói và bảng lông nam: câu hỏi là số lần,
