@@ -37,12 +37,18 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/menu-data.js"), "utf8
 const Y = sandbox.window.YUME;
 const M = sandbox.window.YUME_MENU;
 const MODEL_ON = modelOn(M, TODAY);
-// Mốc tiền / thời gian ở đầu bảng giá (menu-data.js mocs): tăng dần, mốc sau phải mở thêm được món
-for (const k of ["yen", "min"]) M.mocs[k].items.reduce((a, b) => {
-  const f = k === "yen" ? "price" : "min";
-  if (!(b > a) || ![...M.cats.flatMap((c) => c.items), ...M.sets.items].some((it) => it[f] > a && it[f] <= b)) throw new Error(`mocs ${k} ${b}: không có thêm món nào so với mốc ${a}`);
-  return b;
-}, 0);
+// Mốc tiền / thời gian ở đầu bảng giá (menu-data.js mocs): tăng dần; mỗi nút lọc khoảng (mốc trước, mốc này]
+// trong các món có cả giá và giờ (giống bộ lọc trong menu-sheet.js) – khoảng nào cũng phải có món
+{
+  const whole = [...M.groups.flatMap((g) => g.cats.flatMap((id) => M.cats.find((c) => c.id === id).items)), ...M.sets.items]
+    .filter((it) => !it.hidden && it.price != null)
+    .map((it) => ({ yen: it.price, min: it.min || +((it.d && /約(\d+)分/.exec(it.d.ja || "")) || [])[1] || 0 }))
+    .filter((x) => x.min);
+  for (const k of ["yen", "min"]) M.mocs[k].items.reduce((a, b) => {
+    if (!(b > a) || !whole.some((x) => x[k] > a && x[k] <= b)) throw new Error(`mocs ${k} ${b}: không có món nào trong khoảng ${a}–${b}`);
+    return b;
+  }, -1);
+}
 // Câu có {up} phải có gói để so
 for (const c of M.cats) c.items.forEach((it, i) => { if (it.diff && /\{up\}/.test(it.diff.ja)) upText(M, "ja", `${c.no}-${i + 1}`, it.up); });
 const template = fs.readFileSync(path.join(ROOT, "src/template.html"), "utf8");

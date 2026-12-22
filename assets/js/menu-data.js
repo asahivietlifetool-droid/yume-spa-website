@@ -436,8 +436,8 @@ window.YUME_MENU = {
   // refs = món trong ví dụ (tools/build.mjs tự kiểm: món nào vượt mốc thì báo lỗi).
   mocs: {
     ask: { ja: "今日は、どんなキレイの日に？", vi: "Sẵn sàng cho ngày làm đẹp?", en: "Ready for your beauty day?" },
-    yen: { t: { ja: "ご予算", vi: "Số tiền", en: "Budget" }, items: [6000, 13000, 20000, 50000] },
-    min: { t: { ja: "お時間", vi: "Thời gian", en: "Time" }, items: [40, 60, 90, 120] }
+    yen: { t: { ja: "ご予算", vi: "Số tiền", en: "Budget" }, items: [3000, 5000, 6000, 8000, 10000, 13000, 16000, 20000, 25000] },
+    min: { t: { ja: "お時間", vi: "Thời gian", en: "Time" }, items: [20, 30, 40, 60, 75, 90, 120, 150, 180] }
   },
   faceFinder: {
     t: { ja: "いま、いちばん気になるのは？", vi: "Bạn đang lo nhất điều gì?", en: "What bothers you most?" },
