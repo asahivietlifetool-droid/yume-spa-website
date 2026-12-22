@@ -21,6 +21,11 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
 - Không agent nào nhập mật khẩu/OTP, tạo tài khoản, gửi thư thay giám đốc khi chưa được cho phép rõ.
 
 **Việc cho agent máy nhà:** (agent phụ ghi thêm vào đây)
+- **23/12/2026 – HAI TRANG GIẢI THÍCH CHO KHÁCH MỚI: `guide/face/` và `guide/hair/`** (+ `vi/guide/…`, `en/guide/…`). Giám đốc: khách hay nghĩ "1 lần là xong mà, cần gì làm nhiều lần?". Nội dung: vì sao 1 lần chưa đủ, ngày đầu tiên, từng lần 1–5 (mặt) / 1–6 (lông), 17 gói mặt khác nhau ở đâu, từng vùng lông, chăm ở nhà, câu hay hỏi.
+  - Nguồn: chữ `src/guide/face.mjs`, `src/guide/hair.mjs`; hình vẽ `src/guide/draw.mjs`; dựng `tools/guide-page.mjs` (gọi từ `tools/build.mjs`); kiểu `assets/css/guide.css`; ảnh `assets/img/guide/`. Số phút của 17 gói được đối chiếu với `menu-data.js` khi dựng, lệch là báo lỗi.
+  - Lối vào: một dòng chữ dưới tên nhóm B và C (trang chủ, `menu/`, bảng menu trượt), khai ở ô `guide` của `groups` trong `menu-data.js`. Bản in menu không hiện dòng này. Không ghi giá trong hai trang: bấm sang `menu/`.
+  - Bản in A4 12 mặt (JA riêng, EN–VI riêng) để ở máy tiệm, không để trong repo.
+  - Không hứa kết quả: mặt không xóa nám, nếp nhăn, vết mụn; lông không hứa hết hẳn. Đổi chữ thì giữ các câu này.
 - **21/12/2026 đêm – DA MẶT: CHỌN THEO ĐIỀU KHÁCH LO** (giám đốc: khách quan tâm nhất mụn, nám, nếp nhăn, chân chim, sáng da, căng bóng). `faceFinder` trong `menu-data.js` có thêm `tag` (tên nỗi lo), 10 mục, năm mục đầu là năm nỗi lo trên. Trang chủ và đầu nhóm B của menu dùng chung.
   - Quy tắc viết: `tag` và `q` nêu nỗi lo bằng lời khách; `a` nói việc tiệm làm trước, giới hạn sau. Không viết là gói nào làm mờ nám, xóa nếp nhăn, đổi màu da, nâng cơ mặt hay xóa vết sau mụn. Căn cứ: 「エステティックの広告表記に関するガイドライン」 của 日本エステティック振興協議会 xếp 「シミ・シワの解消」「小じわ改善」「ニキビの改善」「美白効果」「肝斑除去」 vào cách viết có vấn đề.
   - Phần da mụn viết là 「ニキビができやすい肌のためのお手入れ」 / "chăm sóc da dễ nổi mụn" (hiệu ứng làm sạch, dưỡng), không viết 「ニキビの改善」 / "cải thiện mụn". Mụn sưng đỏ, đau thì mời khám 皮膚科 trước. Không viết thêm câu nào về việc tiệm làm hay không làm gì với nhân mụn (giám đốc 21/12: thừa).

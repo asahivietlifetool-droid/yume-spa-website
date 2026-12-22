@@ -97,6 +97,8 @@ h1, h2 { margin: 0; font-weight: 500; }
 .m-group-head h2 { font-family: var(--mincho); font-size: 1.5rem; font-weight: 600; letter-spacing: .08em; }
 .lang-vi .m-group-head h2, .lang-en .m-group-head h2 { font-family: var(--display); font-size: 1.7rem; letter-spacing: .02em; }
 .m-group .m-toc { margin-bottom: 1.2rem; }
+.m-guide { margin: 0 0 1rem; font-size: 1rem; font-weight: 700; line-height: 1.6; }
+.m-guide a { color: var(--wine); text-underline-offset: .25em; }
 /* mã dịch vụ A1-1, C1-6… (giám đốc 2/12: đánh số dịch vụ) */
 .m-no { display: inline-block; min-width: 3.4em; padding: 0 .35rem; margin-right: .6rem; text-align: center; font-family: var(--body); font-size: .8rem; font-weight: 700; line-height: 1.6; color: var(--ink); background: #F2DF9B; white-space: nowrap; }
 .m-sn .m-no { font-size: .88rem; }
@@ -337,6 +339,7 @@ th .m-l2 { font-size: .8rem; }
   html { font-size: 13.5px; } /* chữ màn hình to hơn từ 21/12: in co lại cho gọn trang */
   body { background: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10pt; }
   .m-tools, .m-toc, .m-groups { display: none; }
+  .m-guide { display: none; }
   .m-group { margin-top: 4mm; }
   .m-group + .m-group { break-before: page; }
   .m-group-head { padding: 2mm 4mm; margin-bottom: 4mm; break-after: avoid; }

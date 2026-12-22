@@ -37,6 +37,42 @@
     <xhtml:link rel="alternate" hreflang="vi" href="https://yumebeautyspa.com/vi/menu/"/>
   </url>
   <url>
+    <loc>https://yumebeautyspa.com/guide/face/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yumebeautyspa.com/guide/face/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yumebeautyspa.com/en/guide/face/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://yumebeautyspa.com/vi/guide/face/"/>
+  </url>
+  <url>
+    <loc>https://yumebeautyspa.com/en/guide/face/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yumebeautyspa.com/guide/face/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yumebeautyspa.com/en/guide/face/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://yumebeautyspa.com/vi/guide/face/"/>
+  </url>
+  <url>
+    <loc>https://yumebeautyspa.com/vi/guide/face/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yumebeautyspa.com/guide/face/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yumebeautyspa.com/en/guide/face/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://yumebeautyspa.com/vi/guide/face/"/>
+  </url>
+  <url>
+    <loc>https://yumebeautyspa.com/guide/hair/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yumebeautyspa.com/guide/hair/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yumebeautyspa.com/en/guide/hair/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://yumebeautyspa.com/vi/guide/hair/"/>
+  </url>
+  <url>
+    <loc>https://yumebeautyspa.com/en/guide/hair/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yumebeautyspa.com/guide/hair/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yumebeautyspa.com/en/guide/hair/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://yumebeautyspa.com/vi/guide/hair/"/>
+  </url>
+  <url>
+    <loc>https://yumebeautyspa.com/vi/guide/hair/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://yumebeautyspa.com/guide/hair/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yumebeautyspa.com/en/guide/hair/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://yumebeautyspa.com/vi/guide/hair/"/>
+  </url>
+  <url>
     <loc>https://yumebeautyspa.com/news/</loc>
     <xhtml:link rel="alternate" hreflang="ja" href="https://yumebeautyspa.com/news/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yumebeautyspa.com/en/news/"/>

@@ -14,6 +14,7 @@ import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { menuPage, stepHtml, upText } from "./menu-page.mjs";
 import { newsPages } from "./news-page.mjs";
+import { guidePages } from "./guide-page.mjs";
 import { jstToday, modelOn, modelHeadScript, modelTopbar, modelHero, modelTile, modelSection, modelOffers } from "./model-campaign.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -93,7 +94,7 @@ function menuHtml(lang) {
     return `<div class="svc-group grp-${g.key.toLowerCase()}">` +
       `<div class="svc-head"><span class="svc-key" aria-hidden="true">${g.key}</span><div class="svc-title"><h3>${esc(L(g.t))}</h3></div>` +
       `<p class="svc-from">${fmt(min, true)}</p></div>` +
-      `<p class="d">${esc(L(g.d))}</p><ul class="price-list">${items}</ul>` +
+      `<p class="d">${esc(L(g.d))}</p>${g.guide ? `<a class="svc-guide" href="guide/${g.guide.slug}/">${esc(L(g.guide))}</a>` : ""}<ul class="price-list">${items}</ul>` +
       (g.promo ? `<p class="svc-promo">${esc(L(g.promo))}</p>` : "") +
       `<a class="svc-more" href="menu/#${g.id}">${esc(L(g.t))}${lang === "ja" ? "：" : " · "}${esc(u.all)}</a></div>`;
   }).join("");
@@ -324,7 +325,10 @@ for (const sub of ["vi", "en"]) outputs.set(`menu/ja-${sub}/index.html`, menuPag
 // Tin làm đẹp (src/news.json): news/, news/<slug>/ cho từng ngôn ngữ
 const news = newsPages(ROOT, { Y, M, esc, escAttr, yen, BASE, LANGS });
 for (const [file, html] of news.pages) outputs.set(file, html);
-outputs.set("sitemap.xml", sitemap(["news/", ...news.slugs.map((s) => `news/${s}/`)]));
+// Trang giải thích cho khách mới: guide/face/, guide/hair/ (src/guide/)
+const guides = guidePages(ROOT, { Y, M, esc, escAttr, BASE, LANGS });
+for (const [file, html] of guides.pages) outputs.set(file, html);
+outputs.set("sitemap.xml", sitemap([...guides.slugs.map((s) => `guide/${s}/`), "news/", ...news.slugs.map((s) => `news/${s}/`)]));
 // Tài liệu nội bộ (bàn giao, báo cáo SNS, công cụ, app nhân viên) vẫn mở được qua đường dẫn vì repo công khai,
 // nhưng không để Google đưa lên kết quả tìm kiếm tên quán.
 const PRIVATE_PATHS = ["/docs/", "/print/", "/tools/", "/src/", "/staff/", "/cham-cong", "/*.md$"];

@@ -117,6 +117,7 @@
       return '<button type="button" class="ms-subchip" data-go="ms-' + c.id + '">' + esc((c.no ? c.no + ' ' : '') + (S.short[c.id] || L(c.t))) + "</button>";
     }).join("") + "</nav>" : "";
     body += '<section class="ms-sec ms-grp" id="ms-' + g.id + '"><h3 class="ms-bar">' + (g.key ? "<b>" + esc(g.key) + "</b>" : "") + "<span>" + esc(L(g.t)) + "</span></h3>" +
+      (g.guide ? '<p class="ms-guide"><a href="' + MENU + '../guide/' + g.guide.slug + '/" data-ms-skip>' + esc(L(g.guide)) + '</a></p>' : "") +
       (g.promo ? '<p class="ms-promo">' + esc(L(g.promo)) + "</p>" : "") + sub +
       list.map(function (c) {
         return '<div class="ms-cat" id="ms-' + c.id + '">' + (list.length > 1 ? "<h4>" + (c.no ? "<b>" + esc(c.no) + "</b>" : "") + "<span>" + esc(L(c.t)) + "</span></h4>" : "") + photos(c) +

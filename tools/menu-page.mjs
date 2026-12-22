@@ -146,7 +146,8 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
     const sub = list.length > 1 ? `<nav class="m-toc" aria-label="${escAttr(L(g.t))}">${list.map((c) =>
       `<a href="#${c.id}"><b>${c.no}</b>${esc(L(c.t))}</a>`).join("")}</nav>` : "";
     return `<section class="m-group" id="${g.id}" aria-labelledby="${g.id}-h">
-      <header class="m-group-head"><span class="m-gkey" aria-hidden="true">${g.key}</span><div><h2 id="${g.id}-h">${esc(L(g.t))}${l2(g.t)}</h2></div></header>
+      <header class="m-group-head"><span class="m-gkey" aria-hidden="true">${g.key}</span><div><h2 id="${g.id}-h">${esc(L(g.t))}${l2(g.t)}</h2></div></header>${g.guide && !S ? `
+      <p class="m-guide"><a href="${up}${here.dir}guide/${g.guide.slug}/">${esc(L(g.guide))}</a></p>` : ""}
       ${g.promo ? `<p class="m-promo">${br(L(g.promo))}</p>${p2(g.promo)}` : ""}
       ${sub}${g.id === "g-facial" ? "\n      " + finder : ""}
 ${list.map(catHtml).join("\n")}
