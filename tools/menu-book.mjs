@@ -1,17 +1,20 @@
 #!/usr/bin/env node
-// Quyển menu kẹp nhựa 8.5×11 inch (Letter 215.9×279.4 mm), 6 trang / 12 mặt, 2 quyển (giám đốc 22/12/2026:
-// "tạo file phù hợp để in cho vào đây, có cả phần bìa đẹp; không được tự ý thay đổi logo, tên hay thông tin menu").
-//   node tools/menu-book.mjs        → print/menu-ban/yume-menu-book-{ja-vi,ja-en}.pdf (+ .html) và tờ bìa sau thay thế
+// Quyển menu kẹp nhựa 8.5×11 inch (Letter 215.9×279.4 mm), 6 trang / 12 mặt, gói 2 quyển (giám đốc 22/12/2026:
+// "tạo file phù hợp để in cho vào đây, có cả phần bìa đẹp; không được tự ý thay đổi logo, tên hay thông tin menu";
+// sau đó: "làm 2 file riêng: tiếng Nhật và song ngữ Anh Việt. Chưa mở bán cũng thêm vào luôn, tôi sẽ tự note vào menu").
+//   node tools/menu-book.mjs        → print/menu-ban/yume-menu-book-{ja,en-vi}.pdf (+ .html) và tờ ưu đãi có hạn cùng khổ
 // Mọi tên, giá, thời gian, điều kiện lấy từ assets/js/menu-data.js qua các hàm của tools/menu-ban.mjs (không gõ tay).
-// Mỗi mặt một tờ in một mặt: bìa trước, 10 mặt trong (số trang 1–10), bìa sau. Ưu đãi có hạn nằm ở bìa sau:
-// hết hạn thì chỉ in lại tờ bìa sau (bản thay thế xuất sẵn theo ngày).
-// Công cụ đo từng mặt trong Chrome: mặt nào tràn thì báo lỗi, không xuất PDF.
+// Mỗi mặt một tờ in một mặt: bìa trước, 10 mặt trong (số trang 1–10), bìa sau (combo + thông tin + QR).
+// Công cụ đo từng mặt trong Chrome: mặt nào tràn, hoặc quyển không đúng 12 mặt, thì báo lỗi, không xuất PDF.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { spawn } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { M, ED, T, T2, esc, yen, l2, img, price, rows, compact, programs, notes, br, nb, OUT } from "./menu-ban.mjs";
+
+// bản song ngữ Anh (chính) + Việt (nhỏ); bản tiếng Nhật dùng "web-ja" (một ngôn ngữ) của menu-ban.mjs
+ED["en-vi"] = { main: "en", sub: "vi", html: "en" };
 
 const byId = (id) => M.cats.find((c) => c.id === id);
 const day = (s) => new Date(s + "T23:59:59+09:00");
@@ -27,7 +30,7 @@ function blk(id, ed, o = {}) {
   const ph = o.photos && c.photos && c.photos.length ? `<div class="strip n${Math.min(3, c.photos.length)}">${c.photos.slice(0, 3).map(([k, lab]) => `<figure><img src="${img(k)}" alt=""><figcaption>${esc(lab[L])}${l2(lab, ed)}</figcaption></figure>`).join("")}</div>` : "";
   const list = c.items.some((it) => it.steps) ? programs(c, ed) : c.compact ? compact(c, ed) : rows(cat, ed);
   return `<section class="cat${o.cont ? " cont" : ""}"><header><span class="no">${esc(c.no)}</span><h3>${esc(c.t[L])}${S && c.t[S] !== c.t[L] ? `<em>${esc(c.t[S])}</em>` : ""}</h3></header>
-  ${c.lead && !o.cont ? `<p class="lead">${br(c.lead[L])}${S ? `<span class="l2">${br(c.lead[S])}</span>` : ""}</p>` : ""}${ph}${list}${last && o.note !== false ? notes(c.note, ed) : ""}</section>`;
+  ${c.lead && !o.cont ? `<p class="lead"><span class="l1">${br(c.lead[L])}</span>${S ? `<span class="l2">${br(c.lead[S])}</span>` : ""}</p>` : ""}${ph}${list}${last && o.note !== false ? notes(c.note, ed) : ""}</section>`;
 }
 
 // Băng mở đầu mảng A/B/C (chữ từ M.groups)
@@ -37,21 +40,37 @@ function bandG(key, ed) {
 }
 const cols = (a, b) => `<div class="cols"><div>${a}</div><div>${b}</div></div>`;
 
-// 10 mặt trong: [mảng, nội dung]. Thứ tự lật: 1|2 móng, 3|4 móng–mặt, 5|6 da chuyên sâu, 7|8 Privé–mặt nam, 9|10 lông–combo
-const INNER = [
+// 10 mặt trong của từng bản: [mảng, nội dung] – chia theo số đo thật (bản Anh–Việt dài hơn bản Nhật)
+const A3 = [
   ["A", (ed) => bandG("A", ed) + cols(blk("hand", ed) + blk("custom", ed), blk("fixed", ed, { photos: true }))],
   ["A", (ed) => cols(blk("tips", ed) + blk("care", ed), blk("foot", ed) + blk("offonly", ed))],
   ["A", (ed) => blk("addon", ed) + blk("off", ed)],
-  ["B", (ed) => bandG("B", ed) + blk("facial", ed, { slice: [0, 4] })],
-  ["B", (ed) => blk("facial", ed, { slice: [4], cont: true }) + blk("special", ed, { slice: [0, 2] })],
-  ["B", (ed) => blk("special", ed, { slice: [2, 9], cont: true })],
-  ["B", (ed) => blk("special", ed, { slice: [9], cont: true }) + blk("mens", ed)],
-  ["C", (ed) => bandG("C", ed) + blk("light", ed, { slice: [0, 15] })],
-  ["C", (ed) => blk("light", ed, { slice: [15], cont: true }) + blk("kids", ed)],
-  ["C", (ed) => blk("menlight", ed)],
 ];
-// Yume プリヴェ (B3, gói 3–6 tháng) chưa nằm trong quyển: chưa bán cho tới khi kiểm tra xong mẫu hợp đồng, và 3 gói cần hơn một mặt.
-const SEGNAME = (k, L) => k === "D" ? M.sets.nav[L] : M.groups.find((g) => g.key === k).t[L];
+const PLANS = {
+  "web-ja": [...A3,
+    ["B", (ed) => bandG("B", ed) + blk("facial", ed)],
+    ["B", (ed) => blk("special", ed, { slice: [0, 7] })],
+    ["B", (ed) => blk("special", ed, { slice: [7], cont: true }) + blk("mens", ed)],
+    ["B", (ed) => blk("program", ed)],
+    ["C", (ed) => bandG("C", ed) + blk("light", ed, { slice: [0, 15] })],
+    ["C", (ed) => blk("light", ed, { slice: [15], cont: true }) + blk("kids", ed)],
+    ["C", (ed) => blk("menlight", ed)],
+  ],
+  "en-vi": [
+    // bản Anh–Việt dài hơn: móng dồn 2 cột cho khít (mặt 1: tay, chăm sóc | mẫu cố định, mẫu riêng; mặt 2: nối, chân | chỉ tháo, tháo khi làm mới),
+    // mặt 3: tùy chọn rồi mở đầu mảng B ngay bên dưới
+    ["A", (ed) => bandG("A", ed) + cols(blk("hand", ed) + blk("care", ed), blk("fixed", ed, { photos: true }) + blk("custom", ed))],
+    ["A", (ed) => cols(blk("tips", ed) + blk("foot", ed), blk("offonly", ed) + blk("off", ed))],
+    ["AB", (ed) => blk("addon", ed) + bandG("B", ed) + blk("facial", ed, { slice: [0, 2] })],
+    ["B", (ed) => blk("facial", ed, { slice: [2], cont: true }) + blk("special", ed, { slice: [0, 1] })],
+    ["B", (ed) => blk("special", ed, { slice: [1, 8], cont: true })],
+    ["B", (ed) => blk("special", ed, { slice: [8], cont: true }) + blk("mens", ed)],
+    ["B", (ed) => blk("program", ed)],
+    ["C", (ed) => bandG("C", ed) + blk("light", ed, { slice: [0, 15] })],
+    ["C", (ed) => blk("light", ed, { slice: [15], cont: true }) + blk("kids", ed)],
+    ["C", (ed) => blk("menlight", ed)],
+  ],
+};
 
 function footer(ed, n) {
   const t = T(ed);
@@ -61,7 +80,7 @@ function footer(ed, n) {
 // Bìa trước: khung đen lùi vào trong (máy in văn phòng có lề trắng vẫn đẹp), logo và tên giữ nguyên như menu để bàn
 function cover(ed) {
   const L = ED[ed].main, S = ED[ed].sub, t = T(ed), t2 = T2(ed);
-  const pages = (k) => { const p = INNER.map(([s], i) => s === k ? i + 1 : 0).filter(Boolean); return p.length ? (p[0] === p[p.length - 1] ? `P.${p[0]}` : `P.${p[0]}–${p[p.length - 1]}`) : ""; };
+  const pages = (k) => { const p = PLANS[ed].map(([s], i) => s.includes(k) ? i + 1 : 0).filter(Boolean); return p.length ? (p[0] === p[p.length - 1] ? `P.${p[0]}` : `P.${p[0]}–${p[p.length - 1]}`) : ""; };
   const BACK = { ja: "裏表紙", vi: "Bìa sau", en: "Back cover" };
   const idx = [...M.groups.map((g) => [g.key, g.t, pages(g.key)]), [M.sets.no, M.sets.nav, BACK[L]]];
   return `<section class="pg bia"><div class="frame"><img class="logo" src="../../assets/img/icon-gold.svg" alt=""><p class="name">Yume Beauty Spa &amp; Nail</p>
@@ -69,7 +88,7 @@ function cover(ed) {
   <ul class="segs">${idx.map(([k, tt, p]) => `<li><b>${esc(k)}</b><span>${esc(tt[L])}</span>${l2(tt, ed)}<i>${p}</i></li>`).join("")}</ul></div></section>`;
 }
 
-// D Combo: chung mặt 10 (đủ chỗ thì) – dùng thẻ như menu để bàn
+// D Combo ở bìa sau – dùng thẻ như menu để bàn
 function setsBlock(ed) {
   const L = ED[ed].main, S = ED[ed].sub, u = M.ui[L], u2 = M.ui[S] || {}, s = M.sets;
   return `<section class="cat sets-b"><header><span class="no">${esc(s.no)}</span><h3>${esc(s.t[L])}${S && s.t[S] !== s.t[L] ? `<em>${esc(s.t[S])}</em>` : ""}</h3></header>
@@ -111,17 +130,17 @@ const CSS = fs.readFileSync(path.join(OUT, "menu-ban.css"), "utf8") + fs.readFil
 function doc(ed, body, title) {
   const L = ED[ed].main;
   return `<!doctype html><html lang="${ED[ed].html}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>${esc(title)}</title><style>${CSS}</style></head>
-<body class="book ed-${L}${L === "ja" ? "" : " ed-lat"}">${nb(body)}</body></html>`;
+<body class="book ed-${L}${L === "ja" ? "" : " ed-lat"}${ED[ed].sub ? "" : " solo"}">${nb(body)}</body></html>`;
 }
 function book(ed) {
-  const inner = INNER.map(([, f], i) => {
+  const inner = PLANS[ed].map(([g, f], i) => {
     const n = i + 1, side = n % 2 ? "l" : "r"; // mặt 1 là trang trái của cặp đầu (sau bìa trước)
-    return `<section class="pg in ${side}"><div class="pin">${f(ed)}</div>${footer(ed, n)}</section>`;
+    return `<section class="pg in ${side} g${g}"><div class="pin">${f(ed)}</div>${footer(ed, n)}</section>`;
   }).join("");
   return cover(ed) + inner + back(ed);
 }
 
-const EDS = [["ja-vi", "ja-vi"], ["ja", "ja-en"]];
+const EDS = [["web-ja", "ja"], ["en-vi", "en-vi"]];
 const today = new Date();
 const jobs = [];
 for (const [ed, name] of EDS) {
@@ -174,6 +193,7 @@ try {
       const bottom = Math.max(r.top, ...[...b.querySelectorAll('*')].map((e) => e.getBoundingClientRect().bottom));
       return [i + 1, Math.round((bottom - r.bottom) / 3.78)]; })`);
     const o = over.filter(([, d]) => d > 0);
+    if (!n.includes("uu-dai") && over.length !== 12) { o.push([`tổng ${over.length} mặt (bìa nhựa có 12)`, 0]); }
     console.log(n, "– còn trống (mm):", over.map(([i, d]) => `${i}:${-d}`).join(" "));
     if (o.length) { bad++; console.log("  TRÀN:", o.map(([i, d]) => `mặt ${i} +${d}mm`).join(", ")); if (!process.argv.includes("--force")) continue; }
     const pdf = await send("Page.printToPDF", { printBackground: true, preferCSSPageSize: true, displayHeaderFooter: false });

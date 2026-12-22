@@ -180,3 +180,86 @@ body.book { font-size: 9.4pt; }
 .cols td.p { width: 22mm; }
 .cols .nm { font-size: 11pt; }
 .cols td { padding: 1.2mm 0 1.25mm; }
+
+/* bản một ngôn ngữ (tiếng Nhật): mô tả da mặt 2 cột (nhãn | nội dung) */
+.book.solo .pts { grid-template-columns: 15mm 1fr; }
+.book.solo .notes { grid-template-columns: 1fr; }
+.book.solo .prog .pts { display: block; }
+
+/* bản tiếng Nhật (một ngôn ngữ, 22/12): đủ chỗ nên chữ to hơn – tên 12pt, giá 13.5pt, mô tả 9.6pt */
+.book.solo .nm { font-size: 12pt; }
+.book.solo .cols .nm { font-size: 11.5pt; }
+.book.solo td.p { font-size: 13.5pt; }
+.book.solo .cols td.p { font-size: 13pt; width: 24mm; }
+.book.solo td.t { font-size: 10pt; }
+.book.solo .cols td.t { font-size: 9.6pt; width: 13mm; }
+.book.solo .pts b { font-size: 8.8pt; }
+.book.solo .pts p { font-size: 9.6pt; line-height: 1.36; }
+.book.solo .d { font-size: 9.4pt; }
+.book.solo .lead { font-size: 9.6pt; }
+.book.solo .notes { font-size: 8.8pt; line-height: 1.38; }
+.book.solo ul.compact .cn { font-size: 10.4pt; }
+.book.solo ul.compact strong { font-size: 11.5pt; }
+.book.solo .prog .st span { font-size: 10pt; }
+.book.solo .prog .pf { font-size: 9.6pt; }
+
+/* bản Anh–Việt (22/12): chữ Latin chiếm nhiều dòng hơn – thu nhỏ một chút, vẫn ≥ 8pt */
+.book.ed-lat:not(.solo) .nm { font-size: 10.2pt; line-height: 1.25; }
+.book.ed-lat:not(.solo) .cols .nm { font-size: 10pt; }
+.book.ed-lat:not(.solo) .nm .l2 { font-size: 8pt; }
+.book.ed-lat:not(.solo) td { padding: .8mm 0 .85mm; }
+.book.ed-lat:not(.solo) .cols td { padding: .9mm 0 .95mm; }
+.book.ed-lat:not(.solo) td.t { font-size: 8.8pt; }
+.book.ed-lat:not(.solo) .pts p { font-size: 8.2pt; line-height: 1.22; }
+.book.ed-lat:not(.solo) .pts p.l2 { font-size: 8pt; line-height: 1.22; }
+.book.ed-lat:not(.solo) .d { font-size: 8.4pt; line-height: 1.3; }
+.book.ed-lat:not(.solo) .d .l2 { font-size: 8pt; }
+.book.ed-lat:not(.solo) .lead { font-size: 8.6pt; line-height: 1.3; }
+.book.ed-lat:not(.solo) .lead .l2 { font-size: 8pt; }
+.book.ed-lat:not(.solo) .notes { font-size: 8pt; line-height: 1.25; }
+.book.ed-lat:not(.solo) .prog .st span { font-size: 9pt; }
+.book.ed-lat:not(.solo) .prog .pts p .l2 { font-size: 8pt; }
+.book.ed-lat:not(.solo) .prog .pf { font-size: 8.6pt; }
+.book.ed-lat:not(.solo) .prog .pf .l2 { font-size: 8pt; }
+.book.ed-lat:not(.solo) .pts { grid-template-columns: 17.5mm 1fr 1.06fr; gap: .2mm 2.4mm; }
+.book.ed-lat:not(.solo) .pts b { white-space: nowrap; }
+.book.ed-lat:not(.solo) .notes { grid-template-columns: 1fr 1.08fr; gap: 3.5mm; }
+.book.solo .pts p { font-size: 9.2pt; line-height: 1.3; }
+.book.ed-lat:not(.solo) .lead { display: grid; grid-template-columns: 1fr 1.06fr; column-gap: 3.5mm; }
+.book.ed-lat:not(.solo) .lead .l2 { display: block; margin: 0; }
+.book.ed-lat:not(.solo) .cat h3 { font-size: 12pt; }
+.book.ed-lat:not(.solo) .cat h3 em { font-size: 8.6pt; margin-left: 2.4mm; }
+.book.ed-lat:not(.solo) .cols ul.compact { columns: 1; }
+.book.ed-lat:not(.solo) .cols .ot, .book .cols + .ot { margin-top: 4mm; }
+.book .cols + .ot { margin-top: 5mm; }
+.book.ed-lat:not(.solo) .nm { font-size: 9.8pt; line-height: 1.22; }
+.book.ed-lat:not(.solo) .cols .nm { font-size: 9.8pt; }
+.book.ed-lat:not(.solo) td { padding: .7mm 0 .75mm; }
+.book.ed-lat:not(.solo) .cols td { padding: .75mm 0 .8mm; }
+.book.ed-lat:not(.solo) .pts p { font-size: 8pt; line-height: 1.2; }
+.book.ed-lat:not(.solo) .pts p.l2 { line-height: 1.2; }
+.book.ed-lat:not(.solo) .d { font-size: 8.2pt; line-height: 1.25; }
+.book.ed-lat:not(.solo) .lead { font-size: 8.2pt; line-height: 1.25; }
+.book.ed-lat:not(.solo) .notes { line-height: 1.22; }
+.book.ed-lat:not(.solo) .cat { margin-top: 2.6mm; }
+.book.ed-lat:not(.solo) td.p { font-size: 12pt; }
+.book.ed-lat:not(.solo) .cols td.p { font-size: 11.5pt; }
+.book.ed-lat:not(.solo) .prog .pb { grid-template-columns: 1.45fr 1fr; gap: 4mm; }
+.book.ed-lat:not(.solo) .prog h4 .l2 { display: inline; margin-left: 2.5mm; }
+.book.ed-lat:not(.solo) .prog { margin-top: 2mm; }
+.book.ed-lat:not(.solo) .prog .ph { padding: 1mm 3.5mm 1.1mm; }
+.book.ed-lat:not(.solo) .prog .pb { padding: 1.2mm 3.5mm 1.3mm; }
+.book.ed-lat:not(.solo) .prog .pts p + b { margin-top: .8mm; }
+.book.ed-lat:not(.solo) .prog .pf { padding: 1mm 3.5mm 1.1mm; }
+.book.ed-lat:not(.solo) .prog .st li { padding: .6mm 0; }
+/* bản tiếng Nhật: mặt móng và mặt lông còn chỗ – giãn dòng, ảnh mẫu to hơn cho dễ chọn */
+.book.solo .gA .cols td { padding: 1.75mm 0 1.8mm; }
+.book.solo .gA .cols .strip img { height: 38mm; }
+.book.solo .gA td { padding: 1.6mm 0 1.65mm; }
+.book.solo .gA ul.compact li { padding: 1.7mm 0; }
+.book.solo .gA .cat { margin-top: 4.5mm; }
+.book.solo .gC td { padding: 1.3mm 0 1.35mm; }
+.book.solo .gA .cols td { padding: 2.3mm 0 2.35mm; }
+.book.solo .gA td { padding: 2.2mm 0 2.25mm; }
+.book.solo .gA ul.compact li { padding: 2.4mm 0; }
+.book.solo .gA .nm { font-size: 12.5pt; }

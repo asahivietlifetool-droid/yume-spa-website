@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Limited-time offers</title><style>/* Menu đặt bàn Yume – bản in A4. 21/12/2026 làm lại (giám đốc: "phải tỏ, đẹp, rõ ràng, chính xác"):
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Limited-time offers</title><style>/* Menu đặt bàn Yume – bản in A4. 21/12/2026 làm lại (giám đốc: "phải tỏ, đẹp, rõ ràng, chính xác"):
    nền trắng, băng đen chữ trắng – vàng, tên món và giá đậm. Chữ trên nền trắng luôn ≥ 7:1, không chữ nào dưới 8pt. */
 @font-face { font-family: "NotoSerifVI"; font-weight: 600; src: url(fonts/noto-serif-latin-600-normal.woff2); unicode-range: U+0000-00FF, U+2000-206F; }
 @font-face { font-family: "NotoSerifVI"; font-weight: 600; src: url(fonts/noto-serif-vietnamese-600-normal.woff2); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
@@ -374,8 +374,92 @@ body.book { font-size: 9.4pt; }
 .cols td.p { width: 22mm; }
 .cols .nm { font-size: 11pt; }
 .cols td { padding: 1.2mm 0 1.25mm; }
+
+/* bản một ngôn ngữ (tiếng Nhật): mô tả da mặt 2 cột (nhãn | nội dung) */
+.book.solo .pts { grid-template-columns: 15mm 1fr; }
+.book.solo .notes { grid-template-columns: 1fr; }
+.book.solo .prog .pts { display: block; }
+
+/* bản tiếng Nhật (một ngôn ngữ, 22/12): đủ chỗ nên chữ to hơn – tên 12pt, giá 13.5pt, mô tả 9.6pt */
+.book.solo .nm { font-size: 12pt; }
+.book.solo .cols .nm { font-size: 11.5pt; }
+.book.solo td.p { font-size: 13.5pt; }
+.book.solo .cols td.p { font-size: 13pt; width: 24mm; }
+.book.solo td.t { font-size: 10pt; }
+.book.solo .cols td.t { font-size: 9.6pt; width: 13mm; }
+.book.solo .pts b { font-size: 8.8pt; }
+.book.solo .pts p { font-size: 9.6pt; line-height: 1.36; }
+.book.solo .d { font-size: 9.4pt; }
+.book.solo .lead { font-size: 9.6pt; }
+.book.solo .notes { font-size: 8.8pt; line-height: 1.38; }
+.book.solo ul.compact .cn { font-size: 10.4pt; }
+.book.solo ul.compact strong { font-size: 11.5pt; }
+.book.solo .prog .st span { font-size: 10pt; }
+.book.solo .prog .pf { font-size: 9.6pt; }
+
+/* bản Anh–Việt (22/12): chữ Latin chiếm nhiều dòng hơn – thu nhỏ một chút, vẫn ≥ 8pt */
+.book.ed-lat:not(.solo) .nm { font-size: 10.2pt; line-height: 1.25; }
+.book.ed-lat:not(.solo) .cols .nm { font-size: 10pt; }
+.book.ed-lat:not(.solo) .nm .l2 { font-size: 8pt; }
+.book.ed-lat:not(.solo) td { padding: .8mm 0 .85mm; }
+.book.ed-lat:not(.solo) .cols td { padding: .9mm 0 .95mm; }
+.book.ed-lat:not(.solo) td.t { font-size: 8.8pt; }
+.book.ed-lat:not(.solo) .pts p { font-size: 8.2pt; line-height: 1.22; }
+.book.ed-lat:not(.solo) .pts p.l2 { font-size: 8pt; line-height: 1.22; }
+.book.ed-lat:not(.solo) .d { font-size: 8.4pt; line-height: 1.3; }
+.book.ed-lat:not(.solo) .d .l2 { font-size: 8pt; }
+.book.ed-lat:not(.solo) .lead { font-size: 8.6pt; line-height: 1.3; }
+.book.ed-lat:not(.solo) .lead .l2 { font-size: 8pt; }
+.book.ed-lat:not(.solo) .notes { font-size: 8pt; line-height: 1.25; }
+.book.ed-lat:not(.solo) .prog .st span { font-size: 9pt; }
+.book.ed-lat:not(.solo) .prog .pts p .l2 { font-size: 8pt; }
+.book.ed-lat:not(.solo) .prog .pf { font-size: 8.6pt; }
+.book.ed-lat:not(.solo) .prog .pf .l2 { font-size: 8pt; }
+.book.ed-lat:not(.solo) .pts { grid-template-columns: 17.5mm 1fr 1.06fr; gap: .2mm 2.4mm; }
+.book.ed-lat:not(.solo) .pts b { white-space: nowrap; }
+.book.ed-lat:not(.solo) .notes { grid-template-columns: 1fr 1.08fr; gap: 3.5mm; }
+.book.solo .pts p { font-size: 9.2pt; line-height: 1.3; }
+.book.ed-lat:not(.solo) .lead { display: grid; grid-template-columns: 1fr 1.06fr; column-gap: 3.5mm; }
+.book.ed-lat:not(.solo) .lead .l2 { display: block; margin: 0; }
+.book.ed-lat:not(.solo) .cat h3 { font-size: 12pt; }
+.book.ed-lat:not(.solo) .cat h3 em { font-size: 8.6pt; margin-left: 2.4mm; }
+.book.ed-lat:not(.solo) .cols ul.compact { columns: 1; }
+.book.ed-lat:not(.solo) .cols .ot, .book .cols + .ot { margin-top: 4mm; }
+.book .cols + .ot { margin-top: 5mm; }
+.book.ed-lat:not(.solo) .nm { font-size: 9.8pt; line-height: 1.22; }
+.book.ed-lat:not(.solo) .cols .nm { font-size: 9.8pt; }
+.book.ed-lat:not(.solo) td { padding: .7mm 0 .75mm; }
+.book.ed-lat:not(.solo) .cols td { padding: .75mm 0 .8mm; }
+.book.ed-lat:not(.solo) .pts p { font-size: 8pt; line-height: 1.2; }
+.book.ed-lat:not(.solo) .pts p.l2 { line-height: 1.2; }
+.book.ed-lat:not(.solo) .d { font-size: 8.2pt; line-height: 1.25; }
+.book.ed-lat:not(.solo) .lead { font-size: 8.2pt; line-height: 1.25; }
+.book.ed-lat:not(.solo) .notes { line-height: 1.22; }
+.book.ed-lat:not(.solo) .cat { margin-top: 2.6mm; }
+.book.ed-lat:not(.solo) td.p { font-size: 12pt; }
+.book.ed-lat:not(.solo) .cols td.p { font-size: 11.5pt; }
+.book.ed-lat:not(.solo) .prog .pb { grid-template-columns: 1.45fr 1fr; gap: 4mm; }
+.book.ed-lat:not(.solo) .prog h4 .l2 { display: inline; margin-left: 2.5mm; }
+.book.ed-lat:not(.solo) .prog { margin-top: 2mm; }
+.book.ed-lat:not(.solo) .prog .ph { padding: 1mm 3.5mm 1.1mm; }
+.book.ed-lat:not(.solo) .prog .pb { padding: 1.2mm 3.5mm 1.3mm; }
+.book.ed-lat:not(.solo) .prog .pts p + b { margin-top: .8mm; }
+.book.ed-lat:not(.solo) .prog .pf { padding: 1mm 3.5mm 1.1mm; }
+.book.ed-lat:not(.solo) .prog .st li { padding: .6mm 0; }
+/* bản tiếng Nhật: mặt móng và mặt lông còn chỗ – giãn dòng, ảnh mẫu to hơn cho dễ chọn */
+.book.solo .gA .cols td { padding: 1.75mm 0 1.8mm; }
+.book.solo .gA .cols .strip img { height: 38mm; }
+.book.solo .gA td { padding: 1.6mm 0 1.65mm; }
+.book.solo .gA ul.compact li { padding: 1.7mm 0; }
+.book.solo .gA .cat { margin-top: 4.5mm; }
+.book.solo .gC td { padding: 1.3mm 0 1.35mm; }
+.book.solo .gA .cols td { padding: 2.3mm 0 2.35mm; }
+.book.solo .gA td { padding: 2.2mm 0 2.25mm; }
+.book.solo .gA ul.compact li { padding: 2.4mm 0; }
+.book.solo .gA .nm { font-size: 12.5pt; }
 </style></head>
-<body class="book ed-ja"><section class="pg sau uu"><div class="pin"><div class="offers"><section class="offer"><h3><small>A10</small>期間限定 ネイルモデル募集<span class="l2" lang="vi">Tuyển mẫu nail – có thời hạn</span></h3><p class="per">対象施術期間：2026年12月19日（土）〜2027年2月18日（木）<span class="l2" lang="vi">Áp dụng cho lịch làm từ 19/12/2026 (thứ Bảy) đến 18/2/2027 (thứ Năm)</span></p>
-  <ul class="compact"><li><span class="cd">A10-1</span><span class="cn">シンプルデザイン<span class="l2" lang="vi">Mẫu đơn giản</span><small>約3時間30分</small></span><strong>¥2,500<small>〜</small></strong></li><li><span class="cd">A10-2</span><span class="cn">フレンチ・グラデーション<span class="l2" lang="vi">French · ombre</span><small>約3時間30分</small></span><strong>¥3,500<small>〜</small></strong></li><li><span class="cd">A10-3</span><span class="cn">持ち込みデザイン<span class="l2" lang="vi">Mẫu bạn mang đến</span><small>3時間30分以上</small></span><strong>¥6,500<small>〜</small></strong></li><li><span class="cd">A10-4</span><span class="cn">ジェル載せ放題<span class="l2" lang="vi">Gel thoải mái</span><small>約2時間30分</small></span><strong>¥5,500<small>〜</small></strong></li><li><span class="cd">A10-5</span><span class="cn">モデル チップ（長さ出し）1本<span class="l2" lang="vi">Làm mẫu · nối 1 móng (tip)</span></span><strong>¥500<small>〜</small></strong></li></ul>
-  <div class="notes"><p>対象ジェルカラー・対象アートの範囲内でお楽しみいただけるメニューです。パーツ・ストーン・3Dアート・長さ出し（チップ）・オフは別料金となります。<br>チップ（長さ出し）をつける場合は、1本 ¥500〜承ります。所要時間が長くなる場合があります。<br>所要時間は目安です。開始時間はご予約時にご相談ください（22:00の閉店までに終了するお時間で承ります）。<br>ジェルオフが必要な場合は、メニュー表のオフ料金（A8・A9）を別途いただきます。<br>追加料金が発生する場合は、施術前に料金をご案内し、お客様のご了承をいただいてから施術を行います。<br>施術後の手元の写真を当店のSNS・ウェブサイトへの掲載にご協力いただける方を歓迎いたします（任意・お顔は写しません）。掲載をご希望されない場合も、モデル料金は変わりません。<br>18歳未満の方は保護者の方の同意が必要です。<br>表示価格はすべて税込です。<br>ご予約はLINEで「ネイルモデル希望」と、ご希望の日時・メニューをお送りください。</p><p class="l2" lang="vi">Thoải mái chọn trong các màu gel và kiểu vẽ thuộc danh mục áp dụng. Đá, phụ kiện, vẽ 3D, nối móng (tip) và tháo gel tính riêng.<br>Nối móng (tip): từ ¥500 mỗi móng; thời gian có thể lâu hơn.<br>Thời gian là ước tính. Giờ bắt đầu vui lòng trao đổi khi đặt lịch (tiệm nhận giờ để xong trước 22:00).<br>Nếu cần tháo gel cũ, tính theo giá tháo gel trong bảng giá (A8, A9).<br>Nếu có phát sinh phí, tiệm báo giá trước và chỉ làm khi bạn đồng ý.<br>Tiệm rất vui nếu bạn cho phép đăng ảnh bàn tay sau khi làm lên SNS và website của tiệm (tùy bạn, không chụp mặt). Không đồng ý đăng ảnh thì giá làm mẫu vẫn như vậy.<br>Dưới 18 tuổi cần có sự đồng ý của phụ huynh.<br>Giá đã gồm thuế.<br>Đặt lịch qua LINE: nhắn &quot;Làm mẫu nail&quot; kèm ngày giờ và kiểu muốn làm.</p></div></section></div><div class="qline"><div><p class="brand">Yume Beauty Spa &amp; Nail</p><p>〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ</p><p class="hr">営業時間 10:00–22:00（最終受付 20:30）</p><p class="l2">Giờ mở cửa 10:00–22:00 (nhận khách cuối 20:30)</p><p class="url">yumebeautyspa.com ・ LINE @534zwthb</p></div>
+<body class="book ed-en ed-lat"><section class="pg sau uu"><div class="pin"><div class="offers"><section class="offer"><h3><small>GRAND OPENING</small>Grand opening offers for first visits<span class="l2" lang="vi">Ưu đãi khai trương cho lần đầu</span></h3>
+  <ul class="compact"><li><span class="cn">One colour · glitter gradient<span class="l2" lang="vi">Gel một màu · ombre nhũ</span></span><strong>¥4,500</strong></li><li><span class="cn">Magnet · flash<span class="l2" lang="vi">Mắt mèo · flash</span></span><strong>¥4,980</strong></li><li><span class="cn">Set design Simple<span class="l2" lang="vi">Mẫu cố định Simple</span></span><strong>¥5,500</strong></li><li><span class="cn">Set design Trend<span class="l2" lang="vi">Mẫu cố định Trend</span></span><strong>¥6,600</strong></li><li><span class="cn">10 extensions + one colour<span class="l2" lang="vi">Nối 10 móng + gel một màu</span></span><strong>¥9,900</strong></li><li><span class="cn">Foot, one colour<span class="l2" lang="vi">Gel chân một màu</span></span><strong>¥5,500</strong></li><li><span class="cn">One colour + 40-minute facial<span class="l2" lang="vi">Gel tay một màu + da mặt 40 phút</span></span><strong>¥8,800</strong></li><li><span class="cn">Pore cleanse facial, 60 min<span class="l2" lang="vi">Da mặt làm sạch lỗ chân lông 60 phút</span></span><strong>¥7,700</strong></li></ul><div class="notes"><p>* New customers only, once per person, tax included. Soft-gel removal is free with a new set.<br>* The first 50 customers (counted from 12 Dec) get ¥500 off any menu, including first-visit prices (not for bookings via minimo or Nailie).<br>* Not combined with other discounts. Until Mon 25 Jan 2027.</p><p class="l2" lang="vi">※ Chỉ khách mới, mỗi người 1 lần, đã gồm thuế. Tháo gel mềm khi làm mới miễn phí.<br>※ 50 khách đầu tiên (tính từ 12/12) được giảm thêm ¥500 cho mọi dịch vụ, kể cả giá lần đầu (không áp dụng khi đặt qua minimo, Nailie).<br>※ Không cộng với ưu đãi khác. Đến hết 25/1/2027 (thứ Hai).</p></div></section><section class="offer"><h3><small>A10</small>Nail models wanted – limited time<span class="l2" lang="vi">Tuyển mẫu nail – có thời hạn</span></h3><p class="per">For appointments from Saturday 19 December 2026 to Thursday 18 February 2027<span class="l2" lang="vi">Áp dụng cho lịch làm từ 19/12/2026 (thứ Bảy) đến 18/2/2027 (thứ Năm)</span></p>
+  <ul class="compact"><li><span class="cd">A10-1</span><span class="cn">Simple design<span class="l2" lang="vi">Mẫu đơn giản</span><small>about 3 h 30 min</small></span><strong><small>from </small>¥2,500</strong></li><li><span class="cd">A10-2</span><span class="cn">French · gradient<span class="l2" lang="vi">French · ombre</span><small>about 3 h 30 min</small></span><strong><small>from </small>¥3,500</strong></li><li><span class="cd">A10-3</span><span class="cn">Your own design<span class="l2" lang="vi">Mẫu bạn mang đến</span><small>3 h 30 min or more</small></span><strong><small>from </small>¥6,500</strong></li><li><span class="cd">A10-4</span><span class="cn">Unlimited gel art<span class="l2" lang="vi">Gel thoải mái</span><small>about 2 h 30 min</small></span><strong><small>from </small>¥5,500</strong></li><li><span class="cd">A10-5</span><span class="cn">Model · tip extension (per nail)<span class="l2" lang="vi">Làm mẫu · nối 1 móng (tip)</span></span><strong><small>from </small>¥500</strong></li></ul>
+  <div class="notes"><p>Enjoy as much as you like within the eligible gel colours and art styles. Parts, stones, 3D art, tip extensions and removal are charged separately.<br>Tip extensions are from ¥500 per nail and may add time.<br>Times are approximate. Please agree a start time when you book (we take bookings that finish by 22:00, when we close).<br>If you need existing gel removed, our menu removal prices (A8, A9) apply.<br>If anything costs extra, we tell you the price before we start and go ahead only with your agreement.<br>We would love to share a photo of your hands on our social media and website (optional, never your face). The model price is the same whether or not you agree.<br>Guests under 18 need a parent's or guardian's consent.<br>All prices include tax.<br>Book on LINE: send &quot;Nail model&quot; with your preferred date, time and menu.</p><p class="l2" lang="vi">Thoải mái chọn trong các màu gel và kiểu vẽ thuộc danh mục áp dụng. Đá, phụ kiện, vẽ 3D, nối móng (tip) và tháo gel tính riêng.<br>Nối móng (tip): từ ¥500 mỗi móng; thời gian có thể lâu hơn.<br>Thời gian là ước tính. Giờ bắt đầu vui lòng trao đổi khi đặt lịch (tiệm nhận giờ để xong trước 22:00).<br>Nếu cần tháo gel cũ, tính theo giá tháo gel trong bảng giá (A8, A9).<br>Nếu có phát sinh phí, tiệm báo giá trước và chỉ làm khi bạn đồng ý.<br>Tiệm rất vui nếu bạn cho phép đăng ảnh bàn tay sau khi làm lên SNS và website của tiệm (tùy bạn, không chụp mặt). Không đồng ý đăng ảnh thì giá làm mẫu vẫn như vậy.<br>Dưới 18 tuổi cần có sự đồng ý của phụ huynh.<br>Giá đã gồm thuế.<br>Đặt lịch qua LINE: nhắn &quot;Làm mẫu nail&quot; kèm ngày giờ và kiểu muốn làm.</p></div></section></div><div class="qline"><div><p class="brand">Yume Beauty Spa &amp; Nail</p><p>〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ</p><p class="hr">Open 10:00–22:00 (last booking 20:30)</p><p class="l2">Giờ mở cửa 10:00–22:00 (nhận khách cuối 20:30)</p><p class="url">yumebeautyspa.com ・ LINE @534zwthb</p></div>
   <div class="qrs"><figure><img src="../qr-web-poster.svg" alt=""><figcaption>WEB</figcaption></figure><figure><img src="../qr-line.svg" alt=""><figcaption>LINE</figcaption></figure></div></div></div></section></body></html>
