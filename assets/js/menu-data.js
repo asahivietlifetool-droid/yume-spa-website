@@ -51,8 +51,8 @@ window.YUME_MENU = {
       t: { ja: "持ち込みデザイン", vi: "Mẫu theo ảnh bạn mang đến", en: "Bring your own design" },
       note: { ja: "特殊アート・大型パーツ・3Dアートは、事前にお見積もりいたします。", vi: "Vẽ đặc biệt, phụ kiện lớn, vẽ 3D: báo giá trước khi làm.", en: "Special art, large parts and 3D art are quoted before we start." },
       photos: [
-        ["yume-n-xmas", { ja: "クリスマスアート", vi: "Vẽ Giáng sinh", en: "Christmas art" }, "nail"],
-        ["yume-n-stone", { ja: "フレンチ×ストーン", vi: "French × đá", en: "French × stones" }, "nail"],
+        ["yume-n-french-bijou", { ja: "フレンチ×ビジュー", vi: "French đính đá", en: "French × jewels" }, "nail"],
+        ["yume-n-pink-cross", { ja: "ピンク×クロス3D", vi: "Hồng × thánh giá 3D", en: "Pink × 3D cross" }, "nail"],
         ["yume-n-bordeaux", { ja: "ボルドー×ミラー", vi: "Đỏ rượu × tráng gương", en: "Bordeaux × mirror" }, "nail"]
       ],
       items: [

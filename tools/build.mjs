@@ -113,7 +113,7 @@ function mainMenu(lang) {
     `<li><a href="${href}"><img src="assets/img/menu/${img}-360.webp" srcset="assets/img/menu/${img}-360.webp 360w, assets/img/menu/${img}-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt="">` +
     `<span class="mm-body"><em>${esc(key)}</em><b>${esc(title)}</b><small>${esc(desc)}</small><strong>${fmt(price)}</strong></span></a></li>`;
   const tiles = [
-    tile("menu/#g-nail", "yume-n-french", "A", t(lang, "sv.nail"), t(lang, "sv.nail.d"), from(g("g-nail").from)),
+    tile("menu/#g-nail", "yume-n-french-bijou", "A", t(lang, "sv.nail"), t(lang, "sv.nail.d"), from(g("g-nail").from)),
     tile("menu/#g-facial", "yume-s-scope", "B", t(lang, "sv.facial"), t(lang, "sv.facial.d"), from(g("g-facial").from)),
     tile("menu/#g-hair", "yume-s-room", "C", t(lang, "sv.hair"), t(lang, "sv.hair.d"), from(["light"])),
     tile("menu/#kids", "kids-map", "C2", t(lang, "sv.kids"), t(lang, "sv.kids.d"), from(["kids"]))
