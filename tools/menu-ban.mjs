@@ -7,6 +7,7 @@
 //   Thứ tự món theo c.view (như trang web).
 // Mỗi bản: một quyển đầy đủ + mỗi mảng một tệp (A ネイル, B フェイシャル, C ムダ毛ケア, D セット) + tờ ưu đãi khai trương riêng (có hạn).
 // Ảnh: assets/img/menu, assets/img/photos (Unsplash/Pexels, nguồn ở assets/img/photos/CREDITS.md) – luôn ghi "イメージ".
+// Các hàm dựng được export cho tools/menu-book.mjs; chỉ chạy dựng khi gọi trực tiếp tệp này.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -171,9 +172,12 @@ ${heads}</style></head>
 <body class="ed-${L}${L === "ja" ? "" : " ed-lat"}${ED[ed].sub ? "" : " solo"}">${nb(body)}<p class="lead-hidden">${esc(M.ui[L].lead)}</p></body></html>`;
 }
 
+// tools/menu-book.mjs (quyển menu kẹp 8.5×11 inch) dùng lại các hàm dựng ở trên
+export { M, ED, TXT, T, T2, esc, yen, l2, img, price, rows, compact, programs, catBlock, band, setsPage, backInfo, notes, br, nb, byCode, OUT };
+const MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 const groups = M.groups;
 const builds = [];
-for (const ed of Object.keys(ED)) {
+if (MAIN) for (const ed of Object.keys(ED)) {
   const segs = groups.map(g => [g.key, g.en.toLowerCase().replace(/\s+/g, "-"), segment(g, ed)]);
   const full = cover(ed) + segs.map(s => s[2]).join("") + setsPage(ed);
   // PDF khách tải trên web: cùng mẫu với menu để bàn + tờ ưu đãi khai trương ở cuối (bỏ sau 25/1/2027)
@@ -186,6 +190,7 @@ for (const ed of Object.keys(ED)) {
   builds.push([`yume-menu-ban-${ed}-uu-dai-khai-truong`, page(ed, openingSheet(ed), "Opening offers")]);
 }
 
+if (MAIN) {
 const chrome = [process.env.CHROME, "C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome"].find((x) => x && (x === process.env.CHROME || fs.existsSync(x))) || "google-chrome";
 const only = (process.argv.find((a) => a.startsWith("--only=")) || "").slice(7);
@@ -204,4 +209,5 @@ if (!process.argv.includes("--no-pdf")) {
   await Promise.all([0, 1, 2].map(async (k) => { while (q.length) await run(q.shift(), k); }));
   for (const [name, , dest] of jobs) if (dest) fs.rmSync(html(name)); // HTML trung gian của bản web, không giữ
   fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+}
 }
