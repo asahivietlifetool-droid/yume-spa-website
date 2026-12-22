@@ -345,7 +345,7 @@ window.YUME_MENU = {
       hb: { ja: "チップ代別・税込", vi: "chưa gồm tip · gồm thuế", en: "tips extra · tax incl." },
       lead: { ja: "お時間をいただくモデル施術のため、モデル価格でご案内しています。", vi: "Làm mẫu cần nhiều thời gian hơn, nên tiệm áp dụng giá dành cho người làm mẫu.", en: "Model appointments take longer, so they come at model prices." },
       who: { ja: "お時間に余裕のある方、さまざまなネイルデザインを楽しみたい方におすすめです。学生の方はもちろん、どなたでもお申し込みいただけます。", vi: "Phù hợp với bạn có thời gian rảnh và thích thử nhiều mẫu nail khác nhau. Học sinh, sinh viên hay bất kỳ ai cũng có thể đăng ký.", en: "Ideal if you have time to spare and enjoy trying different nail designs. Students and everyone else are welcome to apply." },
-      // CẦN GIÁM ĐỐC XÁC NHẬN phạm vi 載せ放題 (màu, kiểu vẽ nào nằm trong giá). Đang dùng câu an toàn do ChatGPT đề xuất.
+      // CẦN GIÁM ĐỐC XÁC NHẬN phạm vi のせ放題 (màu, kiểu vẽ nào nằm trong giá). Đang dùng câu an toàn do ChatGPT đề xuất.
       scopeConfirm: true,
       scope: { ja: "対象ジェルカラー・対象アートの範囲内でお楽しみいただけるメニューです。パーツ・ストーン・3Dアート・長さ出し（チップ）・オフは別料金となります。", vi: "Thoải mái chọn trong các màu gel và kiểu vẽ thuộc danh mục áp dụng. Đá, phụ kiện, vẽ 3D, nối móng (tip) và tháo gel tính riêng.", en: "Enjoy as much as you like within the eligible gel colours and art styles. Parts, stones, 3D art, tip extensions and removal are charged separately." },
       tipNote: { ja: "チップ（長さ出し）をつける場合は、1本 ¥500〜承ります。所要時間が長くなる場合があります。", vi: "Nối móng (tip): từ ¥500 mỗi móng; thời gian có thể lâu hơn.", en: "Tip extensions are from ¥500 per nail and may add time." },
@@ -364,7 +364,7 @@ window.YUME_MENU = {
         { s: { ja: "シンプルデザイン", vi: "Mẫu đơn giản", en: "Simple design" }, n: { ja: "モデル シンプルデザイン", vi: "Làm mẫu · mẫu đơn giản", en: "Model · simple design" }, dur: { ja: "約3時間30分", vi: "khoảng 3 giờ 30 phút", en: "about 3 h 30 min" }, min: 210, price: 2500, from: true },
         { s: { ja: "フレンチ・グラデーション", vi: "French · ombre", en: "French · gradient" }, n: { ja: "モデル フレンチ・グラデーション", vi: "Làm mẫu · French, ombre", en: "Model · French or gradient" }, dur: { ja: "約3時間30分", vi: "khoảng 3 giờ 30 phút", en: "about 3 h 30 min" }, min: 210, price: 3500, from: true },
         { s: { ja: "持ち込みデザイン", vi: "Mẫu bạn mang đến", en: "Your own design" }, n: { ja: "モデル 持ち込みデザイン", vi: "Làm mẫu · mẫu bạn mang đến", en: "Model · your own design" }, dur: { ja: "3時間30分以上", vi: "từ 3 giờ 30 phút", en: "3 h 30 min or more" }, min: 210, price: 6500, from: true },
-        { star: true, s: { ja: "ジェル載せ放題", vi: "Gel thoải mái", en: "Unlimited gel art" }, sd: { ja: "チップ代は含みません", vi: "Chưa gồm tiền nối tip", en: "Tips not included" }, n: { ja: "モデル ジェル載せ放題（チップ代別）", vi: "Làm mẫu · gel thoải mái (chưa gồm tip)", en: "Model · unlimited gel art (tips extra)" }, dur: { ja: "約2時間30分", vi: "khoảng 2 giờ 30 phút", en: "about 2 h 30 min" }, min: 150, price: 5500, from: true },
+        { star: true, s: { ja: "ジェルのせ放題", vi: "Gel thoải mái", en: "Unlimited gel art" }, sd: { ja: "チップ代は含みません", vi: "Chưa gồm tiền nối tip", en: "Tips not included" }, n: { ja: "モデル ジェルのせ放題（チップ代別）", vi: "Làm mẫu · gel thoải mái (chưa gồm tip)", en: "Model · unlimited gel art (tips extra)" }, dur: { ja: "約2時間30分", vi: "khoảng 2 giờ 30 phút", en: "about 2 h 30 min" }, min: 150, price: 5500, from: true },
         { addon: true, n: { ja: "モデル チップ（長さ出し）1本", vi: "Làm mẫu · nối 1 móng (tip)", en: "Model · tip extension (per nail)" }, price: 500, from: true }
       ]
     }

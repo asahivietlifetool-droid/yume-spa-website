@@ -54,7 +54,7 @@ export function modelTopbar(h) {
 }
 
 // Ô giá nổi bật trong cột chữ của ảnh lớn (19/12/2026, thay nhãn tròn trên ảnh – ChatGPT YUME-OPEN-02: không đặt giá ¥2,500
-// ngay trên ảnh mẫu có đá/parts). Hai dòng: giá thấp nhất (シンプル) và món nổi bật (ジェル載せ放題, チップ代別).
+// ngay trên ảnh mẫu có đá/parts). Hai dòng: giá thấp nhất (シンプル) và món nổi bật (ジェルのせ放題, チップ代別).
 export function modelHero(h) {
   const c = modelCat(h.M); const { star, min } = parts(c); const L = (o) => (o && (o[h.lang] ?? o.ja)) || "";
   const cheap = c.items.find((it) => !it.addon && it.price === min);

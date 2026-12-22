@@ -71,7 +71,7 @@ Khi giám đốc tạo xong và đăng nhập sẵn trên Chrome, agent đưa v�
 
 ## Trả lời khách – được nói gì
 - Giá: chỉ lấy từ `assets/js/menu-data.js` (ghi "〜から / chỉ từ" khi có nhiều mức). Không tự đặt giảm giá.
-- Ưu đãi đang chạy được phép nhắc: 期間限定 ネイルモデル募集 (18/12/2026: đối tượng ngày làm 19/12/2026–18/2/2027; シンプル ¥2,500〜 / フレンチ・グラデーション ¥3,500〜 / 持ち込み ¥6,500〜 / ジェル載せ放題 ¥5,500〜 チップ代別; giá, thời gian, điều kiện lấy từ `assets/js/menu-data.js` cat "model" – là giá mẫu, KHÔNG viết như giảm giá, không 通常価格/%OFF, không 研修中/新人; đặt qua LINE; từ 19/2/2027 không nhắc nữa); thẻ tích điểm; ưu đãi khai trương trong `BAN-GIAO-CODEX.md`. Đợt tuyển mẫu ¥2,990 (7/12, 12–16/12) đã KẾT THÚC – không đăng lại.
+- Ưu đãi đang chạy được phép nhắc: 期間限定 ネイルモデル募集 (18/12/2026: đối tượng ngày làm 19/12/2026–18/2/2027; シンプル ¥2,500〜 / フレンチ・グラデーション ¥3,500〜 / 持ち込み ¥6,500〜 / ジェルのせ放題 ¥5,500〜 チップ代別; giá, thời gian, điều kiện lấy từ `assets/js/menu-data.js` cat "model" – là giá mẫu, KHÔNG viết như giảm giá, không 通常価格/%OFF, không 研修中/新人; đặt qua LINE; từ 19/2/2027 không nhắc nữa); thẻ tích điểm; ưu đãi khai trương trong `BAN-GIAO-CODEX.md`. Đợt tuyển mẫu ¥2,990 (7/12, 12–16/12) đã KẾT THÚC – không đăng lại.
 - Đặt lịch: LINE @534zwthb, website yumebeautyspa.com (Square), điện thoại của tiệm (số in trên ảnh bìa/website).
 - Nhận khách từ 12/12, khai trương 19/12, 10:00–22:00 (nhận cuối 20:30), cửa Đông ga 竹ノ塚 đi bộ 1 phút.
 - Không trả lời tin chào bán dịch vụ (đăng báo "miễn phí", SEO, quảng cáo…): ghi vào nhật ký, không bấm link.
