@@ -3,6 +3,7 @@
 import { analyze, hasAny, matchOne } from "./text.js";
 import { idByCode } from "./kb.js";
 import { modelAsked, modelActive } from "./campaign.js";
+import { asksOnce, asksTips, asksMoney, faceWord, hairWord } from "./guide.js";
 
 const W = {
   // --- Chuyển nhân viên ---
@@ -137,7 +138,7 @@ const W = {
     "pahaba", "pahabain", "extension po",
   ],
   foot: ["フット", "足", "ペディ", "foot", "feet", "toe", "toes", "pedicure", "mong chan", "nail chan", "son chan", "gel chan", "lam chan", "paa", "kuko sa paa"],
-  facial: ["フェイシャル", "顔", "エステ", "アクアヴェール", "ルミエール", "アロマリラックス", "プレステージ", "facial", "face", "aqua veil", "lumiere", "da mat", "cham soc da", "mukha", "skin care", "skincare"],
+  facial: ["フェイシャル", "顔", "エステ", "アクアヴェール", "ルミエール", "アロマリラックス", "プレステージ", /làm (da )?mặt/, "facial", "face", "aqua veil", "lumiere", "da mat", "cham soc da", "mukha", "skin care", "skincare"],
   care: ["ネイルケア", "甘皮", "ハンドケア", "nail care", "cuticle", "cham soc mong", "manicure", "da quanh mong"],
   addon: ["オプション", "追加", "パーツ", "ストーン", "3D", "add on", "addon", "add-on", "option", "options", "parts", "stone", "stones", "rhinestone", "da dinh", "dinh da", "phu kien", "tuy chon", "extra"],
   sets: ["セットメニュー", "ハンド&フット", "ハンド＆フット", "ハンドとフット", "combo", "set menu", "hand & foot", "hand and foot", "hand foot set", "beauty set", "luxury set", "special set", "petit set", "プチセット", "hand care set", "ハンドケアセット", "ネイルとフェイシャル", "ネイル＋フェイシャル", "ネイル+フェイシャル", "nail and facial", "nails and facial", "nail + facial", "tay va chan", "tay chan"],
@@ -438,6 +439,17 @@ function routeIntent(text, opts = {}) {
   // đến trễ / hỏi ngôn ngữ, trước giá – thời gian – còn chỗ (câu "載せ放題はいくら？" là hỏi đợt làm mẫu, không phải giá thường).
   // Sau hạn bỏ qua dòng này → định tuyến như trước.
   if (modelAsked(a) && modelActive(opts.now)) return r("model");
+  // "1 lần là xong?" / mấy lần / chuẩn bị gì, kiêng gì (guide.js, 23/12/2026). Đứng trước bảng gói và bảng lông nam: câu hỏi là số lần,
+  // không phải giá. Hỏi tiền, hỏi móng, đặt lịch, còn chỗ → định tuyến như trước.
+  if (!asksMoney(a) && !has(a, "availStrong") && !has(a, "scope")) {
+    const kind = asksOnce(a) || (has(a, "longevity") && (has(a, "light") || has(a, "facial"))) ? "once" : asksTips(a) ? "tips" : null;
+    if (kind && !(kind === "tips" && has(a, "booking"))) {
+      const hair = has(a, "light") || hairWord(a);
+      const face = !hair && (has(a, "facial") || has(a, "skinTopic") || faceWord(a));
+      const nail = !hair && !face && (has(a, "nailTopic") || has(a, "nail") || flags.off || flags.tips || flags.foot);
+      if (!nail) return r(kind, { cat: hair ? "light" : face ? "facial" : null });
+    }
+  }
   if (has(a, "longevity")) return r("longevity");
   if (has(a, "repair")) return r("repair");
   if (has(a, "nailCondition")) return r("nailCondition");

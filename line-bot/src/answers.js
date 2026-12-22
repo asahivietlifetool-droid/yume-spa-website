@@ -5,6 +5,7 @@ import { KB } from "./kb-data.js";
 import { item, itemsOf, nameOf, catName, catNote, priceText, durText, lastStart, yen } from "./kb.js";
 import { bubbles, buttonLabel } from "./consult.js";
 import { modelBubbles, modelGreetingLine } from "./campaign.js";
+import { ONCE_TEXT, TIPS_TEXT, GUIDE_URL, guideTopic } from "./guide.js";
 
 // ---------- Tiện ích ----------
 const L = (o, lang) => o[lang] ?? o.en;
@@ -122,6 +123,15 @@ const QR = {
   cProgram: { label: { ja: "Yume プリヴェ", vi: "Yume Privé", en: "Yume Privé", tl: "Yume Privé" }, data: "a=cat&c=program" },
   cMens: { label: { ja: "メンズフェイシャル", vi: "Da mặt cho nam", en: "Men's facials", tl: "Men's facials" }, data: "a=cat&c=mens" },
   cMenlight: { label: { ja: "メンズムダ毛ケア", vi: "Lông cho nam", en: "Men's hair care", tl: "Men's hair care" }, data: "a=cat&c=menlight" },
+  // Trang giải thích cho khách mới (src/guide.js, 23/12/2026)
+  onceFace: { label: { ja: "1回で変わる？", vi: "1 lần có đủ không?", en: "Is one enough?", tl: "Sapat ba ang isa?" }, data: "a=once&c=facial" },
+  onceHair: { label: { ja: "1回で終わる？", vi: "1 lần là xong?", en: "Is one visit enough?", tl: "Isang bisita, sapat?" }, data: "a=once&c=light" },
+  tipsFace: { label: { ja: "前とあとのお手入れ", vi: "Lưu ý trước, sau", en: "Before & after tips", tl: "Bago at pagkatapos" }, data: "a=tips&c=facial" },
+  tipsHair: { label: { ja: "前とあとのお手入れ", vi: "Lưu ý trước, sau", en: "Before & after tips", tl: "Bago at pagkatapos" }, data: "a=tips&c=light" },
+  pickFace: { label: { ja: "フェイシャル", vi: "Da mặt", en: "Facials", tl: "Facial" }, data: (ctx) => `a=${ctx.guideKind}&c=facial` },
+  pickHair: { label: { ja: "ムダ毛ケア", vi: "Chăm sóc lông", en: "Body hair care", tl: "Hair care" }, data: (ctx) => `a=${ctx.guideKind}&c=light` },
+  guideFace: { label: { ja: "くわしく見る（Web）", vi: "Xem kỹ hơn (web)", en: "Read more (web)", tl: "Basahin pa (web)" }, uri: (ctx) => L(GUIDE_URL.face, ctx.lang) },
+  guideHair: { label: { ja: "くわしく見る（Web）", vi: "Xem kỹ hơn (web)", en: "Read more (web)", tl: "Basahin pa (web)" }, uri: (ctx) => L(GUIDE_URL.hair, ctx.lang) },
   courses: { label: { ja: "回数コース", vi: "Gói nhiều lần", en: "Visit courses", tl: "Visit courses" }, data: "a=courses" },
 };
 export const QR_LABELS = QR;
@@ -280,13 +290,13 @@ const VIO_NOTE = {
 };
 // Nút dưới bảng da mặt / chăm sóc lông: đi tiếp sang nhóm gần nhất (menu bản 3, 21/12/2026)
 const CARE_QR = {
-  facial: ["note", "courses", "cSpecial", "cProgram", "cMens", "cSet", "offer", "book", "menu", "staff"],
-  special: ["note", "cFacial", "cProgram", "book", "menu", "staff"],
+  facial: ["note", "onceFace", "tipsFace", "courses", "cSpecial", "cProgram", "cMens", "cSet", "offer", "book", "menu", "staff"],
+  special: ["note", "onceFace", "tipsFace", "cFacial", "cProgram", "book", "menu", "staff"],
   program: ["note", "cFacial", "cSpecial", "menu", "staff"],
-  mens: ["note", "courses", "cMenlight", "book", "menu", "staff"],
-  light: ["note", "courses", "cMenlight", "cKids", "book", "menu", "staff"],
-  menlight: ["note", "courses", "cMens", "menu", "staff"],
-  kids: ["note", "courses", "cLight", "book", "menu", "staff"],
+  mens: ["note", "onceFace", "tipsFace", "courses", "cMenlight", "book", "menu", "staff"],
+  light: ["note", "onceHair", "tipsHair", "courses", "cMenlight", "cKids", "book", "menu", "staff"],
+  menlight: ["note", "onceHair", "tipsHair", "courses", "cMens", "menu", "staff"],
+  kids: ["note", "onceHair", "tipsHair", "courses", "cLight", "book", "menu", "staff"],
 };
 /** Nhóm có lưu ý ngắn + nút 注意事項 (toàn văn). */
 export const hasShortNote = (c) => !!SHORT_NOTE[c];
@@ -478,6 +488,26 @@ export const A = {
     }, lang);
     return msg(ctx, join(head, h1, face, h2, hair, end), ["cFacial", "cLight", "cProgram", "menu", "staff"]);
   },
+
+  /** "1 lần là xong mà?" / mấy lần / có mọc lại không (guide.js). ctx.cat = facial | light | null (chưa rõ → hỏi lại bằng nút). */
+  once(ctx) {
+    const t = guideTopic(ctx.cat);
+    const keys = { face: ["guideFace", "tipsFace", "cFacial", "courses", "book", "staff"], hair: ["guideHair", "tipsHair", "cLight", "courses", "book", "staff"], both: ["pickFace", "pickHair", "menu", "staff"] }[t];
+    return msg({ ...ctx, guideKind: "once" }, L(ONCE_TEXT[t], ctx.lang), keys);
+  },
+
+  /** Chuẩn bị trước khi đến, kiêng gì, chăm ở nhà (guide.js). */
+  tips(ctx) {
+    const t = guideTopic(ctx.cat);
+    const keys = { face: ["guideFace", "onceFace", "cFacial", "book", "staff"], hair: ["guideHair", "onceHair", "cLight", "book", "staff"], both: ["pickFace", "pickHair", "menu", "staff"] }[t];
+    return msg({ ...ctx, guideKind: "tips" }, L(TIPS_TEXT[t], ctx.lang), keys);
+  },
+
+  // Tên riêng cho câu mẫu của nhân viên (/admin)
+  onceFace: (ctx) => A.once({ ...ctx, cat: "facial" }),
+  onceHair: (ctx) => A.once({ ...ctx, cat: "light" }),
+  tipsFace: (ctx) => A.tips({ ...ctx, cat: "facial" }),
+  tipsHair: (ctx) => A.tips({ ...ctx, cat: "light" }),
 
   sets(ctx) {
     const lang = ctx.lang;
@@ -988,6 +1018,10 @@ export const STAFF_TEMPLATES = [
   ["parking", "駐車場 / Bãi đỗ xe"],
   ["payment", "お支払い / Thanh toán"],
   ["repair", "亀裂補修 / Sửa móng nứt"],
+  ["onceFace", "フェイシャルは1回で変わる？ / Làm mặt 1 lần"],
+  ["onceHair", "ムダ毛ケアは1回で終わる？ / Triệt lông 1 lần"],
+  ["tipsFace", "フェイシャルの前とあと / Lưu ý trước, sau khi làm mặt"],
+  ["tipsHair", "ムダ毛ケアの前とあと / Lưu ý trước, sau khi làm lông"],
   ["consultNail", "ネイルの相談 / Tư vấn móng"],
   ["consultFacial", "肌の相談 / Tư vấn da mặt"],
 ];
@@ -1014,5 +1048,8 @@ ${line}`;
       else out.push(line);
     }
   }
+  // Nhân viên chép chữ nên không có nút → thêm dòng liên kết trang giải thích
+  const g = /^(?:once|tips)(Face|Hair)$/.exec(key);
+  if (g) out[0] += `\n${L(GUIDE_URL[g[1].toLowerCase()], lang)}`;
   return out;
 }

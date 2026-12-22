@@ -27,6 +27,7 @@ const POSTBACK_INTENT = {
   menu: "menu", book: "booking", access: "access", hours: "hours", handoff: "handoff", resume: "resume",
   nail: "consultNail", facial: "consultFacial", consult: "consult", opening: "opening", off: "off", cat: "category",
   aic: "aiConsent", note: "note", availreq: "availCheck", courses: "courseInfo",
+  once: "once", tips: "tips",
 };
 // Nhóm hợp lệ cho nút postback a=cat&c=… (bảng nhóm trong chat, YUME-LINE-UX-01)
 const CAT_IDS = new Set(KB.cats.map((c) => c.id));
@@ -169,6 +170,10 @@ export async function handleEvent(ev, deps) {
     if (intent === "category") {
       ctx.cat = p.get("c");
       if (ctx.cat !== "set" && !CAT_IDS.has(ctx.cat)) intent = null;
+    }
+    if (intent === "once" || intent === "tips") {
+      ctx.cat = p.get("c");
+      if (!CAT_IDS.has(ctx.cat)) intent = null;
     }
     if (intent === "note") {
       ctx.noteCat = p.get("c");
