@@ -39,7 +39,7 @@ Trên trang: ảnh móng ghi 「当店施術例」 kèm câu 「デザイン例�
 | `photos/yume-room-800/1600` | 01 · 42a46890 (phòng chăm sóc da: giường, hoa hồng, kệ sơn gel phía sau; cắt 16:9) | Nền dải đặt lịch (RESERVATION) từ 19/12/2026 – thay ảnh mạng `salon-1400` (giám đốc: "không phải quán tôi") |
 | `photos/yume-colors-700/1400` | 01 · 958206939… (bảng màu gel) | Mục コンセプト |
 | `photos/yume-lounge-700/1400` | 01 · b70dd44a (sofa chờ) | Mục コンセプト |
-| `photos/yume-front-700/1280` | 01 · ảnh mặt tiền buổi tối (đầu người trong cửa kính đã làm mờ) | Mục アクセス |
+| `photos/yume-entrance-700/1280` | 01 · ảnh cửa kính buổi tối, không có người (IMG_4063, chỉnh sáng nhẹ) | Mục アクセス, từ 23/12/2026 |
 | `gallery/space-salon` | 01 · 957156849… (toàn cảnh, **có cây thông**) | Gallery đến 23/12/2026 (giữ tệp) |
 | `gallery/space-beds` | Giám đốc gửi 23/12/2026, ảnh 3 (tăng sáng, làm mờ họ tên trên giấy chứng nhận) | Gallery |
 | `gallery/space-lounge` | 01 · 428e7590 (góc chờ, hoa lan) | Gallery |
