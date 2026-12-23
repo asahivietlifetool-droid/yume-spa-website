@@ -70,3 +70,12 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Không mua quảng cáo.
 - Giám đốc cho ẩn bài ngoài menu của ngày 21/12: đã lưu trữ (không xóa) trên Instagram và Threads, kiểm lại không còn hiện.
 - Kiểm lại theo yêu cầu giám đốc: bài và ảnh cũ trên FB 3 Trang, Instagram, Threads, X, Google còn nguyên. Quy tắc: "tạm dừng ảnh móng" là không đăng mới, giữ nguyên bài cũ.
+
+## 23/12/2026 sáng – bộ 3 ảnh móng cuối năm (giám đốc giao đăng)
+- Giám đốc: ba ảnh đều là móng quán làm; ảnh có hình nhân vật dán thì chỉ xóa hình dán; đăng lên các nền tảng, viết hay, có địa chỉ.
+- Đã đăng, mỗi nơi 3 ảnh: Instagram (p/DhRaC98H2CI), Threads (post/DhRanbdGKbf), FB 竹ノ塚 (Nhật), FB YUME SPA (Việt), FB Tokyo (Anh), X (status/2135542653903348030), Google (nút Tìm hiểu thêm → /menu/, utm_campaign=nail_yearend2026).
+- TikTok: đã gửi 3 ảnh, có khai báo quảng bá thương hiệu của quán; lúc ghi còn chờ TikTok duyệt, chưa ai xem được.
+- Chưa đăng: LINE.
+- Chữ: mở bằng câu "chọn bộ nào", tả từng bộ, mời gửi ảnh qua LINE để đặt, giá アート入り ¥6,600〜, khối tên quán + ga + địa chỉ + giờ. X dùng địa chỉ rút gọn.
+- Bài FB không dán link website (hết lượt link tháng này). Threads tắt tự chia sẻ sang story Instagram cho riêng bài này.
+- Không ghi tên nhân vật trong chữ. Không mua quảng cáo.
