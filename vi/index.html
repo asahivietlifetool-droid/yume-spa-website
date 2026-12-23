@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/style.css?v=b41177ee">
+  <link rel="stylesheet" href="../assets/css/style.css?v=84d5c83e">
   <link rel="stylesheet" href="../assets/css/model.css?v=f484a2b8">
   <script type="application/ld+json">
   {
@@ -173,10 +173,10 @@
       <h1 id="hero-title" class="reveal-title" data-i18n="hero.title">Một khoảng lặng đẹp như mơ.</h1>
       <p class="hero-lead" data-i18n="hero.lead">Salon nail và chăm sóc da mặt, đi bộ 1 phút từ ga Takenotsuka, Tokyo.</p>
       <p class="hero-open" data-i18n="hero.open">Ưu đãi khai trương đến 25/1/2027 · Lần đầu: gel một màu từ ¥4,500</p>
-      <!-- 4 nút lớn (giám đốc 19/12/2026): WEB予約 · メニュー・料金 · LINE · Googleマップ; lưới 2×2 -->
+      <!-- 4 nút lớn (giám đốc 19/12/2026), lưới 2×2. 23/12: メニュー・料金 đổi thành ネイル施術例 (→ #designs) vì trùng với nút メニュー ở thanh dưới / menu trên cùng -->
       <div class="hero-actions hero-actions-4">
         <a class="btn btn-dark" id="cta-line" href="#booking" data-i18n="cta.web">Đặt lịch online</a>
-        <a class="btn btn-line-dark hero-menu" href="menu/" data-i18n="nav.price">Bảng giá</a>
+        <a class="btn btn-line-dark hero-designs" href="#designs" data-i18n="cta.designs">Xem mẫu móng</a>
         <a class="btn btn-line-dark js-line" href="https://line.me/R/ti/p/@534zwthb" target="_blank" rel="noopener" data-i18n="cta.line">Nhắn LINE</a>
         <a class="btn btn-line-dark js-tel" href="tel:+817028136693" data-i18n="cta.tel" hidden>Gọi điện</a>
         <a class="btn btn-line-dark hero-map" href="https://www.google.com/maps?cid=10276560440520517902" target="_blank" rel="noopener" data-i18n="cta.map">Google Maps</a>
@@ -240,28 +240,28 @@
     </ul>
   </section>
 
-  <!-- Dải móng quán làm, kéo ngang (ảnh thật, 18/12/2026; thứ tự xen kẽ màu). Nguồn: assets/img/photos/CREDITS.md -->
-  <section class="designs" aria-labelledby="designs-title">
+  <!-- Dải móng quán làm, kéo ngang (ảnh thật, 18/12/2026; thứ tự xen kẽ màu). Nguồn: assets/img/photos/CREDITS.md. Bấm ảnh → bảng giá đúng loại (23/12): theo mục có ảnh đó trong menu-data.js, không có thì A3 -->
+  <section class="designs" id="designs" aria-labelledby="designs-title">
     <div class="wrap ds-head">
       <h2 class="h-bar" id="designs-title" data-i18n="ds.title">Mẫu tiệm đã làm</h2>
-      <p class="note" data-i18n="ds.note">Móng do Yume làm. Đây là mẫu tham khảo; giá thay đổi theo phụ kiện và kiểu vẽ.</p>
+      <p class="note" data-i18n="ds.note">Bấm vào ảnh để xem giá. Giá thay đổi theo phụ kiện và kiểu vẽ.</p>
     </div>
     <ul class="ds-strip">
-        <li><img src="../assets/img/menu/yume-n-silver-french-360.webp" srcset="../assets/img/menu/yume-n-silver-french-360.webp 360w, ../assets/img/menu/yume-n-silver-french-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="French nhũ bạc đính đá" data-i18n-alt="ds.c15"><span data-i18n="ds.c15">French nhũ bạc đính đá</span></li>
-        <li><img src="../assets/img/menu/yume-n-french-bijou-360.webp" srcset="../assets/img/menu/yume-n-french-bijou-360.webp 360w, ../assets/img/menu/yume-n-french-bijou-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="French đính đá" data-i18n-alt="ds.c13"><span data-i18n="ds.c13">French đính đá</span></li>
-        <li><img src="../assets/img/menu/yume-n-pink-cross-360.webp" srcset="../assets/img/menu/yume-n-pink-cross-360.webp 360w, ../assets/img/menu/yume-n-pink-cross-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Hồng thánh giá 3D" data-i18n-alt="ds.c5"><span data-i18n="ds.c5">Hồng thánh giá 3D</span></li>
-        <li><img src="../assets/img/menu/yume-n-marine-360.webp" srcset="../assets/img/menu/yume-n-marine-360.webp 360w, ../assets/img/menu/yume-n-marine-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Biển xanh 3D" data-i18n-alt="ds.c9"><span data-i18n="ds.c9">Biển xanh 3D</span></li>
-        <li><img src="../assets/img/menu/yume-n-bordeaux-360.webp" srcset="../assets/img/menu/yume-n-bordeaux-360.webp 360w, ../assets/img/menu/yume-n-bordeaux-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Đỏ rượu tráng gương" data-i18n-alt="ds.c1"><span data-i18n="ds.c1">Đỏ rượu tráng gương</span></li>
-        <li><img src="../assets/img/menu/yume-n-xmas-360.webp" srcset="../assets/img/menu/yume-n-xmas-360.webp 360w, ../assets/img/menu/yume-n-xmas-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Vẽ Giáng sinh" data-i18n-alt="ds.c2"><span data-i18n="ds.c2">Vẽ Giáng sinh</span></li>
-        <li><img src="../assets/img/menu/yume-n-yellow-360.webp" srcset="../assets/img/menu/yume-n-yellow-360.webp 360w, ../assets/img/menu/yume-n-yellow-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Móng ngắn màu vàng" data-i18n-alt="ds.c3"><span data-i18n="ds.c3">Móng ngắn màu vàng</span></li>
-        <li><img src="../assets/img/menu/yume-n-pink-360.webp" srcset="../assets/img/menu/yume-n-pink-360.webp 360w, ../assets/img/menu/yume-n-pink-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Hồng trong" data-i18n-alt="ds.c4"><span data-i18n="ds.c4">Hồng trong</span></li>
-        <li><img src="../assets/img/menu/yume-n-beige-360.webp" srcset="../assets/img/menu/yume-n-beige-360.webp 360w, ../assets/img/menu/yume-n-beige-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Be nude" data-i18n-alt="ds.c6"><span data-i18n="ds.c6">Be nude</span></li>
-        <li><img src="../assets/img/menu/yume-n-pearl-360.webp" srcset="../assets/img/menu/yume-n-pearl-360.webp 360w, ../assets/img/menu/yume-n-pearl-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Trắng ngọc trai" data-i18n-alt="ds.c7"><span data-i18n="ds.c7">Trắng ngọc trai</span></li>
-        <li><img src="../assets/img/menu/yume-n-iceblue-360.webp" srcset="../assets/img/menu/yume-n-iceblue-360.webp 360w, ../assets/img/menu/yume-n-iceblue-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Xanh băng đính sao" data-i18n-alt="ds.c8"><span data-i18n="ds.c8">Xanh băng đính sao</span></li>
-        <li><img src="../assets/img/menu/yume-n-autumn-360.webp" srcset="../assets/img/menu/yume-n-autumn-360.webp 360w, ../assets/img/menu/yume-n-autumn-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Màu thu" data-i18n-alt="ds.c10"><span data-i18n="ds.c10">Màu thu</span></li>
-        <li><img src="../assets/img/menu/yume-n-milky-360.webp" srcset="../assets/img/menu/yume-n-milky-360.webp 360w, ../assets/img/menu/yume-n-milky-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Ren trắng sữa" data-i18n-alt="ds.c11"><span data-i18n="ds.c11">Ren trắng sữa</span></li>
-        <li><img src="../assets/img/menu/yume-n-sheer-360.webp" srcset="../assets/img/menu/yume-n-sheer-360.webp 360w, ../assets/img/menu/yume-n-sheer-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Tím mauve trong" data-i18n-alt="ds.c12"><span data-i18n="ds.c12">Tím mauve trong</span></li>
-        <li><img src="../assets/img/menu/yume-n-foot-360.webp" srcset="../assets/img/menu/yume-n-foot-360.webp 360w, ../assets/img/menu/yume-n-foot-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Nail chân" data-i18n-alt="ds.c14"><span data-i18n="ds.c14">Nail chân</span></li>
+        <li><a href="menu/#custom"><img src="../assets/img/menu/yume-n-silver-french-360.webp" srcset="../assets/img/menu/yume-n-silver-french-360.webp 360w, ../assets/img/menu/yume-n-silver-french-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="French nhũ bạc" data-i18n-alt="ds.c15"><span data-i18n="ds.c15">French nhũ bạc</span></a></li>
+        <li><a href="menu/#tips"><img src="../assets/img/menu/yume-n-french-bijou-360.webp" srcset="../assets/img/menu/yume-n-french-bijou-360.webp 360w, ../assets/img/menu/yume-n-french-bijou-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="French đính đá" data-i18n-alt="ds.c13"><span data-i18n="ds.c13">French đính đá</span></a></li>
+        <li><a href="menu/#tips"><img src="../assets/img/menu/yume-n-pink-cross-360.webp" srcset="../assets/img/menu/yume-n-pink-cross-360.webp 360w, ../assets/img/menu/yume-n-pink-cross-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Hồng thánh giá 3D" data-i18n-alt="ds.c5"><span data-i18n="ds.c5">Hồng thánh giá 3D</span></a></li>
+        <li><a href="menu/#tips"><img src="../assets/img/menu/yume-n-marine-360.webp" srcset="../assets/img/menu/yume-n-marine-360.webp 360w, ../assets/img/menu/yume-n-marine-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Biển xanh 3D" data-i18n-alt="ds.c9"><span data-i18n="ds.c9">Biển xanh 3D</span></a></li>
+        <li><a href="menu/#custom"><img src="../assets/img/menu/yume-n-bordeaux-360.webp" srcset="../assets/img/menu/yume-n-bordeaux-360.webp 360w, ../assets/img/menu/yume-n-bordeaux-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Đỏ rượu tráng gương" data-i18n-alt="ds.c1"><span data-i18n="ds.c1">Đỏ rượu tráng gương</span></a></li>
+        <li><a href="menu/#custom"><img src="../assets/img/menu/yume-n-xmas-360.webp" srcset="../assets/img/menu/yume-n-xmas-360.webp 360w, ../assets/img/menu/yume-n-xmas-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Vẽ Giáng sinh" data-i18n-alt="ds.c2"><span data-i18n="ds.c2">Vẽ Giáng sinh</span></a></li>
+        <li><a href="menu/#hand"><img src="../assets/img/menu/yume-n-yellow-360.webp" srcset="../assets/img/menu/yume-n-yellow-360.webp 360w, ../assets/img/menu/yume-n-yellow-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Móng ngắn màu vàng" data-i18n-alt="ds.c3"><span data-i18n="ds.c3">Móng ngắn màu vàng</span></a></li>
+        <li><a href="menu/#fixed"><img src="../assets/img/menu/yume-n-pink-360.webp" srcset="../assets/img/menu/yume-n-pink-360.webp 360w, ../assets/img/menu/yume-n-pink-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Hồng trong" data-i18n-alt="ds.c4"><span data-i18n="ds.c4">Hồng trong</span></a></li>
+        <li><a href="menu/#fixed"><img src="../assets/img/menu/yume-n-beige-360.webp" srcset="../assets/img/menu/yume-n-beige-360.webp 360w, ../assets/img/menu/yume-n-beige-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Be nude" data-i18n-alt="ds.c6"><span data-i18n="ds.c6">Be nude</span></a></li>
+        <li><a href="menu/#custom"><img src="../assets/img/menu/yume-n-pearl-360.webp" srcset="../assets/img/menu/yume-n-pearl-360.webp 360w, ../assets/img/menu/yume-n-pearl-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Trắng ngọc trai" data-i18n-alt="ds.c7"><span data-i18n="ds.c7">Trắng ngọc trai</span></a></li>
+        <li><a href="menu/#custom"><img src="../assets/img/menu/yume-n-iceblue-360.webp" srcset="../assets/img/menu/yume-n-iceblue-360.webp 360w, ../assets/img/menu/yume-n-iceblue-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Xanh băng đính sao" data-i18n-alt="ds.c8"><span data-i18n="ds.c8">Xanh băng đính sao</span></a></li>
+        <li><a href="menu/#fixed"><img src="../assets/img/menu/yume-n-autumn-360.webp" srcset="../assets/img/menu/yume-n-autumn-360.webp 360w, ../assets/img/menu/yume-n-autumn-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Màu thu" data-i18n-alt="ds.c10"><span data-i18n="ds.c10">Màu thu</span></a></li>
+        <li><a href="menu/#custom"><img src="../assets/img/menu/yume-n-milky-360.webp" srcset="../assets/img/menu/yume-n-milky-360.webp 360w, ../assets/img/menu/yume-n-milky-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Ren trắng sữa" data-i18n-alt="ds.c11"><span data-i18n="ds.c11">Ren trắng sữa</span></a></li>
+        <li><a href="menu/#custom"><img src="../assets/img/menu/yume-n-sheer-360.webp" srcset="../assets/img/menu/yume-n-sheer-360.webp 360w, ../assets/img/menu/yume-n-sheer-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Tím mauve trong" data-i18n-alt="ds.c12"><span data-i18n="ds.c12">Tím mauve trong</span></a></li>
+        <li><a href="menu/#foot"><img src="../assets/img/menu/yume-n-foot-360.webp" srcset="../assets/img/menu/yume-n-foot-360.webp 360w, ../assets/img/menu/yume-n-foot-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="Nail chân" data-i18n-alt="ds.c14"><span data-i18n="ds.c14">Nail chân</span></a></li>
     </ul>
   </section>
 
@@ -534,7 +534,7 @@ Từ Hanahata, Hokima: xe buýt Tobu tuyến 竹15 (Take 15), xuống ở bến 
 
 <script src="../assets/js/vendor/gsap.min.js?v=2d26f4c0"></script>
 <script src="../assets/js/vendor/ScrollTrigger.min.js?v=489bcf6d"></script>
-<script src="../assets/js/i18n.js?v=548db32d"></script>
+<script src="../assets/js/i18n.js?v=192d19a9"></script>
 <script src="../assets/js/menu-data.js?v=d5f821cf"></script>
 <script src="../assets/js/gallery.js?v=f4f8b75b"></script>
 <script src="../assets/js/main.js?v=8b39cd7f"></script>

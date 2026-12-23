@@ -382,12 +382,17 @@ details p { color: var(--ink-soft); font-size: .9rem; margin: 0 0 1.1rem; }
 .sv-art { display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 5; background: radial-gradient(120% 90% at 30% 20%, #E9F1EC 0, #BCD3C6 55%, #8FB2A1 100%); }
 .sv-art span { font-family: var(--mincho); font-size: clamp(4rem, 9vw, 7rem); color: rgba(255,255,255,.75); line-height: 1; transform: translateY(-18%); }
 
-.designs { background: var(--paper); padding: clamp(3.5rem, 8vw, 6rem) 0; border-top: 1px solid var(--line); }
+.designs { scroll-margin-top: 1.75rem; background: var(--paper); padding: clamp(3.5rem, 8vw, 6rem) 0; border-top: 1px solid var(--line); }
 .ds-head { padding: 0 clamp(1.25rem, 4vw, 2.5rem); margin-bottom: 1.75rem; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: .4rem 2rem; }
 .ds-head .eyebrow { flex-basis: 100%; margin-bottom: -.2rem; }
 .ds-head h2 { font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
 .ds-strip { list-style: none; margin: 0; padding: 0 clamp(1.25rem, 4vw, 2.5rem) .75rem; display: flex; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: clamp(1.25rem, 4vw, 2.5rem); scrollbar-width: thin; }
 .ds-strip li { flex: 0 0 clamp(150px, 19vw, 220px); scroll-snap-align: start; }
+.ds-strip a { position: relative; display: block; color: inherit; text-decoration: none; }
+/* ảnh mẫu bấm được: mũi tên tròn ở góc ảnh, cùng kiểu .guide-btn */
+.ds-strip a::before { content: ""; position: absolute; z-index: 1; right: .5rem; top: .5rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #141110; }
+.ds-strip a::after { content: ""; position: absolute; z-index: 1; right: 1.27rem; top: 1.2rem; width: .5rem; height: .5rem; border: solid #F2DF9B; border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
+.ds-strip a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .ds-strip img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--paper-warm); }
 .ds-strip span { display: block; margin-top: .45rem; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
 @media (min-width: 1240px) { .ds-strip { padding-left: calc((100vw - var(--wrap)) / 2); scroll-padding-left: calc((100vw - var(--wrap)) / 2); } .ds-head { max-width: var(--wrap); padding: 0; } }

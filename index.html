@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=b41177ee">
+  <link rel="stylesheet" href="assets/css/style.css?v=84d5c83e">
   <link rel="stylesheet" href="assets/css/model.css?v=f484a2b8">
   <script type="application/ld+json">
   {
@@ -174,10 +174,10 @@
 ひとときを。</h1>
       <p class="hero-lead" data-i18n="hero.lead">竹ノ塚駅から徒歩1分。ネイルとフェイシャルケアのサロンです。</p>
       <p class="hero-open" data-i18n="hero.open">オープン記念 初回限定 ワンカラー ¥4,500〜（2027年1月25日まで）</p>
-      <!-- 4 nút lớn (giám đốc 19/12/2026): WEB予約 · メニュー・料金 · LINE · Googleマップ; lưới 2×2 -->
+      <!-- 4 nút lớn (giám đốc 19/12/2026), lưới 2×2. 23/12: メニュー・料金 đổi thành ネイル施術例 (→ #designs) vì trùng với nút メニュー ở thanh dưới / menu trên cùng -->
       <div class="hero-actions hero-actions-4">
         <a class="btn btn-dark" id="cta-line" href="#booking" data-i18n="cta.web">WEB予約</a>
-        <a class="btn btn-line-dark hero-menu" href="menu/" data-i18n="nav.price">メニュー・料金</a>
+        <a class="btn btn-line-dark hero-designs" href="#designs" data-i18n="cta.designs">ネイル施術例</a>
         <a class="btn btn-line-dark js-line" href="https://line.me/R/ti/p/@534zwthb" target="_blank" rel="noopener" data-i18n="cta.line">LINEでご相談</a>
         <a class="btn btn-line-dark js-tel" href="tel:+817028136693" data-i18n="cta.tel" hidden>お電話</a>
         <a class="btn btn-line-dark hero-map" href="https://www.google.com/maps?cid=10276560440520517902" target="_blank" rel="noopener" data-i18n="cta.map">Googleマップ</a>
@@ -241,28 +241,28 @@
     </ul>
   </section>
 
-  <!-- Dải móng quán làm, kéo ngang (ảnh thật, 18/12/2026; thứ tự xen kẽ màu). Nguồn: assets/img/photos/CREDITS.md -->
-  <section class="designs" aria-labelledby="designs-title">
+  <!-- Dải móng quán làm, kéo ngang (ảnh thật, 18/12/2026; thứ tự xen kẽ màu). Nguồn: assets/img/photos/CREDITS.md. Bấm ảnh → bảng giá đúng loại (23/12): theo mục có ảnh đó trong menu-data.js, không có thì A3 -->
+  <section class="designs" id="designs" aria-labelledby="designs-title">
     <div class="wrap ds-head">
       <h2 class="h-bar" id="designs-title" data-i18n="ds.title">当店施術例</h2>
-      <p class="note" data-i18n="ds.note">当店で施術したネイルのデザイン例です。料金は使用するパーツやデザインにより異なります。</p>
+      <p class="note" data-i18n="ds.note">写真を押すと、料金をご覧いただけます。使用するパーツやデザインにより異なります。</p>
     </div>
     <ul class="ds-strip">
-        <li><img src="assets/img/menu/yume-n-silver-french-360.webp" srcset="assets/img/menu/yume-n-silver-french-360.webp 360w, assets/img/menu/yume-n-silver-french-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="フレンチ×ラメ" data-i18n-alt="ds.c15"><span data-i18n="ds.c15">フレンチ×ラメ</span></li>
-        <li><img src="assets/img/menu/yume-n-french-bijou-360.webp" srcset="assets/img/menu/yume-n-french-bijou-360.webp 360w, assets/img/menu/yume-n-french-bijou-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="フレンチ×ビジュー" data-i18n-alt="ds.c13"><span data-i18n="ds.c13">フレンチ×ビジュー</span></li>
-        <li><img src="assets/img/menu/yume-n-pink-cross-360.webp" srcset="assets/img/menu/yume-n-pink-cross-360.webp 360w, assets/img/menu/yume-n-pink-cross-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="ピンク×クロス3D" data-i18n-alt="ds.c5"><span data-i18n="ds.c5">ピンク×クロス3D</span></li>
-        <li><img src="assets/img/menu/yume-n-marine-360.webp" srcset="assets/img/menu/yume-n-marine-360.webp 360w, assets/img/menu/yume-n-marine-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="マリン3Dアート" data-i18n-alt="ds.c9"><span data-i18n="ds.c9">マリン3Dアート</span></li>
-        <li><img src="assets/img/menu/yume-n-bordeaux-360.webp" srcset="assets/img/menu/yume-n-bordeaux-360.webp 360w, assets/img/menu/yume-n-bordeaux-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="ボルドー×ミラー" data-i18n-alt="ds.c1"><span data-i18n="ds.c1">ボルドー×ミラー</span></li>
-        <li><img src="assets/img/menu/yume-n-xmas-360.webp" srcset="assets/img/menu/yume-n-xmas-360.webp 360w, assets/img/menu/yume-n-xmas-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="クリスマスアート" data-i18n-alt="ds.c2"><span data-i18n="ds.c2">クリスマスアート</span></li>
-        <li><img src="assets/img/menu/yume-n-yellow-360.webp" srcset="assets/img/menu/yume-n-yellow-360.webp 360w, assets/img/menu/yume-n-yellow-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="ショート・イエロー" data-i18n-alt="ds.c3"><span data-i18n="ds.c3">ショート・イエロー</span></li>
-        <li><img src="assets/img/menu/yume-n-pink-360.webp" srcset="assets/img/menu/yume-n-pink-360.webp 360w, assets/img/menu/yume-n-pink-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="シアーピンク" data-i18n-alt="ds.c4"><span data-i18n="ds.c4">シアーピンク</span></li>
-        <li><img src="assets/img/menu/yume-n-beige-360.webp" srcset="assets/img/menu/yume-n-beige-360.webp 360w, assets/img/menu/yume-n-beige-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="ヌーディーベージュ" data-i18n-alt="ds.c6"><span data-i18n="ds.c6">ヌーディーベージュ</span></li>
-        <li><img src="assets/img/menu/yume-n-pearl-360.webp" srcset="assets/img/menu/yume-n-pearl-360.webp 360w, assets/img/menu/yume-n-pearl-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="ホワイトパール" data-i18n-alt="ds.c7"><span data-i18n="ds.c7">ホワイトパール</span></li>
-        <li><img src="assets/img/menu/yume-n-iceblue-360.webp" srcset="assets/img/menu/yume-n-iceblue-360.webp 360w, assets/img/menu/yume-n-iceblue-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="アイスブルー×スター" data-i18n-alt="ds.c8"><span data-i18n="ds.c8">アイスブルー×スター</span></li>
-        <li><img src="assets/img/menu/yume-n-autumn-360.webp" srcset="assets/img/menu/yume-n-autumn-360.webp 360w, assets/img/menu/yume-n-autumn-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="オータムカラー" data-i18n-alt="ds.c10"><span data-i18n="ds.c10">オータムカラー</span></li>
-        <li><img src="assets/img/menu/yume-n-milky-360.webp" srcset="assets/img/menu/yume-n-milky-360.webp 360w, assets/img/menu/yume-n-milky-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="ミルキーレース" data-i18n-alt="ds.c11"><span data-i18n="ds.c11">ミルキーレース</span></li>
-        <li><img src="assets/img/menu/yume-n-sheer-360.webp" srcset="assets/img/menu/yume-n-sheer-360.webp 360w, assets/img/menu/yume-n-sheer-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="シアーモーブ" data-i18n-alt="ds.c12"><span data-i18n="ds.c12">シアーモーブ</span></li>
-        <li><img src="assets/img/menu/yume-n-foot-360.webp" srcset="assets/img/menu/yume-n-foot-360.webp 360w, assets/img/menu/yume-n-foot-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="フットネイル" data-i18n-alt="ds.c14"><span data-i18n="ds.c14">フットネイル</span></li>
+        <li><a href="menu/#custom"><img src="assets/img/menu/yume-n-silver-french-360.webp" srcset="assets/img/menu/yume-n-silver-french-360.webp 360w, assets/img/menu/yume-n-silver-french-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="フレンチ×ラメ" data-i18n-alt="ds.c15"><span data-i18n="ds.c15">フレンチ×ラメ</span></a></li>
+        <li><a href="menu/#tips"><img src="assets/img/menu/yume-n-french-bijou-360.webp" srcset="assets/img/menu/yume-n-french-bijou-360.webp 360w, assets/img/menu/yume-n-french-bijou-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="フレンチ×ビジュー" data-i18n-alt="ds.c13"><span data-i18n="ds.c13">フレンチ×ビジュー</span></a></li>
+        <li><a href="menu/#tips"><img src="assets/img/menu/yume-n-pink-cross-360.webp" srcset="assets/img/menu/yume-n-pink-cross-360.webp 360w, assets/img/menu/yume-n-pink-cross-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="ピンク×クロス3D" data-i18n-alt="ds.c5"><span data-i18n="ds.c5">ピンク×クロス3D</span></a></li>
+        <li><a href="menu/#tips"><img src="assets/img/menu/yume-n-marine-360.webp" srcset="assets/img/menu/yume-n-marine-360.webp 360w, assets/img/menu/yume-n-marine-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="マリン3Dアート" data-i18n-alt="ds.c9"><span data-i18n="ds.c9">マリン3Dアート</span></a></li>
+        <li><a href="menu/#custom"><img src="assets/img/menu/yume-n-bordeaux-360.webp" srcset="assets/img/menu/yume-n-bordeaux-360.webp 360w, assets/img/menu/yume-n-bordeaux-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="ボルドー×ミラー" data-i18n-alt="ds.c1"><span data-i18n="ds.c1">ボルドー×ミラー</span></a></li>
+        <li><a href="menu/#custom"><img src="assets/img/menu/yume-n-xmas-360.webp" srcset="assets/img/menu/yume-n-xmas-360.webp 360w, assets/img/menu/yume-n-xmas-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="クリスマスアート" data-i18n-alt="ds.c2"><span data-i18n="ds.c2">クリスマスアート</span></a></li>
+        <li><a href="menu/#hand"><img src="assets/img/menu/yume-n-yellow-360.webp" srcset="assets/img/menu/yume-n-yellow-360.webp 360w, assets/img/menu/yume-n-yellow-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="ショート・イエロー" data-i18n-alt="ds.c3"><span data-i18n="ds.c3">ショート・イエロー</span></a></li>
+        <li><a href="menu/#fixed"><img src="assets/img/menu/yume-n-pink-360.webp" srcset="assets/img/menu/yume-n-pink-360.webp 360w, assets/img/menu/yume-n-pink-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="シアーピンク" data-i18n-alt="ds.c4"><span data-i18n="ds.c4">シアーピンク</span></a></li>
+        <li><a href="menu/#fixed"><img src="assets/img/menu/yume-n-beige-360.webp" srcset="assets/img/menu/yume-n-beige-360.webp 360w, assets/img/menu/yume-n-beige-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="ヌーディーベージュ" data-i18n-alt="ds.c6"><span data-i18n="ds.c6">ヌーディーベージュ</span></a></li>
+        <li><a href="menu/#custom"><img src="assets/img/menu/yume-n-pearl-360.webp" srcset="assets/img/menu/yume-n-pearl-360.webp 360w, assets/img/menu/yume-n-pearl-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="ホワイトパール" data-i18n-alt="ds.c7"><span data-i18n="ds.c7">ホワイトパール</span></a></li>
+        <li><a href="menu/#custom"><img src="assets/img/menu/yume-n-iceblue-360.webp" srcset="assets/img/menu/yume-n-iceblue-360.webp 360w, assets/img/menu/yume-n-iceblue-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="アイスブルー×スター" data-i18n-alt="ds.c8"><span data-i18n="ds.c8">アイスブルー×スター</span></a></li>
+        <li><a href="menu/#fixed"><img src="assets/img/menu/yume-n-autumn-360.webp" srcset="assets/img/menu/yume-n-autumn-360.webp 360w, assets/img/menu/yume-n-autumn-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="オータムカラー" data-i18n-alt="ds.c10"><span data-i18n="ds.c10">オータムカラー</span></a></li>
+        <li><a href="menu/#custom"><img src="assets/img/menu/yume-n-milky-360.webp" srcset="assets/img/menu/yume-n-milky-360.webp 360w, assets/img/menu/yume-n-milky-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="ミルキーレース" data-i18n-alt="ds.c11"><span data-i18n="ds.c11">ミルキーレース</span></a></li>
+        <li><a href="menu/#custom"><img src="assets/img/menu/yume-n-sheer-360.webp" srcset="assets/img/menu/yume-n-sheer-360.webp 360w, assets/img/menu/yume-n-sheer-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="シアーモーブ" data-i18n-alt="ds.c12"><span data-i18n="ds.c12">シアーモーブ</span></a></li>
+        <li><a href="menu/#foot"><img src="assets/img/menu/yume-n-foot-360.webp" srcset="assets/img/menu/yume-n-foot-360.webp 360w, assets/img/menu/yume-n-foot-720.webp 720w" sizes="220px" width="360" height="450" loading="lazy" decoding="async" alt="フットネイル" data-i18n-alt="ds.c14"><span data-i18n="ds.c14">フットネイル</span></a></li>
     </ul>
   </section>
 
@@ -537,7 +537,7 @@ Yume Beauty Spa &amp; Nail は、
 
 <script src="assets/js/vendor/gsap.min.js?v=2d26f4c0"></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js?v=489bcf6d"></script>
-<script src="assets/js/i18n.js?v=548db32d"></script>
+<script src="assets/js/i18n.js?v=192d19a9"></script>
 <script src="assets/js/menu-data.js?v=d5f821cf"></script>
 <script src="assets/js/gallery.js?v=f4f8b75b"></script>
 <script src="assets/js/main.js?v=8b39cd7f"></script>
