@@ -93,7 +93,7 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 
 ## 23/12/2026 chiều – đổi kiểu đăng bài da mặt trên Facebook (giám đốc yêu cầu)
 - Giám đốc: "Không rõ toàn ảnh không làm nổi bật được các gói. Thay đổi phong cách đăng". Lý do: ba ảnh dọc bị Facebook cắt, giá các gói nằm trong chữ phải bấm "Xem thêm" mới thấy.
-- Kiểu mới: 4 ảnh vuông 1080×1080, mỗi ảnh một gói. Phía trên là ảnh thật chụp tại quán; phía dưới nền trắng: nhu cầu của khách, tên gói thật to, bước chính, giá đã gồm thuế, thời gian. Chừa 60 px trên và dưới vì Facebook trên máy tính vẫn cắt nhẹ.
+- Kiểu mới: 4 ảnh vuông 1080×1080, mỗi ảnh một gói. Phía trên là ảnh thật chụp tại quán; phía dưới nền trắng: nhu cầu của khách, tên gói thật to, bước chính, giá đã gồm thuế, thời gian. Chừa 60 px trên và dưới phòng khi bị cắt mép (khung xem trước có cắt nhẹ); trên trang thật cả 4 ảnh hiện đủ, không bị cắt.
 - Đã sửa thẳng trong bài đăng sáng nay (không xóa, không đăng trùng) trên 3 Trang: 竹ノ塚 (Nhật), YUME SPA (Việt), Tokyo (Anh). Chữ kèm bài viết lại: mỗi gói một đoạn, nói rõ khác gói kia ở đâu.
 - Bỏ chữ 引き締め trên ảnh gói クリスタル (nghe như hứa se lỗ chân lông), chỉ ghi 毛穴クレンジング＋パック. Giá, thời gian, tên gói lấy đúng theo menu.
 - Chưa đổi: Instagram, X, TikTok (không thay ảnh được trong bài đã đăng) và Google.
