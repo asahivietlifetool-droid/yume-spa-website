@@ -4,6 +4,7 @@ import { analyze, hasAny, matchOne } from "./text.js";
 import { idByCode } from "./kb.js";
 import { modelAsked, modelActive } from "./campaign.js";
 import { asksOnce, asksTips, asksMoney, faceWord, hairWord } from "./guide.js";
+import { staffRequest, asksPhone } from "./handoff.js";
 
 const W = {
   // --- Chuyển nhân viên ---
@@ -16,7 +17,7 @@ const W = {
     "talk to staff", "speak to staff", "talk to a human", "talk to human", "speak to a human", "real person", "live agent", "human please", "a human",
     "tao po", "totoong tao", "kausapin ang staff", "makausap ang staff", "pakausap", "staff po",
   ],
-  handoffWeak: ["スタッフ", "店員", "担当者", "店長", "human", "staff", "someone", "operator", "agent", "representative", "manager", "kausap", "makausap", "kausapin", "chu tiem"],
+  handoffWeak: ["スタッフ", "店員", "担当者", "店長", "human", "staff", "operator", "agent", "representative", "manager", "kausap", "makausap", "kausapin", "chu tiem"],
   handoffVerb: [
     "話したい", "相談したい", "つないで", "繋いで", "代わって", "かわって", "呼んで", "お願い", "対応して",
     "gap", "noi chuyen", "lien he", "ket noi", "cho gap", "muon gap", "chuyen",
@@ -38,12 +39,12 @@ const W = {
   // --- Đặt lịch ---
   cancel: [
     "キャンセル", "取り消", "取消", "予約の変更", "予約を変更", "日程の変更", "日時の変更", "時間の変更", "変更したい",
-    "huy lich", "huy hen", "huy dat", "doi lich", "doi gio", "doi ngay",
-    "cancel", "cancellation", "reschedule", "change my booking", "change my appointment", "change the time", "change the date",
-    "kanselahin", "i cancel", "ipa cancel", "palitan ang oras", "palitan ang schedule", "ilipat ang schedule",
+    "huy lich", "huy hen", "doi hen", "huy dat", "doi lich", "doi gio", "doi ngay",
+    "cancel", "cancellation", "reschedule", "change my booking", "change my appointment", "change the time", "change the date", "move my appointment", "move my booking", / (?:can|could) (?:i|you|u|we) move my \d/, "ずらせ", "ずらし",
+    "kanselahin", "i cancel", "ipa cancel", "palitan ang oras", "palitan ang schedule", "ilipat ang schedule", / paki ?move (?:[a-z]+ ){0,3}sched/,
   ],
   // --- Câu hay gặp ở tiệm nail (góp ý ChatGPT 1/12) ---
-  late: ["遅れ", "遅刻", "間に合わ", "den tre", "toi tre", "den muon", "bi tre", "running late", "be late", "i'll be late", "im late", "male po", "mahuhuli", "late po"],
+  late: ["遅れ", "遅刻", "間に合わ", "den tre", "toi tre", "den muon", "bi tre", "running late", "be late", "i'll be late", "im late", "male po", "mahuhuli", "late po", "late ako", / (?:tre|muon) (?:tam |khoang |co |chut |mot chut |xiu |\d)/, / \d+ ?(?:min|mins|minutes) late /, / late (?:po )?(?:ako )?(?:mga )?\d/],
   repair: ["亀裂", "ヒビ", "ひび", "割れ", "折れ", "欠け", "補修", "リペア", "sua mong", "mong bi gay", "mong gay", "mong nut", "nut mong", "gay mong", "bi gay", "bi nut", "bi me", "broken nail", "cracked", "crack", "repair", "basag", "sira ang kuko"],
   nailCondition: ["噛み爪", "深爪", "短い爪", "爪が短", "爪が薄", "薄い爪", "二枚爪", "mong ngan", "can mong", "mong mong", "short nails", "bitten nails", "bite my nails", "thin nails", "maikli ang kuko", "kinakagat"],
   longevity: ["持ちますか", "もちますか", "持ちは", "何日持", "何週間持", "長持ち", "giu duoc bao lau", "ben bao lau", "duoc bao lau", "giu bao lau", "how long does it last", "how long will it last", "how long do gel nails last", "how long does gel last", "gaano katagal tatagal", "tatagal"],
@@ -63,7 +64,7 @@ const W = {
   ],
   // --- Thông tin quán ---
   access: [
-    "住所", "場所", "どこ", "アクセス", "地図", "行き方", "最寄", "駅から", "何駅", "マップ", "道順",
+    "住所", "場所", /(どっち|どちら|どこ|何番|近い)の?出口|出口(は|から|が)?(どっち|どちら|どこ|近)/, "何口", "何階", "tang may", "lau may", "what floor", "which floor", "anong floor", "which exit", "what exit", "saang exit", "cua nao", "どこ", "アクセス", "地図", "行き方", "最寄", "駅から", "何駅", "マップ", "道順",
     "dia chi", "o dau", "duong di", "ban do", "cho nao", "ga nao", "ga gan", "nha ga", "di the nao", "di nhu the nao",
     "address", "where", "location", "located", "map", "directions", "how to get", "station", "google map", "google maps",
     "saan", "nasaan", "lokasyon", "paano pumunta", "direksyon", "mapa",
@@ -81,13 +82,14 @@ const W = {
     "anong oras", "bukas", "sarado", "kailan bukas", "kailan magbubukas",
   ],
   payment: [
-    "支払", "払い", "はらい", "カード", "クレジット", "ペイペイ", "現金", "電子マネー", "決済", "QR",
+    "支払", "払い", "はらい", "カード", "クレジット", "クレカ", "ペイペイ", "現金", "電子マネー", "決済", "QR",
     "paypay", "thanh toan", "tien mat", "quet the", "the tin dung", "chuyen khoan", "tra tien", "nhan the", "dung the", "tra bang the", "the ngan hang",
     "payment", "pay", "card", "cash", "credit", "credit card",
     "bayad", "magbayad", "gcash",
   ],
   language: [
     "言語", "英語", "ベトナム語", "日本語", "タガログ", "外国語", "フィリピン",
+    "ベトナム人", "日本人スタッフ", "フィリピン人", "中国人", "nguoi viet", "nguoi nhat",
     "tieng viet", "tieng anh", "tieng nhat", "ngon ngu", "noi tieng",
     "english", "vietnamese", "japanese", "tagalog", "filipino", "language", "languages",
     "nagsasalita", "marunong", "wika", "ingles",
@@ -427,12 +429,20 @@ function routeIntent(text, opts = {}) {
   if (has(a, "resume")) return r("resume");
   const strong = hasAny(a, W.handoffStrong);
   const lang = has(a, "language");
+  // Xin gặp người thật, nhiều cách nói (handoff.js, 23/12/2026). "電話したい" / "gọi điện" → số điện thoại, trừ khi xin gặp nhân viên
+  const ask = staffRequest(a, { lang: !!lang });
+  const phone = asksPhone(a) && !has(a, "cancel") && !has(a, "late") && !has(a, "booking");
+  if (ask === "who" && !has(a, "price") && !has(a, "duration")) return r("greeting");
+  if (phone) return r("phone");
+  if (ask === "staff") return r("handoff");
+  // "nhân viên ơi, sơn gel bao nhiêu?" là gọi rồi hỏi giá → trả lời giá, không chuyển
+  const calling = strong === "nhan vien" && / nhan vien oi /.test(a.flat) && (q.price || q.duration);
   // "có nhân viên nói tiếng Việt không?" là hỏi ngôn ngữ, không phải xin gặp nhân viên
-  if (strong && !(lang && ["nhan vien", "tu van vien", "staff po"].includes(strong))) return r("handoff");
+  if (strong && !calling && !(lang && ["nhan vien", "tu van vien", "staff po"].includes(strong))) return r("handoff");
   if (a.flat.trim() === "tao" || a.flat.trim() === "tao po") return r("handoff");
   if (has(a, "deleteData")) return r("deleteData");
   if (lang) return r("language");
-  if (has(a, "handoffWeak") && (isShort(a, 14) || has(a, "handoffVerb"))) return r("handoff");
+  if (has(a, "handoffWeak") && !calling && !has(a, "thanks") && (isShort(a, 14) || has(a, "handoffVerb"))) return r("handoff");
   if (has(a, "late")) return r("late");
   if (has(a, "cancel")) return r("cancel");
   // 期間限定 ネイルモデル募集 (A10): chỉ trong hạn (campaign.js, hạn đọc từ menu-data.js). Đứng sau xin gặp nhân viên / hủy /
@@ -487,6 +497,9 @@ function routeIntent(text, opts = {}) {
   if (has(a, "hours") || q.last) return r("hours");
   if (has(a, "menu") || (has(a, "nail") && (q.price || q.duration)) || q.price) return r("menu");
   if (has(a, "thanks") && isShort(a, 30)) return r("thanks");
+  // Không hỏi gì bot trả lời được, nhưng gọi người / bực vì bot không hiểu / hỏi về nhân viên → người thật trả lời
+  if (ask === "maybe") return r("handoff");
+  if (/問い?合わ?せ/.test(a.raw)) return r("consult");
   if (has(a, "ack") && isShort(a, 12)) return r("thanks");
   if (has(a, "greeting") && isShort(a, 30)) return r("greeting");
   return r("unknown");

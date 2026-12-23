@@ -253,11 +253,20 @@ test("27 Nhân viên đang xử lý → AI không chen vào (không trả lời,
   assert.equal(ai.calls.length, 0);
 });
 
-test("28 Nút 'スタッフに相談' trên rich menu → chuyển; bấm lại trong 10 phút chỉ nhắc 1 lần", async () => {
+test("28 Nút 'スタッフに相談' trên rich menu → chuyển; chưa ai nhận thì nhắc lại sau 1 phút, đang xử lý thì 10 phút", async () => {
   const h = harness();
   assert.match(await h.tap("U28", "a=handoff"), /スタッフにおつなぎいたします|chuyển bạn sang nhân viên|pass you to a member of staff|Ipapasa po/);
   assert.equal(await h.tap("U28", "a=handoff"), null); // vừa báo xong
-  h.advance(11 * 60_000);
+  // Chưa có nhân viên nhận: 1 phút sau khách xin lại thì nhắc "đã chuyển rồi" (23/12: im lặng làm khách tưởng bot không hiểu)
+  h.advance(61_000);
+  assert.match(await h.tap("U28", "a=handoff"), /お取り次ぎを承っております|đã chuyển bạn sang nhân viên rồi|already passed you|Naipasa na/);
+  assert.equal(await h.tap("U28", "a=handoff"), null);
+  // Nhân viên đã nhận (対応中): giữ nhịp 10 phút, không chen vào cuộc trò chuyện
+  await h.adminApi({ act: "mode", code: (await h.user("U28")).code, mode: "human" });
+  assert.match(await h.tap("U28", "a=handoff"), /スタッフ対応中|đang hỗ trợ|looking after|Hawak/);
+  h.advance(5 * 60_000);
+  assert.equal(await h.tap("U28", "a=handoff"), null);
+  h.advance(6 * 60_000);
   assert.match(await h.tap("U28", "a=handoff"), /スタッフ対応中|đang hỗ trợ|looking after|Hawak/);
 });
 
@@ -346,7 +355,7 @@ test("32 Câu lạ, AI đang tắt (giai đoạn A) → xin lỗi + mời gặp 
 test("33 Giai đoạn B: AI trả lời câu lạ hợp lệ → gửi khách, ghi chi phí", async () => {
   const ai = mockAI(() => ({ text: "竹ノ塚駅の東口が近く、東口から徒歩1分です。", usage: { input_tokens: 4000, output_tokens: 120, cache_read_input_tokens: 3500 } }));
   const h = harness({ env: { BOT_MODE: "ai" }, ai });
-  const r = await h.say("U33", "竹ノ塚駅はどちらの出口が近いですか？");
+  const r = await h.say("U33", "近くに目印になる建物はありますか？");
   assert.match(r, /東口から徒歩1分/);
   assert.equal(ai.calls.length, 1);
   assert.equal(ai.calls[0].lang, "ja");
@@ -684,7 +693,7 @@ const OK_AI = () => ({ text: "竹ノ塚駅の東口から徒歩1分です。", u
 test("68 Quyền riêng tư: chưa đồng ý thì KHÔNG gọi AI; bấm 「AIで回答する」 → AI trả lời luôn câu vừa hỏi", async () => {
   const ai = mockAI(OK_AI);
   const h = harness({ env: CONSENT_ENV, ai });
-  const ask = await h.say("U68", "竹ノ塚駅はどちらの出口が近いですか？");
+  const ask = await h.say("U68", "近くに目印になる建物はありますか？");
   assert.match(ask, /Anthropic社（米国）/);
   assert.ok(ask.includes("https://yumebeautyspa.com/privacy/"));
   assert.equal(ai.calls.length, 0);
@@ -693,7 +702,7 @@ test("68 Quyền riêng tư: chưa đồng ý thì KHÔNG gọi AI; bấm 「AI�
   const r = await h.tap("U68", "a=aic&v=1");
   assert.match(r, /東口から徒歩1分/);
   assert.equal(ai.calls.length, 1);
-  assert.match(ai.calls[0].text, /どちらの出口/); // đúng câu khách hỏi trước khi đồng ý
+  assert.match(ai.calls[0].text, /目印になる建物/); // đúng câu khách hỏi trước khi đồng ý
   const u = await h.user("U68");
   assert.equal(u.aiConsent.v, "2026-12-v1");
   assert.equal(u.pendingQ, null);
@@ -745,6 +754,7 @@ test("72 FAQ thêm: sửa móng nứt, đá/phụ kiện, đến muộn, móng n
   assert.match(await h.say("U72a", "爪が割れてしまったのですが補修できますか"), /¥550/);
   assert.match(await h.say("U72b", "ストーンはいくらですか"), /¥110〜/);
   assert.match(await h.say("U72c", "予約の時間に少し遅れそうです"), /お早めにお電話/);
+  assert.match(await h.say("U72c2", "予約の時間に少し遅れそうです"), /30分過ぎても.*キャンセル/);
   const cond = await h.say("U72d", "噛み爪でもネイルできますか");
   assert.match(cond, /スタッフが確認/);
   assert.doesNotMatch(cond, /できます。/);

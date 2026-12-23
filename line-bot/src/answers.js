@@ -826,6 +826,27 @@ export const A = {
     }, ctx.lang), [ctx.customerResume !== "direct" ? "resumeReq" : "resume"]);
   },
 
+  /** Khách xin gặp nhân viên lần nữa khi chưa có ai nhận: báo đã chuyển rồi, mời nhắn luôn điều cần hỏi. */
+  handoffWaiting(ctx) {
+    const w = whenText(ctx);
+    return msg(ctx, L({
+      ja: `スタッフへのお取り次ぎを承っております（受付番号：${ctx.code}）。${w.ja}\nご用件は、このままこのトークにお送りください。`,
+      vi: `Yume đã chuyển bạn sang nhân viên rồi (mã hỗ trợ: ${ctx.code}). ${w.vi}\nBạn cứ nhắn điều cần hỏi ngay tại đây nhé.`,
+      en: `We've already passed you to our staff (reference number: ${ctx.code}). ${w.en}\nPlease go ahead and send your question here.`,
+      tl: `Naipasa na po namin kayo sa staff (reference number: ${ctx.code}). ${w.tl}\nI-send lang po dito ang inyong tanong.`,
+    }, ctx.lang), [ctx.customerResume !== "direct" ? "resumeReq" : "resume"]);
+  },
+
+  /** Khách hỏi số điện thoại / muốn gọi cho tiệm. */
+  phone(ctx) {
+    return msg(ctx, L({
+      ja: `お電話番号は ${FACTS.phone} です（営業時間 ${FACTS.open}〜${FACTS.close}）。\nこのLINEでスタッフにご相談いただくこともできます。「スタッフ」とお送りいただくか、下の「スタッフに相談」を押してください。`,
+      vi: `Số điện thoại của tiệm: ${FACTS.phone} (giờ mở cửa ${FACTS.open}–${FACTS.close}).\nBạn cũng có thể nhắn cho nhân viên ngay trên LINE này: gửi "nhân viên" hoặc bấm "Gặp nhân viên" bên dưới.`,
+      en: `Our phone number is ${FACTS.phone} (opening hours ${FACTS.open}–${FACTS.close}).\nYou can also message our staff right here on LINE: send "staff" or tap "Talk to staff" below.`,
+      tl: `Ang numero po ng salon: ${FACTS.phone} (bukas ${FACTS.open}–${FACTS.close}).\nPuwede rin po kayong mag-message sa staff dito sa LINE: i-send ang "tao po" o pindutin ang "Kausapin ang staff" sa ibaba.`,
+    }, ctx.lang), ["staff", "book", "access", "hours"]);
+  },
+
   /** Khách bấm "xin bật lại" khi nhân viên đang xử lý: chỉ ghi yêu cầu, nhân viên bật lại ở /admin. */
   resumeRequested(ctx) {
     return msg(ctx, L({
@@ -883,10 +904,10 @@ export const A = {
 
   late(ctx) {
     return msg(ctx, fill(L({
-      ja: "ご予約の時間に遅れそうな場合は、お早めにお電話（{phone}）でご連絡ください。自動応答ではご予約の変更はいたしかねます。",
-      vi: "Nếu có thể đến trễ giờ hẹn, bạn gọi sớm cho tiệm qua số {phone} nhé. Trợ lý tự động không đổi lịch giúp được.",
-      en: "If you're running late for your appointment, please call us as early as you can on {phone}. The automated assistant can't change bookings.",
-      tl: "Kung male-late po kayo sa appointment, tumawag po agad sa {phone}. Hindi kayang baguhin ng automated assistant ang booking.",
+      ja: "ご予約の時間に遅れそうな場合は、お早めにお電話（{phone}）でご連絡ください。ご予約時間を30分過ぎてもご来店がない場合は、キャンセルとさせていただきます。自動応答ではご予約の変更はいたしかねます。",
+      vi: "Nếu có thể đến trễ giờ hẹn, bạn gọi sớm cho tiệm qua số {phone} nhé. Quá giờ hẹn 30 phút mà bạn chưa đến thì lịch hẹn sẽ được hủy. Trợ lý tự động không đổi lịch giúp được.",
+      en: "If you're running late for your appointment, please call us as early as you can on {phone}. If you haven't arrived 30 minutes after your appointment time, the booking will be cancelled. The automated assistant can't change bookings.",
+      tl: "Kung male-late po kayo sa appointment, tumawag po agad sa {phone}. Kung wala pa po kayo 30 minuto pagkalipas ng oras ng appointment, makakansela ang booking. Hindi kayang baguhin ng automated assistant ang booking.",
     }, ctx.lang), { phone: FACTS.phone }), ["staff", "access"]);
   },
 
@@ -921,12 +942,15 @@ export const A = {
 
   // YUME-LINE-UX-01 (chốt với ChatGPT 3/12): chưa hiểu lần 1 → hỏi lại kèm ví dụ; lần 2 liên tiếp trong 10 phút → tự chuyển
   // nhân viên (unknownHandoff, bot.js). Khách hỏi câu khác trả lời được thì đếm lại từ đầu.
+  // Câu này cũng là lưới đỡ cho khách xin gặp nhân viên bằng cách nói bot chưa biết (23/12): báo nhân viên sẽ đọc, chỉ chữ cần gửi
+  // (LINE trên máy tính không hiện nút trả lời nhanh).
   unknown(ctx) {
+    const w = whenText(ctx);
     return msg(ctx, L({
-      ja: "申し訳ございません。ご質問の内容を自動応答では読み取れませんでした。お手数ですが、もう少し詳しくお送りいただくか、下のボタンからお選びください。\n例：「ワンカラーはいくら？」「長さ出しは何分？」「何時まで？」",
-      vi: "Xin lỗi bạn, trợ lý tự động chưa hiểu rõ câu hỏi. Bạn nhắn cụ thể hơn một chút, hoặc chọn nút bên dưới nhé.\nVí dụ: \"Sơn gel một màu bao nhiêu?\", \"Nối móng mất bao lâu?\", \"Mở cửa đến mấy giờ?\"",
-      en: "Sorry, the automated assistant didn't quite understand. Could you tell us a little more, or choose a button below?\nFor example: \"How much is one colour gel?\", \"How long do extensions take?\", \"What time do you close?\"",
-      tl: "Pasensya na po, hindi masyadong naintindihan ng automated assistant. Pakisabi po nang mas detalyado, o pumili ng button sa ibaba.\nHalimbawa: \"Magkano ang one colour gel?\", \"Gaano katagal ang extensions?\", \"Hanggang anong oras kayo bukas?\"",
+      ja: `申し訳ございません。ご質問の内容を自動応答では読み取れませんでした。${w.ja}\nスタッフとお話しになりたい場合は「スタッフ」とお送りください。\n料金や時間は自動応答ですぐにご案内できます。\n例：「ワンカラーはいくら？」「長さ出しは何分？」「何時まで？」`,
+      vi: `Xin lỗi bạn, trợ lý tự động chưa hiểu rõ câu này. ${w.vi}\nMuốn nói chuyện với nhân viên, bạn nhắn "nhân viên" nhé.\nGiá và giờ giấc thì trợ lý trả lời được ngay.\nVí dụ: "Sơn gel một màu bao nhiêu?", "Nối móng mất bao lâu?", "Mở cửa đến mấy giờ?"`,
+      en: `Sorry, the automated assistant didn't quite understand. ${w.en}\nTo talk to our staff, just send "staff".\nFor prices and times, the assistant can answer right away.\nFor example: "How much is one colour gel?", "How long do extensions take?", "What time do you close?"`,
+      tl: `Pasensya na po, hindi masyadong naintindihan ng automated assistant. ${w.tl}\nKung gusto ninyong makausap ang staff, i-send lang ang "tao po".\nPresyo at oras, masasagot agad ng assistant.\nHalimbawa: "Magkano ang one colour gel?", "Gaano katagal ang extensions?", "Hanggang anong oras kayo bukas?"`,
     }, ctx.lang));
   },
 

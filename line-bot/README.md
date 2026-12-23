@@ -19,6 +19,7 @@ Trả lời 日本語 · Tiếng Việt · English · Tagalog; giá chỉ lấy 
 | `src/intents.js`, `src/text.js`, `src/lang.js` | Hiểu câu hỏi 4 thứ tiếng (sai chính tả, không dấu, trộn tiếng), không cần AI |
 | `src/answers.js` | Câu trả lời cố định 4 thứ tiếng, giá/thời gian lấy từ dữ liệu |
 | `src/consult.js`, `src/consult-data.js` | Nút chọn ngôn ngữ + tư vấn móng / da mặt: **nguyên văn** `docs/line/tra-loi-tu-dong.json` (giai đoạn A). `consult-data.js` **tự sinh** (`node tools/build-consult.mjs`), bản sao nguồn ở `data/` |
+| `src/handoff.js` | Nhận câu "muốn nói chuyện với nhân viên / người thật" bằng 4 tiếng (23/12/2026): ghép "ai" + "muốn làm gì", không liệt kê từng câu. Khách nhắn kiểu mới mà bot trượt → thêm vào nhóm ý ở đây + thêm câu vào `test/handoff.test.js` |
 | `src/campaign.js` | 期間限定 ネイルモデル募集 (A10, giám đốc 18/12/2026): khách hỏi làm mẫu → **nguyên văn** 2 bong bóng JSON đúng ngôn ngữ rồi chuyển nhân viên móng. Chỉ khi ngày giờ Nhật ≤ ngày cuối `period` của cat `model` trong `menu-data.js` (một chỗ duy nhất); sau hạn bot như trước. Từ khóa ngắn (`モデル`, `Model`, `Mag-model`, `Làm mẫu`, `Mẫu nail`) chỉ khớp khi khách gửi đúng nguyên chữ |
 | `src/kb-data.js` | **Tự sinh** từ `assets/js/menu-data.js` (`node tools/build-kb.mjs`) – không sửa tay. Mục `campaign: true` (A10) **không** vào kho giá thường, chỉ giữ hạn (`campaigns`) |
 | `src/facts.js` | Địa chỉ, giờ, thanh toán, link (có ghi nguồn) |

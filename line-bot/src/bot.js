@@ -238,9 +238,14 @@ export async function handleEvent(ev, deps) {
       return finish(await send(A.resumeRequested(ctx), { intent: "resume_request" }));
     }
     if (intent === "handoff" || intent === "availCheck") {
-      if (user.handoffNoticeAt && t0 - user.handoffNoticeAt < 10 * MIN) return finish({ intent, skip: "human_mode" });
+      // Khách xin gặp lại khi chưa có ai nhận: im lặng làm khách tưởng bot không hiểu (chat thật 21/12) → 30 phút đầu nhắc lại
+      // sau mỗi 1 phút. Nhân viên đã nhận (対応中) hoặc quá 30 phút (có thể đang chat tay): bấm nút 10 phút, gõ chữ 60 phút,
+      // để bot không chen vào khi khách chỉ nhắc tới "nhân viên" trong câu chuyện.
+      const waiting = user.handoffStatus !== "active";
+      const quiet = waiting && t0 - (user.handoffAt || 0) < 30 * MIN ? MIN : ev.type === "postback" ? 10 * MIN : 60 * MIN;
+      if (user.handoffNoticeAt && t0 - user.handoffNoticeAt < quiet) return finish({ intent, skip: "human_mode" });
       patch.handoffNoticeAt = t0;
-      return finish(await send(A.handoffActive(ctx), { intent }));
+      return finish(await send(waiting ? A.handoffWaiting(ctx) : A.handoffActive(ctx), { intent }));
     }
     // Chỉ trả lời khi khách bấm nút thông tin cố định (postback, hoặc chữ của nút giai đoạn A) – không AI, không chat tự do.
     if ((ev.type === "postback" || btn) && A[intent]) return finish(await send(A[intent](ctx), { intent, human: true }));

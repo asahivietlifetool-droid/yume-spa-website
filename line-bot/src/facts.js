@@ -24,10 +24,10 @@ export const FACTS = {
   cleanupMin: 10,
   slotMin: 30,
   address: {
-    ja: "〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ",
-    vi: "1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813 (tòa Urban Stage)",
-    en: "Urban Stage, 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813",
-    tl: "Urban Stage, 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813",
+    ja: "〒121-0813 東京都足立区竹の塚1丁目29-11 アーバンステージ 1階",
+    vi: "1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813 (tòa Urban Stage, tầng 1)",
+    en: "Urban Stage 1F, 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813",
+    tl: "Urban Stage 1F, 1-29-11 Takenotsuka, Adachi-ku, Tokyo 121-0813",
   },
   station: {
     ja: "東武スカイツリーライン 竹ノ塚駅 東口から徒歩1分",
