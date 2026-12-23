@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='(min-width: 761px)'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/style.css?v=da46bbbf">
+  <link rel="stylesheet" href="assets/css/style.css?v=56654b29">
   <link rel="stylesheet" href="assets/css/model.css?v=f484a2b8">
   <script type="application/ld+json">
   {
@@ -171,7 +171,7 @@
 <main>
 
   <!-- Hero: chữ bên trái, ảnh lớn bên phải (điện thoại: chữ + nút đặt lịch trước, ảnh sau) -->
-  <section class="hero scene" data-scene="hero" aria-labelledby="hero-title">
+  <section class="hero scene" data-scene="hero" data-stand=".hero-actions-4" aria-labelledby="hero-title">
     <div class="hero-text">
       <p class="hero-eyebrow" data-i18n="hero.eyebrow">竹ノ塚のネイル＆フェイシャルサロン</p>
       <h1 id="hero-title" class="reveal-title" data-i18n="hero.title">夢のような、
@@ -236,7 +236,7 @@
   </section>
 
   <!-- 4 điểm mạnh -->
-  <section class="points" aria-label="Yume">
+  <section class="points" data-stand aria-label="Yume">
     <ul class="wrap point-list">
       <li><strong>1<small data-i18n="pt1.u">分</small></strong><span data-i18n="pt1">竹ノ塚駅から徒歩1分</span></li>
       <li><strong>22:00</strong><span data-i18n="pt2">22:00まで営業・最終受付20:30</span></li>
@@ -246,7 +246,7 @@
   </section>
 
   <!-- Dải móng quán làm, kéo ngang (ảnh thật, 18/12/2026; thứ tự xen kẽ màu). Nguồn: assets/img/photos/CREDITS.md. Bấm ảnh → bảng giá đúng loại (23/12): theo mục có ảnh đó trong menu-data.js, không có thì A3 -->
-  <section class="designs" id="designs" aria-labelledby="designs-title">
+  <section class="designs" data-stand id="designs" aria-labelledby="designs-title">
     <div class="wrap ds-head">
       <h2 class="h-bar" id="designs-title" data-i18n="ds.title">当店施術例</h2>
       <p class="note" data-i18n="ds.note">写真を押すと、料金をご覧いただけます。使用するパーツやデザインにより異なります。</p>
@@ -324,7 +324,7 @@
 
   <!-- Concept (19/12/2026 gọn lại, đặt sau mẫu nail và khối フェイシャル – giám đốc: "quá tốn diện tích"; ChatGPT YUME-OPEN-02):
        câu dẫn + đoạn thơ đầu, phần còn lại trong 「続きを読む」 (build.mjs dựng từ concept.body); 3 giá trị một hàng; 2 ảnh thấp. -->
-  <section class="section concept concept-sm" id="concept" aria-labelledby="concept-title">
+  <section class="section concept concept-sm" data-stand id="concept" aria-labelledby="concept-title">
     <div class="wrap two">
       <div class="col-title">
         <h2 class="h-bar" id="concept-title" data-i18n="concept.title">コンセプト</h2>
@@ -378,7 +378,7 @@ Yume Beauty Spa &amp; Nail は、
 
 
   <!-- Gallery: 3D tilt cards, slots for salon / nail designs / guests. Images listed in assets/js/gallery.js -->
-  <section class="section gallery" id="gallery" aria-labelledby="gallery-title" hidden>
+  <section class="section gallery" data-stand id="gallery" aria-labelledby="gallery-title" hidden>
     <div class="wrap">
       <div class="menu-head">
         <h2 class="h-bar" id="gallery-title" data-i18n="gallery.title">ギャラリー</h2>
@@ -388,7 +388,7 @@ Yume Beauty Spa &amp; Nail は、
     </div>
   </section>
 
-  <section class="section flow" id="flow" aria-labelledby="flow-title">
+  <section class="section flow" data-stand id="flow" aria-labelledby="flow-title">
     <div class="wrap two">
       <div class="col-title">
         <h2 class="h-bar" id="flow-title" data-i18n="flow.title">ご来店の流れ</h2>
@@ -466,7 +466,7 @@ Yume Beauty Spa &amp; Nail は、
       </div>
     </div>
   </section>
-  <section class="section access" id="access" aria-labelledby="access-title">
+  <section class="section access" id="access" data-stand data-stand-to=".map" aria-labelledby="access-title">
     <div class="wrap two">
       <div class="col-title">
         <h2 class="h-bar" id="access-title" data-i18n="access.title">アクセス</h2>
@@ -525,7 +525,7 @@ Yume Beauty Spa &amp; Nail は、
   <a class="qb-line js-line" href="https://line.me/R/ti/p/@534zwthb" target="_blank" rel="noopener" data-i18n="qb.line">LINE予約</a>
 </nav>
 
-<footer class="foot">
+<footer class="foot" data-stand>
   <div class="wrap foot-inner">
     <img src="assets/img/logo-white.svg" alt="Yume Beauty Spa &amp; Nail" width="120" height="142" class="foot-logo">
     <p class="foot-tag" data-i18n="foot.tag">ネイル・フェイシャル｜東京・竹ノ塚駅 徒歩1分</p>
@@ -540,15 +540,15 @@ Yume Beauty Spa &amp; Nail は、
 <script src="assets/js/i18n.js?v=91b81b66"></script>
 <script src="assets/js/menu-data.js?v=859840e4"></script>
 <script src="assets/js/gallery.js?v=02539093"></script>
-<script src="assets/js/main.js?v=f77388a1"></script>
+<script src="assets/js/main.js?v=f9d1f557"></script>
 <script src="assets/js/effects.js?v=58ad5d45"></script>
 <script src="assets/js/fairy.js?v=212d89e5"></script>
 <script src="assets/js/guard.js?v=b80b98aa"></script>
 <script src="assets/js/soft-bg.js?v=ac3a3e78"></script>
-<script src="assets/js/ambient.js?v=9e1d38ae"></script>
+<script src="assets/js/ambient.js?v=7cffc096"></script>
 <script src="assets/js/menu-sheet.js?v=8a28713e"></script>
 <script src="assets/js/receptionist.js?v=ddb700bb"></script>
-<script src="assets/js/mascot.js?v=8da202ca"></script>
+<script src="assets/js/mascot.js?v=2bc0619a"></script>
 <script src="assets/js/stats.js?v=61a10d5f" defer></script>
 </body>
 </html>

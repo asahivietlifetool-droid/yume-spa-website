@@ -490,21 +490,21 @@ a.line-auto:hover { color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .bgm-btn.is-on .bgm-eq i { animation: none; height: 8px; } }
 
 /* ---------- Bà chủ chào khách, dẫn tới menu / đặt lịch (assets/js/mascot.js, ảnh thật từ 23/12) ---------- */
-.mascot { position: fixed; right: 18px; bottom: 0; z-index: 44; display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; }
+.mascot { position: fixed; right: 4px; bottom: 0; z-index: 44; display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; }
 .mascot > * { pointer-events: auto; }
-.m-girl { display: block; width: 164px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; -webkit-tap-highlight-color: transparent; }
+.m-girl { display: block; width: 104px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; -webkit-tap-highlight-color: transparent; }
 .m-girl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
 .m-photo { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: m-breathe 4.6s ease-in-out infinite; filter: drop-shadow(0 4px 10px rgba(60,40,30,.22)); }
 @keyframes m-breathe { 0%, 100% { transform: none; } 50% { transform: scaleY(1.008) rotate(.5deg); } }
 .mascot.m-wave .m-girl { animation: m-nod .7s cubic-bezier(.3, 1.4, .5, 1) 1; }
 @keyframes m-nod { 0%, 100% { translate: 0 0; } 35% { translate: 0 6px; } 65% { translate: 0 -2px; } }
-.m-bubble { position: relative; width: 240px; margin: 0 8px 4px 0; padding: .85rem 1rem .9rem; background: rgba(255,255,255,.97);
-  border: 1px solid #EADBC8; border-radius: 16px; box-shadow: 0 12px 30px rgba(60,40,30,.14); font-size: .85rem; line-height: 1.7; color: var(--ink); }
-.m-bubble::after { content: ""; position: absolute; right: 58px; bottom: -7px; width: 12px; height: 12px; background: #fff;
+.m-bubble { position: relative; width: 190px; margin: 0 4px 6px 0; padding: .55rem .7rem .6rem; background: rgba(255,255,255,.97);
+  border: 1px solid #EADBC8; border-radius: 16px; box-shadow: 0 8px 20px rgba(60,40,30,.14); font-size: .75rem; line-height: 1.6; color: var(--ink); }
+.m-bubble::after { content: ""; position: absolute; right: 44px; bottom: -7px; width: 12px; height: 12px; background: #fff;
   border-right: 1px solid #EADBC8; border-bottom: 1px solid #EADBC8; transform: rotate(45deg); }
-.m-say { white-space: pre-line; margin: 0 1.1rem .65rem 0; text-wrap: pretty; word-break: auto-phrase; }
+.m-say { white-space: pre-line; margin: 0 .9rem .45rem 0; text-wrap: pretty; word-break: auto-phrase; }
 .m-acts { display: flex; gap: .4rem; }
-.m-btn { flex: 1 1 auto; text-align: center; text-decoration: none; font-size: .82rem; letter-spacing: .05em; padding: .5rem .55rem;
+.m-btn { flex: 1 1 auto; text-align: center; text-decoration: none; font-size: .72rem; letter-spacing: .02em; padding: .36rem .4rem;
   border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); background: #fff; white-space: nowrap; }
 .m-btn:hover { background: #F6F3EF; }
 .m-dark { background: var(--ink); color: #fff; }
@@ -517,9 +517,9 @@ a.line-auto:hover { color: var(--ink); }
 .mascot.m-still .m-photo { animation: none; }
 @media (max-width: 760px) {
   .mascot { right: 4px; bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
-  .m-girl { width: 96px; }
-  .m-bubble { width: 238px; font-size: .82rem; }
-  .m-bubble::after { right: 36px; }
+  .m-girl { width: 78px; }
+  .m-bubble { width: 178px; }
+  .m-bubble::after { right: 32px; }
 }
 @media print { .mascot, .bgm-btn, .soft-bg, .fairy-layer, .rcp { display: none !important; } }
 
@@ -919,10 +919,12 @@ html[lang="ja"] .fm-find, html[lang="ja"] .fm-lead, html[lang="ja"] .fm-step { w
 @media (max-width: 760px) { .fm-two { grid-template-columns: minmax(0, 1fr); } }
 
 /* ===== 21/12/2026 ===== */
-/* linh vật + nút nhạc không che nút đặt lịch ở đầu trang (main.js) */
-.mascot, .bgm-btn { transition: opacity .25s, visibility .25s; }
-.mascot.is-away, .bgm-btn.is-away { opacity: 0; visibility: hidden; pointer-events: none; }   /* đang nằm trên giá / nút (guard.js) */
-@media (max-width: 760px) { html.cta-near .mascot, html.cta-near .bgm-btn { opacity: 0; visibility: hidden; pointer-events: none; } }
+/* bà chủ + nút nhạc: hiện theo khu (mascot.js) */
+.mascot, .bgm-btn { transition: opacity .35s, transform .45s cubic-bezier(.3,.8,.4,1), visibility .45s; }
+html.stand-off .mascot, html.stand-off .bgm-btn { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(28px); }   /* khu bảng giá, lịch đặt hẹn: nhường chỗ (mascot.js) */
+html.in-hero .bgm-btn { opacity: 0; visibility: hidden; pointer-events: none; }   /* đầu trang trên điện thoại: chữ sát mép trái, chưa hiện nút nhạc */
+@media (max-width: 760px) { .bgm-tag { display: none; } }
+@media (min-width: 1500px) { .m-girl { width: 122px; } .mascot { right: 12px; } }
 /* nút mở trang đặt lịch riêng nằm trên lịch nhúng: lịch tải chậm vẫn có đường đặt ngay */
 .bk-openp { margin: 0; }
 @media (max-width: 760px) { .bk-openp, .bk-openp .btn { width: 100%; text-align: center; } }
