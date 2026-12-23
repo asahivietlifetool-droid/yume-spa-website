@@ -94,7 +94,7 @@ function menuHtml(lang) {
     return `<div class="svc-group grp-${g.key.toLowerCase()}">` +
       `<div class="svc-head"><span class="svc-key" aria-hidden="true">${g.key}</span><div class="svc-title"><h3>${esc(L(g.t))}</h3></div>` +
       `<p class="svc-from">${fmt(min, true)}</p></div>` +
-      `<p class="d">${esc(L(g.d))}</p>${g.guide ? `<a class="svc-guide" href="guide/${g.guide.slug}/">${esc(L(g.guide))}</a>` : ""}<ul class="price-list">${items}</ul>` +
+      `<p class="d">${esc(L(g.d))}</p>${g.guide ? `<a class="svc-guide guide-btn" href="guide/${g.guide.slug}/">${esc(L(g.guide)).replace(/^(.*?[？?])\s*(.+)$/, "<b>$1</b> <span>$2</span>")}</a>` : ""}<ul class="price-list">${items}</ul>` +
       (g.promo ? `<p class="svc-promo">${esc(L(g.promo))}</p>` : "") +
       `<a class="svc-more" href="menu/#${g.id}">${esc(L(g.t))}${lang === "ja" ? "：" : " · "}${esc(u.all)}</a></div>`;
   }).join("");

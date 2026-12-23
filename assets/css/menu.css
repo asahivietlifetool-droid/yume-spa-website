@@ -97,8 +97,14 @@ h1, h2 { margin: 0; font-weight: 500; }
 .m-group-head h2 { font-family: var(--mincho); font-size: 1.5rem; font-weight: 600; letter-spacing: .08em; }
 .lang-vi .m-group-head h2, .lang-en .m-group-head h2 { font-family: var(--display); font-size: 1.7rem; letter-spacing: .02em; }
 .m-group .m-toc { margin-bottom: 1.2rem; }
-.m-guide { margin: 0 0 1rem; font-size: 1rem; font-weight: 700; line-height: 1.6; }
-.m-guide a { color: var(--wine); text-underline-offset: .25em; }
+.m-guide { margin: 0 0 1rem; }
+/* nút sang trang giải thích – cùng kiểu .guide-btn trong style.css (trang menu không nạp style.css) */
+.guide-btn { position: relative; display: block; padding: .32rem 3.4rem .38rem .8rem; border: 2px solid #141110; border-radius: 6px; background: #D3AB55; color: #141110; text-decoration: none; line-height: 1.32; letter-spacing: 0; transition: background .2s; }
+.guide-btn b { display: inline-block; margin-right: .5em; font-size: 1.12rem; font-weight: 700; }
+.guide-btn span { display: inline-block; font-size: .86rem; font-weight: 700; }
+.guide-btn::before { content: ""; position: absolute; top: 50%; right: .75rem; width: 1.9rem; height: 1.9rem; margin-top: -.95rem; border-radius: 50%; background: #141110; }
+.guide-btn::after { content: ""; position: absolute; top: 50%; right: 1.52rem; width: .5rem; height: .5rem; margin-top: -.27rem; border: solid #F2DF9B; border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
+.guide-btn:hover, .guide-btn:focus-visible { background: #F2DF9B; }
 /* mã dịch vụ A1-1, C1-6… (giám đốc 2/12: đánh số dịch vụ) */
 .m-no { display: inline-block; min-width: 3.4em; padding: 0 .35rem; margin-right: .6rem; text-align: center; font-family: var(--body); font-size: .8rem; font-weight: 700; line-height: 1.6; color: var(--ink); background: #F2DF9B; white-space: nowrap; }
 .m-sn .m-no { font-size: .88rem; }

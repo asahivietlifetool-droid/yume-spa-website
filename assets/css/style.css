@@ -210,7 +210,15 @@ html[lang="ja"] .concept-poem { font-family: var(--mincho); font-size: 1.04rem; 
 .svc-from { margin: 0; font-weight: 700; font-size: 1.15rem; white-space: nowrap; }
 .svc-from small { font-size: .82rem; color: var(--gold-light); }
 .svc-group .d { color: var(--ink-soft); font-size: .85rem; margin: .6rem 0 .3rem; }
-.svc-guide { align-self: flex-start; margin: 0 0 .3rem; padding: .3rem 0; font-size: .88rem; font-weight: 700; line-height: 1.5; color: var(--wine); text-underline-offset: .25em; }
+/* 23/12/2026: link sang trang giải thích là nút vàng (link gạch chân cũ khó nhận ra) – dùng chung trang chủ, bảng menu trượt, trang menu */
+.guide-btn { position: relative; display: block; padding: .32rem 3.4rem .38rem .8rem; border: 2px solid #141110; border-radius: 6px; background: #D3AB55; color: #141110; text-decoration: none; line-height: 1.32; letter-spacing: 0; transition: background .2s; }
+.guide-btn b { display: inline-block; margin-right: .5em; font-size: 1.12rem; font-weight: 700; }
+.guide-btn span { display: inline-block; font-size: .86rem; font-weight: 700; }
+.guide-btn::before { content: ""; position: absolute; top: 50%; right: .75rem; width: 1.9rem; height: 1.9rem; margin-top: -.95rem; border-radius: 50%; background: #141110; }
+.guide-btn::after { content: ""; position: absolute; top: 50%; right: 1.52rem; width: .5rem; height: .5rem; margin-top: -.27rem; border: solid #F2DF9B; border-width: 2.5px 2.5px 0 0; transform: rotate(45deg); }
+.guide-btn:hover, .guide-btn:focus-visible { background: #F2DF9B; }
+.svc-guide { margin: .2rem 0 .4rem; padding-right: 3rem; }
+.svc-guide b { font-size: 1.02rem; }
 .svc-group .price-list { flex: 1; }
 .svc-group .price-list li { padding: .6rem 0; }
 .svc-group .code { display: inline-block; min-width: 2.9em; margin-right: .3rem; font-size: .8rem; font-weight: 600; color: #6F4D10; }
@@ -607,8 +615,7 @@ html[lang="ja"] .ms-ask { word-break: auto-phrase; }
 .ms-tf { font-size: 1.05rem; font-weight: 700; color: #8A1836; }
 .ms-tile small { font-size: .8rem; color: #2B2623; line-height: 1.45; }
 .ms-promo { margin: 0 0 .7rem; padding: .55rem .8rem; background: #8A1836; color: #fff; font-size: .88rem; font-weight: 700; line-height: 1.55; }
-.ms-guide { margin: 0 0 .7rem; font-size: .92rem; font-weight: 700; line-height: 1.55; }
-.ms-guide a { color: #8A1836; text-underline-offset: .25em; }
+.ms-guide { margin: 0 0 .7rem; }
 .ms-chip.ms-chip-coupon { color: #8A1836; }
 .ms-p .ms-six { display: block; font-family: var(--body); font-size: .82rem; color: #8A1836; margin-top: .25rem; line-height: 1.4; }
 .ms-six b { font-size: 1rem; }
