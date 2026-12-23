@@ -1,159 +1,211 @@
-# Bộ đăng ký minimo + Nailie (8/12/2026)
+# minimo + Nailie: nội dung và cách vận hành (cập nhật 23/12/2026)
 
-Giám đốc 8/12: "Tôi đang cần khách biết và tới quán nên sẽ là cả 2 đi." → làm **cả minimo và Nailie**, bắt đầu càng sớm càng tốt để kịp khai trương 19/12.
-Lý do và số liệu: `docs/sns/bao-cao/2026-12-08-minimo-nailie.md`.
+Giám đốc 8/12: "Tôi đang cần khách biết và tới quán nên sẽ là cả 2 đi." → làm cả minimo và Nailie.
+Chép vào app: mở `docs/sns/nen-tang/chep-minimo-nailie.html` trên điện thoại. Số liệu lúc chọn nền tảng: `docs/sns/bao-cao/2026-12-08-minimo-nailie.md`.
 
-Repo công khai: KHÔNG ghi vào đây tên thật, số điện thoại, email, mật khẩu, số tài khoản ngân hàng của nhân viên hay của tiệm (ngoài số điện thoại tiệm 070-2813-6693).
+Repo công khai: KHÔNG ghi tên thật, email, mật khẩu, ID tài khoản, số tài khoản ngân hàng, tiền còn lại sau phí. Số điện thoại duy nhất được ghi là số tiệm 070-2813-6693. Phần nội bộ để ở `16_Ban_hang/minimo/` trên máy.
 
-## 1. Ai làm gì
+## 1. minimo đang ra sao (tự xem 23/12/2026)
 
-| Việc | Ai làm | Ghi chú |
+- Trang đã được duyệt và công khai, nhưng **khách chưa đặt được: 5 tuần tới không có ô すぐ予約 nào mở**. Đây là việc gấp nhất.
+- Chưa có ảnh móng nào, chưa có đánh giá. Ảnh bìa không phải ảnh tiệm.
+- Chỉ có 4 menu ネイルモデル. Giá đúng, nhưng hai menu ghi 150分 và 180分 trong khi thật là 210分, nên khách sau có thể bị chồng giờ.
+- Tên tiệm viết liền nên gõ "Yume Beauty Spa" không ra. 注意事項 ghi trễ 10 phút, quy định của tiệm là 30 phút.
+- **Trên máy tính chưa sửa được gì**: trang web của minimo chỉ có phần phí và thanh toán. Sửa hồ sơ, menu, ảnh, giờ, tin nhắn đều ở app điện thoại, hoặc ở サロンツール sau khi được cấp.
+
+## 2. Luật minimo dễ phạm (đọc từ trang trợ giúp và ガイドライン)
+
+| Luật | Nghĩa là với Yume |
+|---|---|
+| Mỗi người một tài khoản, chính người đó làm cho khách, không cho dùng chung | Thợ khác muốn nhận khách minimo phải tự có tài khoản. Muốn quản lý chung thì xin サロンツール (miễn phí) |
+| Chỉ đăng ảnh mẫu mà người đứng tên làm được, có quyền dùng ảnh | Bỏ ảnh nào người đứng tên không làm được |
+| Giá trên menu phải là giá thật, đã gồm phí bắt buộc | Không ghi "hỏi giá sau", không thu phí chỉ định |
+| すぐ予約 là chốt ngay | Chỉ mở giờ khi ca làm đã chốt |
+| 予約リクエスト phải trả lời trong 48 giờ, quá hạn tự hủy | Bỏ quên nhiều lần có thể bị ẩn trang. Tỉ lệ trả lời ảnh hưởng thứ hạng |
+| Không dẫn khách sang LINE, SNS, điện thoại | Trả lời hết trong app |
+| Không tự đặt lịch, không nhờ hay trả tiền để có đánh giá | Chỉ mời khách thật viết, không đọc cho khách viết gì |
+| Menu hết hạn phải gỡ | Gỡ menu 初回 ngày 26/1/2027, menu ネイルモデル ngày 19/2/2027 |
+
+Phí mỗi khách (đã gồm thuế, áp dụng từ 1/2/2026): giá đến ¥2,200 là ¥440; ¥2,201–6,600 là ¥660; từ ¥6,601 là ¥880. Khách hủy thì không mất phí, **tiệm hủy vẫn mất phí**.
+
+## 3. Menu (tên, giá, phút trùng với website, giá đã gồm thuế)
+
+Giám đốc 23/12: "Menu trên đó nó phải khớp với website các thứ đấy nhé". Web đổi tên món, giá hay phút thì sửa trang chép và app minimo, Nailie trong cùng ngày. Nguồn: `assets/js/menu-data.js`.
+
+### 3a. minimo: 10 menu mới, để trên cùng theo thứ tự này
+| 対象 新規, đến 25/1/2027 | Giá | Phút |
 |---|---|---|
-| Tải app, tạo tài khoản, xác minh SMS | **Từng thợ** (hoặc giám đốc ngồi cùng) | Tài khoản là của cá nhân thợ. Agent không nhập mật khẩu, mã xác minh |
-| Nailie: nhập tài khoản ngân hàng nhận tiền | **Giám đốc** | Nên dùng Nailie Salon Manager để tiền về tài khoản tiệm |
-| minimo: xin dùng サロンツール (quản lý chung, miễn phí) | Giám đốc gửi form "お問い合わせ" của minimo | Cần ít nhất 1 thợ đã được đăng |
-| Ảnh đại diện thợ, ảnh móng thật | Thợ chụp tại tiệm | Xem mục 5 |
-| Chép nội dung giới thiệu, menu (mục 3, 4) vào app | Thợ, hoặc agent nếu giám đốc đã đăng nhập sẵn trên máy | Chép đúng chữ, đúng giá |
-| Chọn khung giờ mở, khóa lịch trùng | Quản lý ca | Mục 6 |
+| 【初回限定】ワンカラー・ラメグラデーション | ¥4,500 | 60分 |
+| 【初回限定】マグネット・フラッシュ | ¥4,980 | 70分 |
+| 【初回限定】定額 Simple | ¥5,500 | 75分 |
+| 【初回限定】定額 Trend | ¥6,600 | 90分 |
+| 【初回限定】長さ出し10本＋ワンカラー | ¥9,900 | 120分 |
+| 【初回限定】フットワンカラー | ¥5,500 | 60分 |
 
-Thứ tự đề xuất:
-1. Hôm nay hoặc mai: 1–2 thợ nail đăng ký **minimo** (nhanh, không cần giấy tờ) và **Nailie** (cần thêm ngân hàng).
-2. Sau đó: thêm 1 thợ facial/triệt lông trên minimo (mục エステ・リラク).
-3. Mở lịch từ 12/12 (đón khách trước) và 19/12 (khai trương chính).
-
-## 2. Thiết lập chung (cả hai)
-
-- **Tên tiệm:** Yume Beauty Spa & Nail（ユメ ビューティー スパ アンド ネイル）
-- **Địa chỉ:** 〒121-0813 東京都足立区竹の塚1-29-11 アーバンステージ1階（竹ノ塚駅 徒歩1分）, giống trên web và ấn phẩm in.
-- **Giờ:** 10:00〜22:00, nhận khách cuối lúc 20:30. Hiện chưa có ngày nghỉ cố định.
-- **Thanh toán:**
-  - minimo: khách trả tại tiệm (現金・クレジットカード・PayPay・Airペイ).
-  - Nailie: khách trả trong app (không thu thêm ở tiệm).
-- **Hủy lịch:**
-  - minimo: không thu phí hủy.
-  - Nailie: chọn **【やさしい】** (không thu phí hủy). Lý do: quy tắc tiệm là không bật phí hủy (BAN-GIAO mục 8).
-- **Không làm:**
-  - Không gạch giá. Ô "通常価格" bỏ trống.
-  - Không tạo menu "ミニモ限定" hay giá mới ngoài menu-data.js.
-  - Không ghi 永久, 医療, 治療, 美白, 小顔, No.1, 必ず.
-  - Không mời khách chuyển sang LINE hay đặt trực tiếp: cả hai nền tảng cấm, có thể bị khóa tài khoản. Khách tự hỏi thì vẫn được trả lời bình thường.
-  - Không dùng ảnh mẫu trên web (Unsplash, Pexels) làm ảnh tác phẩm.
-
-## 3. Giới thiệu (chép vào app)
-
-### Giới thiệu tiệm (dùng chung)
-```
-竹ノ塚駅から徒歩1分、通り沿い1階の新しいサロンです（2026年12月19日グランドオープン）。
-ネイル・フェイシャル・光のムダ毛ケアをひとつのお店でご利用いただけます。
-フェイシャルの前には、専用スコープで無料のお肌チェックを行います（医療的な診断ではありません）。
-落ち着いた店内で、ていねいなカウンセリングを大切にしています。
-当店はリラクゼーションと美容を目的としたサロンです。医療行為は行いません。
-```
-
-### Giới thiệu thợ nail (mẫu, thợ sửa phần trong 【 】)
-```
-はじめまして、Yume Beauty Spa & Nailの【名前】です。ネイリスト歴【◯】年です。
-ワンカラーやマグネットなどのシンプルなデザインから、韓国風・季節のデザインまでご相談ください。
-甘皮ケアと爪の形を整えるところから、ていねいに仕上げます。
-初めての方もお気軽にどうぞ。デザイン画像のお持ち込みも歓迎です。
-```
-Lưu ý: chỉ ghi "ジェルの持ちが◯週間" hay "フィルイン" nếu thợ thật sự làm được.
-
-### Giới thiệu thợ facial / triệt lông (chỉ minimo, mẫu)
-```
-Yume Beauty Spa & Nailの【名前】です。
-フェイシャルの前に、専用スコープでお肌の状態を一緒に確認します（医療的な診断ではありません）。
-光のムダ毛ケアは女性のお客様のみ承っています。ムダ毛を目立ちにくくする美容ケアで、仕上がりには個人差があります。
-```
-
-## 4. Menu (lấy nguyên từ `assets/js/menu-data.js`, đã gồm thuế)
-
-### 4a. Menu cho khách lần đầu – ưu đãi khai trương
-Dùng ở cả hai nền tảng: đặt loại menu là **新規 / ご新規様限定**, hạn đến 25/1/2027. Tên menu và giá đúng như trên web.
-
-| Tên menu (JA) | Giá | Thời gian | minimo | Nailie |
-|---|---|---|---|---|
-| 【初回限定】ハンド ワンカラー・ラメグラ | ¥4,500 | 60分 | ✓ | ✓ |
-| 【初回限定】ハンド マグネット・フラッシュ | ¥4,980 | 70分 | ✓ | ✓ |
-| 【初回限定】定額デザイン Simple | ¥5,500 | 75分 | ✓ | ✓ |
-| 【初回限定】定額デザイン Trend | ¥6,600 | 90分 | ✓ | ✓ |
-| 【初回限定】長さ出し10本＋ワンカラー | ¥9,900 | (hỏi thợ) | ✓ | ✓ |
-| 【初回限定】フット ワンカラー | ¥5,500 | 60分 | ✓ | ✓ |
-| 【初回限定】光ムダ毛ケア VIO（女性のみ・16歳以上） | ¥4,950 | 40分 | ✓ (nếu có mục) | – |
-
-Chép dòng sau vào phần mô tả của mỗi menu lần đầu:
-```
-ご新規様のみ・お一人様1回限り・税込。2027年1月25日（月）まで。ご新規様のソフトジェル付替オフは無料です。
-```
-Giám đốc 8/12: **khách đặt qua minimo/Nailie không được giảm thêm ¥500 (先着50名様)**. Câu này đã thêm vào điều kiện trên web; mô tả menu trên nền tảng cũng ghi:
-```
-先着50名様の500円引きは、minimo・Nailieからのご予約には適用されません。
-```
-
-### 4b. Menu thường (khách quay lại, khách muốn dịch vụ khác)
-
-| Tên menu | Giá | Thời gian | minimo | Nailie |
-|---|---|---|---|---|
-| ハンド クリアジェル | ¥4,400 | 45分 | ✓ | ✓ |
-| ハンド ワンカラー | ¥5,500 | 60分 | ✓ | ✓ |
-| ハンド ラメグラデーション | ¥5,500 | 60分 | ✓ | ✓ |
-| ハンド マグネット・フラッシュ | ¥6,050 | 70分 | ✓ | ✓ |
-| ハンド ミラー・オーロラ | ¥6,600 | 70分 | ✓ | ✓ |
-| ハンド カラーグラデーション | ¥6,600 | 75分 | ✓ | ✓ |
-| ハンド フレンチ | ¥7,150 | 75分 | ✓ | ✓ |
-| 定額デザイン Simple（アート2本程度） | ¥6,600 | 75分 | ✓ | ✓ |
-| 定額デザイン Trend（アート4〜6本程度） | ¥7,700 | 90分 | ✓ | ✓ |
-| 定額デザイン Premium（アート6〜10本程度） | ¥9,900 | 120分 | ✓ | ✓ |
-| フット ワンカラー | ¥6,050 | 60分 | ✓ | ✓ |
-| フット 定額デザイン | ¥8,800 | 90分 | ✓ | ✓ |
-| Hand & Foot Set（ハンド＋フット ワンカラー） | ¥11,000 | (hỏi thợ) | ✓ | ✓ |
-| ベーシック保湿フェイシャル（無料スコープ肌チェック付き） | ¥5,500 | 40分 | ✓ | – |
-| うるおいマスクコース | ¥7,700 | 60分 | ✓ | – |
-| 毛穴クレンジングコース | ¥8,800 | 60分 | ✓ | – |
-| 光ムダ毛ケア 両ワキ（女性のみ） | ¥1,650 | 15分 | ✓ (nếu có mục) | – |
-| 光ムダ毛ケア 両ワキ＋Vライン（女性のみ） | ¥3,300 | 25分 | ✓ (nếu có mục) | – |
-| 光ムダ毛ケア VIO（女性のみ・16歳以上） | ¥5,500 | 40分 | ✓ (nếu có mục) | – |
-| 光ムダ毛ケア 全身（顔・VIOなし／女性のみ） | ¥14,300 | 90分 | ✓ (nếu có mục) | – |
-
-- Facial: dịch vụ ở web ghi giá "〜". Trên nền tảng ghi đúng giá gói cơ bản; thêm tùy chọn thì báo và hỏi khách tại tiệm trước khi làm (giống câu trên web).
-- Triệt lông: luôn kèm câu
-  ```
-  ムダ毛を目立ちにくくする美容ケアです（医療行為ではありません）。仕上がりには個人差があります。
-  ```
-
-## 5. Ảnh
-
-| Ảnh | Số lượng | Yêu cầu |
+| 対象 全員 | Giá | Phút |
 |---|---|---|
-| Ảnh đại diện từng thợ | 1 | Mặt rõ, nền sáng. Thợ tự đồng ý đăng |
-| Ảnh móng thật do thợ làm | Tối thiểu 5 trước khi mở lịch, mục tiêu 10–15 | Ánh sáng tự nhiên, tay mẫu là người trong tiệm hoặc khách đã đồng ý bằng lời/tin nhắn. Chưa có ảnh khách thật → chụp mẫu trên tay nhân viên, tip mẫu |
-| Ảnh tiệm | 3–5 | Mặt tiền, ghế làm nail, phòng facial |
+| カラーグラデーション | ¥6,600 | 75分 |
+| フレンチ | ¥7,150 | 75分 |
+| 定額デザイン Premium | ¥9,900 | 120分 |
+| メンズジェルネイル | ¥5,500 | 60分 |
 
-Nailie xếp hạng theo ảnh mẫu, nên mỗi mẫu "定額デザイン" nên có ảnh riêng. Có ảnh mới thì đăng thêm 2–3 tấm/tuần.
+### 3b. minimo: 4 menu đang có, sửa rồi để cuối
+| 対象 全員, đến 18/2/2027 | Giá | Phút |
+|---|---|---|
+| 【ネイルモデル】シンプルデザイン | ¥2,500〜 | 210分 |
+| 【ネイルモデル】フレンチ・グラデーション | ¥3,500〜 | 210分 |
+| 【ネイルモデル】ジェルのせ放題（チップ代別） | ¥5,500〜 | 150分 |
+| 【ネイルモデル】持ち込みデザイン | ¥6,500〜 | 210分 |
 
-## 6. Lịch và chống trùng
+### 3c. minimo: thêm khi có khách quay lại
+| 対象 リピーター | Giá | Phút |
+|---|---|---|
+| ワンカラー | ¥5,500 | 60分 |
+| マグネット・フラッシュ | ¥6,050 | 70分 |
+| 定額デザイン Simple | ¥6,600 | 75分 |
+| 定額デザイン Trend | ¥7,700 | 90分 |
 
-- **Square là lịch chính.**
-- Mỗi thợ mở trên minimo và Nailie **chỉ những giờ chưa có ai đặt trên Square**.
-- Có lịch từ nền tảng → nhập ngay vào Square (ghi chú "minimo" hoặc "Nailie") và khóa giờ đó ở nơi còn lại.
-- Đầu ca: mở app minimo/Nailie kiểm tra tin nhắn và yêu cầu đặt lịch. Mục tiêu trả lời trong 1 giờ: nền tảng ưu tiên thợ trả lời nhanh.
+### 3d. minimo: chỉ khi người đứng tên tự làm da mặt, triệt lông
+| Menu | Giá | Phút |
+|---|---|---|
+| 【初回限定】毛穴クレンジングフェイシャル60分 | ¥7,700 | 60分 |
+| うるおいベーシックフェイシャル | ¥5,500 | 40分 |
+| アクアヴェール 集中保湿フェイシャル | ¥7,700 | 60分 |
+| 光ムダ毛ケア 両ワキ＋Vライン（女性のみ） | ¥3,380 | 25分 (lần đầu +15) |
+| 光ムダ毛ケア VIO（女性のみ・16歳以上） | ¥4,950 | 40分 (lần đầu +15) |
+| 光ムダ毛ケア 全身（顔・VIO除く）（女性のみ） | ¥12,100 | 90分 (lần đầu +15) |
 
-## 7. Ghi nhận khách và tiền
+Không đăng 両ワキ ¥1,650 riêng (phí chiếm hơn một phần tư giá), không đăng Yume プリヴェ, khóa học nhiều lần, hay set ワンカラー＋フェイシャル khi hai người khác nhau làm.
 
-- Khi thu tiền trong app nội bộ, ghi **nguồn khách = minimo** hoặc **Nailie**.
-- Khách Nailie đã trả trong app, nên ghi cách thanh toán **"Nailie (trong app)"**, không ghi Airペイ hay tiền mặt.
-- App nội bộ (repo yume-staff-app) cần thêm hai lựa chọn này nếu chưa có.
-- Sau 10 khách mỗi nền tảng: so tiền thực nhận, tỉ lệ khách quay lại, phí. Agent làm báo cáo.
+### 3e. Nailie: 6 menu lần đầu ở 3a, cộng các menu thường sau
+| Menu | Giá | Phút |
+|---|---|---|
+| ハンド クリアジェル | ¥4,400 | 45分 |
+| ハンド ワンカラー | ¥5,500 | 60分 |
+| ハンド ラメグラデーション | ¥5,500 | 60分 |
+| ハンド マグネット・フラッシュ | ¥6,050 | 70分 |
+| ハンド ミラー・オーロラ | ¥6,600 | 70分 |
+| ハンド カラーグラデーション | ¥6,600 | 75分 |
+| ハンド フレンチ | ¥7,150 | 75分 |
+| 定額デザイン Simple（アート2本程度） | ¥6,600 | 75分 |
+| 定額デザイン Trend（アート4〜6本程度） | ¥7,700 | 90分 |
+| 定額デザイン Premium（アート6〜10本程度） | ¥9,900 | 120分 |
+| フットワンカラー | ¥6,600 | 60分 |
+| フット 定額デザイン | ¥8,800 | 90分 |
+| Hand & Foot Set（ハンド＋フット ワンカラー） | ¥11,000 | 120分 |
 
-## 8. Cách đăng ký (đã kiểm 8/12)
+Điều kiện chung: không gạch giá (ô 通常価格 để trống), không tạo "ミニモ限定" hay giá riêng. Khách minimo, Nailie **không được giảm thêm ¥500 (先着50名様)**; câu này ghi một lần trong 注意事項 của minimo và trong mô tả menu Nailie.
 
-- **Tài khoản thợ chỉ tạo được trong app điện thoại**, không có trang đăng ký trên web.
-  - minimo: tải app "minimo" → mở app → マイページ → 【掲載者として新規登録】 → liên kết bằng email (dùng Gmail của tiệm hoặc của thợ) hoặc SNS → điền hồ sơ, menu → chờ minimo duyệt. Không cần giấy tờ.
-  - Nailie: tải app "ネイリービューティー" → chọn đăng ký làm thợ (ネイリスト) → điền hồ sơ, menu, tài khoản ngân hàng → chờ duyệt.
-- **Quản lý chung trên máy tính:**
-  - minimo サロンツール: miễn phí hoàn toàn. Khi một thợ đã được duyệt, xin mở サロンツール ngay trong app; sau đó tạo mã tham gia trên máy tính, các thợ khác nhập mã trong app. Form "お問い合わせ" trên web chỉ để hỏi, không bắt buộc.
-  - Nailie サロンマネージャー: đăng ký qua form trên web. Đang có ưu đãi "6ヶ月間無料お試し", nghĩa là sau 6 tháng **có thể mất phí** (trang không ghi giá). Cần hỏi giá trước, giám đốc duyệt mới dùng. Lợi ích: khách đã từng đến qua Nailie đặt bất kỳ thợ nào của tiệm cũng tính là khách quay lại (phí 0%).
+## 4. Ảnh
 
-## 9. Còn cần giám đốc trả lời
+Bộ ảnh đánh số nằm ở `16_Ban_hang/minimo/anh/` trên máy (đã bỏ thông tin vị trí, không có mặt khách).
 
-1. Thợ nào đăng ký trước (1–2 thợ nail, 1 thợ facial/triệt lông)?
+| Số | Dùng ở đâu |
+|---|---|
+| 01 | Ảnh bìa (掲載画像) |
+| 02–08 | スナップフォト, đồng thời gắn vào menu cùng số trong trang chép |
+| 09–13 | スナップフォト; số 09, 10, 11 gắn vào menu ネイルモデル |
+| S1–S4 | サロンの内観・外観 |
+
+Chưa có ảnh đúng cho 長さ出し10本＋ワンカラー, フットワンカラー và メンズ. Chụp khi có khách và khách đồng ý; ảnh móng chân số 12 có nhũ nên không gắn vào menu một màu.
+
+## 5. Khung giờ đề xuất (chờ giám đốc chốt ca, chưa mở)
+
+Mục 注目の新着 cho người mới cần 10 menu nail, 5 ảnh và 30 ô trống trong 7 ngày tới; mỗi ô 30 phút, chỉ trong 30 ngày đầu và chỉ một lần. Lịch dưới đây đủ 47 ô:
+
+| Ngày | Giờ mở | Số ô | Dành cho |
+|---|---|---|---|
+| 3 tối ngày thường | 18:00–21:30 | 21 | Khách tan làm |
+| 1 sáng ngày thường | 10:00–14:00 | 8 | Menu ネイルモデル 3 tiếng rưỡi |
+| Thứ Bảy, Chủ nhật | 13:00–17:30 | 18 | Khách ngày nghỉ |
+
+Ô cuối luôn dừng ở 21:30, để khách 60 phút vào trễ nhất lúc 20:30. Cuối năm và Tết chỉ mở ngày có người làm.
+
+## 6. Việc hằng ngày trên minimo
+
+**Người làm:** người đứng tên tài khoản, vì app không được dùng chung. Bật thông báo của app.
+
+| Lúc | Việc |
+|---|---|
+| 9:45 | Xem tin nhắn, 予約リクエスト, khách hôm nay. So lại với Square |
+| 14:00 và 18:00 | Xem tin nhắn, trả lời |
+| 21:45 | Nhắn nhắc khách ngày mai. Mở ô cho 7 ngày tới theo ca đã chốt |
+
+- Trong giờ mở cửa trả lời trong 1 giờ. Tin đến sau 22:00 thì trả lời trước 10:00 sáng hôm sau.
+- **Có khách minimo:** nhập ngay vào Square đúng món, đúng thợ, đúng giờ, ghi chú "minimo". Chừa thêm 30 phút nếu khách cần tháo gel.
+- **Có khách từ Square, LINE, điện thoại cho thợ đó:** tắt ngay ô cùng giờ trên minimo. Square là lịch chính, minimo không tự nối với Square.
+- Không nhận 予約リクエスト khi chưa chắc có người làm. Không chốt sang giờ khác với giờ khách xin.
+- Khách không đến hoặc hủy trong ngày: bấm お客様当日キャンセル hoặc お客様無断キャンセル **trong 72 giờ**, quá hạn vẫn bị tính phí.
+- Trễ quá 30 phút chưa đến: hủy lịch theo quy định. Khách đã đến tiệm thì không báo hủy qua tin nhắn.
+- Thu tiền trong app nội bộ: ghi nguồn khách **minimo**, không bấm giảm ¥500.
+
+### Câu trả lời mẫu (sửa phần trong 【 】)
+**Khách vừa đặt**
+```
+ご予約ありがとうございます。Yume Beauty Spa & Nailの【名前】です。
+【○月○日（○）○時】にお待ちしております。
+いま、ジェルやチップはついていますか？ついている場合は種類を教えていただけると、当日ご案内がスムーズです。
+```
+**Không nhận được giờ khách xin**
+```
+リクエストをありがとうございます。申し訳ございません、ご希望のお時間はご案内が難しい状況です。
+【○月○日（○）○時】か【○月○日（○）○時】でしたらご案内できます。ご都合が合いましたら、もう一度お申し込みください。
+```
+**Nhắc trước một ngày**
+```
+明日【○時】のご予約、ありがとうございます。
+竹ノ塚駅の東口から徒歩1分、1階のガラス扉のお店です。気をつけてお越しください。
+```
+**Khách báo trễ**
+```
+ご連絡ありがとうございます。気をつけてお越しください。
+恐れ入りますが、ご予約時間を30分過ぎてもご来店がない場合は、キャンセルとさせていただいております。
+```
+**Khách hỏi phí tháo gel**
+```
+ご新規様は、ソフトジェルの付け替えオフが無料です。
+ハードジェル・スカルプは3,300円、チップの長さ出しは2,200円を、メニュー料金とは別にいただきます（税込）。
+```
+**Cảm ơn sau khi làm**
+```
+本日はご来店いただき、ありがとうございました。
+ネイルが浮いたり、気になるところがありましたら、こちらのメッセージでお知らせください。
+よろしければ、ミニモの口コミでご感想もお聞かせください。
+```
+**Trả lời đánh giá**
+```
+ご来店と口コミをありがとうございます。
+【お客様が書いてくださったこと】とのお言葉、うれしく拝見しました。
+またお会いできるのを楽しみにしております。
+```
+
+## 7. Đề xuất lệnh kiểm tự động (chưa tạo, chờ giám đốc đồng ý)
+
+Hiện máy tính không đọc được lịch và tin nhắn minimo. Khi có サロンツール, và giám đốc tự đăng nhập một lần trên Chrome, có thể đặt lệnh 3 lần mỗi ngày: chỉ đọc tin nhắn, lịch mới, so với Square rồi báo việc cần làm. Lệnh không tự trả lời, không tự nhận hay hủy lịch.
+
+## 8. Nailie (thông tin đã xem 8/12/2026)
+
+- Khách trả trong app, không thu thêm ở tiệm. Khi ghi tiền trong app nội bộ, chọn **"Nailie (trong app)"**.
+- Phí hủy: chọn 【やさしい】 (không thu phí hủy).
+- Đăng ký: app "ネイリービューティー" → làm thợ (ネイリスト) → hồ sơ, menu, tài khoản ngân hàng → chờ duyệt. Tài khoản ngân hàng, mật khẩu, mã xác minh do giám đốc hoặc thợ tự nhập.
+- サロンマネージャー ghi dùng thử miễn phí 6 tháng, chưa rõ giá sau đó. Hỏi giá trước khi đăng ký.
+- Nailie xếp hạng theo ảnh mẫu, nên mỗi menu 定額デザイン cần ảnh riêng.
+
+## 9. Đã bàn với ChatGPT, đã tự kiểm (23/12/2026)
+
+| ChatGPT nói | Tự kiểm |
+|---|---|
+| Mở giờ và đăng ảnh trước, đừng giảm giá | Đúng. Lịch trống 0 ô, ảnh 0 tấm |
+| Menu khách lần đầu lên đầu, menu mẫu xuống cuối | Dùng. Kèm menu thường để đủ 10 menu nail |
+| Chừa 15 phút giữa hai khách | Không làm được: ô chỉ có bước 30 phút |
+| Mở lịch 21 ngày, đóng trước 2 tiếng | App có hai chỗ cài này. Con số là ý kiến, chưa có số liệu |
+| Dòng đầu hiện 44 chữ | Chưa tìm được nguồn chính thức. Viết 39 chữ cho chắc |
+| minimo không tự chặn khách cũ đặt menu 新規 | Đúng theo trang trợ giúp: phải hỏi khách |
+| 3–5 khách, 2–3 đánh giá đến 10/1 | Là mục tiêu, không phải dự báo |
+
+## 10. Còn chờ giám đốc
+
+1. Người đứng tên tài khoản minimo có tự làm móng cho khách không? Nếu không, thợ làm móng cần tài khoản riêng.
+2. Ca làm từ 24/12 để mở giờ ở mục 5.
+3. Có giữ menu ネイルモデル ¥2,500 và ¥3,500 (3 tiếng rưỡi) trên minimo không?
+4. Thợ nào đăng ký Nailie trước.
