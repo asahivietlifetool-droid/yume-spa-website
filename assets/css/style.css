@@ -408,19 +408,23 @@ details p { color: var(--ink-soft); font-size: .9rem; margin: 0 0 1.1rem; }
 .opening-card { border: 0; background: transparent; padding: 0; }
 .opening-card h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); }
 
-/* dải đặt lịch có ảnh nền */
-.cta-band { position: relative; color: #fff; text-align: center; padding: clamp(4.5rem, 11vw, 8rem) 1.25rem;
-  background: linear-gradient(rgba(20,17,16,.66), rgba(20,17,16,.66)), url("../img/photos/yume-beds-1600.webp") center 60% / cover no-repeat; }
-@media (max-width: 760px) { .cta-band { background-image: linear-gradient(rgba(20,17,16,.66), rgba(20,17,16,.66)), url("../img/photos/yume-beds-800.webp"); } }
-.cta-inner { max-width: 40rem; margin: 0 auto; }
-.cta-band a.line-auto, .cta-band a.line-auto:hover { color: #fff; }
-.cta-band h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: .1em; margin-bottom: .9rem; }
+/* dải đặt lịch: ảnh phòng để nguyên, sáng rõ; chữ ở ô kem bên cạnh (giám đốc 23/12: không phủ tối, không che ảnh) */
+.cta-band { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); text-align: center; background: var(--blush); }
+.cta-photo { min-height: 26rem; background: url("../img/photos/yume-beds-1600.webp") 0 50% / cover no-repeat; }
+.cta-inner { align-self: center; padding: 2.5rem calc(var(--host-w) + 1.25rem) 2.5rem 1.25rem; }   /* chừa lề phải cho bà chủ */
+@media (min-width: 1500px) { .cta-inner { padding-right: 200px; } }
+@media (max-width: 960px) {
+  .cta-band { grid-template-columns: minmax(0, 1fr); }
+  .cta-photo { min-height: 0; aspect-ratio: 2 / 1; background-image: url("../img/photos/yume-beds-800.webp"); }
+  .cta-inner { padding: 1.7rem 1.25rem 2rem; }
+}
+.cta-band h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); letter-spacing: .06em; margin-bottom: .9rem; }
 .cta-band p { font-size: .98rem; font-weight: 500; }
 .cta-actions { display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
-.btn-white { background: #fff; color: var(--ink); border-color: #fff; }
-.btn-white:hover { background: var(--blush); }
-.btn-line-white { background: transparent; color: #fff; border-color: #fff; }
-.btn-line-white:hover { background: #fff; color: var(--ink); }
+.btn-white { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn-white:hover { background: #3a3a3a; }
+.btn-line-white { background: #fff; color: var(--ink); border-color: var(--ink); }
+.btn-line-white:hover { background: #F6F3EF; color: var(--ink); }
 
 /* concept: bỏ khoảng ảnh nhỏ đã thay bằng thẻ dịch vụ */
 .space-band { margin-top: 0; }
@@ -489,37 +493,53 @@ a.line-auto:hover { color: var(--ink); }
 @media (max-width: 760px) { .bgm-btn { left: 10px; bottom: calc(4.25rem + env(safe-area-inset-bottom) + 10px); height: 32px; } }
 @media (prefers-reduced-motion: reduce) { .bgm-btn.is-on .bgm-eq i { animation: none; height: 8px; } }
 
-/* ---------- Bà chủ chào khách, dẫn tới menu / đặt lịch (assets/js/mascot.js, ảnh thật từ 23/12) ---------- */
-.mascot { position: fixed; right: 4px; bottom: 0; z-index: 44; display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; }
+/* ---------- Bà chủ tiếp khách (assets/js/mascot.js, ảnh thật; 23/12: luôn đứng một chỗ, không đè lên mục nào) ---------- */
+/* --host-h: chiều cao thanh lời nói; --dock: chiều cao dãy nút dưới cùng trên điện thoại; trang chừa sẵn chỗ cho cả hai */
+:root { --host-h: 48px; --dock: 0px; --host-w: clamp(62px, calc((100vw - var(--wrap)) / 2 + 4px), 122px); }
+html.has-host body { padding-bottom: var(--host-h); }
+.mascot { position: fixed; left: 0; right: 0; bottom: var(--dock); height: var(--host-h); z-index: 51; pointer-events: none; }
 .mascot > * { pointer-events: auto; }
-.m-girl { display: block; width: 104px; padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; -webkit-tap-highlight-color: transparent; }
-.m-girl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
-.m-photo { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: m-breathe 4.6s ease-in-out infinite; filter: drop-shadow(0 4px 10px rgba(60,40,30,.22)); }
+.m-bar { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-end; gap: 1rem; padding: 0 calc(var(--host-w) + 16px) 0 7rem;
+  background: #FFFDF9; border-top: 1px solid #E3D2AD; color: var(--ink); text-decoration: none; }
+.m-say { font-size: .95rem; font-weight: 600; line-height: 1.4; text-wrap: pretty; word-break: auto-phrase; transition: opacity .18s; }
+.m-go { flex: none; font-size: .85rem; font-weight: 700; line-height: 1; padding: .55rem .85rem; border-radius: 999px; background: var(--ink); color: #fff; white-space: nowrap; transition: opacity .18s; }
+.m-bar.is-line .m-go { background: #06C755; color: var(--ink); }
+.m-bar.is-off .m-say, .m-bar.is-off .m-go { opacity: 0; }
+.m-bar:hover .m-say { text-decoration: underline; text-underline-offset: 3px; }
+.m-bar:focus-visible, .m-girl:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.m-girl { position: absolute; right: 2px; bottom: 0; width: var(--host-w); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; -webkit-tap-highlight-color: transparent; }
+.m-photo { display: block; width: 100%; height: auto; transform-origin: 50% 100%; animation: m-breathe 4.6s ease-in-out infinite; filter: drop-shadow(0 3px 7px rgba(60,40,30,.2)); }
 @keyframes m-breathe { 0%, 100% { transform: none; } 50% { transform: scaleY(1.008) rotate(.5deg); } }
 .mascot.m-wave .m-girl { animation: m-nod .7s cubic-bezier(.3, 1.4, .5, 1) 1; }
 @keyframes m-nod { 0%, 100% { translate: 0 0; } 35% { translate: 0 6px; } 65% { translate: 0 -2px; } }
-.m-bubble { position: relative; width: 190px; margin: 0 4px 6px 0; padding: .55rem .7rem .6rem; background: rgba(255,255,255,.97);
-  border: 1px solid #EADBC8; border-radius: 16px; box-shadow: 0 8px 20px rgba(60,40,30,.14); font-size: .75rem; line-height: 1.6; color: var(--ink); }
-.m-bubble::after { content: ""; position: absolute; right: 44px; bottom: -7px; width: 12px; height: 12px; background: #fff;
-  border-right: 1px solid #EADBC8; border-bottom: 1px solid #EADBC8; transform: rotate(45deg); }
-.m-say { white-space: pre-line; margin: 0 .9rem .45rem 0; text-wrap: pretty; word-break: auto-phrase; }
-.m-acts { display: flex; gap: .4rem; }
-.m-btn { flex: 1 1 auto; text-align: center; text-decoration: none; font-size: .72rem; letter-spacing: .02em; padding: .36rem .4rem;
-  border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); background: #fff; white-space: nowrap; }
-.m-btn:hover { background: #F6F3EF; }
-.m-dark { background: var(--ink); color: #fff; }
-.m-dark:hover { background: #3a3a3a; }
-.m-line { background: #06C755; border-color: #06C755; color: var(--ink); }
-.m-line:hover { background: #05b04b; }
-.m-x { position: absolute; top: 4px; right: 6px; border: 0; background: none; font-size: 1.15rem; line-height: 1; color: var(--ink-mute); cursor: pointer; padding: .2rem .4rem; }
-.mascot.m-pop .m-bubble { animation: m-pop .35s ease-out; }
-@keyframes m-pop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
-.mascot.m-still .m-photo { animation: none; }
+@media (prefers-reduced-motion: reduce) { .m-photo, .mascot.m-wave .m-girl { animation: none; } }
+html.host-mini { --host-h: 0px; }
+html.host-mini .m-bar { display: none; }
+html.has-host .bgm-btn { left: 14px; bottom: calc(var(--dock) + 6px); z-index: 52; box-shadow: none; }
+html.host-mini .bgm-btn { bottom: 14px; }
+@media (min-width: 761px) and (max-width: 1239px) { :root { --host-h: 62px; --host-w: 48px; } }   /* máy tính bảng: lề hẹp, đứng gọn trong thanh */
 @media (max-width: 760px) {
-  .mascot { right: 4px; bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
-  .m-girl { width: 78px; }
-  .m-bubble { width: 178px; }
-  .m-bubble::after { right: 32px; }
+  :root { --host-h: 46px; --dock: calc(48px + .8rem + 1px + env(safe-area-inset-bottom)); --host-w: 70px; }
+  html.has-host body { padding-bottom: calc(var(--dock) + var(--host-h)); }
+  .m-bar { justify-content: flex-start; gap: .5rem; padding: 0 calc(var(--host-w) + 6px) 0 46px; }
+  .m-say { flex: 1 1 auto; font-size: .8rem; line-height: 1.35; }
+  .m-go { display: none; }                                  /* cả thanh là nút; các nút lớn nằm ngay bên dưới */
+  .m-girl { right: 0; bottom: calc(-48px - .4rem); }        /* đứng trước dãy nút dưới cùng, chân chạm đáy nút */
+  html.has-host .quickbar { padding-right: calc(var(--host-w) + 4px); }
+  html.has-host .bgm-btn { left: 8px; bottom: calc(var(--dock) + 8px); height: 30px; padding: 0 .55rem; }
+  html.host-mini { --host-w: 44px; }
+  html.host-mini .bgm-btn { bottom: calc(var(--dock) + 8px); }
+  html.host-mini .bgm-btn:not(.is-on) { display: none; }    /* thu gọn: không để nút nhạc nằm trên nội dung */
+}
+@media (min-width: 1500px) {                                /* lề đủ rộng: bong bóng ở lề phải, không cần thanh */
+  html.has-host body { padding-bottom: 0; }
+  .mascot { height: 0; }
+  .m-bar { inset: auto 10px calc(var(--host-w) * 1.42 + 12px) auto; width: 172px; display: block; padding: .7rem .8rem .8rem; border: 1px solid #E3D2AD; border-radius: 16px; box-shadow: 0 6px 18px rgba(60,40,30,.12); }
+  .m-bar::after { content: ""; position: absolute; right: 52px; bottom: -7px; width: 12px; height: 12px; background: #FFFDF9; border-right: 1px solid #E3D2AD; border-bottom: 1px solid #E3D2AD; transform: rotate(45deg); }
+  .m-say { display: block; font-size: .85rem; line-height: 1.6; }
+  .m-go { display: inline-block; margin-top: .55rem; }
+  .m-girl { right: 10px; }
+  html.has-host .bgm-btn { left: 16px; bottom: 16px; }
 }
 @media print { .mascot, .bgm-btn, .soft-bg, .fairy-layer, .rcp { display: none !important; } }
 
@@ -919,12 +939,7 @@ html[lang="ja"] .fm-find, html[lang="ja"] .fm-lead, html[lang="ja"] .fm-step { w
 @media (max-width: 760px) { .fm-two { grid-template-columns: minmax(0, 1fr); } }
 
 /* ===== 21/12/2026 ===== */
-/* bà chủ + nút nhạc: hiện theo khu (mascot.js) */
-.mascot, .bgm-btn { transition: opacity .35s, transform .45s cubic-bezier(.3,.8,.4,1), visibility .45s; }
-html.stand-off .mascot, html.stand-off .bgm-btn { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(28px); }   /* khu bảng giá, lịch đặt hẹn: nhường chỗ (mascot.js) */
-html.in-hero .bgm-btn { opacity: 0; visibility: hidden; pointer-events: none; }   /* đầu trang trên điện thoại: chữ sát mép trái, chưa hiện nút nhạc */
 @media (max-width: 760px) { .bgm-tag { display: none; } }
-@media (min-width: 1500px) { .m-girl { width: 122px; } .mascot { right: 12px; } }
 /* nút mở trang đặt lịch riêng nằm trên lịch nhúng: lịch tải chậm vẫn có đường đặt ngay */
 .bk-openp { margin: 0; }
 @media (max-width: 760px) { .bk-openp, .bk-openp .btn { width: 100%; text-align: center; } }

@@ -29,7 +29,7 @@
   btn.className = "bgm-btn";
   btn.innerHTML = '<span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="bgm-tag">' + L.tag + "</span>";
   document.body.appendChild(btn);
-  // ẩn hiện theo khu cùng bà chủ: html.stand-off (mascot.js, style.css)
+  // chỗ đứng: trong thanh lời nói của bà chủ (style.css, html.has-host .bgm-btn)
 
   var playing = false;
   function ui() {

@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='(min-width: 761px)'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="../assets/css/style.css?v=56654b29">
+  <link rel="stylesheet" href="../assets/css/style.css?v=6834548d">
   <link rel="stylesheet" href="../assets/css/model.css?v=f484a2b8">
   <script type="application/ld+json">
   {
@@ -171,7 +171,7 @@
 <main>
 
   <!-- Hero: chữ bên trái, ảnh lớn bên phải (điện thoại: chữ + nút đặt lịch trước, ảnh sau) -->
-  <section class="hero scene" data-scene="hero" data-stand=".hero-actions-4" aria-labelledby="hero-title">
+  <section class="hero scene" data-scene="hero" aria-labelledby="hero-title">
     <div class="hero-text">
       <p class="hero-eyebrow" data-i18n="hero.eyebrow">Nail &amp; facial care salon in Takenotsuka</p>
       <h1 id="hero-title" class="reveal-title" data-i18n="hero.title">A moment as soft as a dream.</h1>
@@ -235,7 +235,7 @@
   </section>
 
   <!-- 4 điểm mạnh -->
-  <section class="points" data-stand aria-label="Yume">
+  <section class="points" aria-label="Yume">
     <ul class="wrap point-list">
       <li><strong>1<small data-i18n="pt1.u">min</small></strong><span data-i18n="pt1">1 minute from Takenotsuka Station</span></li>
       <li><strong>22:00</strong><span data-i18n="pt2">Open until 22:00, last appointment 20:30</span></li>
@@ -245,7 +245,7 @@
   </section>
 
   <!-- Dải móng quán làm, kéo ngang (ảnh thật, 18/12/2026; thứ tự xen kẽ màu). Nguồn: assets/img/photos/CREDITS.md. Bấm ảnh → bảng giá đúng loại (23/12): theo mục có ảnh đó trong menu-data.js, không có thì A3 -->
-  <section class="designs" data-stand id="designs" aria-labelledby="designs-title">
+  <section class="designs" id="designs" aria-labelledby="designs-title">
     <div class="wrap ds-head">
       <h2 class="h-bar" id="designs-title" data-i18n="ds.title">Done at Yume</h2>
       <p class="note" data-i18n="ds.note">Tap a photo to see prices. They vary with the parts and design you choose.</p>
@@ -323,7 +323,7 @@
 
   <!-- Concept (19/12/2026 gọn lại, đặt sau mẫu nail và khối フェイシャル – giám đốc: "quá tốn diện tích"; ChatGPT YUME-OPEN-02):
        câu dẫn + đoạn thơ đầu, phần còn lại trong 「続きを読む」 (build.mjs dựng từ concept.body); 3 giá trị một hàng; 2 ảnh thấp. -->
-  <section class="section concept concept-sm" data-stand id="concept" aria-labelledby="concept-title">
+  <section class="section concept concept-sm" id="concept" aria-labelledby="concept-title">
     <div class="wrap two">
       <div class="col-title">
         <h2 class="h-bar" id="concept-title" data-i18n="concept.title">About</h2>
@@ -375,7 +375,7 @@ to love yourself a little more. Come and enjoy a dreamlike moment with us.</p></
 
 
   <!-- Gallery: 3D tilt cards, slots for salon / nail designs / guests. Images listed in assets/js/gallery.js -->
-  <section class="section gallery" data-stand id="gallery" aria-labelledby="gallery-title" hidden>
+  <section class="section gallery" id="gallery" aria-labelledby="gallery-title" hidden>
     <div class="wrap">
       <div class="menu-head">
         <h2 class="h-bar" id="gallery-title" data-i18n="gallery.title">Gallery</h2>
@@ -385,7 +385,7 @@ to love yourself a little more. Come and enjoy a dreamlike moment with us.</p></
     </div>
   </section>
 
-  <section class="section flow" data-stand id="flow" aria-labelledby="flow-title">
+  <section class="section flow" id="flow" aria-labelledby="flow-title">
     <div class="wrap two">
       <div class="col-title">
         <h2 class="h-bar" id="flow-title" data-i18n="flow.title">Your visit</h2>
@@ -413,6 +413,7 @@ to love yourself a little more. Come and enjoy a dreamlike moment with us.</p></
 
   <!-- Dải đặt lịch có ảnh nền -->
   <section class="cta-band" aria-labelledby="cta-title">
+    <div class="cta-photo" aria-hidden="true"></div>
     <div class="cta-inner">
       <h2 id="cta-title" data-i18n="cta.title">Book online any time</h2>
       <p data-i18n="cta.sub">Open daily 10:00–22:00 (last appointment 20:30). You can also message us on LINE.</p>
@@ -463,7 +464,7 @@ to love yourself a little more. Come and enjoy a dreamlike moment with us.</p></
       </div>
     </div>
   </section>
-  <section class="section access" id="access" data-stand data-stand-to=".map" aria-labelledby="access-title">
+  <section class="section access" id="access" aria-labelledby="access-title">
     <div class="wrap two">
       <div class="col-title">
         <h2 class="h-bar" id="access-title" data-i18n="access.title">Access</h2>
@@ -522,7 +523,7 @@ Hanahata, Hokima: Tobu bus 竹15 (Take 15) to Takenotsuka Station East Exit
   <a class="qb-line js-line" href="https://line.me/R/ti/p/@534zwthb" target="_blank" rel="noopener" data-i18n="qb.line">Book on LINE</a>
 </nav>
 
-<footer class="foot" data-stand>
+<footer class="foot">
   <div class="wrap foot-inner">
     <img src="../assets/img/logo-white.svg" alt="Yume Beauty Spa &amp; Nail" width="120" height="142" class="foot-logo">
     <p class="foot-tag" data-i18n="foot.tag">Nails · Facial care — 1 min from Takenotsuka Station, Tokyo</p>
@@ -542,10 +543,10 @@ Hanahata, Hokima: Tobu bus 竹15 (Take 15) to Takenotsuka Station East Exit
 <script src="../assets/js/fairy.js?v=212d89e5"></script>
 <script src="../assets/js/guard.js?v=b80b98aa"></script>
 <script src="../assets/js/soft-bg.js?v=ac3a3e78"></script>
-<script src="../assets/js/ambient.js?v=7cffc096"></script>
+<script src="../assets/js/ambient.js?v=e09469b6"></script>
 <script src="../assets/js/menu-sheet.js?v=8a28713e"></script>
 <script src="../assets/js/receptionist.js?v=ddb700bb"></script>
-<script src="../assets/js/mascot.js?v=2bc0619a"></script>
+<script src="../assets/js/mascot.js?v=acefa668"></script>
 <script src="../assets/js/stats.js?v=61a10d5f" defer></script>
 </body>
 </html>
