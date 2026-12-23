@@ -21,6 +21,14 @@ Mọi agent: không coi ChatGPT đã duyệt nếu chưa có phản hồi; giám
 - Không agent nào nhập mật khẩu/OTP, tạo tài khoản, gửi thư thay giám đốc khi chưa được cho phép rõ.
 
 **Việc cho agent máy nhà:** (agent phụ ghi thêm vào đây)
+- **23/12/2026 (tối) – WEB, GOOGLE, BÌA MẠNG XÃ HỘI, HỢP ĐỒNG.**
+  - Trang chủ: bỏ cô gái 3D, thay bằng ảnh bà chủ **luôn đứng cố định**; chữ nằm trong thanh riêng ở đáy (`--dock` chừa sẵn chỗ, không đè giá hay nút), câu đổi theo mục đang xem. Sửa câu ở `SAY` trong `assets/js/mascot.js`. **Sau 25/1/2027 bỏ câu `opening`, sau 18/2/2027 bỏ câu `model`.**
+  - Dải đặt lịch nền sáng, ảnh phòng để nguyên. Không phủ lớp tối hay trắng lên ảnh quán. Ảnh cửa tiệm: `yume-entrance-*` (không có người).
+  - Quy định: trễ quá 30 phút thì hủy lịch hôm đó, xếp ngày khác, không thu phí.
+  - Google: thêm loại hình 脱毛サービス và デイ スパ, viết lại giới thiệu, thêm 8 dịch vụ 脱毛, ảnh bìa ghép (mặt tiền + mặt, móng, lông); đã gửi đơn báo ảnh đường phố cũ. Google khuyên tránh ảnh ghép: nếu bị gỡ thì đặt ảnh cửa kính không chữ.
+  - Facebook (3 Trang) và X: bìa mới là ảnh phòng thật, chữ ở ô trắng bên cạnh. X cắt bìa còn 2.5:1, chữ và QR phải cách mép trái/phải 125 px (khổ 1500×500).
+  - Square A1-2, A1-3: dòng đầu mô tả ghi giá lần đầu ¥4,500 đến 25/1/2027. **Sau ngày đó bỏ dòng này.**
+  - Hợp đồng gói nhiều buổi: bản chuẩn 23/12, xem `docs/hop-dong/README.md`. Gói trên ¥50,000 vẫn chưa bán trước khi người có chuyên môn đọc.
 - **23/12/2026 – HAI TRANG GIẢI THÍCH CHO KHÁCH MỚI: `guide/face/` và `guide/hair/`** (+ `vi/guide/…`, `en/guide/…`). Giám đốc: khách hay nghĩ "1 lần là xong mà, cần gì làm nhiều lần?". Nội dung: vì sao 1 lần chưa đủ, ngày đầu tiên, từng lần 1–5 (mặt) / 1–6 (lông), 17 gói mặt khác nhau ở đâu, từng vùng lông, chăm ở nhà, câu hay hỏi.
   - Nguồn: chữ `src/guide/face.mjs`, `src/guide/hair.mjs`; hình vẽ `src/guide/draw.mjs`; dựng `tools/guide-page.mjs` (gọi từ `tools/build.mjs`); kiểu `assets/css/guide.css`; ảnh `assets/img/guide/`. Số phút của 17 gói được đối chiếu với `menu-data.js` khi dựng, lệch là báo lỗi.
   - Lối vào: một dòng chữ dưới tên nhóm B và C (trang chủ, `menu/`, bảng menu trượt), khai ở ô `guide` của `groups` trong `menu-data.js`. Bản in menu không hiện dòng này. Không ghi giá trong hai trang: bấm sang `menu/`.
