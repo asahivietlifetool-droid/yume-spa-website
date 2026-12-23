@@ -8,10 +8,10 @@ Repo công khai: KHÔNG ghi tên thật, email, mật khẩu, ID tài khoản, s
 ## 1. minimo đang ra sao (tự xem 23/12/2026)
 
 - Trang đã được duyệt và công khai, nhưng **khách chưa đặt được: 5 tuần tới không có ô すぐ予約 nào mở**. Đây là việc gấp nhất.
-- Chưa có ảnh móng nào, chưa có đánh giá. Ảnh bìa không phải ảnh tiệm.
+- Chưa có ảnh móng nào, chưa có đánh giá. Ảnh bìa không phải ảnh chụp tại tiệm.
 - Chỉ có 4 menu ネイルモデル. Giá đúng, nhưng hai menu ghi 150分 và 180分 trong khi thật là 210分, nên khách sau có thể bị chồng giờ.
 - Tên tiệm viết liền nên gõ "Yume Beauty Spa" không ra. 注意事項 ghi trễ 10 phút, quy định của tiệm là 30 phút.
-- **Trên máy tính chưa sửa được gì**: trang web của minimo chỉ có phần phí và thanh toán. Sửa hồ sơ, menu, ảnh, giờ, tin nhắn đều ở app điện thoại, hoặc ở サロンツール sau khi được cấp.
+- **Trên máy tính chưa sửa được gì**: trang web của minimo chỉ có phần phí và thanh toán. Sửa hồ sơ, menu, ảnh, giờ, tin nhắn đều ở app điện thoại, hoặc ở サロンツール sau khi được cấp サロンID (chưa nhận được, tính đến 23/12).
 
 ## 2. Luật minimo dễ phạm (đọc từ trang trợ giúp và ガイドライン)
 
@@ -94,20 +94,23 @@ Không đăng 両ワキ ¥1,650 riêng (phí chiếm hơn một phần tư giá)
 | フット 定額デザイン | ¥8,800 | 90分 |
 | Hand & Foot Set（ハンド＋フット ワンカラー） | ¥11,000 | 120分 |
 
-Điều kiện chung: không gạch giá (ô 通常価格 để trống), không tạo "ミニモ限定" hay giá riêng. Khách minimo, Nailie **không được giảm thêm ¥500 (先着50名様)**; câu này ghi một lần trong 注意事項 của minimo và trong mô tả menu Nailie.
+Điều kiện chung: không gạch giá (ô 通常価格 để trống), không tạo "ミニモ限定" hay giá riêng. Khách minimo, Nailie **không được giảm thêm ¥500 (先着50名様)**; câu này ghi một lần trong 注意事項 của minimo và trong mô tả menu Nailie. Giảm 15% cho học sinh chưa quyết có áp dụng cho khách minimo, Nailie hay không, nên không ghi vào menu ở đó.
 
 ## 4. Ảnh
 
-Bộ ảnh đánh số nằm ở `16_Ban_hang/minimo/anh/` trên máy (đã bỏ thông tin vị trí, không có mặt khách).
+Bộ ảnh nằm ở `16_Ban_hang/minimo/anh/` trên máy (đã bỏ thông tin vị trí, không có mặt khách).
 
-| Số | Dùng ở đâu |
-|---|---|
-| 01 | Ảnh bìa (掲載画像) |
-| 02–08 | スナップフォト, đồng thời gắn vào menu cùng số trong trang chép |
-| 09–13 | スナップフォト; số 09, 10, 11 gắn vào menu ネイルモデル |
-| S1–S4 | サロンの内観・外観 |
+| Ảnh | Mẫu | Dùng ở đâu |
+|---|---|---|
+| M1 | French trắng, nhũ bạc | Ảnh bìa (掲載画像), スナップフォト, menu フレンチ |
+| M2 | French đính đá | スナップフォト, menu ネイルモデル 持ち込みデザイン |
+| M3 | Hồng, thánh giá 3D | スナップフォト |
+| S1–S3 | Phòng làm, cửa vào, ghế chờ | サロンの内観・外観 |
 
-Chưa có ảnh đúng cho 長さ出し10本＋ワンカラー, フットワンカラー và メンズ. Chụp khi có khách và khách đồng ý; ảnh móng chân số 12 có nhũ nên không gắn vào menu một màu.
+- **Không đăng ảnh móng cũ** (loạt trước 22/12): giám đốc đã cho ngừng đăng mới. Bản đầu của trang chép ngày 23/12 có loạt này, đã bỏ.
+- Mẫu móng biển xanh có hình nhân vật trên móng thật: dùng được ở web, nhưng minimo cấm ảnh nhân vật nên không đăng ở đây.
+- **Cần chụp thêm ít nhất 2 ảnh** để đủ 5: một màu hoặc loang nhũ, mắt mèo, Simple, Trend, móng chân một màu. Nền trắng, đủ sáng, thấy cả bàn tay, không dán hình hay chữ, khách đồng ý.
+- Không ghép ảnh trước–sau, không dùng ảnh AI hay ảnh mạng trên minimo.
 
 ## 5. Khung giờ đề xuất (chờ giám đốc chốt ca, chưa mở)
 
@@ -131,7 +134,7 @@ Mục 注目の新着 cho người mới cần 10 menu nail, 5 ảnh và 30 ô t
 | 14:00 và 18:00 | Xem tin nhắn, trả lời |
 | 21:45 | Nhắn nhắc khách ngày mai. Mở ô cho 7 ngày tới theo ca đã chốt |
 
-- Trong giờ mở cửa trả lời trong 1 giờ. Tin đến sau 22:00 thì trả lời trước 10:00 sáng hôm sau.
+- Trả lời bằng đúng ngôn ngữ của khách, mỗi tin một ngôn ngữ. Trong giờ mở cửa trả lời trong 1 giờ. Tin đến sau 22:00 thì trả lời trước 10:00 sáng hôm sau.
 - **Có khách minimo:** nhập ngay vào Square đúng món, đúng thợ, đúng giờ, ghi chú "minimo". Chừa thêm 30 phút nếu khách cần tháo gel.
 - **Có khách từ Square, LINE, điện thoại cho thợ đó:** tắt ngay ô cùng giờ trên minimo. Square là lịch chính, minimo không tự nối với Square.
 - Không nhận 予約リクエスト khi chưa chắc có người làm. Không chốt sang giờ khác với giờ khách xin.
@@ -159,7 +162,7 @@ Mục 注目の新着 cho người mới cần 10 menu nail, 5 ảnh và 30 ô t
 **Khách báo trễ**
 ```
 ご連絡ありがとうございます。気をつけてお越しください。
-恐れ入りますが、ご予約時間を30分過ぎてもご来店がない場合は、キャンセルとさせていただいております。
+恐れ入りますが、ご予約時間を30分過ぎてもご来店がない場合は、キャンセルとさせていただいております。その場合は、別の日にあらためてご予約をお願いいたします。
 ```
 **Khách hỏi phí tháo gel**
 ```
@@ -189,13 +192,13 @@ Hiện máy tính không đọc được lịch và tin nhắn minimo. Khi có �
 - Phí hủy: chọn 【やさしい】 (không thu phí hủy).
 - Đăng ký: app "ネイリービューティー" → làm thợ (ネイリスト) → hồ sơ, menu, tài khoản ngân hàng → chờ duyệt. Tài khoản ngân hàng, mật khẩu, mã xác minh do giám đốc hoặc thợ tự nhập.
 - サロンマネージャー ghi dùng thử miễn phí 6 tháng, chưa rõ giá sau đó. Hỏi giá trước khi đăng ký.
-- Nailie xếp hạng theo ảnh mẫu, nên mỗi menu 定額デザイン cần ảnh riêng.
+- Nailie xếp hạng theo ảnh mẫu, nên mỗi menu 定額デザイン cần ảnh riêng, chụp mới theo mục 4.
 
 ## 9. Đã bàn với ChatGPT, đã tự kiểm (23/12/2026)
 
 | ChatGPT nói | Tự kiểm |
 |---|---|
-| Mở giờ và đăng ảnh trước, đừng giảm giá | Đúng. Lịch trống 0 ô, ảnh 0 tấm |
+| Mở giờ và đăng ảnh trước, đừng giảm giá | Đúng. 0 ô mở, 0 ảnh |
 | Menu khách lần đầu lên đầu, menu mẫu xuống cuối | Dùng. Kèm menu thường để đủ 10 menu nail |
 | Chừa 15 phút giữa hai khách | Không làm được: ô chỉ có bước 30 phút |
 | Mở lịch 21 ngày, đóng trước 2 tiếng | App có hai chỗ cài này. Con số là ý kiến, chưa có số liệu |
