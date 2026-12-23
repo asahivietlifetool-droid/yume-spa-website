@@ -98,3 +98,9 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Bỏ chữ 引き締め trên ảnh gói クリスタル (nghe như hứa se lỗ chân lông), chỉ ghi 毛穴クレンジング＋パック. Giá, thời gian, tên gói lấy đúng theo menu.
 - Chưa đổi: Instagram, X, TikTok (không thay ảnh được trong bài đã đăng) và Google.
 - Không mua quảng cáo.
+
+## 23/12/2026 chiều – thêm mẫu French nhũ bạc đính đá (giám đốc gửi ảnh)
+- Ảnh: chỉ chỉnh sáng, cân màu, dịu bóng da rất nhẹ, cắt khung bỏ chữ dán. Không nắn dáng tay, không đổi màu sơn.
+- Website: đầu dải 当店施術例 trang chủ, đầu ảnh mục A3 (3 tiếng), PDF menu dựng lại. Ảnh フレンチ×ストーン chuyển xuống thứ 4 của A3 trên web; bản PDF chỉ có 3 ảnh nên không còn ảnh này.
+- Google: thêm vào mục Ảnh (đang chờ xử lý) và một bài đăng tiếng Nhật, nút Tìm hiểu thêm → /menu/#custom, utm_campaign=nail_silver_french.
+- Chưa đăng Facebook, Instagram, X, TikTok, LINE.
