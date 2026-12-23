@@ -80,3 +80,13 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Bài FB không dán link website (hết lượt link tháng này). Threads tắt tự chia sẻ sang story Instagram cho riêng bài này.
 - Không ghi tên nhân vật trong chữ. Không mua quảng cáo.
 - Trưa: thêm 3 ảnh này vào mục Ảnh của hồ sơ Google (trang ảnh: `…/promote/photos/mediatool?authuser=7` → Thêm ảnh). Google nhận đủ 3 ảnh, trạng thái lúc tải lên: đang chờ xử lý.
+
+## 23/12/2026 trưa – bộ ảnh da mặt, thay logo sai (giám đốc giao)
+- Giám đốc gửi 5 ảnh mặt có logo do ChatGPT gắn sai, giao sửa logo, đưa lên website, đăng bài da mặt và Google; chữ không hứa kết quả, không nói điều trị.
+- Dùng được 1 ảnh: ảnh 4 mặt nạ, dựng lại với logo thật, luôn ghi イメージ / minh họa. Kèm 3 ảnh thật chụp tại quán (mặt nạ đỏ, mặt nạ trắng, da sau buổi).
+- Không đăng 3 ảnh trước/sau (nửa "sau" bị làm mịn quá mức, không có thông tin gói, số lần, thời gian) và 1 ảnh vùng mắt sau laser (không có trong menu, thuộc phạm vi y tế).
+- Website: ô thứ 4 khối フェイシャルケア trên trang chủ và dải ảnh B1 trong menu, đủ 3 tiếng (commit 32ede6d).
+- Đã đăng: Instagram (p/DhRmKgYn9SO), FB 竹ノ塚 (Nhật), FB YUME SPA (Việt), FB Tokyo (Anh), X (status/2135569368209875207), TikTok (3 ảnh thật, khai báo quảng bá thương hiệu của quán, đã duyệt, công khai), Google (2 ảnh thật, nút Tìm hiểu thêm → trang chủ #facial, utm_campaign=facial_dec2026, đã hiện).
+- Mục Ảnh trên hồ sơ Google: thêm mặt nạ trắng (đang chờ xử lý) và da sau buổi (đã duyệt).
+- Không đăng Threads (đã dùng lượt trong ngày) và LINE. Không mua quảng cáo.
+- Kiểu mở bài: nêu 3 lúc da khó chịu trong ngày → soi da cùng nhau → gói hợp với từng loại da kèm giá → nói trước điều làm được và không làm được → địa chỉ, giờ mở.
