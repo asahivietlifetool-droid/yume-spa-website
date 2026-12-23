@@ -48,7 +48,7 @@ p { margin: 0 0 1rem; }
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: 1.75rem;
   padding: .85rem clamp(1rem, 4vw, 2.5rem);
-  background: rgba(255, 255, 255, .94); backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, .98);   /* bỏ backdrop-filter 23/12: bắt card đồ họa tính lại mỗi hình, nền gần trắng đặc nên không thấy khác */
   border-bottom: 1px solid var(--line);
 }
 .brand { display: inline-flex; align-items: center; gap: .7rem; white-space: nowrap; text-decoration: none; color: var(--ink);
@@ -108,7 +108,7 @@ p { margin: 0 0 1rem; }
 .hero { background: var(--paper); }
 .hero-text { position: relative; isolation: isolate; }
 .hero-text::before { content: ""; position: absolute; z-index: -1; right: 4%; top: 7%; width: min(44%, 220px); aspect-ratio: 458 / 405;
-  background: url("../img/icon-gold.svg") no-repeat center / contain; opacity: .1; transform: rotate(-14deg); animation: hero-bfly 9s ease-in-out infinite; }
+  background: url("../img/icon-gold.svg") no-repeat center / contain; opacity: .1; transform: rotate(-14deg); will-change: transform; animation: hero-bfly 9s ease-in-out infinite; }
 @keyframes hero-bfly { 0%, 100% { transform: rotate(-14deg) translateY(0); } 50% { transform: rotate(-9deg) translateY(-12px); } }
 .hero-eyebrow { color: var(--accent); font-weight: 700; border-bottom: 1px solid; border-image: linear-gradient(90deg, #C8A04A, rgba(200,160,74,.12)) 1; }
 .hero h1::after { content: ""; display: block; width: 76px; height: 2px; margin-top: 1.1rem; background: linear-gradient(90deg, #C8A04A, #F4D98A, rgba(244,217,138,0)); }
@@ -126,9 +126,10 @@ p { margin: 0 0 1rem; }
 /* Chữ 夢・魔法: vàng lấp lánh + bụi tiên (assets/js/fairy.js) */
 .fairy { background: linear-gradient(110deg, #9A6E1C 0%, #D6A845 20%, #F5DA8E 34%, #DDB04F 48%, #9A6E1C 64%, #E6C36A 82%, #9A6E1C 100%);
   background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
-  animation: fairy-shine 5s linear infinite; filter: drop-shadow(0 0 5px rgba(232,191,94,.55)); cursor: default; }
-@keyframes fairy-shine { from { background-position: 100% 0; } to { background-position: -160% 0; } }
-@media (prefers-reduced-motion: reduce) { .fairy { animation: none; background-position: 40% 0; } }
+  background-position: 60% 0; filter: drop-shadow(0 0 5px rgba(232,191,94,.55)); cursor: default; }
+.fairy.is-on { animation: fairy-shine 1.9s steps(44, end); }   /* fairy.js bật mỗi 7 giây khi chữ đang trên màn hình; giữa hai lần trình duyệt được nghỉ */
+@keyframes fairy-shine { from { background-position: 60% 0; } to { background-position: -102.5% 0; } }
+@media (prefers-reduced-motion: reduce) { .fairy.is-on { animation: none; } }
 .fairy-layer { position: fixed; inset: 0; pointer-events: none; z-index: 46; overflow: hidden; }
 .fd { position: absolute; border-radius: 50%; transform: translate(-50%, -50%);
   background: radial-gradient(circle, #FFF8DC 0%, #F4D98A 45%, rgba(200,160,74,0) 72%); animation: fd-fall var(--t) ease-out forwards; }
@@ -475,10 +476,18 @@ a.line-auto:hover { color: var(--ink); }
 
 /* ---------- Nền mềm + nhạc nền (30/11) ---------- */
 /* Cánh hoa nằm trên nội dung nhưng dưới thanh đầu trang; không nhận chuột, không che nút */
-.soft-bg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 15; }
+.soft-bg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 15; contain: strict; }
+.bf { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity .35s linear; will-change: transform; }
+.bf-w, .bf-b { position: absolute; background: no-repeat center / 100% 100%; }
+.bf-w { left: 0; top: -1em; width: 1.2em; height: 2em; transform-origin: 0 50%; will-change: transform; animation: bf-flap 220ms infinite; }
+.bf-l { animation-name: bf-flap-l; }
+.bf-b { left: -.4em; top: -1em; width: .8em; height: 2em; }
+@keyframes bf-flap { 0%, 100% { transform: scaleX(.16); } 0% { animation-timing-function: ease-out; } 50% { transform: scaleX(1); animation-timing-function: ease-in; } }
+@keyframes bf-flap-l { 0%, 100% { transform: scaleX(-.16); } 0% { animation-timing-function: ease-out; } 50% { transform: scaleX(-1); animation-timing-function: ease-in; } }
+html.ms-open .soft-bg { visibility: hidden; }
 .bgm-btn { position: fixed; left: 16px; bottom: 16px; z-index: 45; display: inline-flex; align-items: center; gap: .5rem;
   height: 36px; padding: 0 .85rem 0 .75rem; border: 1px solid var(--line); border-radius: 999px;
-  background: rgba(255,255,255,.9); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  background: rgba(255,255,255,.96);
   color: var(--ink-mute); font: 500 .7rem/1 var(--body); letter-spacing: .14em; cursor: pointer;
   box-shadow: 0 4px 14px rgba(31,31,31,.08); transition: color .3s, border-color .3s; }
 .bgm-btn:hover { color: var(--ink); border-color: var(--accent); }

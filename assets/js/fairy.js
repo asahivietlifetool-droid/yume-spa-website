@@ -72,11 +72,15 @@
   } else words.forEach(function (w) { visible.add(w); });
 
   setInterval(function () {
-    if (document.hidden) return;
+    if (document.hidden || document.documentElement.classList.contains("ms-open")) return;
     visible.forEach(function (w) { if (Math.random() < 0.55) sprinkle(w, 1, false); });
   }, 260);
 
+  // ánh sáng chạy qua chữ mỗi 7 giây (chỉ chữ đang trên màn hình)
+  function shine() { if (!document.hidden && !document.documentElement.classList.contains("ms-open")) visible.forEach(function (w) { w.classList.add("is-on"); }); }
+  setInterval(shine, 7000); setTimeout(shine, 900);
   words.forEach(function (w) {
+    w.addEventListener("animationend", function () { w.classList.remove("is-on"); });
     w.addEventListener("pointerenter", function () { sprinkle(w, 12, true); });
     w.addEventListener("click", function () { sprinkle(w, 16, true); });
   });
