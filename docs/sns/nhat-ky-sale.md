@@ -104,3 +104,12 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Website: đầu dải 当店施術例 trang chủ, đầu ảnh mục A3 (3 tiếng), PDF menu dựng lại. Ảnh フレンチ×ストーン chuyển xuống thứ 4 của A3 trên web; bản PDF chỉ có 3 ảnh nên không còn ảnh này.
 - Google: thêm vào mục Ảnh (đang chờ xử lý) và một bài đăng tiếng Nhật, nút Tìm hiểu thêm → /menu/#custom, utm_campaign=nail_silver_french.
 - Chưa đăng Facebook, Instagram, X, TikTok, LINE.
+
+## 23/12/2026 tối – sửa hồ sơ các kênh sau đợt đánh giá (giám đốc duyệt "Sửa luôn")
+- Instagram: bỏ 女性向け光脱毛, ghi 光脱毛（メンズあり）, thêm dòng WEB予約. Ô liên kết website chỉ sửa được trong app điện thoại.
+- Threads: bỏ 女性向け光脱毛 và 12/19オープン.
+- X: bỏ 12/12受付開始・12/19 GRAND OPEN, ghi hạn 1/25 cho ưu đãi; ghim bài móng cuối năm (status/2135542653903348030) thay bài 1/12. Bài cũ vẫn còn, không xóa.
+- Facebook 3 trang (Nhật, Anh, Việt): bỏ chữ trước ngày khai trương. Trang Anh bỏ câu "English & Vietnamese spoken" vì web ghi tiếng Anh dùng công cụ dịch. Cả 3 trang không có bài ghim.
+- Website: commit aedef05 (câu đầu trang, mô tả Việt/Anh, khai báo đủ kênh). Search Console: gửi lại sitemap, 36 trang.
+- Square: chưa sửa, trình duyệt đã thoát đăng nhập. Món cần thêm câu: A1-2, A1-3, B1-3 (nhóm lông của nữ đã có sẵn). Câu dùng: 先着50名様（12/12以降のご来店順）は、さらに500円引き（minimo・Nailieからのご予約は対象外）。
+- Sau 25/1/2027: gỡ phần ưu đãi trong tiểu sử X, trang Facebook Việt và Square.
