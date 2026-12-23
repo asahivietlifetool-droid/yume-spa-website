@@ -115,3 +115,14 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Website: câu thông tin cá nhân ở cuối trang (3 tiếng) ghi thêm việc phân tích lịch sử đặt lịch, ghé tiệm, vì app nội bộ bản 56 bắt đầu lưu lịch sử đặt từ Square (giám đốc duyệt "Làm cả hai"; commit 06210f2). Chưa có luật sư xem.
 - App nội bộ: ở 会計 có nút giảm ¥500 khách lần đầu, tự hết hiệu lực sau 25/1/2027.
 - Sau 25/1/2027: gỡ phần ưu đãi trong tiểu sử X, trang Facebook Việt và Square.
+
+## 23/12/2026 đêm – lượt sale đầu của lệnh mới (giám đốc giao "tối thiểu 1 ngày 1 khách")
+- Lệnh mới `yume-sale-1-khach-moi-ngay`: 10:30, 15:30, 21:30 mỗi ngày, từ 24/12. Thứ tự việc ghi ở `SALE-TU-DONG.md`.
+- Đã xem hộp thư và bình luận: Facebook 3 Trang, Instagram, X (thông báo), Threads, đánh giá Google. Chưa xem được LINE Chat (đòi đăng nhập) và tin nhắn riêng trên X.
+- Đã trả lời: tin nhắn Instagram của một tài khoản giới thiệu quán trong vùng (cảm ơn, hỏi điều kiện và phí, chưa nhận lời); bình luận khen dưới bài móng cuối năm; tin nhắn hỏi học nail trên Trang Tokyo (hỏi thêm nhu cầu, chưa báo giá mới).
+- Tìm người đang hỏi tiệm: đã trả lời công khai một bài trong nhóm người Việt ở Adachi (bằng Trang YUME SPA) và một bài trên Threads tìm tiệm làm móng マグネット trong năm nay.
+- Cụm tìm chưa ra ai: X 竹ノ塚 脱毛, 足立区 フェイシャル, 草加 ネイル おすすめ; Threads tiệm nail Tokyo, 北千住 ネイル, 草加 ネイル, 葛飾区 ネイル, 足立区 エステ; nhóm Facebook Soka, Koshigaya và nhóm Adachi thứ hai với làm nail, triệt lông, da mặt.
+- Mẹo: tìm trong nhóm Facebook phải bật "Mới đây nhất", không thì ra bài cũ hàng tháng. Threads đang có người hỏi tiệm nhiều hơn X.
+- Soạn sẵn một bài cho nhóm người Việt ở Adachi (móng + da mặt trong một buổi, giá khách lần đầu) để nhân viên dán ngày 24/12. Agent không tự đăng.
+- Quy trình của lệnh thêm hai điều: Instagram xem trên instagram.com; trả lời Facebook bằng tên Trang rồi đổi về tài khoản cá nhân.
+- Không đăng bài mới, không mua quảng cáo.

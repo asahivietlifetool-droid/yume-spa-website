@@ -2,7 +2,15 @@
 
 > **Từ 20/12/2026 (giám đốc): KHÔNG đăng bài tự động nữa.** Agent không tự viết/đăng bài, story, bài nhóm FB, bài Google, bài Threads/X hay bài 美容コラム website. Việc chính: đẩy tương tác cho bài nhân viên đăng – xem `docs/sns/DAY-TUONG-TAC-BAI-NHAN-VIEN.md` (ưu tiên hơn mọi mục bên dưới). Các mục "quảng cáo miễn phí", "nhóm FB 2 bài/ngày", "bài theo dịp", "Google 2 bài/tuần", "chia sẻ bài viết", "bài 美容コラム" dưới đây **đã dừng**; trả lời khách, tìm người đang hỏi tiệm, tương tác địa phương IG (không tự thích trên X) vẫn giữ.
 
-Giám đốc 7/12: "Tự nghiên cứu chiến thuật marketing và đem khách hàng về, tự đặt tự chạy. Giờ bạn là nhân viên sale." Task chạy: `yume-sale-moi-ngay` (từ 21/12: 3 lượt/ngày 11:30, 15:30, 21:30; trước đó 11:30 và 19:30; giám đốc 7/12 tối: gấp đôi mức tương tác). Nhật ký: `docs/sns/nhat-ky-sale.md`.
+## Lệnh đang dùng (từ 23/12/2026)
+- **Tên lệnh:** `yume-sale-1-khach-moi-ngay`, 3 lượt/ngày: **sáng 10:30, chiều 15:30, tối 21:30** (giờ Nhật), bắt đầu 24/12/2026.
+- **Giám đốc giao 23/12:** "hãy tự tạo ra 1 lệnh tìm kiếm khách hàng hay booking về cho quán bằng mọi cách tối thiểu 1 ngày 1 khách."
+- **Mục tiêu:** mỗi ngày ít nhất 1 khách thật (lịch đặt mới hoặc khách vào tiệm). Đo bằng khách và lịch đặt, không đo bằng số việc đã làm. Không đạt thì báo thẳng.
+- **Quy trình đầy đủ và bảng quyền** nằm trên máy, ngoài repo. Tệp này chỉ là phần tham khảo; chỗ nào khác nhau thì theo quy trình của lệnh.
+- Số liệu, sổ sale, danh sách người đang hỏi tiệm để trên máy, không đưa vào repo (repo công khai). Nhật ký việc đã làm: `docs/sns/nhat-ky-sale.md`.
+- Lệnh trước đó `yume-sale-moi-ngay` (11:30, 15:30, 21:30) trùng việc với lệnh mới; bật hay tắt do giám đốc quyết.
+
+Giám đốc 7/12: "Tự nghiên cứu chiến thuật marketing và đem khách hàng về, tự đặt tự chạy. Giờ bạn là nhân viên sale."
 
 ## Tệp khách chính (giám đốc 7/12) – mọi việc phải phủ đủ
 | Tệp | Ngôn ngữ | Kênh chính | Ghi chú |
@@ -15,15 +23,19 @@ Giám đốc 7/12: "Tự nghiên cứu chiến thuật marketing và đem khách
 
 Trả lời khách bằng đúng ngôn ngữ họ viết (JA/VI/EN/中文). Chữ tiếng Trung tự soạn phải ngắn, rõ, không quảng cáo quá đà; giá và ưu đãi giống bản JA.
 
-## Thứ tự ưu tiên mỗi ngày
-1. **Trả lời khách trước** (ra tiền nhanh nhất): hộp thư Meta Business Suite (FB 竹ノ塚 + IG, FB EN, FB VI YUME SPA), X (thông báo + tin nhắn), Threads (hoạt động), Google (đánh giá, câu hỏi). Trả lời trong ngày, giọng nhân viên tiệm, theo skill `viet-tu-nhien`.
-2. **Tương tác địa phương trên Instagram** (tài khoản booking.yumespa.takenotsuka).
-3. **X**: chỉ trả lời người đang hỏi tìm tiệm (từ 20/12 không tự bấm thích – luật X cấm tự động thích).
-4. ~~Nhóm Facebook~~ (dừng từ 20/12): tối đa 2 bài/ngày (sáng + tối, khác tệp khách) theo bảng và quy tắc ở `KE-HOACH-1-TUAN.md`.
-5. **Google Maps** (hồ sơ Google, authuser=7, id 7607297472946490837): trả lời mọi đánh giá mới (cảm ơn cụ thể, không hứa giảm giá, không nhắc thông tin riêng của khách); xem Hỏi & Đáp; bài "Cập nhật" bị từ chối thì sửa và đăng lại; sau 19/12 (hết lịch hẹn sẵn) đăng 2 bài/tuần (ưu đãi thật, ảnh thật nếu có, nút "Đặt lịch"/"Gọi ngay"); thêm ảnh thật mới mà nhân viên gửi.
-6. **Threads**: trả lời bình luận; thích/trả lời 2–3 bài địa phương 竹ノ塚・足立区 (giới hạn như Instagram).
-7. **Liên hệ truyền thông địa phương**: theo dõi trả lời của các tài khoản đã nhắn (bảng dưới); mỗi tuần nhắn tối đa 1 trang tin địa phương mới.
-8. Ghi nhật ký, commit, push.
+## Thứ tự việc mỗi lượt (từ 23/12/2026)
+1. **Đếm** lịch mới và khách trong ngày (chỉ đọc con số, không đọc tên khách).
+2. **Trả lời khách đang chờ** – làm trước mọi việc tìm kiếm. Trả lời đúng ngôn ngữ khách, 2–4 câu, theo skill `viet-tu-nhien`.
+   - Facebook 3 Trang: hộp thư Meta Business Suite.
+   - **Instagram: hộp thư Meta không nối Instagram, phải xem ngay trên instagram.com** (tin nhắn, yêu cầu tin nhắn, thông báo).
+   - X, Threads, đánh giá và câu hỏi Google (hồ sơ authuser=7). LINE Chat: bot trả lời, agent chỉ xem có ai chờ người thật.
+3. **Tìm người đang hỏi tiệm** (sáng, chiều) trên X, Threads, nhóm Facebook. Trả lời công khai đúng 1 lần, đúng điều họ hỏi. Người không hỏi thì không chào hàng.
+   - **Trên Facebook trả lời bằng tên Trang** (người Việt: YUME SPA): bấm ảnh nhỏ cạnh ô bình luận để chọn Trang, xong đổi về tài khoản cá nhân như cũ.
+   - Facebook và Threads: không dán link. X: chỉ trả lời, không tự bấm thích.
+4. **Bài nhóm Facebook** (sáng): soạn sẵn cho nhân viên dán. Agent không tự đăng khi giám đốc chưa cho phép. Bảng nhóm: `KE-HOACH-1-TUAN.md`.
+5. **Bài của nhân viên** (chiều, tối): kiểm lỗi, trả lời bình luận, chia sẻ story theo `DAY-TUONG-TAC-BAI-NHAN-VIEN.md`.
+6. **Giao đúng 1 việc ngoài đời cho nhân viên** (tối, cho ngày mai).
+7. **Tổng kết ngày** (tối): có khách mới chưa, từ nguồn nào, rơi ở chỗ nào. Ba ngày liền không có khách thì đổi cách và ghi rõ đổi gì.
 
 ## Tìm khách tiềm năng + quảng cáo miễn phí trước (giám đốc 7/12) – phần "quảng cáo miễn phí" ĐÃ DỪNG từ 20/12
 Giám đốc 7/12: "cho các tác vụ tự tìm kiếm khách tiềm năng và chạy quảng cáo theo cách free trước". Quảng cáo trả phí (Meta, Google Ads, Hot Pepper…) **chưa chạy**: sau 2 tuần có số liệu, agent chỉ soạn đề xuất (ngân sách, kênh, lý do) để giám đốc quyết và tự nhập thẻ.
