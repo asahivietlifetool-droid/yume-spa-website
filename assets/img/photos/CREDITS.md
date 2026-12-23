@@ -20,6 +20,7 @@ Trên trang: ảnh móng ghi 「当店施術例」 kèm câu 「デザイン例�
 | `menu/yume-n-beige` | 02 · 9d00f400 | A2「ベージュ×オーロラ」; dải |
 | `menu/yume-n-xmas` | 02 · 3cfda279 | A3「クリスマスアート」; dải |
 | `menu/yume-n-bordeaux` | 02 · 957157129… | A3「ボルドー×ミラー」; dải |
+| `menu/yume-n-silver-french` | 02 · 2026-12-23_4 (cắt 4:5 bỏ chữ dán, chỉ chỉnh sáng và cân màu) | Đầu dải 当店施術例; A3「フレンチ×シルバーラメ」 – giám đốc gửi 23/12/2026 |
 | `menu/yume-n-french-bijou` | 02 · 2026-12-23_1 (cắt tay trái 4:5, bỏ sticker + chữ dán) | Ô A ネイル trang chủ; đầu dải 当店施術例; A4「フレンチ×ビジュー」; ảnh chia sẻ link menu – giám đốc gửi 23/12/2026 |
 | `menu/yume-n-pink-cross` | 02 · 2026-12-23_2 (cắt tay phải 4:5) | Dải; A4「ピンク×クロス3D」 – giám đốc gửi 23/12/2026 |
 | `menu/yume-n-marine` | 02 · 2026-12-23_3 (cắt tay phải 4:5, bỏ sticker nhân vật) | Dải 当店施術例; A4「マリン3Dアート」. Móng tiệm làm, giám đốc duyệt đăng và chọn đặt ở A4 23/12/2026 (bỏ hình nhân vật dán trên ảnh). Không ghi tên nhân vật |
