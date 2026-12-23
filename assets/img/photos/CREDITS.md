@@ -22,6 +22,7 @@ Trên trang: ảnh móng ghi 「当店施術例」 kèm câu 「デザイン例�
 | `menu/yume-n-bordeaux` | 02 · 957157129… | A3「ボルドー×ミラー」; dải |
 | `menu/yume-n-french-bijou` | 02 · 2026-12-23_1 (cắt tay trái 4:5, bỏ sticker + chữ dán) | Ô A ネイル trang chủ; đầu dải 当店施術例; A3「フレンチ×ビジュー」; ảnh chia sẻ link menu – giám đốc gửi 23/12/2026 |
 | `menu/yume-n-pink-cross` | 02 · 2026-12-23_2 (cắt tay phải 4:5) | Dải; A3「ピンク×クロス3D」 – giám đốc gửi 23/12/2026 |
+| `menu/yume-n-marine` | 02 · 2026-12-23_3 (cắt tay phải 4:5, bỏ sticker nhân vật) | Chỉ ở dải 当店施術例. Móng tiệm làm, giám đốc duyệt đăng 23/12/2026 (bỏ hình nhân vật dán trên ảnh). Không ghi tên nhân vật, không đặt cạnh bảng giá |
 | *(không còn trên trang từ 23/12/2026, giữ tệp)* | | `yume-n-gradient` (chỉ rời dải, vẫn ở A1), `yume-n-blue`, `yume-n-natural`; `yume-n-xmas` rời A3, còn ở dải; `yume-n-stone` rời A3 |
 | `menu/yume-n-foot` | 02 · 958084120… | A5 フットネイル; dải |
 | `menu/yume-n-pearl` | 02 · 02b7d14a (đã cắt bỏ môi/cằm) | dải 当店施術例 |
