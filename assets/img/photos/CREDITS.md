@@ -118,6 +118,7 @@ Chỉ cắt khung và chỉnh sáng nhẹ, không sửa da hay dáng người. K
 
 | Tệp | Nội dung | Chỗ dùng |
 |---|---|---|
+| `yume-okami-half-360`, `yume-okami-520` (`photos/`) | Bà chủ, cắt nền từ ảnh `yume-team` gốc (không sửa mặt, dáng) | Góc trang: chào khách, thay cô gái hoạt hình từ 23/12 (giám đốc yêu cầu) |
 | `yume-team-*` (`photos/`) | Chủ tiệm và nhân viên đang làm | Trang chủ, mục コンセプト |
 | `yume-lounge-talk-*` (`photos/`) | Góc chờ có khách | Trang chủ, mục コンセプト |
 | `yume-s-glow-*` (`menu/`) | Khách đang chăm sóc da | Khối フェイシャルケア, trang menu B1 |

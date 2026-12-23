@@ -5,7 +5,7 @@
    YUME_GUARD.watch(fn): gọi fn(dangCuon) mỗi khi vị trí thay đổi (đang cuộn: tối đa 7 lần/giây; dừng cuộn: 1 lần). */
 (function () {
   var PICK = "a, button, summary, input, select, textarea, iframe, .bk-embed, " +
-    "h2, h3, .hero-quick div, .mm-tag, .mi-n, .mi-t, .model-tag, .fm-yen, .fm-from, .fm-min, .fm-price, .svc-from, .price-list li, .m-price, .mi-p, .hm-row, .mm-note, .bk-steps, .bk-side .note";
+    "h2, h3, .hero p, .hero-quick div, .mm-tag, .mi-n, .mi-t, .model-tag, .fm-yen, .fm-from, .fm-min, .fm-price, .svc-from, .price-list li, .m-price, .mi-p, .hm-row, .mm-note, .bk-steps, .bk-side .note";
   var SKIP = ".mascot, .bgm-btn, .quickbar, .top, .topbar, .lightbox, .rcp, .ms, [hidden]";
   var TALL = 120;   // thẻ có ảnh lớn (ô menu, dải mẫu móng): chỉ giữ phần chữ, không giữ cả ảnh
   var list = [], subs = [], timer = 0, last = 0, stop = 0;
