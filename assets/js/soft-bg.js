@@ -18,6 +18,7 @@
     ["#F7A8C4", "#FCD5E3"], ["#C9AEF2", "#E7DAFB"], ["#9CCBF5", "#D3E9FC"], ["#9FE0C9", "#D5F4E9"],
     ["#FFC49B", "#FFE3CC"], ["#F6DD82", "#FBEFC2"], ["#F59AA6", "#FBD0D6"], ["#E2BE62", "#F6E3A8"]
   ];
+  var K = mobile ? 2 : 1, odd = false, GUARD = window.YUME_GUARD;   // điện thoại: vẽ 30 hình/giây, mỗi hình đi 2 bước
   var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
   var W = 0, H = 0, mx = -9999, my = -9999, lastScroll = window.scrollY, scrollV = 0, raf = 0;
 
@@ -38,7 +39,7 @@
     b.bob = rnd(0, 6.28);
     b.col = PALETTE[Math.floor(Math.random() * PALETTE.length)];
     b.a = 0.55 + b.z * 0.35;
-    b.extra = false; b.life = 0;
+    b.extra = false; b.life = 0; b.v = 1; b.seen = true; b.n = Math.floor(Math.random() * 5);
     if (edge) {                                       // vào lại từ một mép màn hình
       var side = Math.floor(Math.random() * 4);
       b.x = side === 0 ? -20 : side === 1 ? W + 20 : rnd(0, W);
@@ -65,15 +66,15 @@
     c.save();
     c.translate(x, y);
     c.rotate(b.h + Math.PI / 2);
-    c.globalAlpha = b.a;
+    c.globalAlpha = b.a * b.v;
     for (var side = -1; side <= 1; side += 2) {
       c.save();
       c.scale(side * open, 1);
       c.fillStyle = b.col[0]; wing(s, true); wing(s * 0.95, false);
-      c.globalAlpha = b.a * 0.55; c.fillStyle = b.col[1];
+      c.globalAlpha = b.a * b.v * 0.55; c.fillStyle = b.col[1];
       c.translate(s * 0.15, -s * 0.12); wing(s * 0.55, true);
       c.restore();
-      c.globalAlpha = b.a;
+      c.globalAlpha = b.a * b.v;
     }
     // thân + râu
     c.fillStyle = "rgba(70,50,45,.75)";
@@ -86,13 +87,14 @@
 
   function frame() {
     raf = requestAnimationFrame(frame);
+    if (mobile && (odd = !odd)) return;
     c.clearRect(0, 0, W, H);
     var sy = window.scrollY; scrollV += (sy - lastScroll - scrollV) * 0.2; lastScroll = sy;
     for (var i = flock.length - 1; i >= 0; i--) {
       var b = flock[i];
-      b.fl += b.fs; b.bob += 0.05; b.life++;
+      b.fl += b.fs * K; b.bob += 0.05 * K; b.life += K;
       // lượn: hướng bay đổi chậm và mượt
-      b.turn += rnd(-0.012, 0.012); b.turn *= 0.96; b.h += b.turn;
+      b.turn += rnd(-0.012, 0.012); b.turn *= 0.96; b.h += b.turn * K;
       var sp = b.sp;
       // né con trỏ
       var dx = b.x - mx, dy = b.y - my, d2 = dx * dx + dy * dy;
@@ -101,13 +103,16 @@
         b.h += diff * 0.08; sp *= 2.2;
       }
       if (b.extra && b.life < 40) sp *= 2;
-      b.x += Math.cos(b.h) * sp;
-      b.y += Math.sin(b.h) * sp + Math.sin(b.bob) * 0.35 - scrollV * b.z * 0.1;
+      b.x += Math.cos(b.h) * sp * K;
+      b.y += Math.sin(b.h) * sp * K + Math.sin(b.bob) * 0.35 - scrollV * b.z * 0.1;
       if (b.x < -40 || b.x > W + 40 || b.y < -40 || b.y > H + 40) {
         if (b.extra) { flock.splice(i, 1); continue; }
         make(b, true); continue;
       }
-      draw(b, b.x, b.y);
+      // bay qua giá tiền, nút, lịch đặt hẹn thì mờ dần rồi mất, qua khỏi thì hiện lại (guard.js, 23/12/2026)
+      if (GUARD && ++b.n % 5 === 0) b.seen = !GUARD.hit({ left: b.x - b.s, right: b.x + b.s, top: b.y - b.s, bottom: b.y + b.s }, 4);
+      b.v += ((b.seen ? 1 : 0) - b.v) * 0.16 * K;
+      if (b.v > 0.04) draw(b, b.x, b.y);
     }
   }
 

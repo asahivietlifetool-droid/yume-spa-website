@@ -1,5 +1,5 @@
-/* Yume Spa – 2.5D effects: parallax (scroll + mouse), title reveal, word lighting, card cascade, tilt cards, lightbox.
-   Everything degrades gracefully: no GSAP → static page; reduced motion → static page. */
+/* Yume Spa – gallery, lightbox, tilt cards, cards fading in on scroll.
+   Reduced motion or an old browser → static page. */
 (function () {
   var G = window.YUME_GALLERY || { slots: 3, space: [], nails: [], guests: [] };
   /* Trang /vi/ và /en/ nằm trong thư mục con: đường dẫn ảnh phải lùi một cấp (tools/build.mjs đặt data-base). */
@@ -74,28 +74,12 @@
     });
   }
 
-  /* ---- GSAP scroll effects ---- */
-  if (!window.gsap || !window.ScrollTrigger || reduce) return;
-  gsap.registerPlugin(ScrollTrigger);
-  var mm = gsap.matchMedia();
-  mm.add({ motion: "(prefers-reduced-motion: no-preference)", fine: "(pointer: fine)" }, function (ctx) {
-    if (!ctx.conditions.motion) return;
-    var isFine = ctx.conditions.fine;
-    var factors = { 0: 0.1, 1: 0.25, 2: 0.5, 3: 0.8, 4: 1, 5: 1.2 };
-
-    // 2. title reveal on load (clip from bottom) + lead fade
-    gsap.fromTo(".reveal-title", { clipPath: "inset(0 0 100% 0)", y: 24 }, { clipPath: "inset(0 0 0% 0)", y: 0, duration: 1.1, ease: "power3.out", delay: .15 });
-    gsap.from(".hero-lead", {   // nút đặt lịch và ưu đãi hiện ngay, không mờ dần (21/12/2026)
-      opacity: 0, y: 18, duration: .9, stagger: .12, delay: .5, ease: "power2.out" });
-
-    // 5. cascade for menu cards, gallery cards, steps
-    gsap.utils.toArray(".menu-card, .gallery-group, .steps li, .opening-card").forEach(function (el, i) {
-      gsap.from(el, { y: 16, opacity: 0, duration: .6, ease: "power2.out",
-        scrollTrigger: { trigger: el, start: "top 88%", once: true } });
-    });
+  /* ---- hiện dần khi cuộn tới (CSS .rv / .rv-in) – 23/12/2026: bỏ thư viện GSAP cho trang nhẹ; tiêu đề đầu trang chạy bằng CSS ---- */
+  if (reduce || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("rv-in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".menu-card, .gallery-group, .steps li, .opening-card").forEach(function (el) {
+    if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add("rv"); io.observe(el); }
   });
-
-  window.addEventListener("load", function () { ScrollTrigger.refresh(); });
-  // re-render language switch may change text metrics
-  document.querySelectorAll(".lang button").forEach(function (b) { b.addEventListener("click", function () { setTimeout(function () { ScrollTrigger.refresh(); }, 50); }); });
 })();

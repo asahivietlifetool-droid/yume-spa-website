@@ -34,11 +34,14 @@ Trên trang: ảnh móng ghi 「当店施術例」 kèm câu 「デザイン例�
 | `menu/yume-s-mask-360/720` | 12 · 957157579… (khách nằm, mặt nạ, bảng logo; cắt 4:5) | Khối フェイシャルケア trang chủ (19/12/2026) |
 | `../video/yume-facial-540.mp4` + `yume-facial-poster-540.webp` | 12 · video AQNtBSsv… (12,8 giây, xông hơi, nhân viên đeo khẩu trang; bỏ tiếng, 540×720) | Khối フェイシャルケア trang chủ (19/12/2026) |
 | `menu/yume-s-room` | 01 · 957979072… (phòng + máy) | Ô C ムダ毛ケア; C1 |
+| `menu/yume-s-beds-360/720` | Giám đốc gửi qua trò chuyện 23/12/2026, ảnh 1 (phòng làm, hoa lan; chỉ tăng sáng) | Ô C ムダ毛ケア trang chủ; C1; 「はじめての方」 (thay `yume-s-room` từ 23/12) |
+| `photos/yume-beds-800/1600` | cùng đợt, ảnh 2 (toàn cảnh 16:9; tăng sáng, làm mờ họ tên trên giấy chứng nhận) | Nền dải đặt lịch (thay `yume-room-*`); bản in menu mảng C |
 | `photos/yume-room-800/1600` | 01 · 42a46890 (phòng chăm sóc da: giường, hoa hồng, kệ sơn gel phía sau; cắt 16:9) | Nền dải đặt lịch (RESERVATION) từ 19/12/2026 – thay ảnh mạng `salon-1400` (giám đốc: "không phải quán tôi") |
 | `photos/yume-colors-700/1400` | 01 · 958206939… (bảng màu gel) | Mục コンセプト |
 | `photos/yume-lounge-700/1400` | 01 · b70dd44a (sofa chờ) | Mục コンセプト |
 | `photos/yume-front-700/1280` | 01 · ảnh mặt tiền buổi tối (đầu người trong cửa kính đã làm mờ) | Mục アクセス |
-| `gallery/space-salon` | 01 · 957156849… (toàn cảnh, **có cây thông**) | Gallery |
+| `gallery/space-salon` | 01 · 957156849… (toàn cảnh, **có cây thông**) | Gallery đến 23/12/2026 (giữ tệp) |
+| `gallery/space-beds` | Giám đốc gửi 23/12/2026, ảnh 3 (tăng sáng, làm mờ họ tên trên giấy chứng nhận) | Gallery |
 | `gallery/space-lounge` | 01 · 428e7590 (góc chờ, hoa lan) | Gallery |
 
 Ảnh minh họa Unsplash/Pexels bên dưới **không còn hiện trên trang chủ và trang menu** từ 18/12/2026 (trừ hình vẽ `kids-map`); tệp vẫn giữ vì trang 美容コラム (news), ấn phẩm in và kho bài SNS còn dùng – ở đó vẫn ghi イメージ.

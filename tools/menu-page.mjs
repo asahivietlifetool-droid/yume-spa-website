@@ -168,7 +168,7 @@ ${list.map(catHtml).join("\n")}
   const qb = (k) => t(lang, k);
   const quickbar = `<nav class="m-quickbar" aria-label="Quick links">
     <a class="qb-menu" href="#groups">${esc(qb("qb.menu"))}</a>
-    ${MODEL_ON ? `<a class="qb-model js-model" href="#model">${esc(qb("qb.model"))}</a>\n    <a class="qb-book js-model-alt" href="${up}${here.dir}#booking">${esc(qb("cta.web"))}</a>` : `<a class="qb-book" href="${up}${here.dir}#booking">${esc(qb("cta.web"))}</a>`}
+    <a class="qb-book" href="${up}${here.dir}#booking">${esc(qb("cta.web"))}</a>
     <a href="${up}${here.dir}#access">${esc(qb("qb.access"))}</a>
     ${LINE ? `<a class="qb-line" href="${escAttr(LINE)}" target="_blank" rel="noopener">${esc(qb("qb.line"))}</a>` : ""}
   </nav>`;

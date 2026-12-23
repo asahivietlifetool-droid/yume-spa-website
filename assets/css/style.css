@@ -325,7 +325,13 @@ details p { color: var(--ink-soft); font-size: .9rem; margin: 0 0 1.1rem; }
 .lightbox img { max-width: min(92vw, 1100px); max-height: 88vh; }
 .lightbox-close { position: absolute; top: 1rem; right: 1.25rem; font-size: 2rem; line-height: 1; background: none; border: 0; color: #fff; cursor: pointer; }
 
-.reveal-title { clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-title { animation: title-in .9s cubic-bezier(.2,.7,.2,1) both; }
+  .rv { opacity: 0; transform: translateY(16px); }
+  .rv-in { opacity: 1; transform: none; transition: opacity .6s ease-out, transform .6s ease-out; }
+}
+@keyframes title-in { from { clip-path: inset(0 0 60% 0); transform: translateY(16px); } to { clip-path: inset(0 0 0 0); transform: none; } }
+@media print { .rv { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
@@ -404,8 +410,8 @@ details p { color: var(--ink-soft); font-size: .9rem; margin: 0 0 1.1rem; }
 
 /* dải đặt lịch có ảnh nền */
 .cta-band { position: relative; color: #fff; text-align: center; padding: clamp(4.5rem, 11vw, 8rem) 1.25rem;
-  background: linear-gradient(rgba(20,17,16,.66), rgba(20,17,16,.66)), url("../img/photos/yume-room-1600.webp") center 60% / cover no-repeat; }
-@media (max-width: 760px) { .cta-band { background-image: linear-gradient(rgba(20,17,16,.66), rgba(20,17,16,.66)), url("../img/photos/yume-room-800.webp"); } }
+  background: linear-gradient(rgba(20,17,16,.66), rgba(20,17,16,.66)), url("../img/photos/yume-beds-1600.webp") center 60% / cover no-repeat; }
+@media (max-width: 760px) { .cta-band { background-image: linear-gradient(rgba(20,17,16,.66), rgba(20,17,16,.66)), url("../img/photos/yume-beds-800.webp"); } }
 .cta-inner { max-width: 40rem; margin: 0 auto; }
 .cta-band a.line-auto, .cta-band a.line-auto:hover { color: #fff; }
 .cta-band h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); letter-spacing: .1em; margin-bottom: .9rem; }
@@ -771,7 +777,7 @@ html[lang="ja"] .ms-ask { word-break: auto-phrase; }
     padding: .3rem .2rem; font-size: .85rem; font-weight: 700; line-height: 1.25; letter-spacing: .02em; }
   .quickbar a[hidden] { display: none; }
   .quickbar .qb-menu { background: var(--ink); color: #fff; }
-  .quickbar .qb-model { background: var(--wine); border-color: var(--wine); color: #fff; }
+  .quickbar .qb-book { background: var(--wine); border-color: var(--wine); color: #fff; }
 }
 
 /* ảnh lớn đầu trang = ảnh thật (móng quán làm) */
@@ -797,10 +803,10 @@ html[lang="ja"] .ms-ask { word-break: auto-phrase; }
 .mm-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
 .mm-head h2 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
 .mm-all { font-size: .92rem; font-weight: 700; color: var(--ink); text-underline-offset: 3px; white-space: nowrap; }
-.mm-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.55rem, 1.6vw, 1rem); }
+.mm-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.55rem, 1.6vw, 1rem); }
 .mm-list > li > a { display: block; height: 100%; text-decoration: none; color: var(--ink); background: #fff; border: 1px solid var(--ink); transition: border-color .2s, box-shadow .2s; }
 .mm-list > li > a:hover { border-color: var(--accent); box-shadow: 0 10px 24px -14px rgba(0,0,0,.25); }
-.mm-list img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--paper-warm); }
+.mm-list img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--paper-warm); }
 .mm-body { display: grid; gap: .1rem; padding: .65rem .8rem .8rem; }
 .mm-body em { justify-self: start; font-style: normal; font-weight: 700; font-size: .8rem; line-height: 1.5; letter-spacing: .06em; color: var(--ink); background: var(--gold-tint); padding: 0 .45rem; margin-bottom: .15rem; }
 .mm-body b { font-weight: 700; font-size: 1.12rem; letter-spacing: .02em; line-height: 1.4; }
@@ -827,7 +833,10 @@ html[lang="ja"] .ms-ask { word-break: auto-phrase; }
   .mm-model strong { grid-column: 2; grid-row: 2; font-size: 1.4rem; }
   .mm-d { grid-column: 1 / -1; grid-row: 3; font-size: .82rem; }
   .mm-model i { display: none; }
+  .mm-list img { aspect-ratio: 4 / 3; }
   .mm-body b { font-size: 1rem; }
+  .mm-list > li:last-child { grid-column: 1 / -1; }   /* ô thứ ba nằm ngang cho kín hàng */
+  .mm-list > li:last-child > a { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
 }
 
 /* ảnh mặt tiền ở mục アクセス */
@@ -926,6 +935,7 @@ html[lang="ja"] .fm-find, html[lang="ja"] .fm-lead, html[lang="ja"] .fm-step { w
 /* ===== 21/12/2026 ===== */
 /* linh vật + nút nhạc không che nút đặt lịch ở đầu trang (main.js) */
 .mascot, .bgm-btn { transition: opacity .25s, visibility .25s; }
+.mascot.is-away, .bgm-btn.is-away { opacity: 0; visibility: hidden; pointer-events: none; }   /* đang nằm trên giá / nút (guard.js) */
 @media (max-width: 760px) { html.cta-near .mascot, html.cta-near .bgm-btn { opacity: 0; visibility: hidden; pointer-events: none; } }
 /* nút mở trang đặt lịch riêng nằm trên lịch nhúng: lịch tải chậm vẫn có đường đặt ngay */
 .bk-openp { margin: 0; }

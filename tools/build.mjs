@@ -101,7 +101,7 @@ function menuHtml(lang) {
 }
 
 // Khối "メニュー・料金" ngay dưới ảnh lớn (giám đốc 18/12/2026: "mở web ra là thấy menu chính, dễ bấm"):
-// ô ネイルモデル (khi còn hạn) + 4 ô ảnh thật A ネイル / B フェイシャル / C ムダ毛ケア / C2 キッズ, giá "¥…〜" tính từ menu-data.js.
+// ô ネイルモデル (khi còn hạn) + 3 ô ảnh thật A ネイル / B フェイシャル / C ムダ毛ケア (23/12/2026: giám đốc cho bỏ ô C2 キッズ, menu vẫn còn), giá "¥…〜" tính từ menu-data.js.
 // Liên kết menu/#… được assets/js/menu-sheet.js mở thành bảng menu trượt ngay trên trang.
 function mainMenu(lang) {
   const u = M.ui[lang];
@@ -110,13 +110,12 @@ function mainMenu(lang) {
   const fmt = (n) => lang === "ja" ? `${yen(n)}<small>〜</small>` : `<small>${esc(u.from)}</small>${yen(n)}`;
   const g = (id) => M.groups.find((x) => x.id === id);
   const tile = (href, img, key, title, desc, price) =>
-    `<li><a href="${href}"><img src="assets/img/menu/${img}-360.webp" srcset="assets/img/menu/${img}-360.webp 360w, assets/img/menu/${img}-720.webp 720w" sizes="(max-width: 760px) 46vw, 260px" width="360" height="450" loading="lazy" decoding="async" alt="">` +
+    `<li><a href="${href}"><img src="assets/img/menu/${img}-360.webp" srcset="assets/img/menu/${img}-360.webp 360w, assets/img/menu/${img}-720.webp 720w" sizes="(max-width: 760px) 46vw, 360px" width="360" height="450" loading="lazy" decoding="async" alt="">` +
     `<span class="mm-body"><em>${esc(key)}</em><b>${esc(title)}</b><small>${esc(desc)}</small><strong>${fmt(price)}</strong></span></a></li>`;
   const tiles = [
     tile("menu/#g-nail", "yume-n-french-bijou", "A", t(lang, "sv.nail"), t(lang, "sv.nail.d"), from(g("g-nail").from)),
     tile("menu/#g-facial", "yume-s-scope", "B", t(lang, "sv.facial"), t(lang, "sv.facial.d"), from(g("g-facial").from)),
-    tile("menu/#g-hair", "yume-s-room", "C", t(lang, "sv.hair"), t(lang, "sv.hair.d"), from(["light"])),
-    tile("menu/#kids", "kids-map", "C2", t(lang, "sv.kids"), t(lang, "sv.kids.d"), from(["kids"]))
+    tile("menu/#g-hair", "yume-s-beds", "C", t(lang, "sv.hair"), t(lang, "sv.hair.d"), from(["light"]))
   ].join("");
   const h = { M, esc, escAttr, yen, lang };
   return `<section class="mm" id="main-menu" aria-labelledby="mm-title">
@@ -239,7 +238,7 @@ function page(lang) {
 
   // 3. Ngôn ngữ của trang, tiêu đề, mô tả
   // Shippori Mincho không có dấu tiếng Việt: trang Việt tải Noto Serif cho tiêu đề
-  if (lang === "vi") html = html.replace("Shippori+Mincho:wght@700", "Noto+Serif:wght@600;700");
+  if (lang === "vi") html = html.replaceAll("Shippori+Mincho:wght@700", "Noto+Serif:wght@600;700");
   html = html.replace('<html lang="ja">', `<html lang="${lang}" data-page-lang="${lang}" data-base="${up}">`);
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(t(lang, "meta.title"))}</title>`);
   html = html.replace(/(<meta name="description" content=")[^"]*(">)/, `$1${escAttr(t(lang, "meta.desc"))}$2`);

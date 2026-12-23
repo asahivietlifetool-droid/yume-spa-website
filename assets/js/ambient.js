@@ -29,6 +29,10 @@
   btn.className = "bgm-btn";
   btn.innerHTML = '<span class="bgm-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="bgm-tag">' + L.tag + "</span>";
   document.body.appendChild(btn);
+  if (window.YUME_GUARD) window.YUME_GUARD.watch(function (moving) {   // không che giá và nút (guard.js)
+    var off = window.YUME_GUARD.hit(btn.getBoundingClientRect(), -2);
+    if (off || !moving) btn.classList.toggle("is-away", off);
+  });
 
   var playing = false;
   function ui() {

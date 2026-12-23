@@ -193,3 +193,23 @@ document.querySelectorAll(".fm-video").forEach(function (box) {
   }, { rootMargin: "-72% 0px 0px 0px" });
   els.forEach(function (el) { io.observe(el); });
 })();
+
+/* Lịch đặt hẹn Square: chỉ tải khi khách sắp xem tới hoặc bấm nút đặt lịch (23/12/2026: trang chủ mở nhẹ hơn trên điện thoại).
+   Cùng địa chỉ với đoạn mã nhúng của Square (đoạn đó chỉ chèn khung này). Khung có chiều cao cố định trong CSS nên trang không giật. */
+(function () {
+  var box = document.getElementById("bk-embed"), src = box && box.getAttribute("data-src"); if (!src) return;
+  var done = false, io = null;
+  function load() {
+    if (done) return; done = true; if (io) io.disconnect();
+    var f = document.createElement("iframe"), d = window.YUME.t[document.documentElement.lang] || window.YUME.t.ja;
+    f.src = src; f.title = d["cta.web"]; f.setAttribute("allow", "payment app.squareup.com");
+    f.style.cssText = "width:100%;height:100%;min-height:500px;border:0";
+    box.appendChild(f);
+  }
+  ["pointerdown", "click"].forEach(function (n) {
+    document.addEventListener(n, function (e) { if (!done && e.target.closest && e.target.closest('a[href$="#booking"]')) load(); }, true);
+  });
+  if (location.hash === "#booking" || !("IntersectionObserver" in window)) { load(); return; }
+  io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) load(); }, { rootMargin: "1400px 0px" });
+  io.observe(box);
+})();

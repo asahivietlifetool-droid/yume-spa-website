@@ -181,6 +181,7 @@ export function create(holder, box) {
 
   function frame() {
     raf = requestAnimationFrame(frame);
+    if (box.classList.contains("is-away")) { clock.getDelta(); return; }   // đang ẩn (guard.js): không vẽ
     if (mobile && (skip = !skip)) return;          // điện thoại: 30 hình/giây cho nhẹ
     const dt = Math.min(clock.getDelta(), 0.1) * (mobile ? 1 : 1), t = clock.elapsedTime;
 

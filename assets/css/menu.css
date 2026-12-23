@@ -387,7 +387,7 @@ th .m-l2 { font-size: .8rem; }
   .m-quickbar a { flex: 1 1 0; min-width: 0; min-height: 48px; display: flex; align-items: center; justify-content: center; padding: .3rem .2rem;
     font-size: .88rem; font-weight: 500; line-height: 1.25; letter-spacing: .04em; text-align: center; text-decoration: none; color: #1F1F1F; border: 1px solid #1F1F1F; }
   .m-quickbar .qb-menu { background: #1F1F1F; color: #fff; }
-  .m-quickbar .qb-model { background: #8A1836; border-color: #8A1836; color: #fff; }
+  .m-quickbar .qb-book { background: #8A1836; border-color: #8A1836; color: #fff; }
   .m-quickbar .qb-line { background: #06C755; border-color: #06C755; color: #141110; }
   body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
   #groups, .m-group, .m-cat, #model, #coupon { scroll-margin-top: 1rem; }

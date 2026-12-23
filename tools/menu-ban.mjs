@@ -42,7 +42,7 @@ const T = (ed) => TXT[ED[ed].main], T2 = (ed) => TXT[ED[ed].sub] || {};
 const HERO = {
   "g-nail": ["yume-n-stone", "yume-n-pearl", "yume-n-foot"],
   "g-facial": ["yume-s-mask", "yume-s-scope", "yume-s-facial"],
-  "g-hair": ["photos/yume-room-1600", "yume-s-room", "photos/yume-lounge-1400"],
+  "g-hair": ["photos/yume-beds-1600", "yume-s-beds", "photos/yume-lounge-1400"],
 };
 const COVER = "photos/yume-hero-gold-1016";
 // Ảnh: dùng bản JPEG trong print/menu-ban/img (tools/menu-ban-jpg.py) nếu có – PDF nhẹ hơn ~10 lần; không có thì dùng WebP.

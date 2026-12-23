@@ -90,12 +90,15 @@
 
   var girl = box.querySelector(".m-girl"), bubble = box.querySelector(".m-bubble"), say = box.querySelector(".m-say"), acts = box.querySelector(".m-acts");
   var head = box.querySelector(".m-head"), eyes = box.querySelector(".m-eyes"), hairF = box.querySelector(".m-hairfront"), hairB = box.querySelector(".m-hairback");
-  var mode = "", closedByUser = false;
+  var mode = "", closedByUser = false, forced = false, wanted = "";
+  var GUARD = window.YUME_GUARD;   // guard.js: giá, nút, ô ＋, lịch đặt hẹn không được che (23/12/2026)
+  function blocked(el) { return !!GUARD && GUARD.hit(el.getBoundingClientRect(), -2); }
   try { closedByUser = sessionStorage.getItem("yume-guide") === "closed"; } catch (e) {}
 
   function link(href, text, dark) { return '<a class="m-btn' + (dark ? " m-dark" : "") + '" href="' + href + '">' + text + "</a>"; }
   function show(which, force) {
     if (closedByUser && !force) return;
+    if (box.classList.contains("is-away") && !force) { wanted = which; return; }
     if (mode === which && !bubble.hidden) return;
     mode = which;
     say.textContent = T[which];
@@ -103,7 +106,8 @@
     if (which === "hi") acts.innerHTML = link(menuHref, T.bMenu, true) + link("#booking", T.bBook);
     else if (which === "menu") acts.innerHTML = link("#booking", T.bBook, true) + link(menuHref, T.bMenu);
     else acts.innerHTML = link("#booking", T.bBook, true) + (LINE ? '<a class="m-btn m-line" href="' + LINE + '" target="_blank" rel="noopener">LINE</a>' : link("tel:+817028136693", T.bTel));
-    bubble.hidden = false;
+    bubble.hidden = false; forced = !!force; wanted = "";
+    if (!force && blocked(bubble)) { bubble.hidden = true; wanted = which; return; }   // đang có giá / nút phía dưới: đợi chỗ trống
     box.classList.remove("m-pop"); void box.offsetWidth; box.classList.add("m-pop");
   }
   function hide() { bubble.hidden = true; }
@@ -124,6 +128,19 @@
   box.querySelector(".m-x").addEventListener("click", function () {
     hide(); closedByUser = true; try { sessionStorage.setItem("yume-guide", "closed"); } catch (e) {}
   });
+
+  // Cuộn tới đâu, xem lại chỗ đứng tới đó: nằm trên giá / nút thì cả cô gái và bong bóng ẩn đi, trống chỗ thì hiện lại
+  if (GUARD) {
+    var lastTop = window.scrollY;
+    GUARD.watch(function (moving) {
+      if (Math.abs(window.scrollY - lastTop) > 40) { forced = false; lastTop = window.scrollY; }
+      var off = blocked(girl);
+      if (off && !(forced && !bubble.hidden)) { if (!bubble.hidden) hide(); box.classList.add("is-away"); return; }
+      if (!off && !moving) box.classList.remove("is-away");
+      if (!bubble.hidden && !forced && blocked(bubble)) hide();
+      else if (!moving && !off && wanted && bubble.hidden) show(wanted);
+    });
+  }
 
   // lời chào sau 2,5 giây
   setTimeout(function () { show("hi"); wave(); }, 2500);
@@ -161,8 +178,17 @@
         is3d = true;
       }).catch(function () { box.classList.remove("is-3d"); });
     };
-    // đợi trang tải xong cho nhẹ phần đầu trang
-    if (document.readyState === "complete") setTimeout(start, 300); else window.addEventListener("load", function () { setTimeout(start, 300); });
+    // Bản 3D nặng: chỉ tải sau thao tác đầu tiên của khách và khi trang đã đứng yên 0,8 giây (23/12/2026). Trước đó là hình 2.5D.
+    var wait = 0, evs = ["scroll", "pointerdown", "pointermove", "keydown"];
+    function quiet() {
+      clearTimeout(wait);
+      wait = setTimeout(function () {
+        if (document.readyState !== "complete" || box.classList.contains("is-away")) { quiet(); return; }
+        evs.forEach(function (n) { window.removeEventListener(n, quiet); });
+        if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 3000 }); else start();
+      }, 800);
+    }
+    evs.forEach(function (n) { window.addEventListener(n, quiet, { passive: true }); });
   })();
 
   // chớp mắt
@@ -191,7 +217,7 @@
   (function loop() {
     if (is3d) { girl.style.transform = ""; return; }   // bản 3D tự chuyển động
     requestAnimationFrame(loop);
-    if (document.hidden) return;
+    if (document.hidden || box.classList.contains("is-away")) return;
     cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08; lean *= 0.92;
     eyes.setAttribute("transform", "translate(" + (cx * 1.8).toFixed(2) + " " + (cy * 1.4).toFixed(2) + ")");
     var rot = (cx * 7 + lean * 4).toFixed(2);

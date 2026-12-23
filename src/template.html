@@ -14,7 +14,10 @@
   <link rel="apple-touch-icon" href="assets/img/icon-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- 23/12/2026: chữ hiện ngay, phông tải sau. Điện thoại dùng phông tiếng Nhật có sẵn trong máy (Hiragino / Noto CJK), bớt hơn 1 MB phải tải -->
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='(min-width: 761px)'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/model.css">
   <script type="application/ld+json">
@@ -29,6 +32,7 @@
     "sameAs": [
       "https://www.facebook.com/profile.php?id=61586956555272",
       "https://www.facebook.com/profile.php?id=61597175632646",
+      "https://www.instagram.com/booking.yumespa.takenotsuka/",
       "https://line.me/R/ti/p/@534zwthb",
       "https://www.youtube.com/@yume.takenotsuka",
       "https://www.google.com/maps?cid=10276560440520517902"
@@ -266,9 +270,8 @@
         <p class="bk-openp"><a class="btn btn-line-dark bk-open" href="https://book.squareup.com/appointments/69awg5w0exe62m/location/LK15VJNH9TBDG/services" target="_blank" rel="noopener" data-i18n="bk.open">予約ページを別画面で開く</a></p>
       </div>
       <div class="bk-grid">
-        <div class="bk-embed" id="bk-embed">
+        <div class="bk-embed" id="bk-embed" data-src="https://app.squareup.com/appointments/buyer/widget/69awg5w0exe62m/LK15VJNH9TBDG">
           <p class="bk-loading" data-i18n="bk.loading">予約カレンダーを読み込んでいます…</p>
-          <script src="https://square.site/appointments/buyer/widget/69awg5w0exe62m/LK15VJNH9TBDG.js"></script>
           <noscript><a class="btn btn-dark" href="https://book.squareup.com/appointments/69awg5w0exe62m/location/LK15VJNH9TBDG/services" data-i18n="cta.web">WEB予約</a></noscript>
         </div>
         <aside class="bk-side">
@@ -279,7 +282,7 @@
             <li data-i18n="bk.s3">お名前・電話番号を入力して送信</li>
             <li data-i18n="bk.s4">当店が確認後、確定メールが届きます</li>
           </ol>
-          <p class="note" data-i18n="bk.note">変更・キャンセルはLINE・お電話で承ります。</p>
+          <p class="note" data-i18n="bk.note">変更・キャンセルはLINE・お電話で承ります。ご予約時間を30分過ぎてもご来店がない場合は、キャンセルとさせていただきます。</p>
           <div class="bk-linebox js-line-box" hidden>
             <p class="bk-label" data-i18n="bk.line">LINEでのご予約・ご相談</p>
             <a class="btn bk-line-btn js-line" href="#" target="_blank" rel="noopener" data-i18n="bk.linebtn" hidden>LINEで友だち追加</a>
@@ -347,11 +350,10 @@
 
 <!-- Thanh nút cố định dưới màn hình điện thoại -->
 <!-- Thanh menu cố định dưới màn hình điện thoại (18/12/2026, góp ý ChatGPT YUME-OPEN-01): 4 mục, nút cao ≥48px, không popup.
-     Hết hạn ネイルモデル thì ô モデル tự ẩn và ô WEB予約 (.js-model-alt) hiện thay. -->
+     23/12/2026: ô モデル đổi thành WEB予約 để nút đặt lịch luôn ở dưới tay khách; ネイルモデル vẫn còn ở dải trên cùng, ảnh lớn và ô menu. -->
 <nav class="quickbar" aria-label="Quick links">
   <a class="qb-menu" href="menu/" data-i18n="qb.menu">メニュー</a>
-  <a class="qb-model js-model" href="#model" data-i18n="qb.model">モデル</a>
-  <a class="qb-book js-model-alt" href="#booking" data-i18n="cta.web">WEB予約</a>
+  <a class="qb-book" href="#booking" data-i18n="cta.web">WEB予約</a>
   <a href="#access" data-i18n="qb.access">アクセス</a>
   <a class="qb-line js-line" href="#" target="_blank" rel="noopener" data-i18n="qb.line" hidden>LINE予約</a>
 </nav>
@@ -360,7 +362,7 @@
   <div class="wrap foot-inner">
     <img src="assets/img/logo-white.svg" alt="Yume Beauty Spa &amp; Nail" width="120" height="142" class="foot-logo">
     <p class="foot-tag" data-i18n="foot.tag">Nails · Head spa · Facial — Takenotsuka, Tokyo</p>
-    <p class="foot-links"><a href="news/" data-i18n="nav.news">美容コラム</a> · <a href="menu/" data-i18n="nav.menu">メニュー</a></p>
+    <p class="foot-links"><a href="news/" data-i18n="nav.news">美容コラム</a> · <a href="menu/" data-i18n="nav.menu">メニュー</a> · <a href="https://www.instagram.com/booking.yumespa.takenotsuka/" target="_blank" rel="noopener">Instagram</a></p>
     <p class="foot-legal" data-i18n="foot.legal">© 2026 Yume Beauty Spa &amp; Nail. 運営：合同会社朝日越南ライフ（Asahi VietLife LLC）</p>
     <p class="foot-legal small" data-i18n="foot.privacy">お預かりした個人情報は、ご予約の管理とご連絡のみに使用し、第三者に提供しません。</p>
   </div>
@@ -368,14 +370,13 @@
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden><button type="button" class="lightbox-close" aria-label="Close">×</button><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></div>
 
-<script src="assets/js/vendor/gsap.min.js"></script>
-<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/menu-data.js"></script>
 <script src="assets/js/gallery.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/effects.js"></script>
 <script src="assets/js/fairy.js"></script>
+<script src="assets/js/guard.js"></script>
 <script src="assets/js/soft-bg.js"></script>
 <script src="assets/js/ambient.js"></script>
 <script src="assets/js/menu-sheet.js"></script>
