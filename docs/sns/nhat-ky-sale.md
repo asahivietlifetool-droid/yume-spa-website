@@ -111,5 +111,5 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - X: bỏ 12/12受付開始・12/19 GRAND OPEN, ghi hạn 1/25 cho ưu đãi; ghim bài móng cuối năm (status/2135542653903348030) thay bài 1/12. Bài cũ vẫn còn, không xóa.
 - Facebook 3 trang (Nhật, Anh, Việt): bỏ chữ trước ngày khai trương. Trang Anh bỏ câu "English & Vietnamese spoken" vì web ghi tiếng Anh dùng công cụ dịch. Cả 3 trang không có bài ghim.
 - Website: commit aedef05 (câu đầu trang, mô tả Việt/Anh, khai báo đủ kênh). Search Console: gửi lại sitemap, 36 trang.
-- Square: chưa sửa, trình duyệt đã thoát đăng nhập. Món cần thêm câu: A1-2, A1-3, B1-3 (nhóm lông của nữ đã có sẵn). Câu dùng: 先着50名様（12/12以降のご来店順）は、さらに500円引き（minimo・Nailieからのご予約は対象外）。
+- Square: đã thêm câu ưu đãi vào A1-2, A1-3, B1-3 sau khi giám đốc đăng nhập lại (nhóm lông của nữ đã có sẵn); đã xem lại trên trang đặt lịch công khai, hiện đúng. Câu dùng: 先着50名様（12/12以降のご来店順）は、さらに500円引き（minimo・Nailieからのご予約は対象外）。
 - Sau 25/1/2027: gỡ phần ưu đãi trong tiểu sử X, trang Facebook Việt và Square.
