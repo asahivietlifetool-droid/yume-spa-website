@@ -73,6 +73,8 @@ em, i { font-style: normal; }
 .ed-lat .cat h3 em { font-family: var(--ja); }
 .strip { display: grid; gap: 2.4mm; margin-top: 2.2mm; break-inside: avoid; break-after: avoid; grid-template-columns: repeat(3, 1fr); }
 .strip img { height: 31mm; }
+/* A4 móng dài: khung cao để thấy trọn đầu móng */
+.strip.tall img { height: 41mm; object-position: 50% 16%; }
 .strip figcaption { font-size: 10pt; font-weight: 700; text-align: center; line-height: 1.3; margin-top: 1.2mm; }
 .strip figcaption .l2 { display: block; font-size: 9pt; line-height: 1.3; }
 .lead { font-size: 10pt; margin-top: 2.2mm; break-after: avoid; break-inside: avoid; }

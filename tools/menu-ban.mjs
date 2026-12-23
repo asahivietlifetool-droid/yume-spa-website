@@ -105,7 +105,7 @@ const notes = (o, ed) => o ? `<div class="notes"><p>${br(o[ED[ed].main])}</p>${E
 function catBlock(cat, ed) {
   const L = ED[ed].main, S = ED[ed].sub, photos = cat.photos || [], prog = cat.items.some((it) => it.steps);
   const cap = (lab) => `<figcaption>${esc(lab[L])}${l2(lab, ed)}</figcaption>`;
-  const strip = photos.length > 1 && cat.id !== "facial" ? `<div class="strip">${photos.slice(0, 3).map(([k, lab]) => `<figure><img src="${img(k)}" alt="">${cap(lab)}</figure>`).join("")}</div>` : "";
+  const strip = photos.length > 1 && cat.id !== "facial" ? `<div class="strip${cat.id === "tips" ? " tall" : ""}">${photos.slice(0, 3).map(([k, lab]) => `<figure><img src="${img(k)}" alt="">${cap(lab)}</figure>`).join("")}</div>` : "";
   // ảnh của B1, C1, A5 đã nằm ở dải ảnh đầu mảng; chỉ giữ hình chỉ vùng của キッズ
   const side = cat.id === "kids" && photos[0] ? `<figure><img src="${img(photos[0][0])}" alt="">${cap(photos[0][1])}</figure>` : "";
   const list = prog ? programs(cat, ed) : cat.compact ? compact(cat, ed) : rows(cat, ed);

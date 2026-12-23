@@ -20,13 +20,13 @@ Trên trang: ảnh móng ghi 「当店施術例」 kèm câu 「デザイン例�
 | `menu/yume-n-beige` | 02 · 9d00f400 | A2「ベージュ×オーロラ」; dải |
 | `menu/yume-n-xmas` | 02 · 3cfda279 | A3「クリスマスアート」; dải |
 | `menu/yume-n-bordeaux` | 02 · 957157129… | A3「ボルドー×ミラー」; dải |
-| `menu/yume-n-french-bijou` | 02 · 2026-12-23_1 (cắt tay trái 4:5, bỏ sticker + chữ dán) | Ô A ネイル trang chủ; đầu dải 当店施術例; A3「フレンチ×ビジュー」; ảnh chia sẻ link menu – giám đốc gửi 23/12/2026 |
-| `menu/yume-n-pink-cross` | 02 · 2026-12-23_2 (cắt tay phải 4:5) | Dải; A3「ピンク×クロス3D」 – giám đốc gửi 23/12/2026 |
-| `menu/yume-n-marine` | 02 · 2026-12-23_3 (cắt tay phải 4:5, bỏ sticker nhân vật) | Chỉ ở dải 当店施術例. Móng tiệm làm, giám đốc duyệt đăng 23/12/2026 (bỏ hình nhân vật dán trên ảnh). Không ghi tên nhân vật, không đặt cạnh bảng giá |
-| *(không còn trên trang từ 23/12/2026, giữ tệp)* | | `yume-n-gradient` (chỉ rời dải, vẫn ở A1), `yume-n-blue`, `yume-n-natural`; `yume-n-xmas` rời A3, còn ở dải; `yume-n-stone` rời A3 |
+| `menu/yume-n-french-bijou` | 02 · 2026-12-23_1 (cắt tay trái 4:5, bỏ sticker + chữ dán) | Ô A ネイル trang chủ; đầu dải 当店施術例; A4「フレンチ×ビジュー」; ảnh chia sẻ link menu – giám đốc gửi 23/12/2026 |
+| `menu/yume-n-pink-cross` | 02 · 2026-12-23_2 (cắt tay phải 4:5) | Dải; A4「ピンク×クロス3D」 – giám đốc gửi 23/12/2026 |
+| `menu/yume-n-marine` | 02 · 2026-12-23_3 (cắt tay phải 4:5, bỏ sticker nhân vật) | Dải 当店施術例; A4「マリン3Dアート」. Móng tiệm làm, giám đốc duyệt đăng và chọn đặt ở A4 23/12/2026 (bỏ hình nhân vật dán trên ảnh). Không ghi tên nhân vật |
+| *(không còn trên trang từ 23/12/2026, giữ tệp)* | | `yume-n-gradient` (chỉ rời dải, vẫn ở A1), `yume-n-blue`, `yume-n-natural`; `yume-n-xmas` rời A3, còn ở dải |
 | `menu/yume-n-foot` | 02 · 958084120… | A5 フットネイル; dải |
 | `menu/yume-n-pearl` | 02 · 02b7d14a (đã cắt bỏ môi/cằm) | dải 当店施術例 |
-| `menu/yume-n-iceblue` | 02 · fa4afe2d (đã cắt bỏ cằm đeo khẩu trang) | dải |
+| `menu/yume-n-iceblue` | 02 · fa4afe2d (đã cắt bỏ cằm đeo khẩu trang) | Dải; A3「アイスブルー×スター」 |
 | `menu/yume-n-blue`, `-milky`, `-sheer`, `-natural` | 02 · 379a772a, 7ca64528, 957157086…, ec0435db | dải |
 | `menu/yume-s-scope` | 01 · 4c331b0f (cắt phần máy soi da, bỏ cây thông) | Ô B フェイシャル; B2 |
 | `menu/yume-s-facial` | 01 · 97b85d95 (giường + hoa hồng) | B1 フェイシャル |

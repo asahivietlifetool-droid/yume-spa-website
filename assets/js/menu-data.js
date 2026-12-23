@@ -51,8 +51,8 @@ window.YUME_MENU = {
       t: { ja: "持ち込みデザイン", vi: "Mẫu theo ảnh bạn mang đến", en: "Bring your own design" },
       note: { ja: "特殊アート・大型パーツ・3Dアートは、事前にお見積もりいたします。", vi: "Vẽ đặc biệt, phụ kiện lớn, vẽ 3D: báo giá trước khi làm.", en: "Special art, large parts and 3D art are quoted before we start." },
       photos: [
-        ["yume-n-french-bijou", { ja: "フレンチ×ビジュー", vi: "French đính đá", en: "French × jewels" }, "nail"],
-        ["yume-n-pink-cross", { ja: "ピンク×クロス3D", vi: "Hồng × thánh giá 3D", en: "Pink × 3D cross" }, "nail"],
+        ["yume-n-stone", { ja: "フレンチ×ストーン", vi: "French × đá", en: "French × stones" }, "nail"],
+        ["yume-n-iceblue", { ja: "アイスブルー×スター", vi: "Xanh băng × sao", en: "Ice blue × stars" }, "nail"],
         ["yume-n-bordeaux", { ja: "ボルドー×ミラー", vi: "Đỏ rượu × tráng gương", en: "Bordeaux × mirror" }, "nail"]
       ],
       items: [
@@ -67,6 +67,12 @@ window.YUME_MENU = {
       id: "tips", no: "A4", en: "GEL TIP EXTENSIONS", time: true,
       t: { ja: "チップ長さ出し", vi: "Nối móng (gel tip)", en: "Gel tip extensions" },
       note: { ja: "標準Mサイズのチップ10本分を含みます。", vi: "Đã gồm 10 móng tip cỡ M tiêu chuẩn.", en: "Includes 10 standard M-size tips." },
+      // Giám đốc 23/12/2026: 3 bộ móng dài đặt ở A4 (trước đó ở A3).
+      photos: [
+        ["yume-n-french-bijou", { ja: "フレンチ×ビジュー", vi: "French đính đá", en: "French × jewels" }, "nail"],
+        ["yume-n-pink-cross", { ja: "ピンク×クロス3D", vi: "Hồng × thánh giá 3D", en: "Pink × 3D cross" }, "nail"],
+        ["yume-n-marine", { ja: "マリン3Dアート", vi: "Biển xanh 3D", en: "3D ocean art" }, "nail"]
+      ],
       items: [
         { n: { ja: "ワンカラー・ラメグラデーション", vi: "Một màu · ombre nhũ", en: "One colour · glitter gradient" }, min: 120, price: 11000 },
         { n: { ja: "マグネット・フラッシュ", vi: "Mắt mèo · flash", en: "Magnet · flash" }, min: 130, price: 11550 },
