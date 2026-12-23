@@ -123,3 +123,4 @@ Chỉ cắt khung và chỉnh sáng nhẹ, không sửa da hay dáng người. K
 
 Không dùng: ảnh ghép 4 khung (trùng ảnh trên), ảnh có bảng tên người tặng hoa chưa cắt.
 - `assets/img/menu/yume-f-{mask,steam,towel,hand}-*.webp` (21/12/2026): ảnh thật chụp tại quán khi làm da mặt, khách đã đồng ý; cắt 4:5, chỉ chỉnh sáng nhẹ.
+- `assets/img/menu/yume-f-packs-*.webp` (23/12/2026): ảnh ghép 4 mặt nạ giám đốc gửi, nhân viên đã qua ChatGPT nên ghi イメージ; đã bỏ logo sai và chữ công dụng, đặt logo thật. Dùng ở khối フェイシャルケア trang chủ và dải ảnh B1.

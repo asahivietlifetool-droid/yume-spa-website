@@ -170,7 +170,7 @@ function facialMedia(lang) {
         ${img("yume-s-scope", "s1")}
         ${video("yume-facial", "s2")}
         ${video("yume-facial-hand", "s3")}
-        ${img("yume-f-mask", "s4")}
+        ${img("yume-f-packs", "s4")}
       </ol>
       <div class="fm-find">
         <h3>${esc(L(F.t))}</h3>
