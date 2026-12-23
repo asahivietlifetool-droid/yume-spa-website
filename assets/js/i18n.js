@@ -159,7 +159,7 @@ window.YUME = {
       "faq.q5": "お支払い方法を教えてください。", "faq.a5": "現金、クレジットカード（VISA・Mastercard・JCB・AMEX・銀聯）、電子マネー（交通系IC・iD・QUICPay+・Apple Pay）、QRコード決済（PayPay・楽天ペイ・d払い・au PAY・WeChat Pay・J-Coin Pay）がご利用いただけます。5回・6回コースとプリヴェは、QRコード決済・電子マネーではお支払いいただけません。",
       "foot.tag": "ネイル・フェイシャル｜東京・竹ノ塚駅 徒歩1分",
       "foot.legal": "© 2026 Yume Beauty Spa & Nail. 運営：合同会社朝日越南ライフ（Asahi VietLife LLC）",
-      "foot.privacy": "お預かりした個人情報は、ご予約の管理とご連絡のみに使用し、第三者に提供することはございません。"
+      "foot.privacy": "お預かりした個人情報とご予約・ご来店の履歴は、ご予約の管理とご連絡、および履歴の分析による接客・サービスの見直しのために使用します。法令に基づく場合を除き、ご本人の同意なく第三者に提供することはありません。"
     },
 
     vi: {
@@ -265,7 +265,7 @@ window.YUME = {
       "faq.q5": "Thanh toán thế nào?", "faq.a5": "Tiền mặt, thẻ (VISA, Mastercard, JCB, AMEX, UnionPay), thẻ IC giao thông (Suica, PASMO…), iD, QUICPay+, Apple Pay, và ví QR (PayPay, Rakuten Pay, d Barai, au PAY, WeChat Pay, J-Coin Pay). Riêng gói 5 lần, 6 lần và Privé không nhận ví QR, tiền điện tử.",
       "foot.tag": "Nail · Chăm sóc da mặt — 1 phút từ ga Takenotsuka, Tokyo",
       "foot.legal": "© 2026 Yume Beauty Spa & Nail. Vận hành: Asahi VietLife LLC",
-      "foot.privacy": "Thông tin cá nhân chỉ dùng để quản lý lịch hẹn và liên lạc, không cung cấp cho bên thứ ba."
+      "foot.privacy": "Thông tin cá nhân và lịch sử đặt lịch, ghé tiệm được dùng để quản lý lịch hẹn, liên lạc và phân tích lịch sử nhằm xem lại cách phục vụ. Trừ trường hợp luật yêu cầu, tiệm không cung cấp cho bên thứ ba khi chưa có sự đồng ý của bạn."
     },
 
     en: {
@@ -371,7 +371,7 @@ window.YUME = {
       "faq.q5": "How can I pay?", "faq.a5": "Cash, cards (VISA, Mastercard, JCB, AMEX, UnionPay), transport IC cards (Suica, PASMO, etc.), iD, QUICPay+, Apple Pay, and QR payments (PayPay, Rakuten Pay, d Barai, au PAY, WeChat Pay, J-Coin Pay). 5-visit and 6-visit courses and Privé cannot be paid by QR or e-money.",
       "foot.tag": "Nails · Facial care — 1 min from Takenotsuka Station, Tokyo",
       "foot.legal": "© 2026 Yume Beauty Spa & Nail. Operated by Asahi VietLife LLC",
-      "foot.privacy": "Personal details are used only to manage bookings and contact you, and are never shared."
+      "foot.privacy": "We use your personal details and your booking and visit history to manage bookings, contact you, and review our service by analysing that history. We do not share them with third parties without your consent, except where required by law."
     }
   }
 };
