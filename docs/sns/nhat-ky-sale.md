@@ -112,4 +112,6 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Facebook 3 trang (Nhật, Anh, Việt): bỏ chữ trước ngày khai trương. Trang Anh bỏ câu "English & Vietnamese spoken" vì web ghi tiếng Anh dùng công cụ dịch. Cả 3 trang không có bài ghim.
 - Website: commit aedef05 (câu đầu trang, mô tả Việt/Anh, khai báo đủ kênh). Search Console: gửi lại sitemap, 36 trang.
 - Square: đã thêm câu ưu đãi vào A1-2, A1-3, B1-3 sau khi giám đốc đăng nhập lại (nhóm lông của nữ đã có sẵn); đã xem lại trên trang đặt lịch công khai, hiện đúng. Câu dùng: 先着50名様（12/12以降のご来店順）は、さらに500円引き（minimo・Nailieからのご予約は対象外）。
+- Website: câu thông tin cá nhân ở cuối trang (3 tiếng) ghi thêm việc phân tích lịch sử đặt lịch, ghé tiệm, vì app nội bộ bản 56 bắt đầu lưu lịch sử đặt từ Square (giám đốc duyệt "Làm cả hai"; commit 06210f2). Chưa có luật sư xem.
+- App nội bộ: ở 会計 có nút giảm ¥500 khách lần đầu, tự hết hiệu lực sau 25/1/2027.
 - Sau 25/1/2027: gỡ phần ưu đãi trong tiểu sử X, trang Facebook Việt và Square.
