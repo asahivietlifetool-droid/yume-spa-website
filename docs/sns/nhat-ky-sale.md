@@ -79,3 +79,4 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Chữ: mở bằng câu "chọn bộ nào", tả từng bộ, mời gửi ảnh qua LINE để đặt, giá アート入り ¥6,600〜, khối tên quán + ga + địa chỉ + giờ. X dùng địa chỉ rút gọn.
 - Bài FB không dán link website (hết lượt link tháng này). Threads tắt tự chia sẻ sang story Instagram cho riêng bài này.
 - Không ghi tên nhân vật trong chữ. Không mua quảng cáo.
+- Trưa: thêm 3 ảnh này vào mục Ảnh của hồ sơ Google (trang ảnh: `…/promote/photos/mediatool?authuser=7` → Thêm ảnh). Google nhận đủ 3 ảnh, trạng thái lúc tải lên: đang chờ xử lý.
