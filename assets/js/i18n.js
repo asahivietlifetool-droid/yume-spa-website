@@ -71,7 +71,7 @@ window.YUME = {
       "sv.foot": "フットネイル", "sv.foot.d": "季節を問わず、足元を美しく整えます", "sv.facial": "フェイシャル", "sv.facial.d": "無料スコープ肌チェック・保湿・毛穴ケア",
       "sv.more": "料金はこちら", "ds.title": "当店施術例", "ds.note": "写真を押すと、料金をご覧いただけます。使用するパーツやデザインにより異なります。", "ds.c1": "ボルドー×ミラー", "ds.c2": "クリスマスアート", "ds.c3": "ショート・イエロー", "ds.c4": "シアーピンク", "ds.c5": "ピンク×クロス3D", "ds.c6": "ヌーディーベージュ", "ds.c7": "ホワイトパール", "ds.c8": "アイスブルー×スター", "ds.c9": "マリン3Dアート", "ds.c10": "オータムカラー", "ds.c11": "ミルキーレース", "ds.c12": "シアーモーブ", "ds.c13": "フレンチ×ビジュー", "ds.c15": "フレンチ×ラメ", "ds.c14": "フットネイル",
       "cta.title": "ご予約はWEBにて24時間承っております", "cta.sub": "毎日10:00〜22:00営業（最終受付20:30）。LINEでも承ります。",
-      "hero.lead": "竹ノ塚駅から徒歩1分。ネイルとフェイシャルケアのサロンです。",
+      "hero.lead": "竹ノ塚駅から徒歩1分。ネイル・フェイシャル・光ムダ毛ケア。",
       "hero.open": "オープン記念 初回限定 ワンカラー ¥4,500〜（2027年1月25日まで）",
       "cta.book": "ご予約・お問い合わせ", "cta.menu": "メニューはこちら",
       "cta.web": "WEB予約", "cta.designs": "ネイル施術例", "cta.map": "Googleマップ", "cta.tel": "お電話", "qb.map": "地図", "qb.tel": "お電話",
@@ -164,7 +164,7 @@ window.YUME = {
 
     vi: {
       "meta.title": "Yume Beauty Spa & Nail (Yume Spa)｜Nail và chăm sóc da mặt, 1 phút từ ga Takenotsuka, Tokyo",
-      "meta.desc": "Yume Beauty Spa & Nail là salon nail và chăm sóc da mặt ở Takenotsuka, Adachi-ku, Tokyo, đi bộ 1 phút từ ga Takenotsuka: gel nail, mẫu cố định, nối móng, nail chân, chăm sóc da mặt, chăm sóc lông bằng ánh sáng (có cho bé gái). Phục vụ bằng tiếng Việt và tiếng Nhật. Khai trương ngày 19/12/2026.",
+      "meta.desc": "Nail, chăm sóc da mặt và chăm sóc lông bằng ánh sáng, cách ga Takenotsuka 1 phút đi bộ (Adachi, Tokyo). Mở 10:00–22:00, đặt lịch online hoặc qua LINE.",
       "meta.og": "Một khoảng lặng đẹp như mơ. Salon nail và chăm sóc da mặt, 1 phút từ ga Takenotsuka, Tokyo. Khai trương ngày 19/12/2026.",
       "skip": "Đến phần menu",
       "nav.concept": "Về Yume", "nav.menu": "Bảng giá", "nav.price": "Bảng giá", "nav.model": "Làm mẫu nail", "nav.line": "Đặt qua LINE", "qb.menu": "Menu", "qb.model": "Làm mẫu", "qb.access": "Đường đi", "qb.line": "Đặt qua LINE", "mm.title": "Bảng giá", "nav.flow": "Quy trình", "nav.access": "Địa chỉ", "nav.faq": "Hỏi đáp", "nav.news": "Tin làm đẹp",
@@ -178,7 +178,7 @@ window.YUME = {
       "sv.foot": "Nail chân", "sv.foot.d": "Đôi chân đẹp quanh năm", "sv.facial": "Chăm sóc da mặt", "sv.facial.d": "Soi da miễn phí, dưỡng ẩm, lỗ chân lông",
       "sv.more": "Xem giá", "ds.title": "Mẫu tiệm đã làm", "ds.note": "Bấm vào ảnh để xem giá. Giá thay đổi theo phụ kiện và kiểu vẽ.", "ds.c1": "Đỏ rượu tráng gương", "ds.c2": "Vẽ Giáng sinh", "ds.c3": "Móng ngắn màu vàng", "ds.c4": "Hồng trong", "ds.c5": "Hồng thánh giá 3D", "ds.c6": "Be nude", "ds.c7": "Trắng ngọc trai", "ds.c8": "Xanh băng đính sao", "ds.c9": "Biển xanh 3D", "ds.c10": "Màu thu", "ds.c11": "Ren trắng sữa", "ds.c12": "Tím mauve trong", "ds.c13": "French đính đá", "ds.c15": "French nhũ bạc", "ds.c14": "Nail chân",
       "cta.title": "Đặt lịch online 24/24", "cta.sub": "Mở cửa mỗi ngày 10:00–22:00 (nhận khách cuối 20:30). Cũng có thể nhắn LINE.",
-      "hero.lead": "Salon nail và chăm sóc da mặt, đi bộ 1 phút từ ga Takenotsuka, Tokyo.",
+      "hero.lead": "Nail, da mặt và chăm sóc lông bằng ánh sáng, cách ga Takenotsuka 1 phút đi bộ.",
       "hero.open": "Ưu đãi khai trương đến 25/1/2027 · Lần đầu: gel một màu từ ¥4,500",
       "cta.book": "Đặt lịch · Liên hệ", "cta.menu": "Xem bảng giá",
       "cta.web": "Đặt lịch online", "cta.designs": "Xem mẫu móng", "cta.map": "Google Maps", "cta.tel": "Gọi điện", "qb.map": "Bản đồ", "qb.tel": "Gọi",
@@ -270,7 +270,7 @@ window.YUME = {
 
     en: {
       "meta.title": "Yume Beauty Spa & Nail (Yume Spa) | Nail and facial care salon, 1 min from Takenotsuka Station, Tokyo",
-      "meta.desc": "Yume Beauty Spa & Nail is a nail and facial care salon in Takenotsuka, Adachi-ku, Tokyo, a 1-minute walk from Takenotsuka Station: gel nails, set designs, extensions, pedicure gel, facial care, and light-based hair care (including kids). Japanese and Vietnamese spoken; English with a translation tool. Opened 19 December 2026.",
+      "meta.desc": "Nails, facials and light-based hair care, 1 minute on foot from Takenotsuka Station in Adachi, Tokyo. Open 10:00–22:00. Book online or on LINE.",
       "meta.og": "A moment as soft as a dream. A nail and facial care salon, 1 minute from Takenotsuka Station, Tokyo. Opened 19 December 2026.",
       "skip": "Skip to menu",
       "nav.concept": "About", "nav.menu": "Menu", "nav.price": "Menu & prices", "nav.model": "Nail model", "nav.line": "Book on LINE", "qb.menu": "Menu", "qb.model": "Model", "qb.access": "Access", "qb.line": "Book on LINE", "mm.title": "Menu & prices", "nav.flow": "Your visit", "nav.access": "Access", "nav.faq": "FAQ", "nav.news": "Beauty notes",
@@ -284,7 +284,7 @@ window.YUME = {
       "sv.foot": "Foot nails", "sv.foot.d": "Pretty feet all year round", "sv.facial": "Facial care", "sv.facial.d": "Free scope skin check, moisture, pore care",
       "sv.more": "See prices", "ds.title": "Done at Yume", "ds.note": "Tap a photo to see prices. They vary with the parts and design you choose.", "ds.c1": "Bordeaux & mirror", "ds.c2": "Christmas art", "ds.c3": "Short · yellow", "ds.c4": "Sheer pink", "ds.c5": "Pink & 3D cross", "ds.c6": "Nude beige", "ds.c7": "White pearl", "ds.c8": "Ice blue & stars", "ds.c9": "3D ocean art", "ds.c10": "Autumn colours", "ds.c11": "Milky lace", "ds.c12": "Sheer mauve", "ds.c13": "French & jewels", "ds.c15": "French & silver glitter", "ds.c14": "Foot gel",
       "cta.title": "Book online any time", "cta.sub": "Open daily 10:00–22:00 (last appointment 20:30). You can also message us on LINE.",
-      "hero.lead": "A nail and facial care salon, a 1-minute walk from Takenotsuka Station, Tokyo.",
+      "hero.lead": "Nails, facials and light-based hair care, a 1-minute walk from Takenotsuka Station.",
       "hero.open": "Opening offer until 25 Jan 2027 · First visit: one colour from ¥4,500",
       "cta.book": "Book · Contact", "cta.menu": "See the menu",
       "cta.web": "Book online", "cta.designs": "Nail designs", "cta.map": "Google Maps", "cta.tel": "Call us", "qb.map": "Map", "qb.tel": "Call",
