@@ -313,6 +313,6 @@ Hiện máy tính không đọc được lịch và tin nhắn minimo. Khi có �
 ## 10. Còn chờ
 
 1. Ngày giờ người đứng tên trang đầu có mặt, để mở giờ ở mục 5.
-2. 19 ảnh móng đang ở trang chủ quán (cả M1–M3) do ai làm. Ảnh của ai thì để ở trang người đó.
+2. Người làm các ảnh móng đang đăng: giám đốc đã trả lời 24/12, ghi ở sổ nội bộ.
 3. Nhân viên đăng ký trang riêng: mỗi người gửi 5 ảnh móng tự làm và giờ đi làm hai tuần tới.
 4. Thợ nào đăng ký Nailie trước.
