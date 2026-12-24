@@ -198,6 +198,7 @@ Bộ ảnh nằm ở `16_Ban_hang/minimo/anh/` trên máy (đã bỏ thông tin 
 - Mẫu móng biển xanh có hình nhân vật trên móng thật: dùng được ở web, nhưng minimo cấm ảnh nhân vật nên không đăng ở đây.
 - Ảnh mới chụp thì thêm vào スナップフォト; ưu tiên một màu, mắt mèo, móng chân. Đủ sáng, thấy cả bàn tay, không dán hình hay chữ, khách đồng ý.
 - Không ghép ảnh trước–sau, không dùng ảnh AI hay ảnh mạng trên minimo.
+- minimo cấm ảnh do người khác làm ([他者が施術した画像](https://guide.minimodel.jp/artist/image-cautions/)). Các mẫu nhận tối 24/12 là của thợ: không đăng ở trang chủ quán, chỉ dùng khi chính người làm có trang riêng.
 - Ảnh gắn vào menu phải là ảnh chụp thật, không thay nền, không làm mịn da: [hướng dẫn của minimo](https://guide.minimodel.jp/artist/publication-guideline/menu/) ghi "過度な加工や装飾はしていない画像を設定しましょう" (đọc 24/12). Mẫu mắt mèo nâu × be đang có nền trang trí nên chỉ để ở スナップフォト; có ảnh chụp thật thì gắn vào menu マグネット・フラッシュ.
 
 ## 5. Giờ nhận khách (trang chủ quán mở từ 24/12/2026)
@@ -312,6 +313,6 @@ Hiện máy tính không đọc được lịch và tin nhắn minimo. Khi có �
 ## 10. Còn chờ
 
 1. Ngày giờ người đứng tên trang đầu có mặt, để mở giờ ở mục 5.
-2. Ảnh M1–M3 do ai làm. Ảnh của ai thì để ở trang người đó.
+2. 19 ảnh móng đang ở trang chủ quán (cả M1–M3) do ai làm. Ảnh của ai thì để ở trang người đó.
 3. Nhân viên đăng ký trang riêng: mỗi người gửi 5 ảnh móng tự làm và giờ đi làm hai tuần tới.
 4. Thợ nào đăng ký Nailie trước.
