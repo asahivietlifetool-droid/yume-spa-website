@@ -126,3 +126,10 @@ Quy trình: `docs/sns/SALE-TU-DONG.md`. Chỉ ghi tên tài khoản doanh nghi�
 - Soạn sẵn một bài cho nhóm người Việt ở Adachi (móng + da mặt trong một buổi, giá khách lần đầu) để nhân viên dán ngày 24/12. Agent không tự đăng.
 - Quy trình của lệnh thêm hai điều: Instagram xem trên instagram.com; trả lời Facebook bằng tên Trang rồi đổi về tài khoản cá nhân.
 - Không đăng bài mới, không mua quảng cáo.
+
+## 24/12/2026 – lượt 11:30 của lệnh cũ `yume-sale-moi-ngay` (chạy lúc 12:06)
+- **Chưa làm được phần trên trình duyệt:** mở được trang hộp thư của 2 Trang (Tokyo, YUME SPA) nhưng chưa đọc; các trang tiếp theo (hộp thư 竹ノ塚, Instagram, Threads, X, Google, TikTok) bị từ chối quyền → dừng, không thử lại.
+- Vì vậy lượt này chưa kiểm: tin nhắn, bình luận, đánh giá Google, bài nhân viên mới, số liệu, người đang hỏi tiệm. Không rõ có khách đang chờ hay không.
+- Đã trả lời: 0 bình luận, 0 tin nhắn. Story đã chia sẻ: 0. Instagram đã dùng: 0 bình luận, 0 thích, 0 theo dõi.
+- `bai-nhan-vien.csv`: không đổi (chưa xem được các kênh, không có nghĩa là nhân viên chưa đăng).
+- Việc cần giám đốc: chọn cho lệnh cũ này mở các kênh trên Edge, hoặc tắt nó vì trùng việc với `yume-sale-1-khach-moi-ngay`.
