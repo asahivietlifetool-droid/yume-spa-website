@@ -208,7 +208,7 @@ Giám đốc 24/12: chủ quán có mặt cả ngày, mọi ngày, "cứ từ 10
 | Mục trong app | Đang đặt |
 |---|---|
 | シフト設定 | 10:00–22:00 cả 7 thứ và 祝, tự lặp mỗi tuần từ 25/12 |
-| 予約受付期間 | 30 ngày |
+| 予約受付期間 | 30 ngày (サロンツール: スケジュール → bánh răng → 受付時間 → 30日先まで). Tối 24/12 mục này bị về "当日まで", khách không đặt được và quán biến mất khỏi ô tìm; đã sửa 23:38. Mỗi sáng xem lại |
 | 当日予約枠の締切 | 2 giờ trước |
 | 予約リクエスト | Tắt, vì giờ làm đã mở hết thành ô すぐ予約 |
 
