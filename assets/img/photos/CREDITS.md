@@ -5,6 +5,8 @@ Nguồn: thư mục ảnh của quán trên máy giám đốc (`01_Hinh_anh_tai_
 **19/12/2026 giám đốc cho dùng** ảnh + video trong `12_Anh_Lam_Da_Mat` ("Ảnh làm mặt cho khách và Video cũng có mà. Tận dụng đăng lên đi cả google map lẫn web"): video đã bỏ tiếng (nhạc nền có thể có bản quyền) và siêu dữ liệu, ảnh xóa EXIF. Thư mục `08_Phieu_dong_y_khach` chưa có phiếu đồng ý – ChatGPT YUME-OPEN-02 khuyên lưu phiếu đồng ý của khách (và nhân viên trong video); khách không đồng ý thì gỡ khỏi web và Google. Không có ảnh trước/sau.
 Trên trang: ảnh móng ghi 「当店施術例」 kèm câu 「デザイン例です。使用するパーツやデザインにより料金が異なります。」; ảnh trong quán ghi 「店内」. Ảnh cây thông Noel chỉ dùng ở Gallery (`space-salon`) – **thay sau Tết**; ảnh chính đầu trang không có cây thông.
 
+Từ 24/12/2026 thư mục 02 (`02_Mau_nail_quan_lam`) chia theo kiểu móng. Tên tệp mới giữ 8 ký tự đầu của tên cũ; bảng đối chiếu: `_ten_cu_ten_moi.csv` trong thư mục đó.
+
 | Tệp | Ảnh gốc (đầu tên tệp) | Chỗ dùng |
 |---|---|---|
 | `photos/yume-hero-gold-720/1016` | Giám đốc gửi qua trò chuyện 19/12/2026 khuya: cùng bộ móng hồng thạch loang đầu nhũ bạc cầm bảng logo, bản đã chỉnh lấp lánh + viền vàng (móng thật quán làm; chỉ đổi sang WebP, xóa metadata, không cắt) | Ảnh lớn đầu trang chủ từ 19/12/2026 khuya – giám đốc: "Trông nó sẽ lộng lẫy hơn" |
@@ -21,6 +23,17 @@ Trên trang: ảnh móng ghi 「当店施術例」 kèm câu 「デザイン例�
 | `menu/yume-n-xmas` | 02 · 3cfda279 | A3「クリスマスアート」; dải |
 | `menu/yume-n-bordeaux` | 02 · 957157129… | A3「ボルドー×ミラー」; dải |
 | `menu/yume-n-silver-french` | 02 · 2026-12-23_4 (cắt 4:5 bỏ chữ dán, chỉ chỉnh sáng và cân màu) | Đầu dải 当店施術例; A3「フレンチ×シルバーラメ」 – giám đốc gửi 23/12/2026 |
+| `menu/yume-n-pastel-french` | 02 · 04_French/french-pastel-sao-trang-1 | Dải; A4. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-pearl-stone` | 02 · 05_Dinh_da/trang-ngoc-trai-dinh-da | Dải; A3. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-navy-star` | 02 · 02_Mat_meo/xanh-navy-sao-vang-tim-do | Dải; A3. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-leopard` | 02 · 06_Ve_hoa_tiet/da-bao-french-cheo-sao-vang | Dải; A3. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-ocean` | 02 · 01_Mot_mau_ombre_nhu/ombre-xanh-bien-vo-so | Dải; A3. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-flower-3d` | 02 · 07_Dap_noi_3D/hong-hoa-noi-dinh-da (cắt bỏ ảnh ghép ở góc) | Dải; A4. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-opal` | 02 · 03_Trang_guong_aurora/trang-xa-cu | Dải; A3. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-brown-gold` | 02 · 03_Trang_guong_aurora/nau-anh-kim-sao-vang | Dải; A3. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-white-star` | 02 · 02_Mat_meo/trang-hong-trang-sao (cắt bỏ ảnh ghép ở góc) | A2. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-clear-stone` | 02 · 05_Dinh_da/trong-suot-da-nhieu-mau | A2. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-dot-ribbon` | 02 · 04_French/french-cham-bi-no | A4. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
 | `menu/yume-n-magnet-brown` | 02 · 2026-12-24_1 (cắt 4:5, bỏ dòng chữ ghi sai tên quán; không chỉnh tay và màu móng) | Đầu dải 当店施術例; A1「ブラウン×マグネット」 – giám đốc gửi 24/12/2026 |
 | `menu/yume-n-french-bijou` | 02 · 2026-12-23_1 (cắt tay trái 4:5, bỏ sticker + chữ dán) | Ô A ネイル trang chủ; đầu dải 当店施術例; A4「フレンチ×ビジュー」; ảnh chia sẻ link menu – giám đốc gửi 23/12/2026 |
 | `menu/yume-n-pink-cross` | 02 · 2026-12-23_2 (cắt tay phải 4:5) | Dải; A4「ピンク×クロス3D」 – giám đốc gửi 23/12/2026 |

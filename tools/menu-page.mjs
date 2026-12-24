@@ -70,8 +70,8 @@ export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_
     `<a href="#${g.id}"><b>${g.key}</b><span class="m-gt">${esc(L(g.t))}</span><small>${esc(L(g.d))}</small></a>`).join("")}` +
     `<a class="m-gset" href="#sets"><b>${M.sets.no}</b><span class="m-gt">${esc(L(M.sets.nav))}</span><small>${esc(L(M.sets.navd))} ${lang === "vi" ? "từ " : lang === "en" ? "from " : ""}${yen(Math.min(...M.sets.items.map((x) => x.price)))}${lang === "vi" || lang === "en" ? "" : "〜"}</small></a></nav>`;
 
-  // Nhãn trên ảnh (18/12/2026): "nail" = 当店施術例, "salon" = 店内, "illust" = hình vẽ (chú thích đã ghi), không ghi = ảnh minh họa → イメージ
-  const ptag = (kind) => kind === "illust" ? "" : `<span class="m-ptag${kind ? "" : " is-stock"}">${esc(kind === "nail" ? u.real : kind === "salon" ? u.salon : u.stock)}</span>`;
+  // Nhãn trên ảnh (18/12/2026): "nail" = 当店施術例, "artist" = ネイリスト作品 (thợ Yume làm, 24/12), "salon" = 店内, "illust" = hình vẽ (chú thích đã ghi), không ghi = ảnh minh họa → イメージ
+  const ptag = (kind) => kind === "illust" ? "" : `<span class="m-ptag${kind ? "" : " is-stock"}">${esc(kind === "nail" ? u.real : kind === "artist" ? u.artist : kind === "salon" ? u.salon : u.stock)}</span>`;
   // 21/12/2026 (giám đốc: "không cảm thấy sự khác biệt… cứ chung chung"): món da mặt có key + diff trong menu-data.js
   // → câu của khách, thẻ vàng = các bước riêng của gói, một câu khác gói bên cạnh ở đâu, rồi toàn bộ các bước (chữ nhỏ).
   const diff = (it, ref, l) => esc(it.diff[l] != null ? it.diff[l] : it.diff.ja).replace("{up}", () => `<b>${esc(upText(M, l, ref, it.up))}</b>`);

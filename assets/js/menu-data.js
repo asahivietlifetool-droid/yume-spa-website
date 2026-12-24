@@ -5,7 +5,7 @@
    Ưu đãi khai trương: chỉ ghi giá ưu đãi và điều kiện, KHÔNG gạch giá thường (二重価格表示).
    Sửa xong chạy: node tools/build.mjs  rồi  NODE_PATH=$(npm root -g) node tools/menu-pdf.mjs
    Ảnh (18/12/2026, giám đốc: "thay ảnh của quán, bỏ ảnh không phải của quán"): photos = [tệp, chú thích, loại];
-   loại "nail" = móng quán làm (hiện nhãn 当店施術例), "salon" = ảnh chụp tại quán, "illust" = hình vẽ; không ghi loại = ảnh minh họa
+   loại "nail" = móng quán làm (hiện nhãn 当店施術例), "artist" = thợ Yume làm, có thể trước khi quán mở (hiện nhãn ネイリスト作品), "salon" = ảnh chụp tại quán, "illust" = hình vẽ; không ghi loại = ảnh minh họa
    (Unsplash/Pexels, hiện イメージ). Ảnh thật: assets/img/menu/yume-*.webp (nguồn + quy tắc ở assets/img/photos/CREDITS.md).
 */
 window.YUME_MENU = {
@@ -39,7 +39,9 @@ window.YUME_MENU = {
       photos: [
         ["yume-n-autumn", { ja: "マルチカラー", vi: "Nhiều màu", en: "Mixed colours" }, "nail"],
         ["yume-n-pink", { ja: "ピンク×シルバー", vi: "Hồng × bạc", en: "Pink × silver" }, "nail"],
-        ["yume-n-beige", { ja: "ベージュ×オーロラ", vi: "Be × aurora", en: "Beige × aurora" }, "nail"]
+        ["yume-n-beige", { ja: "ベージュ×オーロラ", vi: "Be × aurora", en: "Beige × aurora" }, "nail"],
+        ["yume-n-white-star", { ja: "ホワイトスター", vi: "Hồng trắng × sao", en: "White stars" }, "artist"],
+        ["yume-n-clear-stone", { ja: "クリア×ストーン", vi: "Nền trong × đá nhỏ", en: "Clear × stones" }, "artist"]
       ],
       items: [
         { n: { ja: "Simple", vi: "Simple (mẫu đơn giản)", en: "Simple" }, d: { ja: "アート2本程度／オフィス・上品なデザイン", vi: "Khoảng 2 móng vẽ; nhẹ nhàng, hợp đi làm", en: "About 2 art nails; understated, office-friendly" }, min: 75, price: 6600 },
@@ -55,7 +57,13 @@ window.YUME_MENU = {
         ["yume-n-silver-french", { ja: "フレンチ×シルバーラメ", vi: "French × nhũ bạc", en: "French × silver glitter" }, "nail"],
         ["yume-n-iceblue", { ja: "アイスブルー×スター", vi: "Xanh băng × sao", en: "Ice blue × stars" }, "nail"],
         ["yume-n-bordeaux", { ja: "ボルドー×ミラー", vi: "Đỏ rượu × tráng gương", en: "Bordeaux × mirror" }, "nail"],
-        ["yume-n-stone", { ja: "フレンチ×ストーン", vi: "French × đá", en: "French × stones" }, "nail"]
+        ["yume-n-stone", { ja: "フレンチ×ストーン", vi: "French × đá", en: "French × stones" }, "nail"],
+        ["yume-n-pearl-stone", { ja: "パール×ストーン", vi: "Trắng ngọc trai × đá", en: "Pearl × stones" }, "artist"],
+        ["yume-n-navy-star", { ja: "ネイビー×スター", vi: "Xanh navy × sao", en: "Navy × stars" }, "artist"],
+        ["yume-n-leopard", { ja: "レオパード×フレンチ", vi: "Da báo × French", en: "Leopard × French" }, "artist"],
+        ["yume-n-ocean", { ja: "海色グラデーション", vi: "Ombre xanh biển", en: "Ocean gradient" }, "artist"],
+        ["yume-n-opal", { ja: "シェル×オーロラ", vi: "Xà cừ × aurora", en: "Shell × aurora" }, "artist"],
+        ["yume-n-brown-gold", { ja: "ブラウンミラー×ゴールドスター", vi: "Nâu ánh kim × sao vàng", en: "Brown mirror × gold stars" }, "artist"]
       ],
       items: [
         { n: { ja: "アート2本", vi: "Vẽ 2 móng", en: "Art on 2 nails" }, min: 75, price: 6600, from: true },
@@ -73,7 +81,10 @@ window.YUME_MENU = {
       photos: [
         ["yume-n-french-bijou", { ja: "フレンチ×ビジュー", vi: "French đính đá", en: "French × jewels" }, "nail"],
         ["yume-n-pink-cross", { ja: "ピンク×クロス3D", vi: "Hồng × thánh giá 3D", en: "Pink × 3D cross" }, "nail"],
-        ["yume-n-marine", { ja: "マリン3Dアート", vi: "Biển xanh 3D", en: "3D ocean art" }, "nail"]
+        ["yume-n-marine", { ja: "マリン3Dアート", vi: "Biển xanh 3D", en: "3D ocean art" }, "nail"],
+        ["yume-n-pastel-french", { ja: "パステルフレンチ×スター", vi: "French pastel × sao", en: "Pastel French × stars" }, "artist"],
+        ["yume-n-flower-3d", { ja: "立体フラワー", vi: "Hoa nổi 3D", en: "3D flower" }, "artist"],
+        ["yume-n-dot-ribbon", { ja: "ドット×リボン", vi: "Chấm bi × nơ", en: "Dots × ribbons" }, "artist"]
       ],
       items: [
         { n: { ja: "ワンカラー・ラメグラデーション", vi: "Một màu · ombre nhũ", en: "One colour · glitter gradient" }, min: 120, price: 11000 },
@@ -564,8 +575,8 @@ window.YUME_MENU = {
   },
 
   ui: {
-    ja: { title: "メニュー・料金", lead: "表示価格はすべて税込です。施術時間は目安です。", time: "時間目安", price: "料金", min: "分", from: "〜", free: "無料", soon: "準備中", ask: "店頭でご案内", sum: "単品合計", setp: "セット料金", coupon: "初回限定", star: "看板メニュー", inc: "内容", who: "こんな方に", pain: "お悩み", care: "ケア", flow: "進め方", why: "選ぶ理由", pay1: "ご契約時", pay2: "3回目のあと", try1: "まず1回だけ試すなら", times: "回", photo: "「当店施術例」の写真は、当店で施術したネイルのデザイン例です。料金は使用するパーツやデザインにより異なります。店内の写真は当店で撮影したものです（キッズの図はイラストです）。", extra: "追加料金が発生する場合は、施術前に料金をご案内し、お客様のご了承をいただいてから施術を行います。", real: "当店施術例", salon: "店内", illust: "イラスト", stock: "イメージ", dur: "所要時間", rec: "おすすめ", more: "くわしい条件", offlink: "オフ料金を見る", toc: "目次", six: "6回コース", twelve: "12回コース", five: "5回コース", per: "1回あたり", all: "全メニュー・料金を見る", pick: "メニューを選ぶ" },
-    vi: { title: "Bảng giá", lead: "Giá đã gồm thuế. Thời gian chỉ là ước tính.", time: "Thời gian", price: "Giá", min: " phút", from: "từ ", free: "Miễn phí", soon: "Đang chuẩn bị", ask: "Tư vấn tại quán", sum: "Tổng giá lẻ", setp: "Giá combo", coupon: "Lần đầu", star: "Mẫu nổi bật", inc: "Gồm", who: "Phù hợp", pain: "Vấn đề", care: "Cách chăm", flow: "Chăm thế nào", why: "Vì sao chọn", pay1: "Khi ký", pay2: "Sau lần 3", try1: "Muốn thử 1 lần trước", times: " lần", photo: "Ảnh có nhãn \"Mẫu tiệm làm\" là móng do Yume làm. Đây là mẫu tham khảo; giá thay đổi theo phụ kiện và kiểu vẽ. Ảnh không gian chụp tại tiệm (hình cho bé là hình vẽ).", extra: "Nếu có phát sinh phí, tiệm báo giá trước và chỉ làm khi bạn đồng ý.", real: "Mẫu tiệm làm", salon: "Tại tiệm", illust: "Hình vẽ", stock: "Ảnh minh họa", dur: "Thời gian", rec: "Nổi bật", more: "Điều kiện chi tiết", offlink: "Xem giá tháo gel", toc: "Mục lục", six: "Gói 6 lần", twelve: "Gói 12 lần", five: "Gói 5 lần", per: "mỗi lần", all: "Xem toàn bộ bảng giá", pick: "Chọn nhóm dịch vụ" },
-    en: { title: "Menu & prices", lead: "All prices include tax. Times are approximate.", time: "Time", price: "Price", min: " min", from: "from ", free: "Free", soon: "Coming soon", ask: "Ask at the salon", sum: "Separately", setp: "Set price", coupon: "First visit", star: "Signature", inc: "Includes", who: "Ideal for", pain: "Concern", care: "Care", flow: "How it works", why: "Why choose it", pay1: "At signing", pay2: "After 3rd visit", try1: "Try one visit first", times: " visits", photo: "Photos marked \"Done at Yume\" show nails we did. They are design examples; prices vary with the parts and design you choose. Salon photos were taken at Yume (the kids' chart is a drawing).", extra: "If anything costs extra, we tell you the price before we start and go ahead only with your agreement.", real: "Done at Yume", salon: "At the salon", illust: "Drawing", stock: "Sample image", dur: "Time", rec: "Featured", more: "Full conditions", offlink: "See removal prices", toc: "Contents", six: "6 visits", twelve: "12 visits", five: "5 visits", per: "per visit", all: "See all prices", pick: "Choose a category" }
+    ja: { title: "メニュー・料金", lead: "表示価格はすべて税込です。施術時間は目安です。", time: "時間目安", price: "料金", min: "分", from: "〜", free: "無料", soon: "準備中", ask: "店頭でご案内", sum: "単品合計", setp: "セット料金", coupon: "初回限定", star: "看板メニュー", inc: "内容", who: "こんな方に", pain: "お悩み", care: "ケア", flow: "進め方", why: "選ぶ理由", pay1: "ご契約時", pay2: "3回目のあと", try1: "まず1回だけ試すなら", times: "回", photo: "「当店施術例」の写真は、当店で施術したネイルのデザイン例です。料金は使用するパーツやデザインにより異なります。店内の写真は当店で撮影したものです（キッズの図はイラストです）。", extra: "追加料金が発生する場合は、施術前に料金をご案内し、お客様のご了承をいただいてから施術を行います。", artist: "ネイリスト作品", real: "当店施術例", salon: "店内", illust: "イラスト", stock: "イメージ", dur: "所要時間", rec: "おすすめ", more: "くわしい条件", offlink: "オフ料金を見る", toc: "目次", six: "6回コース", twelve: "12回コース", five: "5回コース", per: "1回あたり", all: "全メニュー・料金を見る", pick: "メニューを選ぶ" },
+    vi: { title: "Bảng giá", artist: "Mẫu thợ Yume", lead: "Giá đã gồm thuế. Thời gian chỉ là ước tính.", time: "Thời gian", price: "Giá", min: " phút", from: "từ ", free: "Miễn phí", soon: "Đang chuẩn bị", ask: "Tư vấn tại quán", sum: "Tổng giá lẻ", setp: "Giá combo", coupon: "Lần đầu", star: "Mẫu nổi bật", inc: "Gồm", who: "Phù hợp", pain: "Vấn đề", care: "Cách chăm", flow: "Chăm thế nào", why: "Vì sao chọn", pay1: "Khi ký", pay2: "Sau lần 3", try1: "Muốn thử 1 lần trước", times: " lần", photo: "Ảnh có nhãn \"Mẫu tiệm làm\" là móng do Yume làm. Đây là mẫu tham khảo; giá thay đổi theo phụ kiện và kiểu vẽ. Ảnh không gian chụp tại tiệm (hình cho bé là hình vẽ).", extra: "Nếu có phát sinh phí, tiệm báo giá trước và chỉ làm khi bạn đồng ý.", real: "Mẫu tiệm làm", salon: "Tại tiệm", illust: "Hình vẽ", stock: "Ảnh minh họa", dur: "Thời gian", rec: "Nổi bật", more: "Điều kiện chi tiết", offlink: "Xem giá tháo gel", toc: "Mục lục", six: "Gói 6 lần", twelve: "Gói 12 lần", five: "Gói 5 lần", per: "mỗi lần", all: "Xem toàn bộ bảng giá", pick: "Chọn nhóm dịch vụ" },
+    en: { title: "Menu & prices", artist: "By our artists", lead: "All prices include tax. Times are approximate.", time: "Time", price: "Price", min: " min", from: "from ", free: "Free", soon: "Coming soon", ask: "Ask at the salon", sum: "Separately", setp: "Set price", coupon: "First visit", star: "Signature", inc: "Includes", who: "Ideal for", pain: "Concern", care: "Care", flow: "How it works", why: "Why choose it", pay1: "At signing", pay2: "After 3rd visit", try1: "Try one visit first", times: " visits", photo: "Photos marked \"Done at Yume\" show nails we did. They are design examples; prices vary with the parts and design you choose. Salon photos were taken at Yume (the kids' chart is a drawing).", extra: "If anything costs extra, we tell you the price before we start and go ahead only with your agreement.", real: "Done at Yume", salon: "At the salon", illust: "Drawing", stock: "Sample image", dur: "Time", rec: "Featured", more: "Full conditions", offlink: "See removal prices", toc: "Contents", six: "6 visits", twelve: "12 visits", five: "5 visits", per: "per visit", all: "See all prices", pick: "Choose a category" }
   }
 };
