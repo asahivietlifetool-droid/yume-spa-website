@@ -49,3 +49,5 @@ Món nam dùng ảnh phòng và máy vì quán chưa có ảnh khách nam. Nhóm
 | A10-1 / A10-2 / A10-3 / A10-4 | white-star / pastel-french / leopard / flower-3d |
 
 Chưa đổi vì chưa có mẫu mới đúng loại: A1-1 クリアジェル, A1-2 ワンカラー, A1-8 メンズ (đang dùng ảnh イメージ), A4-1, A5.
+
+Trang khách nhìn thấy có 15 trong 17 món này. A3-1, A3-2 tắt đặt online tới khi giám đốc cho mở, nên ảnh mới của hai món đó chỉ thấy trong trang quản trị (xem lại 24/12).
