@@ -7,8 +7,8 @@ Repo công khai: KHÔNG ghi tên thật, email, mật khẩu, ID tài khoản, s
 
 ## 1. minimo đang ra sao (24/12/2026)
 
-- Trang đầu tiên của tiệm đã được duyệt và công khai. Nội dung đang được thay theo tài liệu này: 3 ảnh móng mới, 4 menu người mẫu đã sửa, menu thường và menu 初回 đang thêm.
-- **Chưa mở ô giờ nào, nên khách chưa đặt được.** Chỉ mở trong giờ chính người đứng tên trang có mặt.
+- Trang đầu tiên của tiệm đã được duyệt và công khai. Đã thay theo tài liệu này: 97 menu khớp website, 3 ảnh móng mới, chữ giới thiệu mới. Tên và địa chỉ tiệm đang chờ minimo duyệt (gửi 24/12 02:34).
+- **Đã mở giờ từ 24/12 09:50: 10:00–22:00 mọi ngày, khách bấm là chốt ngay** (mục 5). Trang của nhân viên chỉ mở giờ chính người đó có mặt.
 - Chưa có đánh giá. Còn thiếu ít nhất 2 ảnh móng để đủ 5.
 - Nhân viên làm móng sẽ tự đăng ký trang riêng (giám đốc đồng ý 24/12). Trang chép chia hai phần: dùng chung cho mọi trang, và riêng của từng người.
 - Sửa hồ sơ, menu, ảnh, giờ, tin nhắn đều ở app. サロンツール trên máy tính chỉ dùng được sau khi xin và được cấp.
@@ -199,22 +199,20 @@ Bộ ảnh nằm ở `16_Ban_hang/minimo/anh/` trên máy (đã bỏ thông tin 
 - **Cần chụp thêm ít nhất 2 ảnh** để đủ 5: một màu hoặc loang nhũ, mắt mèo, Simple, Trend, móng chân một màu. Nền trắng, đủ sáng, thấy cả bàn tay, không dán hình hay chữ, khách đồng ý.
 - Không ghép ảnh trước–sau, không dùng ảnh AI hay ảnh mạng trên minimo.
 
-## 5. Lịch giờ tuần đầu (chưa mở)
+## 5. Giờ nhận khách (trang chủ quán mở từ 24/12/2026)
 
-**Chỉ mở khi giám đốc đã chốt hai điều: người đứng tên tự làm móng cho khách, và ngày giờ nào có mặt.** Quy tắc "có khách là nhận rồi gọi thêm người" không áp dụng ở minimo, vì người khác không được làm thay.
+Giám đốc 24/12: chủ quán có mặt cả ngày, mọi ngày, "cứ từ 10h-22h lịch làm quán". Quy tắc "có khách là nhận rồi gọi thêm người" không áp dụng ở minimo, vì người khác không được làm thay. Trang của nhân viên chỉ mở giờ chính người đó có mặt.
 
-| Ngày | Giờ mở | Ô |
-|---|---|---|
-| Thứ Bảy 26/12 | 15:00–20:00 | 10 |
-| Chủ nhật 27/12 | 11:00–16:00 | 10 |
-| Thứ Hai 28/12 | 17:30–21:30 | 8 |
-| Thứ Ba 29/12 | 10:00–14:00 và 17:30–21:30 | 16 |
-| Thứ Tư 30/12 | 17:30–21:30 | 8 |
-| Thứ Năm 31/12 | 11:00–15:00 | 8 |
+| Mục trong app | Đang đặt |
+|---|---|
+| シフト設定 | 10:00–22:00 cả 7 thứ và 祝, tự lặp mỗi tuần từ 25/12 |
+| 予約受付期間 | 30 ngày |
+| 当日予約枠の締切 | 2 giờ trước |
+| 予約リクエスト | Tắt, vì giờ làm đã mở hết thành ô すぐ予約 |
 
-- Tổng 60 ô, mỗi ô 30 phút. Dưới 30 ô trong 7 ngày tới thì không vào được mục 注目の新着.
-- 注目の新着 chỉ hiện 14 ngày và một lần, tự bật khi đủ 10 menu nail, 5 ảnh, 30 ô. Ảnh móng thứ 5 là thứ bật nó, nhắm 26–28/12. Không lấy ảnh cũ hay ảnh yếu cho đủ số.
-- 予約受付期間 30 ngày, 当日予約枠の締切 2 giờ trước, 予約リクエスト bật, シフト設定に反映させる không tích.
+- Món 60 phút đặt muộn nhất 21:00, món 90 phút 20:30, món 150 phút 19:30: luôn xong trước 22:00.
+- Ô mở là khách chốt ngay. Có khách từ nơi khác vào đúng giờ của người đứng tên thì đóng ô đó ở thẻ すぐ予約.
+- 注目の新着 chỉ hiện 14 ngày và một lần, tự bật khi đủ 10 menu nail, 5 ảnh, 30 ô. Menu và ô đã đủ, còn thiếu 2 ảnh móng: ảnh thứ 5 là thứ bật nó, nhắm 26–28/12. Không lấy ảnh cũ hay ảnh yếu cho đủ số.
 
 Dòng đầu アピールポイント đổi theo lịch:
 
