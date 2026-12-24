@@ -7,7 +7,7 @@ Repo công khai: KHÔNG ghi tên thật, email, mật khẩu, ID tài khoản, s
 
 ## 1. minimo đang ra sao (24/12/2026)
 
-- Trang đầu tiên của tiệm đã được duyệt và công khai. Đã thay theo tài liệu này: 97 menu khớp website, 3 ảnh móng mới, chữ giới thiệu mới. Tên và địa chỉ tiệm đang chờ minimo duyệt (gửi 24/12 02:34).
+- Trang đầu tiên của tiệm đã được duyệt và công khai. Đã thay theo tài liệu này: 97 menu khớp website, 3 ảnh móng mới, chữ giới thiệu mới. Tên và địa chỉ mới của tiệm đã được minimo duyệt sáng 24/12.
 - **Đã mở giờ từ 24/12 09:50: 10:00–22:00 mọi ngày, khách bấm là chốt ngay** (mục 5). Trang của nhân viên chỉ mở giờ chính người đó có mặt.
 - Chưa có đánh giá. Còn thiếu ít nhất 2 ảnh móng để đủ 5.
 - Nhân viên làm móng sẽ tự đăng ký trang riêng (giám đốc đồng ý 24/12). Trang chép chia hai phần: dùng chung cho mọi trang, và riêng của từng người.
