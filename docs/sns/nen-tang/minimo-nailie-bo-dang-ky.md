@@ -194,10 +194,11 @@ Bộ ảnh nằm ở `16_Ban_hang/minimo/anh/` trên máy (đã bỏ thông tin 
 | M3 | Hồng, thánh giá 3D | スナップフォト |
 | S1–S3 | Phòng làm, cửa vào, ghế chờ | サロンの内観・外観 |
 
-- **Ảnh móng cũ của quán: được dùng lại trên minimo** (giám đốc 24/12: "Ảnh cũ dùng cũng được"). Trang chủ quán có 25 スナップフォト: 18 móng, 3 da mặt, 4 góc quán. Menu lấy ảnh từ kho này.
+- **Ảnh móng cũ của quán: được dùng lại trên minimo** (giám đốc 24/12: "Ảnh cũ dùng cũng được"). Trang chủ quán có 26 スナップフォト: 19 móng, 3 da mặt, 4 góc quán. Menu lấy ảnh từ kho này.
 - Mẫu móng biển xanh có hình nhân vật trên móng thật: dùng được ở web, nhưng minimo cấm ảnh nhân vật nên không đăng ở đây.
 - Ảnh mới chụp thì thêm vào スナップフォト; ưu tiên một màu, mắt mèo, móng chân. Đủ sáng, thấy cả bàn tay, không dán hình hay chữ, khách đồng ý.
 - Không ghép ảnh trước–sau, không dùng ảnh AI hay ảnh mạng trên minimo.
+- Ảnh gắn vào menu phải là ảnh chụp thật, không thay nền, không làm mịn da: [hướng dẫn của minimo](https://guide.minimodel.jp/artist/publication-guideline/menu/) ghi "過度な加工や装飾はしていない画像を設定しましょう" (đọc 24/12). Mẫu mắt mèo nâu × be đang có nền trang trí nên chỉ để ở スナップフォト; có ảnh chụp thật thì gắn vào menu マグネット・フラッシュ.
 
 ## 5. Giờ nhận khách (trang chủ quán mở từ 24/12/2026)
 
