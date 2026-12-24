@@ -50,4 +50,4 @@ Món nam dùng ảnh phòng và máy vì quán chưa có ảnh khách nam. Nhóm
 
 Chưa đổi vì chưa có mẫu mới đúng loại: A1-1 クリアジェル, A1-2 ワンカラー, A1-8 メンズ (đang dùng ảnh イメージ), A4-1, A5.
 
-Trang khách nhìn thấy có 15 trong 17 món này. A3-1, A3-2 tắt đặt online tới khi giám đốc cho mở, nên ảnh mới của hai món đó chỉ thấy trong trang quản trị (xem lại 24/12).
+Đặt online: A3-1, A3-2 mở từ 25/12/2026 (giám đốc duyệt sau khi xem mẫu của thợ), gán nhóm thợ móng giống A2. A5 và A10-5 vẫn không đặt online.
