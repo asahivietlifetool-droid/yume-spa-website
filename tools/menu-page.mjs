@@ -199,7 +199,7 @@ ${list.map(catHtml).join("\n")}
   <meta name="description" content="${escAttr(t(lang, "mp.loc") + " · " + t(lang, "mp.hours") + " · " + u.lead)}">
   <meta property="og:title" content="${escAttr(title)}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="${BASE}assets/img/menu/yume-n-french-bijou-720.webp">
+  <meta property="og:image" content="${BASE}assets/img/menu/yume-n-pearl-stone-720.webp">
   <meta property="og:url" content="${pageUrl}">${sub ? `
   <meta name="robots" content="noindex">` : ""}
 ${MODEL_ON ? modelHeadScript(M) : ""}  <script>if(location.protocol==="http:"&&/(^|\\.)yumebeautyspa\\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>

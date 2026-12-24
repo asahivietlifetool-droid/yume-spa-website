@@ -16,9 +16,9 @@ window.YUME_MENU = {
       note: { ja: "基本の甘皮ケア・爪の形整えを含みます。", vi: "Đã gồm chăm sóc da quanh móng và tạo dáng móng cơ bản.", en: "Basic cuticle care and nail shaping included." },
       photos: [
         ["yume-n-magnet-brown", { ja: "ブラウン×マグネット", vi: "Mắt mèo nâu × be", en: "Brown × magnet" }, "nail"],
-        ["yume-n-french", { ja: "フレンチ", vi: "French (đầu móng trắng)", en: "French" }, "nail"],
-        ["yume-n-gradient", { ja: "カラーグラデーション", vi: "Ombre màu", en: "Colour gradient" }, "nail"],
-        ["yume-n-yellow", { ja: "ワンカラー＋マグネット", vi: "Một màu + mắt mèo", en: "One colour + magnet" }, "nail"]
+        ["yume-n-nude-glitter", { ja: "ラメグラデーション×スター", vi: "Nhũ bạc × sao nhỏ", en: "Glitter × stars" }, "artist"],
+        ["yume-n-short-pastel", { ja: "ショートパステルフレンチ", vi: "French pastel móng ngắn", en: "Short pastel French" }, "artist"],
+        ["yume-n-french", { ja: "フレンチ", vi: "French (đầu móng trắng)", en: "French" }, "nail"]
       ],
       items: [
         { n: { ja: "クリアジェル", vi: "Gel trong", en: "Clear gel" }, min: 45, price: 4400 },
@@ -37,11 +37,10 @@ window.YUME_MENU = {
       note: { ja: "店内のサンプルからお選びいただけます。カラー変更は無料、規定外のパーツは別料金となります。", vi: "Chọn từ bảng mẫu tại tiệm. Đổi màu miễn phí; đá, phụ kiện ngoài mẫu tính thêm.", en: "Choose from our in-salon samples. Colour changes are free; parts outside our samples are extra." },
       // Ảnh thật chỉ là ví dụ phong cách, KHÔNG gắn với Simple/Trend/Premium (mẫu thật chọn trong bảng mẫu tại quán).
       photos: [
-        ["yume-n-autumn", { ja: "マルチカラー", vi: "Nhiều màu", en: "Mixed colours" }, "nail"],
-        ["yume-n-pink", { ja: "ピンク×シルバー", vi: "Hồng × bạc", en: "Pink × silver" }, "nail"],
-        ["yume-n-beige", { ja: "ベージュ×オーロラ", vi: "Be × aurora", en: "Beige × aurora" }, "nail"],
         ["yume-n-white-star", { ja: "ホワイトスター", vi: "Hồng trắng × sao", en: "White stars" }, "artist"],
-        ["yume-n-clear-stone", { ja: "クリア×ストーン", vi: "Nền trong × đá nhỏ", en: "Clear × stones" }, "artist"]
+        ["yume-n-clear-stone", { ja: "クリア×ストーン", vi: "Nền trong × đá nhỏ", en: "Clear × stones" }, "artist"],
+        ["yume-n-beige", { ja: "ベージュ×オーロラ", vi: "Be × aurora", en: "Beige × aurora" }, "nail"],
+        ["yume-n-pink", { ja: "ピンク×シルバー", vi: "Hồng × bạc", en: "Pink × silver" }, "nail"]
       ],
       items: [
         { n: { ja: "Simple", vi: "Simple (mẫu đơn giản)", en: "Simple" }, d: { ja: "アート2本程度／オフィス・上品なデザイン", vi: "Khoảng 2 móng vẽ; nhẹ nhàng, hợp đi làm", en: "About 2 art nails; understated, office-friendly" }, min: 75, price: 6600 },
@@ -54,16 +53,16 @@ window.YUME_MENU = {
       t: { ja: "持ち込みデザイン", vi: "Mẫu theo ảnh bạn mang đến", en: "Bring your own design" },
       note: { ja: "特殊アート・大型パーツ・3Dアートは、事前にお見積もりいたします。", vi: "Vẽ đặc biệt, phụ kiện lớn, vẽ 3D: báo giá trước khi làm.", en: "Special art, large parts and 3D art are quoted before we start." },
       photos: [
-        ["yume-n-silver-french", { ja: "フレンチ×シルバーラメ", vi: "French × nhũ bạc", en: "French × silver glitter" }, "nail"],
-        ["yume-n-iceblue", { ja: "アイスブルー×スター", vi: "Xanh băng × sao", en: "Ice blue × stars" }, "nail"],
-        ["yume-n-bordeaux", { ja: "ボルドー×ミラー", vi: "Đỏ rượu × tráng gương", en: "Bordeaux × mirror" }, "nail"],
-        ["yume-n-stone", { ja: "フレンチ×ストーン", vi: "French × đá", en: "French × stones" }, "nail"],
-        ["yume-n-pearl-stone", { ja: "パール×ストーン", vi: "Trắng ngọc trai × đá", en: "Pearl × stones" }, "artist"],
         ["yume-n-navy-star", { ja: "ネイビー×スター", vi: "Xanh navy × sao", en: "Navy × stars" }, "artist"],
+        ["yume-n-pearl-stone", { ja: "パール×ストーン", vi: "Trắng ngọc trai × đá", en: "Pearl × stones" }, "artist"],
         ["yume-n-leopard", { ja: "レオパード×フレンチ", vi: "Da báo × French", en: "Leopard × French" }, "artist"],
-        ["yume-n-ocean", { ja: "海色グラデーション", vi: "Ombre xanh biển", en: "Ocean gradient" }, "artist"],
         ["yume-n-opal", { ja: "シェル×オーロラ", vi: "Xà cừ × aurora", en: "Shell × aurora" }, "artist"],
-        ["yume-n-brown-gold", { ja: "ブラウンミラー×ゴールドスター", vi: "Nâu ánh kim × sao vàng", en: "Brown mirror × gold stars" }, "artist"]
+        ["yume-n-green-ribbon", { ja: "グリーンマグネット", vi: "Mắt mèo xanh lá", en: "Green magnet" }, "artist"],
+        ["yume-n-lace-ribbon", { ja: "レースフレンチ×リボン", vi: "French ren × nơ", en: "Lace French × bows" }, "artist"],
+        ["yume-n-brown-gold", { ja: "ブラウンミラー×ゴールドスター", vi: "Nâu ánh kim × sao vàng", en: "Brown mirror × gold stars" }, "artist"],
+        ["yume-n-ocean", { ja: "海色グラデーション", vi: "Ombre xanh biển", en: "Ocean gradient" }, "artist"],
+        ["yume-n-silver-french", { ja: "フレンチ×シルバーラメ", vi: "French × nhũ bạc", en: "French × silver glitter" }, "nail"],
+        ["yume-n-bordeaux", { ja: "ボルドー×ミラー", vi: "Đỏ rượu × tráng gương", en: "Bordeaux × mirror" }, "nail"]
       ],
       items: [
         { n: { ja: "アート2本", vi: "Vẽ 2 móng", en: "Art on 2 nails" }, min: 75, price: 6600, from: true },
@@ -79,12 +78,13 @@ window.YUME_MENU = {
       note: { ja: "標準Mサイズのチップ10本分を含みます。", vi: "Đã gồm 10 móng tip cỡ M tiêu chuẩn.", en: "Includes 10 standard M-size tips." },
       // Giám đốc 23/12/2026: 3 bộ móng dài đặt ở A4 (trước đó ở A3).
       photos: [
+        ["yume-n-pastel-french", { ja: "パステルフレンチ×スター", vi: "French pastel × sao", en: "Pastel French × stars" }, "artist"],
+        ["yume-n-black-french", { ja: "ブラックフレンチ×スタッズ", vi: "French đen đính bi bạc", en: "Black French × studs" }, "artist"],
+        ["yume-n-flower-3d", { ja: "立体フラワー", vi: "Hoa nổi 3D", en: "3D flower" }, "artist"],
+        ["yume-n-dot-ribbon", { ja: "ドット×リボン", vi: "Chấm bi × nơ", en: "Dots × ribbons" }, "artist"],
         ["yume-n-french-bijou", { ja: "フレンチ×ビジュー", vi: "French đính đá", en: "French × jewels" }, "nail"],
         ["yume-n-pink-cross", { ja: "ピンク×クロス3D", vi: "Hồng × thánh giá 3D", en: "Pink × 3D cross" }, "nail"],
-        ["yume-n-marine", { ja: "マリン3Dアート", vi: "Biển xanh 3D", en: "3D ocean art" }, "nail"],
-        ["yume-n-pastel-french", { ja: "パステルフレンチ×スター", vi: "French pastel × sao", en: "Pastel French × stars" }, "artist"],
-        ["yume-n-flower-3d", { ja: "立体フラワー", vi: "Hoa nổi 3D", en: "3D flower" }, "artist"],
-        ["yume-n-dot-ribbon", { ja: "ドット×リボン", vi: "Chấm bi × nơ", en: "Dots × ribbons" }, "artist"]
+        ["yume-n-marine", { ja: "マリン3Dアート", vi: "Biển xanh 3D", en: "3D ocean art" }, "nail"]
       ],
       items: [
         { n: { ja: "ワンカラー・ラメグラデーション", vi: "Một màu · ombre nhũ", en: "One colour · glitter gradient" }, min: 120, price: 11000 },

@@ -7,13 +7,13 @@ import path from "node:path";
 
 const UI = {
   ja: { title: "美容コラム", lead: "ネイルと手元のケアのコツ、サロンからのお知らせをお届けします。", home: "ホーム", back: "トップページへ",
-        all: "記事一覧", photo: "※写真はイメージです", cta: "ご予約・ご相談", web: "WEB予約", line: "LINEでご相談", menu: "メニュー・料金を見る",
+        all: "記事一覧", photo: "※写真はイメージです", artist: "当店ネイリストの施術例", cta: "ご予約・ご相談", web: "WEB予約", line: "LINEでご相談", menu: "メニュー・料金を見る",
         more: "ほかの記事", read: "続きを読む", hours: "竹ノ塚駅東口 徒歩1分｜毎日10:00〜22:00（最終受付20:30）" },
   vi: { title: "Tin làm đẹp", lead: "Mẹo chăm sóc móng và đôi tay, cùng tin mới từ tiệm Yume.", home: "Trang chủ", back: "Về trang chủ",
-        all: "Tất cả bài viết", photo: "Ảnh minh họa", cta: "Đặt lịch · Hỏi đáp", web: "Đặt lịch online", line: "Nhắn LINE", menu: "Xem bảng giá",
+        all: "Tất cả bài viết", photo: "Ảnh minh họa", artist: "Mẫu thợ Yume đã làm", cta: "Đặt lịch · Hỏi đáp", web: "Đặt lịch online", line: "Nhắn LINE", menu: "Xem bảng giá",
         more: "Bài khác", read: "Đọc tiếp", hours: "Ga Takenotsuka cửa Đông, đi bộ 1 phút · Mỗi ngày 10:00–22:00 (khách cuối 20:30)" },
   en: { title: "Beauty notes", lead: "Nail and hand care tips, and news from the salon.", home: "Home", back: "Back to home",
-        all: "All articles", photo: "Photo for illustration", cta: "Booking & questions", web: "Book online", line: "Message us on LINE", menu: "See menu & prices",
+        all: "All articles", photo: "Photo for illustration", artist: "By our nail artists", cta: "Booking & questions", web: "Book online", line: "Message us on LINE", menu: "See menu & prices",
         more: "More articles", read: "Read more", hours: "1 min from Takenotsuka Station East Exit · Daily 10:00–22:00 (last entry 20:30)" }
 };
 const LANG_NAME = { ja: "日本語", vi: "Tiếng Việt", en: "English" };
@@ -112,7 +112,7 @@ ${extra || ""}</head>
     <ul class="n-list">
       ${arts.map((a) => card(a, `${a.slug}/`, up)).join("\n      ")}
     </ul>
-    <p class="n-photo">${esc(u.photo)}</p>
+    ${arts.some((a) => !a.real && !a.artist) ? `<p class="n-photo">${esc(u.photo)}</p>` : ""}
 ${cta(up)}
   </main>
 <script src="${up}assets/js/stats.js" defer></script>
@@ -148,7 +148,7 @@ ${cta(up)}
         <h1>${esc(h1)}</h1>
         <p class="n-lead">${esc(desc)}</p>
       </header>
-      <figure class="n-hero"><img src="${up}assets/img/menu/${a.img}-720.webp" width="720" height="900" decoding="async" alt="">${a.real ? "" : `<figcaption>${esc(u.photo)}</figcaption>`}</figure>
+      <figure class="n-hero"><img src="${up}assets/img/menu/${a.img}-720.webp" width="720" height="900" decoding="async" alt="">${a.real ? "" : `<figcaption>${esc(a.artist ? u.artist : u.photo)}</figcaption>`}</figure>
       <div class="n-body">
         ${L(a.body).map((b) => block(b, up)).join("\n        ")}
       </div>

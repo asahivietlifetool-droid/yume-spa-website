@@ -34,6 +34,12 @@ Từ 24/12/2026 thư mục 02 (`02_Mau_nail_quan_lam`) chia theo kiểu móng. T
 | `menu/yume-n-white-star` | 02 · 02_Mat_meo/trang-hong-trang-sao (cắt bỏ ảnh ghép ở góc) | A2. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
 | `menu/yume-n-clear-stone` | 02 · 05_Dinh_da/trong-suot-da-nhieu-mau | A2. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
 | `menu/yume-n-dot-ribbon` | 02 · 04_French/french-cham-bi-no | A4. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-nude-glitter` | 02 · 01_Mot_mau_ombre_nhu/nhu-bac-sao-nho (cắt bỏ ảnh ghép ở góc) | Dải; A1; 美容コラム. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-green-ribbon` | 02 · 02_Mat_meo/xanh-la-no-bac (cắt phần móng) | Dải; A3. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-lace-ribbon` | 02 · 04_French/french-ren-no-trang (cắt bỏ ảnh ghép ở góc) | Dải; A3; 美容コラム. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-short-pastel` | 02 · 04_French/french-pastel-ngan-sao-bac (cắt phần móng) | Dải; A1; 美容コラム. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| `menu/yume-n-black-french` | 02 · 04_French/french-den-trang-dinh-bi (cắt phần móng) | Dải; A4. Thợ của quán làm, giám đốc xác nhận 24/12/2026; ghi nhãn ネイリスト作品, không ghi là làm tại quán |
+| *(24/12/2026 khuya, giám đốc: dùng ảnh mới lên website)* | | Rời dải trang chủ, giữ tệp: `yume-n-xmas`, `-yellow`, `-pink`, `-beige`, `-pearl`, `-iceblue`, `-autumn`, `-milky`, `-sheer`. Rời menu: `-gradient`, `-yellow` (A1), `-autumn` (A2), `-iceblue`, `-stone` (A3). Ô A ネイル trang chủ: `yume-n-pearl-stone`. 6 bài 美容コラム đổi từ ảnh mạng sang ảnh thật |
 | `menu/yume-n-magnet-brown` | 02 · 2026-12-24_1 (cắt 4:5, bỏ dòng chữ ghi sai tên quán; không chỉnh tay và màu móng) | Đầu dải 当店施術例; A1「ブラウン×マグネット」 – giám đốc gửi 24/12/2026 |
 | `menu/yume-n-french-bijou` | 02 · 2026-12-23_1 (cắt tay trái 4:5, bỏ sticker + chữ dán) | Ô A ネイル trang chủ; đầu dải 当店施術例; A4「フレンチ×ビジュー」; ảnh chia sẻ link menu – giám đốc gửi 23/12/2026 |
 | `menu/yume-n-pink-cross` | 02 · 2026-12-23_2 (cắt tay phải 4:5) | Dải; A4「ピンク×クロス3D」 – giám đốc gửi 23/12/2026 |

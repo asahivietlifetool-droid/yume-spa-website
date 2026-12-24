@@ -60,7 +60,8 @@
    "slug": "gel-nail-lasting-tips",
    "date": "2026-12-01",
    "cat": "care",
-   "img": "glitter",
+   "img": "yume-n-opal",
+   "artist": true,
    "title": {
     "ja": "ジェルネイルを長持ちさせる6つのコツ",
     "vi": "6 mẹo giữ móng gel bền đẹp",
@@ -114,7 +115,8 @@
    "slug": "refill-timing",
    "date": "2026-12-01",
    "cat": "care",
-   "img": "care",
+   "img": "yume-n-lace-ribbon",
+   "artist": true,
    "title": {
     "ja": "ネイルの付け替えは何週間ごと？目安は3〜4週間",
     "vi": "Bao lâu nên làm lại móng gel? Khoảng 3–4 tuần",
@@ -168,7 +170,8 @@
    "slug": "winter-hand-care",
    "date": "2026-12-01",
    "cat": "care",
-   "img": "clear",
+   "img": "yume-n-nude-glitter",
+   "artist": true,
    "title": {
     "ja": "冬の手元ケア：手洗いのあとのひと手間",
     "vi": "Chăm tay mùa đông: một bước nhỏ sau khi rửa tay",
@@ -219,7 +222,8 @@
    "slug": "first-gel-nail-guide",
    "date": "2026-12-01",
    "cat": "guide",
-   "img": "simple",
+   "img": "yume-n-short-pastel",
+   "artist": true,
    "title": {
     "ja": "はじめてのジェルネイル：当日の流れと所要時間",
     "vi": "Lần đầu làm móng gel: quy trình và thời gian",
@@ -279,7 +283,8 @@
    "slug": "magnet-nail",
    "date": "2026-12-01",
    "cat": "trend",
-   "img": "magnet",
+   "img": "yume-n-magnet-brown",
+   "artist": true,
    "title": {
     "ja": "マグネットネイルとは？光で表情が変わるネイル",
     "vi": "Nail mắt mèo là gì? Móng đổi sắc theo ánh sáng",
@@ -321,7 +326,8 @@
    "slug": "year-end-nail-colors",
    "date": "2026-12-01",
    "cat": "trend",
-   "img": "gradient",
+   "img": "yume-n-navy-star",
+   "artist": true,
    "title": {
     "ja": "年末年始のネイル、色選びのヒント",
     "vi": "Gợi ý chọn màu nail dịp cuối năm",
