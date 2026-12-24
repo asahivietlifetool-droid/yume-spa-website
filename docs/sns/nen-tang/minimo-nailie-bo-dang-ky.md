@@ -221,9 +221,21 @@ Dòng đầu アピールポイント đổi theo lịch:
 
 | Từ ngày | Câu |
 |---|---|
-| 24/12–3/1 | 年末年始も営業｜竹ノ塚駅東口1分｜ネイル・フェイシャル・脱毛｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
-| 4/1–10/1 | 成人式の前にも｜竹ノ塚駅東口1分｜ネイル・フェイシャル・脱毛｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
-| Từ 11/1 (khi có ô buổi tối) | お仕事帰りに｜竹ノ塚駅東口1分｜ネイル・フェイシャル・脱毛｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
+| 24/12–3/1 | 年末年始も営業｜竹ノ塚駅東口1分｜ワンカラー初回4,500円｜ネイル・フェイシャル・脱毛｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
+| 4/1–10/1 | 成人式の前にも｜竹ノ塚駅東口1分｜ワンカラー初回4,500円｜ネイル・フェイシャル・脱毛｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
+| Từ 11/1 (khi có ô buổi tối) | お仕事帰りに｜竹ノ塚駅東口1分｜ワンカラー初回4,500円｜ネイル・フェイシャル・脱毛｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
+
+Sáng 26/1/2027 bỏ "ワンカラー初回4,500円｜" ở dòng trên, vì giá khách mới hết ngày 25/1.
+
+Chữ giới thiệu đang chạy trên trang chủ quán từ 25/12/2026 (thay Bản A ở trang này, Bản A, B, C vẫn dùng cho trang nhân viên). Sửa đúng hạn:
+
+| Khi nào | Sửa gì trong 掲載内容 |
+|---|---|
+| Sáng 4/1 | Bỏ câu "年末年始も10時から22時まで営業しています。" và thay bằng "毎日10時から22時まで営業しています。" |
+| Sáng 26/1 | Bỏ đoạn "はじめての方は、ワンカラー・ラメグラデーション4,500円、マグネット・フラッシュ4,980円です…"; giữ câu tháo gel mềm miễn phí |
+| Sáng 19/2 | Bỏ câu ネイルモデル |
+
+minimo **không bán quảng cáo hay chỗ hiển thị**; chỉ thu phí mỗi lượt đặt ([FAQ](https://minimodel.jp/info/faq)). Muốn nhiều người thấy hơn thì dùng việc miễn phí: ảnh, 特集, đánh giá thật, trả lời nhanh, giờ trống. Link trang chủ quán để dán vào bài X: https://minimodel.jp/r/0601KEj (tự hiện ảnh bìa; ảnh không đúng món đang nói thì ghi "※写真は別のデザイン").
 
 ## 6. Việc hằng ngày trên minimo
 
