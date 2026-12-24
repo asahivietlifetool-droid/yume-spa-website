@@ -194,9 +194,9 @@ Bộ ảnh nằm ở `16_Ban_hang/minimo/anh/` trên máy (đã bỏ thông tin 
 | M3 | Hồng, thánh giá 3D | スナップフォト |
 | S1–S3 | Phòng làm, cửa vào, ghế chờ | サロンの内観・外観 |
 
-- **Không đăng ảnh móng cũ** (loạt trước 22/12): giám đốc đã cho ngừng đăng mới. Bản đầu của trang chép ngày 23/12 có loạt này, đã bỏ.
+- **Ảnh móng cũ của quán: được dùng lại trên minimo** (giám đốc 24/12: "Ảnh cũ dùng cũng được"). Trang chủ quán có 25 スナップフォト: 18 móng, 3 da mặt, 4 góc quán. Menu lấy ảnh từ kho này.
 - Mẫu móng biển xanh có hình nhân vật trên móng thật: dùng được ở web, nhưng minimo cấm ảnh nhân vật nên không đăng ở đây.
-- **Cần chụp thêm ít nhất 2 ảnh** để đủ 5: một màu hoặc loang nhũ, mắt mèo, Simple, Trend, móng chân một màu. Nền trắng, đủ sáng, thấy cả bàn tay, không dán hình hay chữ, khách đồng ý.
+- Ảnh mới chụp thì thêm vào スナップフォト; ưu tiên một màu, mắt mèo, móng chân. Đủ sáng, thấy cả bàn tay, không dán hình hay chữ, khách đồng ý.
 - Không ghép ảnh trước–sau, không dùng ảnh AI hay ảnh mạng trên minimo.
 
 ## 5. Giờ nhận khách (trang chủ quán mở từ 24/12/2026)
@@ -212,16 +212,16 @@ Giám đốc 24/12: chủ quán có mặt cả ngày, mọi ngày, "cứ từ 10
 
 - Món 60 phút đặt muộn nhất 21:00, món 90 phút 20:30, món 150 phút 19:30: luôn xong trước 22:00.
 - Ô mở là khách chốt ngay. Trang chủ quán để mở hết, không đóng ô (giám đốc 24/12: "không cần đóng cứ mở hết"); khách từ nơi khác cùng giờ thì giao thợ khác.
-- 注目の新着 chỉ hiện 14 ngày và một lần, tự bật khi đủ 10 menu nail, 5 ảnh, 30 ô. Menu và ô đã đủ, còn thiếu 2 ảnh móng: ảnh thứ 5 là thứ bật nó, nhắm 26–28/12. Không lấy ảnh cũ hay ảnh yếu cho đủ số.
+- 注目の新着 (người mới nổi bật): **đang chạy 24/12/2026–7/1/2027**, chỉ có một lần.
+- 特集 miễn phí trang đang có mặt (xem 24/12): 美容ケア (đến 4/1), シンプル・オフィスネイル, 長さだしネイル, 平日限定, メンズメニュー (bấm 特集に参加 ở menu メンズジェルネイル; ミニモ限定 và ミニモ学割 đòi giá riêng hoặc giảm giá nên không vào). Kiểm từ khóa tìm: gõ `竹ノ塚 ネイル`, `Yume Beauty Spa` trên minimodel.jp.
 
 Dòng đầu アピールポイント đổi theo lịch:
 
 | Từ ngày | Câu |
 |---|---|
-| Đến 25/12 | 12/19オープン｜竹ノ塚駅東口1分のネイル｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
-| 26/12–3/1 (khi có ô mở 31/12–3/1) | 年末年始も営業｜竹ノ塚駅東口1分のネイル｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
-| 4/1–10/1 | 成人式の前にも｜竹ノ塚駅東口1分のネイル｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
-| Từ 11/1 (khi có ô buổi tối) | お仕事帰りに｜竹ノ塚駅東口1分のネイル｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
+| 24/12–3/1 | 年末年始も営業｜竹ノ塚駅東口1分｜ネイル・フェイシャル・脱毛｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
+| 4/1–10/1 | 成人式の前にも｜竹ノ塚駅東口1分｜ネイル・フェイシャル・脱毛｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
+| Từ 11/1 (khi có ô buổi tối) | お仕事帰りに｜竹ノ塚駅東口1分｜ネイル・フェイシャル・脱毛｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
 
 ## 6. Việc hằng ngày trên minimo
 
