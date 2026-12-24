@@ -35,3 +35,17 @@ Nguồn giá, tên, thời gian: `assets/js/menu-data.js`. Tệp này chỉ ghi 
 | Phòng, giường | B2-2, B2-6, B2-8, B4-1, B4-3 | 施術ルーム |
 
 Món nam dùng ảnh phòng và máy vì quán chưa có ảnh khách nam. Nhóm C (ムダ毛ケア) chưa có ảnh thật nên để ô chữ, không dùng ảnh mẫu.
+
+## Ảnh nhóm móng (đổi 24/12/2026)
+
+17 món móng đổi ảnh chính sang mẫu mới, ảnh cũ giữ lại làm ảnh thứ hai (không bấm 削除). Ảnh vuông 1000 px. Mẫu của thợ thì mô tả ghi 「※写真は当店ネイリストの作品です。」, không ghi 当店の施術例, vì có bộ làm trước khi về Yume.
+
+| Món | Mẫu trên web |
+|---|---|
+| A1-3 / A1-4 / A1-5 / A1-6 / A1-7 | nude-glitter / magnet-brown (当店の施術例) / opal / ocean / short-pastel |
+| A2-1 / A2-2 / A2-3 | clear-stone / navy-star / pearl-stone |
+| A3-1 / A3-2 | lace-ribbon / brown-gold |
+| A4-2 / A4-5 / A4-6 | green-ribbon / dot-ribbon / black-french |
+| A10-1 / A10-2 / A10-3 / A10-4 | white-star / pastel-french / leopard / flower-3d |
+
+Chưa đổi vì chưa có mẫu mới đúng loại: A1-1 クリアジェル, A1-2 ワンカラー, A1-8 メンズ (đang dùng ảnh イメージ), A4-1, A5.
