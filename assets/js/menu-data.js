@@ -15,6 +15,7 @@ window.YUME_MENU = {
       t: { ja: "ハンドネイル", vi: "Nail tay", en: "Hand nails" },
       note: { ja: "基本の甘皮ケア・爪の形整えを含みます。", vi: "Đã gồm chăm sóc da quanh móng và tạo dáng móng cơ bản.", en: "Basic cuticle care and nail shaping included." },
       photos: [
+        ["yume-n-magnet-brown", { ja: "ブラウン×マグネット", vi: "Mắt mèo nâu × be", en: "Brown × magnet" }, "nail"],
         ["yume-n-french", { ja: "フレンチ", vi: "French (đầu móng trắng)", en: "French" }, "nail"],
         ["yume-n-gradient", { ja: "カラーグラデーション", vi: "Ombre màu", en: "Colour gradient" }, "nail"],
         ["yume-n-yellow", { ja: "ワンカラー＋マグネット", vi: "Một màu + mắt mèo", en: "One colour + magnet" }, "nail"]
