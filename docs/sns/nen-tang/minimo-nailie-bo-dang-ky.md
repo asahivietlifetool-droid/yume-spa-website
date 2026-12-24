@@ -211,7 +211,7 @@ Giám đốc 24/12: chủ quán có mặt cả ngày, mọi ngày, "cứ từ 10
 | 予約リクエスト | Tắt, vì giờ làm đã mở hết thành ô すぐ予約 |
 
 - Món 60 phút đặt muộn nhất 21:00, món 90 phút 20:30, món 150 phút 19:30: luôn xong trước 22:00.
-- Ô mở là khách chốt ngay. Có khách từ nơi khác vào đúng giờ của người đứng tên thì đóng ô đó ở thẻ すぐ予約.
+- Ô mở là khách chốt ngay. Trang chủ quán để mở hết, không đóng ô (giám đốc 24/12: "không cần đóng cứ mở hết"); khách từ nơi khác cùng giờ thì giao thợ khác.
 - 注目の新着 chỉ hiện 14 ngày và một lần, tự bật khi đủ 10 menu nail, 5 ảnh, 30 ô. Menu và ô đã đủ, còn thiếu 2 ảnh móng: ảnh thứ 5 là thứ bật nó, nhắm 26–28/12. Không lấy ảnh cũ hay ảnh yếu cho đủ số.
 
 Dòng đầu アピールポイント đổi theo lịch:
