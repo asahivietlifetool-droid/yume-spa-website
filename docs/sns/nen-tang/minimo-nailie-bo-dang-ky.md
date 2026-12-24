@@ -34,6 +34,8 @@ Giám đốc 23/12: "Menu trên đó nó phải khớp với website các thứ 
 
 施術種類 chọn ít nhất nhưng đủ và đúng với món.
 
+**Thẻ của quán trong danh sách chỉ hiện 5 menu, menu có ít 施術種類 hơn đứng trước** ([minimo](https://help.chatplus.jp/support-minimo/article/371); đo lại 25/12, tag con như ジェルネイル, 顔, 定額メニュー cũng tính). Tối 24/12 thẻ hiện món phụ không ảnh (フットケア, 足裏角質, 爪の長さ). 25/12 đã bỏ tag con ở 7 menu nên thẻ nail hiện 初回ワンカラー, 初回マグネット, 初回長さ出し, 初回フットワンカラー, フレンチ; thẻ エステ hiện hai menu da mặt trước. Khi thêm hay sửa menu: món muốn khách thấy chỉ để một 施術種類, không tick tag con; không thêm tag con lại cho 7 menu này.
+
 ### 3a. minimo: 10 menu mới, để trên cùng theo thứ tự này
 | 対象 新規, đến 25/1/2027 | Giá | Phút |
 |---|---|---|
@@ -221,11 +223,11 @@ Dòng đầu アピールポイント đổi theo lịch:
 
 | Từ ngày | Câu |
 |---|---|
-| 24/12–3/1 | 年末年始も営業｜竹ノ塚駅東口1分｜ワンカラー初回4,500円｜ネイル・フェイシャル・脱毛｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
-| 4/1–10/1 | 成人式の前にも｜竹ノ塚駅東口1分｜ワンカラー初回4,500円｜ネイル・フェイシャル・脱毛｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
-| Từ 11/1 (khi có ô buổi tối) | お仕事帰りに｜竹ノ塚駅東口1分｜ワンカラー初回4,500円｜ネイル・フェイシャル・脱毛｜初回ソフトジェルオフ無料｜Yume Beauty Spa & Nail |
+| 24/12–3/1 | 竹ノ塚駅東口1分｜当日予約OK｜ワンカラー初回4,500円 ソフトジェルオフ込み｜年末年始も営業｜ネイル・フェイシャル・脱毛｜Yume Beauty Spa & Nail |
+| 4/1–10/1 | 竹ノ塚駅東口1分｜当日予約OK｜ワンカラー初回4,500円 ソフトジェルオフ込み｜成人式の前にも｜ネイル・フェイシャル・脱毛｜Yume Beauty Spa & Nail |
+| Từ 11/1 (khi có ô buổi tối) | 竹ノ塚駅東口1分｜当日予約OK｜ワンカラー初回4,500円 ソフトジェルオフ込み｜お仕事帰りに｜ネイル・フェイシャル・脱毛｜Yume Beauty Spa & Nail |
 
-Sáng 26/1/2027 bỏ "ワンカラー初回4,500円｜" ở dòng trên, vì giá khách mới hết ngày 25/1.
+Sáng 26/1/2027 thay "ワンカラー初回4,500円 ソフトジェルオフ込み" ở dòng trên bằng "初回ソフトジェルオフ無料", vì giá khách mới hết ngày 25/1. "当日予約OK" chỉ để khi còn nhận khách trong ngày (hạn 2 tiếng trước).
 
 Chữ giới thiệu đang chạy trên trang chủ quán từ 25/12/2026 (thay Bản A ở trang này, Bản A, B, C vẫn dùng cho trang nhân viên). Sửa đúng hạn:
 
