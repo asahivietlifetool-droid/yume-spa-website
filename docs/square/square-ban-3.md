@@ -7,7 +7,7 @@ Nguồn giá, tên, thời gian: `assets/js/menu-data.js`. Tệp này chỉ ghi 
 - C1, C2: đặt online, khách nữ / bé gái. Mô tả ghi 6回コース 12％OFF; bỏ gói 12 lần, gói 1 năm.
 - C4 (nam): C4-1, C4-2 (râu, mặt) đặt online, nhân viên nữ làm. C4-3…C4-10 không đặt online vì cần xếp nhân viên nam trước.
 - B3 Yume プリヴェ: không đưa lên Square cho tới khi bộ hợp đồng sửa xong.
-- D (set): D-2, D-3, D-5, D-6 bật đặt online, gán cho nhân viên làm được cả móng và da mặt; D-1, D-4 có móng chân nên không đặt online. Chỉ hiện trên trang khách khi nhân viên đó mở nhận lịch online.
+- D (set): D-2, D-3, D-5, D-6 khách đặt online được từ 26/12/2026 (giám đốc duyệt), gán nhóm フェイシャル và nhân viên làm được cả hai. Có khách đặt set thì gọi thêm thợ móng cho phần móng. D-1, D-4 có móng chân nên không đặt online. Nhân viên làm được cả hai không nhận lịch online, nên chỉ gán người đó thì món không hiện.
 - Giá lần đầu: khách đặt ở nhóm はじめての方 (mục riêng bên dưới), đúng giá quảng cáo. 先着50名様 500円引き: trừ khi thanh toán, mô tả ghi rõ.
 
 ## Mô tả dịch vụ (viết lại 21/12/2026)
