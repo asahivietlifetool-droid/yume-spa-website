@@ -8,7 +8,7 @@ Nguồn giá, tên, thời gian: `assets/js/menu-data.js`. Tệp này chỉ ghi 
 - C4 (nam): C4-1, C4-2 (râu, mặt) đặt online, nhân viên nữ làm. C4-3…C4-10 không đặt online vì cần xếp nhân viên nam trước.
 - B3 Yume プリヴェ: không đưa lên Square cho tới khi bộ hợp đồng sửa xong.
 - D (set): D-2, D-3, D-5, D-6 bật đặt online, gán cho nhân viên làm được cả móng và da mặt; D-1, D-4 có móng chân nên không đặt online. Chỉ hiện trên trang khách khi nhân viên đó mở nhận lịch online.
-- Giá lần đầu và 先着50名様 500円引き: Square hiện giá thường, trừ khi thanh toán; mô tả ghi rõ điều này.
+- Giá lần đầu: khách đặt ở nhóm はじめての方 (mục riêng bên dưới), đúng giá quảng cáo. 先着50名様 500円引き: trừ khi thanh toán, mô tả ghi rõ.
 
 ## Mô tả dịch vụ (viết lại 21/12/2026)
 
@@ -51,3 +51,23 @@ Món nam dùng ảnh phòng và máy vì quán chưa có ảnh khách nam. Nhóm
 Chưa đổi vì chưa có mẫu mới đúng loại: A1-1 クリアジェル, A1-2 ワンカラー, A1-8 メンズ (đang dùng ảnh イメージ), A4-1, A5.
 
 Đặt online: A3-1, A3-2 mở từ 25/12/2026 (giám đốc duyệt sau khi xem mẫu của thợ), gán nhóm thợ móng giống A2. A5 và A10-5 vẫn không đặt online.
+
+## Nhóm はじめての方 (thêm 26/12/2026, giám đốc duyệt)
+
+Đứng đầu trang đặt lịch. Giá lấy từ mục `opening` của `menu-data.js`, hết 25/1/2027. Tên không thêm mã đầu, vì app nhân viên ghép theo tên.
+
+| Tên | Giá | Phút | Người làm |
+|---|---|---|---|
+| 初回 ワンカラー・ラメグラデーション | ¥4,500 | 60 | nhóm móng |
+| 初回 マグネット・フラッシュ | ¥4,980 | 70 | nhóm móng |
+| 初回 定額 Simple | ¥5,500 | 75 | nhóm móng |
+| 初回 定額 Trend | ¥6,600 | 90 | nhóm móng |
+| 初回 長さ出し10本＋ワンカラー | ¥9,900 | 120 | nhóm móng |
+| 初回 ワンカラー＋フェイシャル40分 | ¥8,800 | 100 | nhóm フェイシャル, có khách thì gọi thêm thợ móng |
+| 初回 毛穴クレンジングフェイシャル60分 | ¥7,700 | 60 | nhóm フェイシャル |
+
+- 初回 フットワンカラー không đưa lên vì móng chân chưa nhận đặt online.
+- A1-2, A1-3, B1-3 đổi câu "giá thường hiện trên màn đặt lịch" thành lời mời đặt ở nhóm はじめての方. Sau 25/1/2027 tắt đặt online cả nhóm và sửa lại 3 câu này.
+- Thứ tự nhóm trên trang khách chỉnh ở Appointments > Online booking > Channels > Edit service display, không phải ở trang Categories.
+- 2 câu khảo sát lúc đặt lịch đã ẩn ở Customers > Settings > Configure profiles, không xóa.
+- Mỗi ảnh chỉ dùng cho một món. Đổi ảnh chính: tải ảnh mới, bấm vào ảnh, bật "Use as the primary image".
