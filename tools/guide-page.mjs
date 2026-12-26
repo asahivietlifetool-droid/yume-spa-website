@@ -21,7 +21,7 @@ const UI = {
 };
 // Chữ chỉ dùng trên web (bản in gộp Anh–Việt trong một câu)
 const FACE_WEB = {
-  slug: "face", N: FACE, group: "g-facial", hero: "q_bia", heroPos: "50% 8%",
+  slug: "face", N: FACE, group: "g-facial", hero: "q_bia", heroPos: "50% 100%",
   title: ["フェイシャルは1回で変わる？ はじめてのガイド", "Is one facial enough? A first-timer’s guide", "Làm mặt 1 lần là đẹp rồi mà? Giải thích cho người mới"],
   desc: ["1回のフェイシャルで何が変わり、何が続かないのか。肌の入れかわり、当日の流れ、1回目から5回目までの見どころ、17コースのちがい、家でのお手入れをまとめました。",
          "What one facial does, what doesn’t last, and why. Skin renewal, your first day, visits 1 to 5, how the 17 courses differ, and care at home.",

@@ -275,7 +275,7 @@ h1, h2, h3 { font-family: var(--head); font-weight: 700; line-height: 1.4; text-
   .g-hero { min-height: 720px; }
   .g-ans { margin-bottom: 2.4rem; }
   .g-hero h1 { font-size: clamp(2.6rem, 5vw, 3.4rem); }
-  .g-face .g-hero .g-ph img { object-position: 50% 12% !important; }
+  .g-face .g-hero .g-ph img { object-position: 50% 96% !important; }
   .g-toc ol { grid-template-columns: repeat(5, 1fr); padding: 1rem clamp(1rem, 4.5vw, 2.6rem) 1.2rem; }
   .g-toc a { display: block; padding: .1rem 1rem; height: 100%; font-size: .92rem; }
   .g-toc a::after { display: block; }

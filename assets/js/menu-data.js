@@ -18,7 +18,7 @@ window.YUME_MENU = {
         ["yume-n-magnet-brown", { ja: "ブラウン×マグネット", vi: "Mắt mèo nâu × be", en: "Brown × magnet" }, "nail"],
         ["yume-n-nude-glitter", { ja: "ラメグラデーション×スター", vi: "Nhũ bạc × sao nhỏ", en: "Glitter × stars" }, "artist"],
         ["yume-n-short-pastel", { ja: "ショートパステルフレンチ", vi: "French pastel móng ngắn", en: "Short pastel French" }, "artist"],
-        ["yume-n-french", { ja: "フレンチ", vi: "French (đầu móng trắng)", en: "French" }, "nail"]
+        ["yume-n-short-lame", { ja: "ショート×ラメ", vi: "Móng ngắn × nhũ", en: "Short & glitter" }, "artist"]
       ],
       items: [
         { n: { ja: "クリアジェル", vi: "Gel trong", en: "Clear gel" }, min: 45, price: 4400 },
@@ -38,7 +38,7 @@ window.YUME_MENU = {
       // Ảnh thật chỉ là ví dụ phong cách, KHÔNG gắn với Simple/Trend/Premium (mẫu thật chọn trong bảng mẫu tại quán).
       photos: [
         ["yume-n-white-star", { ja: "ホワイトスター", vi: "Hồng trắng × sao", en: "White stars" }, "artist"],
-        ["yume-n-clear-stone", { ja: "クリア×ストーン", vi: "Nền trong × đá nhỏ", en: "Clear × stones" }, "artist"],
+        ["yume-n-short-dot", { ja: "ショート×ドット", vi: "Móng ngắn × chấm bi", en: "Short & dots" }, "artist"],
         ["yume-n-beige", { ja: "ベージュ×オーロラ", vi: "Be × aurora", en: "Beige × aurora" }, "nail"],
         ["yume-n-pink", { ja: "ピンク×シルバー", vi: "Hồng × bạc", en: "Pink × silver" }, "nail"]
       ],
@@ -55,14 +55,14 @@ window.YUME_MENU = {
       photos: [
         ["yume-n-navy-star", { ja: "ネイビー×スター", vi: "Xanh navy × sao", en: "Navy × stars" }, "artist"],
         ["yume-n-pearl-stone", { ja: "パール×ストーン", vi: "Trắng ngọc trai × đá", en: "Pearl × stones" }, "artist"],
-        ["yume-n-leopard", { ja: "レオパード×フレンチ", vi: "Da báo × French", en: "Leopard × French" }, "artist"],
+        ["yume-n-wine-pearl", { ja: "ワインレッド×パール", vi: "Đỏ rượu × ngọc trai", en: "Wine red & pearls" }, "artist"],
         ["yume-n-opal", { ja: "シェル×オーロラ", vi: "Xà cừ × aurora", en: "Shell × aurora" }, "artist"],
         ["yume-n-green-ribbon", { ja: "グリーンマグネット", vi: "Mắt mèo xanh lá", en: "Green magnet" }, "artist"],
         ["yume-n-lace-ribbon", { ja: "レースフレンチ×リボン", vi: "French ren × nơ", en: "Lace French × bows" }, "artist"],
-        ["yume-n-brown-gold", { ja: "ブラウンミラー×ゴールドスター", vi: "Nâu ánh kim × sao vàng", en: "Brown mirror × gold stars" }, "artist"],
+        ["yume-n-silver-lace", { ja: "シルバーレース", vi: "Ren bạc", en: "Silver lace" }, "artist"],
         ["yume-n-ocean", { ja: "海色グラデーション", vi: "Ombre xanh biển", en: "Ocean gradient" }, "artist"],
         ["yume-n-silver-french", { ja: "フレンチ×シルバーラメ", vi: "French × nhũ bạc", en: "French × silver glitter" }, "nail"],
-        ["yume-n-bordeaux", { ja: "ボルドー×ミラー", vi: "Đỏ rượu × tráng gương", en: "Bordeaux × mirror" }, "nail"]
+        ["yume-n-red-flower", { ja: "赤フレンチ×フラワー", vi: "French đỏ × hoa", en: "Red French & flowers" }, "artist"]
       ],
       items: [
         { n: { ja: "アート2本", vi: "Vẽ 2 móng", en: "Art on 2 nails" }, min: 75, price: 6600, from: true },
@@ -79,7 +79,7 @@ window.YUME_MENU = {
       // Giám đốc 23/12/2026: 3 bộ móng dài đặt ở A4 (trước đó ở A3).
       photos: [
         ["yume-n-pastel-french", { ja: "パステルフレンチ×スター", vi: "French pastel × sao", en: "Pastel French × stars" }, "artist"],
-        ["yume-n-black-french", { ja: "ブラックフレンチ×スタッズ", vi: "French đen đính bi bạc", en: "Black French × studs" }, "artist"],
+        ["yume-n-pink-flower-3d", { ja: "ピンク×立体フラワー", vi: "Hồng × hoa nổi", en: "Pink & 3D flowers" }, "artist"],
         ["yume-n-flower-3d", { ja: "立体フラワー", vi: "Hoa nổi 3D", en: "3D flower" }, "artist"],
         ["yume-n-dot-ribbon", { ja: "ドット×リボン", vi: "Chấm bi × nơ", en: "Dots × ribbons" }, "artist"],
         ["yume-n-french-bijou", { ja: "フレンチ×ビジュー", vi: "French đính đá", en: "French × jewels" }, "nail"],
