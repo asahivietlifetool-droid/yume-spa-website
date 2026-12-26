@@ -194,7 +194,7 @@ Bộ ảnh nằm ở `16_Ban_hang/minimo/anh/` trên máy (đã bỏ thông tin 
 | M1 | French trắng, nhũ bạc | Trang đầu: ảnh bìa (掲載画像), スナップフォト, menu 持ち込みデザイン プレミアムアート |
 | M2 | French đính đá | スナップフォト, menu チップ長さ出し フレンチ |
 | M3 | Hồng, thánh giá 3D | スナップフォト |
-| S4–S6 | Góc móng, toàn cảnh phòng làm, nhân viên trước cửa ngày khai trương; đều chụp rộng (thay cả 3 ngày 27/12) | サロンの内観・外観 (minimo cho tối đa 3 ảnh) |
+| S8, S5, S6 | Toàn cảnh 4 giường có máy soi da và bằng cấp (đứng đầu, giám đốc chọn 27/12), góc móng, nhân viên trước cửa ngày khai trương; đều chụp rộng | サロンの内観・外観 (minimo cho tối đa 3 ảnh) |
 
 - **Ảnh móng cũ của quán: được dùng lại trên minimo** (giám đốc 24/12: "Ảnh cũ dùng cũng được"). Menu lấy ảnh từ kho スナップフォト. 26–27/12 thêm ảnh cắt sát, kho có 101 ảnh, 12 ảnh ghim ở 固定表示設定 (tối đa 12).
 - **Ảnh phải làm khách muốn đặt** (giám đốc 26/12: ảnh cũ quá xấu, "đừng có điền bừa"): móng chiếm gần hết khung, da sáng, nền gọn. Không dùng ảnh tay che mặt khách, nền gỗ tối, bảng màu chụp xa. Ảnh đắp mặt nạ chỉ dùng tấm sáng, nét, cắt sát mặt. Chưa có ảnh đẹp thì để trống.
