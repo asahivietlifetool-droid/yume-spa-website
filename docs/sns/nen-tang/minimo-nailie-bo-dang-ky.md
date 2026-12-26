@@ -191,17 +191,18 @@ Bộ ảnh nằm ở `16_Ban_hang/minimo/anh/` trên máy (đã bỏ thông tin 
 
 | Ảnh | Mẫu | Dùng ở đâu |
 |---|---|---|
-| M1 | French trắng, nhũ bạc | Trang đầu: ảnh bìa (掲載画像), スナップフォト, menu フレンチ |
-| M2 | French đính đá | スナップフォト, menu ネイルモデル 持ち込みデザイン |
+| M1 | French trắng, nhũ bạc | Trang đầu: ảnh bìa (掲載画像), スナップフォト, menu 持ち込みデザイン プレミアムアート |
+| M2 | French đính đá | スナップフォト, menu チップ長さ出し フレンチ |
 | M3 | Hồng, thánh giá 3D | スナップフォト |
 | S1–S3 | Phòng làm, cửa vào, ghế chờ | サロンの内観・外観 |
 
-- **Ảnh móng cũ của quán: được dùng lại trên minimo** (giám đốc 24/12: "Ảnh cũ dùng cũng được"). Trang chủ quán có 32 スナップフォト: 19 móng, 7 da mặt, 6 góc quán. Menu lấy ảnh từ kho này.
-- **Mỗi ảnh chỉ gắn cho một menu** (giám đốc 25/12: ảnh trùng giữa các menu là không hợp lý). Menu chưa có ảnh riêng thì để trống. 25/12 có 30 menu có ảnh, 30 ảnh khác nhau. Gắn ảnh vào menu xong phải xem lại 対応するメニュー của ảnh đó: minimo tự nối ảnh với menu gắn sau cùng.
+- **Ảnh móng cũ của quán: được dùng lại trên minimo** (giám đốc 24/12: "Ảnh cũ dùng cũng được"). Menu lấy ảnh từ kho スナップフォト. 26/12 thêm ảnh cắt sát, kho có 84 ảnh, 12 ảnh ghim ở 固定表示設定 (tối đa 12).
+- **Ảnh phải làm khách muốn đặt** (giám đốc 26/12: ảnh cũ quá xấu, "đừng có điền bừa"): móng chiếm gần hết khung, da sáng, nền gọn. Không dùng ảnh tay che mặt khách, mặt nạ, nền gỗ tối, bảng màu chụp xa. Chưa có ảnh đẹp thì để trống.
+- **Mỗi ảnh chỉ gắn cho một menu** (giám đốc 25/12: ảnh trùng giữa các menu là không hợp lý). Menu chưa có ảnh riêng thì để trống. 26/12 có 33 menu có ảnh, 33 ảnh khác nhau. Gắn ảnh vào menu xong phải xem lại 対応するメニュー của ảnh đó: minimo tự nối ảnh với menu gắn sau cùng.
 - Mẫu móng biển xanh có hình nhân vật trên móng thật: dùng được ở web, nhưng minimo cấm ảnh nhân vật nên không đăng ở đây.
 - Ảnh mới chụp thì thêm vào スナップフォト; ưu tiên một màu, mắt mèo, móng chân. Đủ sáng, thấy cả bàn tay, không dán hình hay chữ, khách đồng ý.
 - Không ghép ảnh trước–sau, không dùng ảnh AI hay ảnh mạng trên minimo.
-- minimo cấm ảnh do người khác làm ([他者が施術した画像](https://guide.minimodel.jp/artist/image-cautions/)). Các mẫu nhận tối 24/12 là của thợ: không đăng ở trang chủ quán, chỉ dùng khi chính người làm có trang riêng.
+- minimo cấm ảnh do người khác làm ([他者が施術した画像](https://guide.minimodel.jp/artist/image-cautions/)). Mẫu móng của thợ dùng được trên trang quán từ 26/12 (giám đốc cho dùng ảnh đẹp nhất trong kho); lời ghi là 当店ネイリストの作品, không ghi 当店で施術. minimo nhắn yêu cầu sửa thì báo giám đốc.
 - Ảnh gắn vào menu phải là ảnh chụp thật, không thay nền, không làm mịn da: [hướng dẫn của minimo](https://guide.minimodel.jp/artist/publication-guideline/menu/) ghi "過度な加工や装飾はしていない画像を設定しましょう" (đọc 24/12). Mẫu mắt mèo nâu × be đang có nền trang trí nên chỉ để ở スナップフォト; có ảnh chụp thật thì gắn vào menu マグネット・フラッシュ.
 
 ## 5. Giờ nhận khách (trang chủ quán mở từ 24/12/2026)
