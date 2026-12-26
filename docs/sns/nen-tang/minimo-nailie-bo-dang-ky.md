@@ -196,14 +196,15 @@ Bộ ảnh nằm ở `16_Ban_hang/minimo/anh/` trên máy (đã bỏ thông tin 
 | M3 | Hồng, thánh giá 3D | スナップフォト |
 | S8, S5, S6 | Toàn cảnh 4 giường có máy soi da và bằng cấp (đứng đầu, giám đốc chọn 27/12), góc móng, nhân viên trước cửa ngày khai trương; đều chụp rộng | サロンの内観・外観 (minimo cho tối đa 3 ảnh) |
 
-- **Ảnh móng cũ của quán: được dùng lại trên minimo** (giám đốc 24/12: "Ảnh cũ dùng cũng được"). Menu lấy ảnh từ kho スナップフォト. 26–27/12 thêm ảnh cắt sát, kho có 101 ảnh, 12 ảnh ghim ở 固定表示設定 (tối đa 12).
+- **Ảnh móng cũ của quán: được dùng lại trên minimo** (giám đốc 24/12: "Ảnh cũ dùng cũng được"). Menu lấy ảnh từ kho スナップフォト. 26–27/12 thêm ảnh cắt sát, kho có 118 ảnh, 12 ảnh ghim ở 固定表示設定 (tối đa 12).
 - **Ảnh phải làm khách muốn đặt** (giám đốc 26/12: ảnh cũ quá xấu, "đừng có điền bừa"): móng chiếm gần hết khung, da sáng, nền gọn. Không dùng ảnh tay che mặt khách, nền gỗ tối, bảng màu chụp xa. Ảnh đắp mặt nạ chỉ dùng tấm sáng, nét, cắt sát mặt. Chưa có ảnh đẹp thì để trống.
-- **Mỗi ảnh chỉ gắn cho một menu** (giám đốc 25/12: ảnh trùng giữa các menu là không hợp lý). Menu chưa có ảnh riêng thì để trống. 27/12 có 44 menu có ảnh, 44 ảnh khác nhau. Gắn ảnh vào menu xong phải xem lại 対応するメニュー của ảnh đó: minimo tự nối ảnh với menu gắn sau cùng.
+- **Mỗi ảnh chỉ gắn cho một menu** (giám đốc 25/12: ảnh trùng giữa các menu là không hợp lý). Menu chưa có ảnh riêng thì để trống. 27/12 có 46 menu có ảnh, 46 ảnh khác nhau. Gắn ảnh vào menu xong phải xem lại 対応するメニュー của ảnh đó: minimo tự nối ảnh với menu gắn sau cùng.
 - Mẫu móng biển xanh có hình nhân vật trên móng thật: dùng được ở web, nhưng minimo cấm ảnh nhân vật nên không đăng ở đây.
 - Ảnh mới chụp thì thêm vào スナップフォト; ưu tiên một màu, mắt mèo, móng chân. Đủ sáng, thấy cả bàn tay, không dán hình hay chữ, khách đồng ý.
 - Không ghép ảnh trước–sau, không dùng ảnh do AI tạo ra hay ảnh mạng trên minimo.
 - Ảnh không gian quán: chụp rộng, sáng. Không dùng ảnh hoa đặt trên giường trắng (giám đốc 27/12: trông như nhà tang lễ).
 - Ảnh người mẫu váy trắng ngày khai trương: không dùng trên minimo (giám đốc 27/12), kể cả ảnh người này mặc đồng phục.
+- Ảnh làm da mặt: không thấy rõ mặt khách (cắt dưới mắt, hoặc tay, khăn, mặt nạ che), không thấy mặt nhân viên kể cả đeo khẩu trang (giám đốc 27/12).
 - Ảnh mặt nạ (menu フェイシャル) là ảnh minh họa: mô tả menu có câu "写真はイメージです。". Đổi sang ảnh chụp đúng dịch vụ thì bỏ câu này ở cả trang chép và minimo.
 - Logo đúng là con bướm "Yume Beauty Spa & Nail". Ảnh có logo hoa sen vàng "YuMe beauty spa" thì cắt bỏ logo hoặc không dùng.
 - minimo cấm ảnh do người khác làm ([他者が施術した画像](https://guide.minimodel.jp/artist/image-cautions/)). Mẫu móng của thợ dùng được trên trang quán từ 26/12 (giám đốc cho dùng ảnh đẹp nhất trong kho); lời ghi là 当店ネイリストの作品, không ghi 当店で施術. minimo nhắn yêu cầu sửa thì báo giám đốc.
