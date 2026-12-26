@@ -196,9 +196,9 @@ Bộ ảnh nằm ở `16_Ban_hang/minimo/anh/` trên máy (đã bỏ thông tin 
 | M3 | Hồng, thánh giá 3D | スナップフォト |
 | S1–S3 | Phòng làm, cửa vào, ghế chờ | サロンの内観・外観 |
 
-- **Ảnh móng cũ của quán: được dùng lại trên minimo** (giám đốc 24/12: "Ảnh cũ dùng cũng được"). Menu lấy ảnh từ kho スナップフォト. 26/12 thêm ảnh cắt sát, kho có 86 ảnh, 12 ảnh ghim ở 固定表示設定 (tối đa 12).
+- **Ảnh móng cũ của quán: được dùng lại trên minimo** (giám đốc 24/12: "Ảnh cũ dùng cũng được"). Menu lấy ảnh từ kho スナップフォト. 26/12 thêm ảnh cắt sát, kho có 97 ảnh, 12 ảnh ghim ở 固定表示設定 (tối đa 12).
 - **Ảnh phải làm khách muốn đặt** (giám đốc 26/12: ảnh cũ quá xấu, "đừng có điền bừa"): móng chiếm gần hết khung, da sáng, nền gọn. Không dùng ảnh tay che mặt khách, mặt nạ, nền gỗ tối, bảng màu chụp xa. Chưa có ảnh đẹp thì để trống.
-- **Mỗi ảnh chỉ gắn cho một menu** (giám đốc 25/12: ảnh trùng giữa các menu là không hợp lý). Menu chưa có ảnh riêng thì để trống. 27/12 có 35 menu có ảnh, 35 ảnh khác nhau. Gắn ảnh vào menu xong phải xem lại 対応するメニュー của ảnh đó: minimo tự nối ảnh với menu gắn sau cùng.
+- **Mỗi ảnh chỉ gắn cho một menu** (giám đốc 25/12: ảnh trùng giữa các menu là không hợp lý). Menu chưa có ảnh riêng thì để trống. 27/12 có 37 menu có ảnh, 37 ảnh khác nhau. Gắn ảnh vào menu xong phải xem lại 対応するメニュー của ảnh đó: minimo tự nối ảnh với menu gắn sau cùng.
 - Mẫu móng biển xanh có hình nhân vật trên móng thật: dùng được ở web, nhưng minimo cấm ảnh nhân vật nên không đăng ở đây.
 - Ảnh mới chụp thì thêm vào スナップフォト; ưu tiên một màu, mắt mèo, móng chân. Đủ sáng, thấy cả bàn tay, không dán hình hay chữ, khách đồng ý.
 - Không ghép ảnh trước–sau, không dùng ảnh AI hay ảnh mạng trên minimo.
