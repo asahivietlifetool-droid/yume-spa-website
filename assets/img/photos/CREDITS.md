@@ -72,6 +72,7 @@ Từ 24/12/2026 thư mục 02 (`02_Mau_nail_quan_lam`) chia theo kiểu móng. T
 | `photos/yume-lounge-700/1400` | 01 · b70dd44a (sofa chờ) | Mục コンセプト |
 | `photos/yume-entrance-700/1280` | 01 · ảnh cửa kính buổi tối, không có người (IMG_4063, chỉnh sáng nhẹ) | Mục アクセス, từ 23/12/2026 |
 | `gallery/space-salon` | 01 · 957156849… (toàn cảnh, **có cây thông**) | Gallery đến 23/12/2026 (giữ tệp) |
+| `gallery/space-nail` | Góc làm móng của quán (bàn móng, bảng 160 màu, kệ sơn; cắt 4:5, tăng sáng nhẹ, cất cây thông nhỏ trên kệ) | Gallery, đứng đầu từ 27/12/2026 |
 | `gallery/space-beds` | Giám đốc gửi 23/12/2026, ảnh 3 (tăng sáng, làm mờ họ tên trên giấy chứng nhận) | Gallery |
 | `gallery/space-lounge` | 01 · 428e7590 (góc chờ, hoa lan) | Gallery |
 

@@ -24,10 +24,10 @@
       if (!items.length) return;  // 18/12/2026: nhóm chưa có ảnh thì không hiện ô trống
       var n = Math.max(items.length, G.slots || 0);
       for (var i = 0; i < n; i++) {
-        var it = items[i];
+        var it = items[i], alt = it && it.alt ? (typeof it.alt === "string" ? it.alt : it.alt[document.documentElement.lang] || it.alt.ja) : "";
         if (it) {
           var b = document.createElement("button"); b.type = "button"; b.className = "tilt"; b.setAttribute("data-full", asset(it.src));
-          b.innerHTML = "<img loading='lazy' src='" + asset(it.src) + "' alt='" + (it.alt || "") + "' width='800' height='1000'><span class='shine' aria-hidden='true'></span>" + (it.alt ? "<span class='cap'>" + it.alt + "</span>" : "");
+          b.innerHTML = "<img loading='lazy' src='" + asset(it.src) + "' alt='" + alt + "' width='800' height='1000'><span class='shine' aria-hidden='true'></span>" + (alt ? "<span class='cap'>" + alt + "</span>" : "");
           grid.appendChild(b);
         } else {
           var d = document.createElement("div"); d.className = "tilt placeholder"; d.setAttribute("aria-hidden", "true");
