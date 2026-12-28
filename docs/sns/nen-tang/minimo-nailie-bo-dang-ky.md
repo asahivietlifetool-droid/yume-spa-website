@@ -222,7 +222,7 @@ Giám đốc 24/12: chủ quán có mặt cả ngày, mọi ngày, "cứ từ 10
 | 予約リクエスト | Tắt, vì giờ làm đã mở hết thành ô すぐ予約 |
 
 - Món 60 phút đặt muộn nhất 21:00, món 90 phút 20:30, món 150 phút 19:30: luôn xong trước 22:00.
-- Ô mở là khách chốt ngay. Trang chủ quán để mở hết, không đóng ô (giám đốc 24/12: "không cần đóng cứ mở hết"); khách từ nơi khác cùng giờ thì giao thợ khác.
+- Ô mở là khách chốt ngay. Trang chủ quán để mở hết, không đóng ô (giám đốc 24/12: "không cần đóng cứ mở hết"), trừ ngày 1/1/2027 quán nghỉ (giám đốc 28/12); khách từ nơi khác cùng giờ thì giao thợ khác.
 - 注目の新着 (người mới nổi bật): **đang chạy 24/12/2026–7/1/2027**, chỉ có một lần.
 - 特集 miễn phí trang đang có mặt (xem 24/12): 美容ケア (đến 4/1), シンプル・オフィスネイル, 長さだしネイル, 平日限定, メンズメニュー (bấm 特集に参加 ở menu メンズジェルネイル; ミニモ限定 và ミニモ学割 đòi giá riêng hoặc giảm giá nên không vào). Kiểm từ khóa tìm: gõ `竹ノ塚 ネイル`, `Yume Beauty Spa` trên minimodel.jp.
 
@@ -236,8 +236,8 @@ Dòng đầu アピールポイント đổi theo lịch:
 
 | Từ ngày | Câu |
 |---|---|
-| 28/12–3/1 | 竹ノ塚駅1分｜毛穴ケアのフェイシャル60分5,900円（先着5名様）・初回ワンカラー4,500円｜当日予約OK｜年末年始も営業｜ネイル・フェイシャル・脱毛｜Yume Beauty Spa & Nail |
-| 4/1–10/1 | 竹ノ塚駅1分｜毛穴ケアのフェイシャル60分5,900円（先着5名様）・初回ワンカラー4,500円｜当日予約OK｜成人式の前にも｜ネイル・フェイシャル・脱毛｜Yume Beauty Spa & Nail |
+| 28/12–1/1 | 竹ノ塚駅1分｜毛穴ケアのフェイシャル60分5,900円（先着5名様）・初回ワンカラー4,500円｜当日予約OK｜1/1のみ休業｜ネイル・フェイシャル・脱毛｜Yume Beauty Spa & Nail |
+| 2/1–10/1 | 竹ノ塚駅1分｜毛穴ケアのフェイシャル60分5,900円（先着5名様）・初回ワンカラー4,500円｜当日予約OK｜成人式の前にも｜ネイル・フェイシャル・脱毛｜Yume Beauty Spa & Nail |
 | Từ 11/1 (khi có ô buổi tối) | 竹ノ塚駅1分｜毛穴ケアのフェイシャル60分5,900円（先着5名様）・初回ワンカラー4,500円｜当日予約OK｜お仕事帰りに｜ネイル・フェイシャル・脱毛｜Yume Beauty Spa & Nail |
 
 Sáng 26/1/2027 thay "初回ワンカラー4,500円" ở dòng trên bằng "初回ソフトジェルオフ無料", vì giá khách mới hết ngày 25/1. **Đủ 5 khách da mặt 5.900 yên, hoặc sáng 1/2/2027:** thay "毛穴ケアのフェイシャル60分5,900円（先着5名様）" bằng "フェイシャル40分5,500円から" trong cùng ngày. "当日予約OK" chỉ để khi còn nhận khách trong ngày (hạn 2 tiếng trước).
@@ -246,7 +246,7 @@ Chữ giới thiệu đang chạy trên trang chủ quán từ 25/12/2026 (thay 
 
 | Khi nào | Sửa gì trong 掲載内容 |
 |---|---|
-| Sáng 4/1 | Bỏ câu "年末年始も10時から22時まで営業しています。" và thay bằng "毎日10時から22時まで営業しています。" |
+| Sáng 2/1 | Bỏ câu "1月1日（金）のみ休業し、12月31日（木）と1月2日（土）以降は10時から22時まで営業します。" và thay bằng "毎日10時から22時まで営業しています。"; xóa ghi chú nghỉ 1/1 ở 営業時間 → 補足説明 |
 | Sáng 26/1 | Bỏ câu "ネイルが初めての方は、ワンカラー・ラメグラデーション4,500円、マグネット・フラッシュ4,980円です…"; giữ câu tháo gel mềm miễn phí |
 | Đủ 5 khách da mặt 5.900 yên, hoặc sáng 1/2 | Bỏ câu "フェイシャルが初めての方は、毛穴ケア中心の60分を5,900円でご案内します…"; giữ câu "小鼻の黒ずみ、昼のテカリ、乾燥が気になる方へ。" và "フェイシャルは40分5,500円から。" |
 | Sáng 19/2 | Bỏ câu ネイルモデル |
