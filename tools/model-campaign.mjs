@@ -7,6 +7,9 @@
 //   2. Trên máy khách: script đầu trang so ngày giờ Nhật, quá hạn thì thêm class "model-off" vào <html>
 //      → CSS ẩn mọi .js-model, hiện .js-model-alt. Thử trong console: Date.now = () => Date.parse("2027-02-19T09:00:00+09:00"); YUME_MODEL_CHECK()
 
+// Tạm ngưng (pause trong menu-data.js, giám đốc 28/12/2026): mục vẫn nằm trong HTML nhưng <html> mang sẵn class "model-off" nên bị ẩn;
+//   script đầu trang so ngày rồi tự hiện lại sau ngày cuối. Giá làm mẫu không đưa vào dữ liệu có cấu trúc cho tới lần dựng sau đó.
+
 export function jstToday(argv = process.argv) {
   const a = argv.find((x) => x.startsWith("--today="));
   if (a) return a.slice(8);
@@ -16,11 +19,13 @@ export function jstToday(argv = process.argv) {
 export const modelCat = (M) => (M.cats || []).find((c) => c.id === "model" && c.campaign && Array.isArray(c.period));
 export const modelOn = (M, today) => { const c = modelCat(M); return !!(c && today <= c.period[1]); };
 
+export const modelPaused = (M, today) => { const p = modelCat(M)?.pause; return !!(p && today >= p[0] && today <= p[1]); };
+
 // Script nhỏ đặt trong <head>: chạy trước khi vẽ trang nên không nháy. CSS: style.css / menu.css (.model-off …).
 export function modelHeadScript(M) {
   const c = modelCat(M);
   if (!c) return "";
-  return `  <script>window.YUME_MODEL_UNTIL=${JSON.stringify(c.period[1])};(window.YUME_MODEL_CHECK=function(){var d=new Date(Date.now()+324e5).toISOString().slice(0,10);document.documentElement.classList.toggle("model-off",d>window.YUME_MODEL_UNTIL)})();</script>\n`;
+  return `  <script>window.YUME_MODEL_UNTIL=${JSON.stringify(c.period[1])};window.YUME_MODEL_PAUSE=${JSON.stringify(c.pause || null)};(window.YUME_MODEL_CHECK=function(){var d=new Date(Date.now()+324e5).toISOString().slice(0,10);document.documentElement.classList.toggle("model-off",d>window.YUME_MODEL_UNTIL||!!(window.YUME_MODEL_PAUSE&&d>=window.YUME_MODEL_PAUSE[0]&&d<=window.YUME_MODEL_PAUSE[1]))})();</script>\n`;
 }
 
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
