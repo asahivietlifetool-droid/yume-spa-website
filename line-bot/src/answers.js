@@ -4,7 +4,7 @@ import { FACTS } from "./facts.js";
 import { KB } from "./kb-data.js";
 import { item, itemsOf, nameOf, catName, catNote, priceText, durText, lastStart, yen } from "./kb.js";
 import { bubbles, buttonLabel } from "./consult.js";
-import { modelBubbles, modelGreetingLine, modelResumeDay, MODEL_PAUSE } from "./campaign.js";
+import { modelBubbles, modelGreetingLine } from "./campaign.js";
 import { ONCE_TEXT, TIPS_TEXT, GUIDE_URL, guideTopic } from "./guide.js";
 
 // ---------- Tiện ích ----------
@@ -787,21 +787,6 @@ export const A = {
    */
   model(ctx) {
     return bubbleMsgs(ctx, modelBubbles(ctx.lang), ["menu", "access", "hours"]);
-  },
-
-  /** Đang tạm ngưng nhận làm mẫu (menu-data.js pause): báo ngày nhận lại, mời dịch vụ thường; không chuyển nhân viên. */
-  modelPaused(ctx) {
-    const md = (iso) => iso.split("-").slice(1).map(Number);
-    const [m1, d1] = md(MODEL_PAUSE[1]);
-    const [m2, d2] = md(modelResumeDay());
-    const EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-    const TL = ["Enero", "Pebrero", "Marso", "Abril", "Mayo", "Hunyo", "Hulyo", "Agosto", "Setyembre", "Oktubre", "Nobyembre", "Disyembre"];
-    return msg(ctx, L({
-      ja: `ネイルモデルの受付は、${m1}月${d1}日までお休みしております。${m2}月${d2}日から再開いたします。\n通常メニューのご予約は、これまでどおり承っております。`,
-      vi: `Tiệm đang tạm ngưng nhận làm mẫu nail tới hết ngày ${d1}/${m1}. Từ ${d2}/${m2} tiệm nhận lại.\nCác dịch vụ trong bảng giá vẫn nhận đặt lịch như bình thường.`,
-      en: `We're not taking nail models at the moment. We'll start again on ${d2} ${EN[m2 - 1]}.\nYou can still book anything on our regular menu.`,
-      tl: `Pansamantala po kaming hindi tumatanggap ng nail model hanggang ${TL[m1 - 1]} ${d1}. Tatanggap po ulit kami simula ${TL[m2 - 1]} ${d2}.\nPuwede pa rin pong mag-book ng regular na menu.`,
-    }, ctx.lang), ["menu", "book", "hours"]);
   },
 
   /** Khách bấm chọn ngôn ngữ (nút giai đoạn A): câu chào của ngôn ngữ đó. */

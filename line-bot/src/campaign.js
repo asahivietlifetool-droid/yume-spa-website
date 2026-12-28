@@ -19,27 +19,14 @@ const LANGS = ["ja", "vi", "en", "tl"];
 /** [ngày đầu, ngày cuối] (YYYY-MM-DD, giờ Nhật) đọc từ menu-data.js; null nếu đã gỡ mục. */
 export const MODEL_PERIOD = CAMPAIGN?.period || null;
 
-/** [ngày đầu, ngày cuối] tạm ngưng nhận (menu-data.js pause; giám đốc 28/12/2026); null nếu không có. */
-export const MODEL_PAUSE = CAMPAIGN?.pause || null;
-
 /** Ngày theo giờ Nhật (YYYY-MM-DD) của mốc thời gian ms. */
 export const jstDate = (ms) => new Date(ms + 9 * 3600_000).toISOString().slice(0, 10);
 
 /** Đợt làm mẫu còn hiệu lực lúc `now` (ms): có dữ liệu (menu-data.js + JSON) và ngày giờ Nhật ≤ ngày cuối. */
 export function modelActive(now = Date.now()) {
   if (!DATA || !MODEL_PERIOD) return false;
-  return jstDate(Number.isFinite(now) ? now : Date.now()) <= MODEL_PERIOD[1] && !modelPaused(now);
+  return jstDate(Number.isFinite(now) ? now : Date.now()) <= MODEL_PERIOD[1];
 }
-
-/** Đang trong khoảng tạm ngưng nhận (vẫn còn hạn): bot báo tạm ngưng và ngày nhận lại, không mời, không chuyển nhân viên. */
-export function modelPaused(now = Date.now()) {
-  if (!DATA || !MODEL_PERIOD || !MODEL_PAUSE) return false;
-  const d = jstDate(Number.isFinite(now) ? now : Date.now());
-  return d >= MODEL_PAUSE[0] && d <= MODEL_PAUSE[1] && d <= MODEL_PERIOD[1];
-}
-
-/** Ngày nhận lại (YYYY-MM-DD) = hôm sau ngày cuối của khoảng tạm ngưng. */
-export const modelResumeDay = () => MODEL_PAUSE && new Date(Date.parse(`${MODEL_PAUSE[1]}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
 
 // Chuẩn hóa để so NGUYÊN câu: NFKC, chữ thường, hiragana → katakana, bỏ dấu câu; GIỮ dấu tiếng Việt.
 const keyOf = (s) =>
@@ -76,12 +63,11 @@ if (DATA) {
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const CODE_RE = CAMPAIGN?.no ? new RegExp(`(?:^|[^a-z0-9])${esc(CAMPAIGN.no.toLowerCase())}(?![0-9])`) : null;
 
-/** Khách gửi đúng nguyên một từ khóa làm mẫu (trong hạn) → { kind: "model" | "modelPaused", lang } (lang = ngôn ngữ của từ khóa). */
+/** Khách gửi đúng nguyên một từ khóa làm mẫu (trong hạn) → { kind: "model", lang } (lang = ngôn ngữ của từ khóa). */
 export function matchModelExact(text, now) {
-  const kind = modelActive(now) ? "model" : modelPaused(now) ? "modelPaused" : null;
-  if (!kind) return null;
+  if (!modelActive(now)) return null;
   const lang = EXACT.get(keyOf(text));
-  return lang ? { kind, lang } : null;
+  return lang ? { kind: "model", lang } : null;
 }
 
 /** Câu khách (analyze()) có hỏi về làm mẫu không – chỉ từ khóa dài/rõ nghĩa và mã A10. Không xét hạn (xem modelActive). */

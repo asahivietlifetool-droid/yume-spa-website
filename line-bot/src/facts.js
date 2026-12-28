@@ -16,14 +16,9 @@ export const FACTS = {
   firstDay: { ja: "12月12日", vi: "12/12", en: "12 December", tl: "Disyembre 12" },
   grandOpen: { ja: "12月19日", vi: "19/12", en: "19 December", tl: "Disyembre 19" },
   firstDayISO: "2026-12-12",
-  // Ngày nghỉ riêng (giám đốc 28/12/2026: "Nghỉ mùng 1"). Bot nói tới hết ngày đó rồi tự về câu "mở mỗi ngày", không phải triển khai lại.
-  closedDays: [
-    {
-      iso: "2027-01-01",
-      day: { ja: "1月1日", vi: "1/1", en: "1 January", tl: "Enero 1" },
-      next: { ja: "1月2日", vi: "2/1", en: "2 January", tl: "Enero 2" },
-    },
-  ],
+  // Ngày nghỉ riêng. Đang trống: quán mở mọi ngày, kể cả 1/1/2027 (giám đốc 28/12/2026: "quán mở thông hết không nghỉ").
+  // Khi có ngày nghỉ, thêm { iso, day: { ja, vi, en, tl }, next: { ja, vi, en, tl } }: bot báo nghỉ tới hết ngày đó rồi tự về câu "mở mỗi ngày".
+  closedDays: [],
   open: "10:00",
   close: "22:00",
   lastOrder: "20:30",

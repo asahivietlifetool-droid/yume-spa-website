@@ -338,9 +338,6 @@ window.YUME_MENU = {
       // n = tên đầy đủ (app nhân viên, dữ liệu có cấu trúc), s = tên ngắn trên thẻ của trang, dur = thời gian hiển thị.
       id: "model", no: "A10", en: "NAIL MODEL", time: true, campaign: true,
       period: ["2026-12-19", "2027-02-18"],
-      // pause = [ngày đầu, ngày cuối] tạm ngưng nhận (giờ Nhật; giám đốc 28/12/2026: ngưng tới hết 5/1/2027). Trong khoảng này web ẩn mục
-      //   và bot LINE báo tạm ngưng; hôm sau tự hiện lại. Hết đợt ngưng thì xóa dòng này cũng được.
-      pause: ["2026-12-28", "2027-01-05"],
       t: { ja: "ネイルモデル", vi: "Làm mẫu nail", en: "Nail model" },
       title: { ja: "期間限定 ネイルモデル募集", vi: "Tuyển mẫu nail – có thời hạn", en: "Nail models wanted – limited time" },
       periodText: { ja: "対象施術期間：2026年12月19日（土）〜2027年2月18日（木）", vi: "Áp dụng cho lịch làm từ 19/12/2026 (thứ Bảy) đến 18/2/2027 (thứ Năm)", en: "For appointments from Saturday 19 December 2026 to Thursday 18 February 2027" },

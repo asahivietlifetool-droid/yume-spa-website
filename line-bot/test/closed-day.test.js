@@ -1,10 +1,11 @@
-// Ngày nghỉ riêng 1/1/2027 (giám đốc 28/12/2026: "Nghỉ mùng 1", duyệt sửa bot "Sửa bot LINE").
-// Bot tự nói nghỉ tới hết 1/1, từ 2/1 tự về câu "mở mỗi ngày".
+// Giám đốc 28/12/2026: "quán mở thông hết không nghỉ" → 1/1/2027 mở như ngày thường, closedDays trống.
+// CD1–CD3 thử thêm cơ chế ngày nghỉ bằng một ngày giả định, để khi cần chỉ thêm một dòng trong facts.js.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { route } from "../src/intents.js";
 import { A } from "../src/answers.js";
 import { renderTemplate } from "../src/answers.js";
+import { FACTS } from "../src/facts.js";
 
 const D28 = Date.parse("2026-12-28T05:00:00Z"); // 28/12 14:00 JST
 const D31 = Date.parse("2026-12-31T14:59:00Z"); // 31/12 23:59 JST
@@ -15,21 +16,34 @@ const D02 = Date.parse("2027-01-01T15:00:00Z"); // 2/1 00:00 JST
 const LANGS = ["ja", "vi", "en", "tl"];
 const hours = (lang, now) => JSON.stringify(renderTemplate("hours", { lang, code: "X", now, customerResume: "request" }));
 const text = (m) => JSON.stringify(m);
+const OFF = { iso: "2027-01-01", day: { ja: "1月1日", vi: "1/1", en: "1 January", tl: "Enero 1" }, next: { ja: "1月2日", vi: "2/1", en: "2 January", tl: "Enero 2" } };
+const withOff = (fn) => { FACTS.closedDays.push(OFF); try { fn(); } finally { FACTS.closedDays.pop(); } };
 
 const SOON = { ja: /1月1日はお休み/, vi: /ngày 1\/1 tiệm nghỉ/, en: /closed on 1 January/, tl: /Sarado po kami sa Enero 1/ };
 const TODAY = { ja: /本日1月1日はお休みです。1月2日から営業/, vi: /Hôm nay 1\/1 tiệm nghỉ\. Từ 2\/1/, en: /closed today, 1 January\. We open again on 2 January/, tl: /Sarado po kami ngayong Enero 1\. Bukas po ulit kami sa Enero 2/ };
 const EVERY = { ja: /当面は毎日営業/, vi: /tạm thời mở cả 7 ngày/, en: /every day for now/, tl: /araw-araw sa ngayon/ };
 
-test("CD1 Giờ mở cửa: trước 1/1 báo nghỉ 1/1, đúng 1/1 báo hôm nay nghỉ, từ 2/1 về câu cũ (4 tiếng)", () => {
+test("CD0 Quán mở cả 1/1/2027: không câu nào báo nghỉ, đúng 1/1 vẫn trong giờ mở cửa (4 tiếng)", () => {
+  assert.deepEqual(FACTS.closedDays, []);
+  const no = /お休み|休業日|1月1日|tiệm nghỉ|nghỉ ngày|[Cc]losed|[Ss]arado/;
+  for (const lang of LANGS) for (const now of [D28, D31, D01, D01N, D01E, D02]) {
+    assert.match(hours(lang, now), EVERY[lang]);
+    assert.doesNotMatch(hours(lang, now), no);
+    for (const k of ["booking", "availability"]) assert.doesNotMatch(text(A[k]({ lang, now, code: "X", flags: {}, items: [], cat: null })), no, k + " " + lang);
+  }
+  assert.doesNotMatch(text(A.availCheck({ lang: "ja", now: D01N, code: "X", flags: {}, items: [], cat: null })), /営業時間外です/);
+});
+
+test("CD1 Giờ mở cửa: trước 1/1 báo nghỉ 1/1, đúng 1/1 báo hôm nay nghỉ, từ 2/1 về câu cũ (4 tiếng)", () => withOff(() => {
   for (const l of LANGS) {
     for (const t of [D28, D31]) { assert.match(hours(l, t), SOON[l]); assert.doesNotMatch(hours(l, t), EVERY[l]); }
     for (const t of [D01, D01N, D01E]) { assert.match(hours(l, t), TODAY[l]); assert.doesNotMatch(hours(l, t), EVERY[l]); }
     assert.match(hours(l, D02), EVERY[l]);
     assert.doesNotMatch(hours(l, D02), /1月1日|1\/1|1 January|Enero 1/);
   }
-});
+}));
 
-test("CD2 Đặt lịch / hỏi còn chỗ: nhắc nghỉ 1/1 tới hết ngày đó", () => {
+test("CD2 Đặt lịch / hỏi còn chỗ: nhắc nghỉ 1/1 tới hết ngày đó", () => withOff(() => {
   const re = { ja: /1月1日はお休みです/, vi: /Tiệm nghỉ ngày 1\/1/, en: /closed on 1 January/, tl: /Sarado po kami sa Enero 1/ };
   for (const lang of LANGS) for (const k of ["booking", "availability"]) {
     const c = (now) => ({ lang, now, code: "X", flags: {}, items: [], cat: null });
@@ -37,13 +51,13 @@ test("CD2 Đặt lịch / hỏi còn chỗ: nhắc nghỉ 1/1 tới hết ngày 
     assert.match(text(A[k](c(D01N))), re[lang], `${k} ${lang}`);
     assert.doesNotMatch(text(A[k](c(D02))), re[lang], `${k} ${lang}`);
   }
-});
+}));
 
-test("CD3 Tin chờ nhân viên trong ngày 1/1 → báo ngoài giờ dù là 14:00", () => {
+test("CD3 Tin chờ nhân viên trong ngày 1/1 → báo ngoài giờ dù là 14:00", () => withOff(() => {
   const c = (now) => ({ lang: "ja", now, code: "X", flags: {}, items: [], cat: null });
   assert.match(text(A.availCheck(c(D01N))), /営業時間外です/);
   assert.doesNotMatch(text(A.availCheck(c(D02 + 14 * 3600e3))), /営業時間外です/);
-});
+}));
 
 test("CD4 Câu hỏi về Tết → giờ mở cửa; móng Tết, giá, đặt lịch, lời chúc → như trước", () => {
   for (const q of ["年末年始は営業していますか", "年末年始は？", "お正月はやってますか", "お正月", "元日は休みですか", "三が日はお休みですか", "新年は何日からですか",

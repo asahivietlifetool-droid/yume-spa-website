@@ -21,7 +21,7 @@ export function matchButton(text, now) {
   return MAP.get(flat(text)) || matchModelExact(text, now) || null;
 }
 
-export const BUTTON_INTENT = { lang: "langPick", menu: "consult", nail: "consultNail", skin: "consultFacial", model: "model", modelPaused: "modelPaused" };
+export const BUTTON_INTENT = { lang: "langPick", menu: "consult", nail: "consultNail", skin: "consultFacial", model: "model" };
 // Làm mẫu nail → nhân viên phụ trách móng
 export const TOPIC_OF_INTENT = { consultNail: "nail", consultFacial: "skin", model: "nail" };
 export const TOPICS = ["nail", "skin"];

@@ -2,7 +2,7 @@
 // Câu nào không nhận ra → intent "unknown" → (giai đoạn B) mới hỏi AI.
 import { analyze, hasAny, matchOne } from "./text.js";
 import { idByCode } from "./kb.js";
-import { modelAsked, modelActive, modelPaused } from "./campaign.js";
+import { modelAsked, modelActive } from "./campaign.js";
 import { asksOnce, asksTips, asksMoney, faceWord, hairWord } from "./guide.js";
 import { staffRequest, asksPhone } from "./handoff.js";
 
@@ -456,7 +456,6 @@ function routeIntent(text, opts = {}) {
   // đến trễ / hỏi ngôn ngữ, trước giá – thời gian – còn chỗ (câu "のせ放題はいくら？" là hỏi đợt làm mẫu, không phải giá thường).
   // Sau hạn bỏ qua dòng này → định tuyến như trước.
   if (modelAsked(a) && modelActive(opts.now)) return r("model");
-  if (modelAsked(a) && modelPaused(opts.now)) return r("modelPaused");
   // "1 lần là xong?" / mấy lần / chuẩn bị gì, kiêng gì (guide.js, 23/12/2026). Đứng trước bảng gói và bảng lông nam: câu hỏi là số lần,
   // không phải giá. Hỏi tiền, hỏi móng, đặt lịch, còn chỗ → định tuyến như trước.
   if (!asksMoney(a) && !has(a, "availStrong") && !has(a, "scope")) {
