@@ -54,6 +54,9 @@ Giám đốc 23/12: "Menu trên đó nó phải khớp với website các thứ 
 | メンズジェルネイル | ¥5,500 | 60分 |
 
 ### 3b. minimo: 4 menu người mẫu, để cuối, chỉ nhận ngày thường, giờ bắt đầu 10:00–12:00
+
+**TẠM NGƯNG nhận người mẫu móng 28/12/2026–5/1/2027 (giám đốc 28/12).** 4 menu dưới đây đang để 非公開 (không xóa), sáng 6/1/2027 đổi lại 公開. Trong thời gian này không mời, không nhận ネイルモデル ở kênh nào.
+
 | 対象 全員, đến 18/2/2027 | Giá | Phút |
 |---|---|---|
 | 【ネイルモデル】シンプルデザイン | ¥2,500〜 | 210分 |
@@ -249,6 +252,7 @@ Chữ giới thiệu đang chạy trên trang chủ quán từ 25/12/2026 (thay 
 | Khi nào | Sửa gì trong 掲載内容 |
 |---|---|
 | Sáng 2/1 | Bỏ câu "1月1日（金）のみ休業し、12月31日（木）と1月2日（土）以降は10時から22時まで営業します。" và thay bằng "毎日10時から22時まで営業しています。"; xóa ghi chú nghỉ 1/1 ở 営業時間 → 補足説明 |
+| Sáng 6/1 | Đổi 4 menu ネイルモデル về 公開 và thêm lại câu cuối "お時間に余裕のある方は、ネイルモデルも募集しています（2027年2月18日まで）。" (bỏ từ 28/12 vì tạm ngưng nhận) |
 | Sáng 26/1 | Bỏ câu "ネイルが初めての方は、ワンカラー・ラメグラデーション4,500円、マグネット・フラッシュ4,980円です…"; giữ câu tháo gel mềm miễn phí |
 | Đủ 5 khách da mặt 5.900 yên, hoặc sáng 1/2 | Bỏ câu "フェイシャルが初めての方は、毛穴ケア中心の60分を5,900円でご案内します…"; giữ câu "小鼻の黒ずみ、昼のテカリ、乾燥が気になる方へ。" và "フェイシャルは40分5,500円から。" |
 | Sáng 19/2 | Bỏ câu ネイルモデル |
