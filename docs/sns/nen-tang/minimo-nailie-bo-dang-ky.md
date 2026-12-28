@@ -235,12 +235,19 @@ Từ 28/12/2026 trang phải cho thấy cả da mặt lẫn móng:
 - Menu muốn hiện trên thẻ ở mục エステ thì chỉ tích "エステ", KHÔNG tích ô con "顔". Bốn menu đang để vậy: da mặt 5.900 yên, うるおいベーシック, メンズ ベーシック, アクアヴェール.
 - 得意な施術: sửa trên app điện thoại (được 10 nhãn), không sửa trên サロンツール (chỉ được 3, lưu là mất các nhãn còn lại).
 
+Từ 29/12/2026 (chuẩn bị 成人式, tới 11/1/2027):
+
+- Năm menu đầu trang: ワンカラー thử 4.000 yên, da mặt 5.900 yên, 【初回限定】定額 Trend (ảnh móng đỏ hợp 振袖), 【初回限定】マグネット・フラッシュ, 【初回限定】長さ出し10本＋ワンカラー. Tiếp theo: ワンカラー 4.500, triệt lông nách + V, móng chân, bộ móng + da mặt. Chỉ kéo thứ tự, giá, phút, tên giữ nguyên.
+- Menu 定額 Trend lần đầu chỉ tích "ハンドネイル" để lọt vào 5 món trên thẻ quán ở danh sách ga (thẻ ưu tiên menu ít nhãn).
+- アピールポイント và 掲載内容 sửa là hiện ngay, không phải chờ duyệt (kiểm 29/12).
+- 特集 (đọc nhãn trong app 29/12): 長さだし 9 menu, 美容ケア 31 menu, シンプル・オフィス 1, 平日限定 4, メンズ 1, オフ込み4,000円以下 1 và ミニモ限定 1 (menu 4.000). マグネット không bấm tham gia được, minimo tự chọn. Còn vào được mà không đổi giá: menu da mặt 5.900 vào ミニモ限定メニュー特集, 6 menu メンズ vào メンズメニュー特集.
+
 Dòng đầu アピールポイント đổi theo lịch:
 
 | Từ ngày | Câu |
 |---|---|
-| 28/12–3/1 | 竹ノ塚駅1分｜毛穴ケアのフェイシャル60分5,900円（先着5名様）・初回ワンカラー4,500円｜当日予約OK｜年末年始も営業｜ネイル・フェイシャル・脱毛｜Yume Beauty Spa & Nail |
-| 4/1–10/1 | 竹ノ塚駅1分｜毛穴ケアのフェイシャル60分5,900円（先着5名様）・初回ワンカラー4,500円｜当日予約OK｜成人式の前にも｜ネイル・フェイシャル・脱毛｜Yume Beauty Spa & Nail |
+| 29/12–3/1 (đưa 成人式 lên sớm) | 竹ノ塚駅1分｜成人式前のネイル・フェイシャル｜毛穴ケア60分5,900円（先着5名様）・初回ワンカラー4,500円｜当日予約OK｜年末年始も営業｜脱毛｜Yume Beauty Spa & Nail |
+| 4/1–10/1 | 竹ノ塚駅1分｜成人式前のネイル・フェイシャル｜毛穴ケア60分5,900円（先着5名様）・初回ワンカラー4,500円｜当日予約OK｜夜8時半まで受付｜脱毛｜Yume Beauty Spa & Nail |
 | Từ 11/1 (khi có ô buổi tối) | 竹ノ塚駅1分｜毛穴ケアのフェイシャル60分5,900円（先着5名様）・初回ワンカラー4,500円｜当日予約OK｜お仕事帰りに｜ネイル・フェイシャル・脱毛｜Yume Beauty Spa & Nail |
 
 Sáng 26/1/2027 thay "初回ワンカラー4,500円" ở dòng trên bằng "初回ソフトジェルオフ無料", vì giá khách mới hết ngày 25/1. **Đủ 5 khách da mặt 5.900 yên, hoặc sáng 1/2/2027:** thay "毛穴ケアのフェイシャル60分5,900円（先着5名様）" bằng "フェイシャル40分5,500円から" trong cùng ngày. "当日予約OK" chỉ để khi còn nhận khách trong ngày (hạn 2 tiếng trước).
@@ -249,6 +256,7 @@ Chữ giới thiệu đang chạy trên trang chủ quán từ 25/12/2026 (thay 
 
 | Khi nào | Sửa gì trong 掲載内容 |
 |---|---|
+| Sáng 11/1 | Bỏ câu "成人式の振袖に合わせるネイルや、式の前のフェイシャルもご相談ください。" (thêm 29/12) |
 | Sáng 4/1 | Bỏ câu "年末年始も休まず、1月1日（金）も10時から22時まで営業します。" và thay bằng "毎日10時から22時まで営業しています。" |
 | Sáng 26/1 | Bỏ câu "ネイルが初めての方は、ワンカラー・ラメグラデーション4,500円、マグネット・フラッシュ4,980円です…"; giữ câu tháo gel mềm miễn phí |
 | Đủ 5 khách da mặt 5.900 yên, hoặc sáng 1/2 | Bỏ câu "フェイシャルが初めての方は、毛穴ケア中心の60分を5,900円でご案内します…"; giữ câu "小鼻の黒ずみ、昼のテカリ、乾燥が気になる方へ。" và "フェイシャルは40分5,500円から。" |
