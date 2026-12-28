@@ -326,13 +326,29 @@ function timeInfo(ctx) {
   const jst = new Date(now.getTime() + 9 * 3600 * 1000);
   const date = jst.toISOString().slice(0, 10);
   const hhmm = jst.toISOString().slice(11, 16);
+  // Ngày nghỉ riêng còn ở phía trước (hoặc chính hôm nay) – facts.js › closedDays
+  const off = (FACTS.closedDays || []).find((d) => date <= d.iso);
+  const closed = off ? { ...off, today: off.iso === date } : null;
   return {
     date,
     hhmm,
+    closed,
     beforeFirstDay: date < FACTS.firstDayISO,
     beforeGrandOpen: date < "2026-12-19",
-    phase: hhmm < FACTS.open ? "before" : hhmm >= FACTS.close ? "after" : "open",
+    phase: closed?.today ? "after" : hhmm < FACTS.open ? "before" : hhmm >= FACTS.close ? "after" : "open",
   };
+}
+
+/** "1/1 nghỉ" – một câu ngắn cho các câu trả lời về đặt lịch, tới hết ngày nghỉ đó. */
+function closedNote(ctx) {
+  const c = timeInfo(ctx).closed;
+  if (!c) return "";
+  return L({
+    ja: `${c.day.ja}はお休みです。`,
+    vi: `Tiệm nghỉ ngày ${c.day.vi}.`,
+    en: `We're closed on ${c.day.en}.`,
+    tl: `Sarado po kami sa ${c.day.tl}.`,
+  }, ctx.lang);
 }
 
 function offLines(lang, foot = null) {
@@ -620,25 +636,25 @@ export const A = {
     const ex = (it) => `${catName(it.cat, lang)} ${nameOf(it, lang)}`;
     const text = {
       ja: join(
-        `営業時間は${FACTS.open}〜${FACTS.close}です。当面は毎日営業いたします。`,
+        ti.closed?.today ? `本日${ti.closed.day.ja}はお休みです。${ti.closed.next.ja}から営業いたします（${FACTS.open}〜${FACTS.close}）。` : ti.closed ? `営業時間は${FACTS.open}〜${FACTS.close}です。${ti.closed.day.ja}はお休みをいただき、ほかの日は営業いたします。` : `営業時間は${FACTS.open}〜${FACTS.close}です。当面は毎日営業いたします。`,
         `最終受付は${FACTS.lastOrder}です。施術時間の長いメニューは最終受付が早まります（目安：${ex(p)}〈${durText(p.min, "ja")}〉は${lastStart(p.min)}、${ex(t)}〈${durText(t.min, "ja")}〉は${lastStart(t.min)}）。`,
         ti.beforeFirstDay ? `${FACTS.firstDay.ja}よりご来店いただけます（グランドオープンは${FACTS.grandOpen.ja}です）。` : ti.beforeGrandOpen ? `グランドオープンは${FACTS.grandOpen.ja}です。` : "",
         "実際の空き時間は、下の「WEB予約」でご確認いただけます。"
       ),
       vi: join(
-        `Tiệm mở cửa ${FACTS.open}–${FACTS.close}, tạm thời mở cả 7 ngày.`,
+        ti.closed?.today ? `Hôm nay ${ti.closed.day.vi} tiệm nghỉ. Từ ${ti.closed.next.vi} tiệm mở lại, ${FACTS.open}–${FACTS.close}.` : ti.closed ? `Tiệm mở cửa ${FACTS.open}–${FACTS.close}. Riêng ngày ${ti.closed.day.vi} tiệm nghỉ, các ngày khác vẫn mở.` : `Tiệm mở cửa ${FACTS.open}–${FACTS.close}, tạm thời mở cả 7 ngày.`,
         `Nhận khách cuối lúc ${FACTS.lastOrder}; dịch vụ làm lâu thì giờ nhận cuối sớm hơn (ví dụ: ${ex(p)} ${durText(p.min, "vi")} nhận đến ${lastStart(p.min)}, ${ex(t)} ${durText(t.min, "vi")} nhận đến ${lastStart(t.min)}).`,
         ti.beforeFirstDay ? `Tiệm đón khách từ ${FACTS.firstDay.vi} (khai trương ${FACTS.grandOpen.vi}).` : ti.beforeGrandOpen ? `Tiệm khai trương ngày ${FACTS.grandOpen.vi}.` : "",
         "Giờ còn trống chính xác, bạn xem bằng nút \"Đặt lịch online\" bên dưới nhé."
       ),
       en: join(
-        `We're open ${FACTS.open}–${FACTS.close}, every day for now.`,
+        ti.closed?.today ? `We're closed today, ${ti.closed.day.en}. We open again on ${ti.closed.next.en}, ${FACTS.open}–${FACTS.close}.` : ti.closed ? `We're open ${FACTS.open}–${FACTS.close}. We're closed on ${ti.closed.day.en} and open on all other days.` : `We're open ${FACTS.open}–${FACTS.close}, every day for now.`,
         `Last booking is ${FACTS.lastOrder}; longer services start earlier (for example ${ex(p)}, ${durText(p.min, "en")}, until ${lastStart(p.min)}; ${ex(t)}, ${durText(t.min, "en")}, until ${lastStart(t.min)}).`,
         ti.beforeFirstDay ? `We welcome guests from ${FACTS.firstDay.en} (grand opening ${FACTS.grandOpen.en}).` : ti.beforeGrandOpen ? `Our grand opening is on ${FACTS.grandOpen.en}.` : "",
         "For exact free times, tap \"Book online\" below."
       ),
       tl: join(
-        `Bukas po kami ${FACTS.open}–${FACTS.close}, araw-araw sa ngayon.`,
+        ti.closed?.today ? `Sarado po kami ngayong ${ti.closed.day.tl}. Bukas po ulit kami sa ${ti.closed.next.tl}, ${FACTS.open}–${FACTS.close}.` : ti.closed ? `Bukas po kami ${FACTS.open}–${FACTS.close}. Sarado po kami sa ${ti.closed.day.tl}, at bukas sa lahat ng ibang araw.` : `Bukas po kami ${FACTS.open}–${FACTS.close}, araw-araw sa ngayon.`,
         `Ang huling booking ay ${FACTS.lastOrder}; mas maaga para sa mahahabang serbisyo (halimbawa, ${ex(p)}, ${durText(p.min, "tl")}, hanggang ${lastStart(p.min)}; ${ex(t)}, ${durText(t.min, "tl")}, hanggang ${lastStart(t.min)}).`,
         ti.beforeFirstDay ? `Tumatanggap kami ng bisita simula ${FACTS.firstDay.tl} (grand opening sa ${FACTS.grandOpen.tl}).` : ti.beforeGrandOpen ? `Ang grand opening ay sa ${FACTS.grandOpen.tl}.` : "",
         "Para sa eksaktong bakanteng oras, pindutin po ang \"Mag-book online\" sa ibaba."
@@ -682,10 +698,10 @@ export const A = {
     const lang = ctx.lang;
     const ti = timeInfo(ctx);
     const text = {
-      ja: join("ご予約はWEB予約から24時間承っております。メニューとご希望の日時をお選びください。", bookingUrl(ctx), ti.beforeFirstDay ? `${FACTS.firstDay.ja}以降のご予約を承っております。` : "", "空き状況のお調べや、ご予約の変更・キャンセルは自動応答ではいたしかねます。ご不明な点は「スタッフに相談」からお尋ねください。"),
-      vi: join("Bạn đặt lịch online 24/24 tại đây, chọn dịch vụ và giờ muốn đến:", bookingUrl(ctx), ti.beforeFirstDay ? `Tiệm nhận lịch từ ngày ${FACTS.firstDay.vi}.` : "", "Trợ lý tự động không kiểm tra được lịch trống và không đổi hay hủy lịch giúp được. Có gì chưa rõ, bạn bấm \"Gặp nhân viên\" nhé."),
-      en: join("You can book online any time. Choose your service and preferred time here:", bookingUrl(ctx), ti.beforeFirstDay ? `We take bookings from ${FACTS.firstDay.en}.` : "", "The automated assistant can't check availability or change or cancel bookings. If anything is unclear, tap \"Talk to staff\"."),
-      tl: join("Puwede pong mag-book online anumang oras. Piliin ang serbisyo at oras dito:", bookingUrl(ctx), ti.beforeFirstDay ? `Tumatanggap kami ng booking simula ${FACTS.firstDay.tl}.` : "", "Hindi po kayang tingnan ng automated assistant ang bakanteng oras, at hindi rin nito mababago o makakansela ang booking. Kung may tanong, pindutin ang \"Kausapin ang staff\"."),
+      ja: join("ご予約はWEB予約から24時間承っております。メニューとご希望の日時をお選びください。", bookingUrl(ctx), ti.beforeFirstDay ? `${FACTS.firstDay.ja}以降のご予約を承っております。` : "", closedNote(ctx), "空き状況のお調べや、ご予約の変更・キャンセルは自動応答ではいたしかねます。ご不明な点は「スタッフに相談」からお尋ねください。"),
+      vi: join("Bạn đặt lịch online 24/24 tại đây, chọn dịch vụ và giờ muốn đến:", bookingUrl(ctx), ti.beforeFirstDay ? `Tiệm nhận lịch từ ngày ${FACTS.firstDay.vi}.` : "", closedNote(ctx), "Trợ lý tự động không kiểm tra được lịch trống và không đổi hay hủy lịch giúp được. Có gì chưa rõ, bạn bấm \"Gặp nhân viên\" nhé."),
+      en: join("You can book online any time. Choose your service and preferred time here:", bookingUrl(ctx), ti.beforeFirstDay ? `We take bookings from ${FACTS.firstDay.en}.` : "", closedNote(ctx), "The automated assistant can't check availability or change or cancel bookings. If anything is unclear, tap \"Talk to staff\"."),
+      tl: join("Puwede pong mag-book online anumang oras. Piliin ang serbisyo at oras dito:", bookingUrl(ctx), ti.beforeFirstDay ? `Tumatanggap kami ng booking simula ${FACTS.firstDay.tl}.` : "", closedNote(ctx), "Hindi po kayang tingnan ng automated assistant ang bakanteng oras, at hindi rin nito mababago o makakansela ang booking. Kung may tanong, pindutin ang \"Kausapin ang staff\"."),
     };
     const extra = [];
     const cats = new Set((ctx.items || []).map((id) => item(id).cat));
@@ -697,12 +713,12 @@ export const A = {
   // YUME-LINE-UX-01 (chốt với ChatGPT 3/12): 2 lựa chọn – tự xem trên WEB予約, hoặc nhờ nhân viên xem. Tách rõ "yêu cầu kiểm"
   // với "đã đặt": bot không bao giờ nói đã giữ chỗ / 仮予約.
   availability(ctx) {
-    return msg(ctx, L({
+    return msg(ctx, join(closedNote(ctx), L({
       ja: "申し訳ございません。自動応答では空き状況を確認できません。\n・ご自身で空き時間を見る場合：下の「WEB予約で空きを見る」\n・スタッフに確認を頼む場合：下の「スタッフに確認」\n※スタッフへのご依頼は空き状況の確認です。この時点ではご予約は確定していません。",
       vi: "Xin lỗi bạn, trợ lý tự động không xem được lịch trống.\n- Tự xem giờ trống: bấm \"Xem giờ trống online\" bên dưới\n- Nhờ nhân viên xem giúp: bấm \"Nhờ nhân viên xem\" bên dưới\n* Nhờ nhân viên xem lịch chưa phải là đặt lịch; lúc này lịch hẹn chưa được xác nhận.",
       en: "Sorry, the automated assistant can't check free times.\n- To see free times yourself: tap \"Free times online\" below\n- To ask our staff to check: tap \"Ask staff to check\" below\n* Asking staff to check is not a booking; nothing is confirmed at this stage.",
       tl: "Pasensya na po, hindi kayang tingnan ng automated assistant ang bakanteng oras.\n- Para kayo mismo ang tumingin: pindutin ang \"Bakanteng oras\" sa ibaba\n- Para ipa-check sa staff: pindutin ang \"Ipa-check sa staff\" sa ibaba\n* Ang pagpapa-check sa staff ay hindi pa booking; wala pang kumpirmado sa ngayon.",
-    }, ctx.lang), ["availWeb", "availStaff", "hours", "menu"]);
+    }, ctx.lang)), ["availWeb", "availStaff", "hours", "menu"]);
   },
 
   /** Khách bấm "スタッフに確認" (giờ trống): chuyển nhân viên; nhắc gửi dịch vụ + ngày giờ; nói rõ chưa phải đặt lịch. */

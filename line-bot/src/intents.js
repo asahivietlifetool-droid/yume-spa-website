@@ -81,6 +81,12 @@ const W = {
     "hours", "open", "opening hours", "close", "closing", "what time", "closed", "day off", "holiday", "when do you open",
     "anong oras", "bukas", "sarado", "kailan bukas", "kailan magbubukas",
   ],
+  // Tết dương lịch, kỳ nghỉ cuối năm (28/12/2026): không hỏi móng, da, giá, đặt lịch → giờ mở cửa (có ghi ngày nghỉ)
+  newYear: [
+    "年末", "年始", "正月", "元日", "元旦", "三が日", /新年(は|も|の営業|から|、|\?|？|$)/, "年内",
+    "tet", "nghi tet", "mung 1", "mung mot", "mong 1", "ngay 1 thang 1",
+    "new year", "new years", "holiday schedule", "holiday hours", "bagong taon", "enero 1",
+  ],
   payment: [
     "支払", "払い", "はらい", "カード", "クレジット", "クレカ", "ペイペイ", "現金", "電子マネー", "決済", "QR",
     "paypay", "thanh toan", "tien mat", "quet the", "the tin dung", "chuyen khoan", "tra tien", "nhan the", "dung the", "tra bang the", "the ngan hang",
@@ -444,6 +450,7 @@ function routeIntent(text, opts = {}) {
   if (lang) return r("language");
   if (has(a, "handoffWeak") && !calling && !has(a, "thanks") && (isShort(a, 14) || has(a, "handoffVerb"))) return r("handoff");
   if (has(a, "late")) return r("late");
+  if (/ holiday (?:schedule|hours) /.test(a.flat)) return r("hours");
   if (has(a, "cancel")) return r("cancel");
   // 期間限定 ネイルモデル募集 (A10): chỉ trong hạn (campaign.js, hạn đọc từ menu-data.js). Đứng sau xin gặp nhân viên / hủy /
   // đến trễ / hỏi ngôn ngữ, trước giá – thời gian – còn chỗ (câu "のせ放題はいくら？" là hỏi đợt làm mẫu, không phải giá thường).
@@ -460,6 +467,8 @@ function routeIntent(text, opts = {}) {
       if (!nail) return r(kind, { cat: hair ? "light" : face ? "facial" : null });
     }
   }
+  // "年末年始は？" / "Tết có mở không": hỏi ngày mở cửa. Có nhắc móng, da, lông, giá, chỗ trống, đặt lịch → định tuyến như trước.
+  if (has(a, "newYear") && !/ (?:happy|chuc|mung nam|maligayang|manigong) /.test(a.flat) && !/おめでとう|良いお年|よいお年/.test(a.raw) && !["nail", "nailTopic", "facial", "skinTopic", "light", "booking", "availStrong", "opening", "consult", "headspa"].some((k) => has(a, k)) && !asksMoney(a) && !q.duration && !flags.off && !flags.tips && !flags.foot && !flags.custom) return r("hours");
   if (has(a, "longevity")) return r("longevity");
   if (has(a, "repair")) return r("repair");
   if (has(a, "nailCondition")) return r("nailCondition");
