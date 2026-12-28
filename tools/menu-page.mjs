@@ -29,7 +29,7 @@ export function stepHtml(M, lang, o, esc) {
   return { ja: `<b>${x}で</b>、${k}`, vi: `<b>Thêm ${x}:</b> ${k}`, en: `<b>${x} more:</b> ${k}` }[lang];
 }
 
-export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_ON, MODEL_PAUSED, sub }) {
+export function menuPage(lang, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_ON, sub }) {
   const here = LANGS.find((l) => l.code === lang);
   const up = sub ? "../../" : "../" + (here.dir ? "../" : "");
   // ngôn ngữ phụ (chữ nhỏ) cho bản in song ngữ
@@ -191,7 +191,7 @@ ${list.map(catHtml).join("\n")}
 
   return `<!doctype html>
 <!-- Tệp này do tools/build.mjs (tools/menu-page.mjs) tạo ra. Đừng sửa tay: sửa assets/js/menu-data.js rồi chạy node tools/build.mjs -->
-<html lang="${lang}"${MODEL_PAUSED ? ' class="model-off"' : ""}>
+<html lang="${lang}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

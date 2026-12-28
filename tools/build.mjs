@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 import { menuPage, stepHtml, upText } from "./menu-page.mjs";
 import { newsPages } from "./news-page.mjs";
 import { guidePages } from "./guide-page.mjs";
-import { jstToday, modelOn, modelPaused, modelHeadScript, modelTopbar, modelHero, modelTile, modelSection, modelOffers } from "./model-campaign.mjs";
+import { jstToday, modelOn, modelHeadScript, modelTopbar, modelHero, modelTile, modelSection, modelOffers } from "./model-campaign.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 // Địa chỉ gốc của website. Đổi tên miền thì sửa đúng một dòng này rồi dựng lại.
@@ -38,7 +38,6 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/menu-data.js"), "utf8
 const Y = sandbox.window.YUME;
 const M = sandbox.window.YUME_MENU;
 const MODEL_ON = modelOn(M, TODAY);
-const MODEL_PAUSED = MODEL_ON && modelPaused(M, TODAY);
 // Mốc tiền / thời gian ở đầu bảng giá (menu-data.js mocs): tăng dần; mỗi nút lọc khoảng (mốc trước, mốc này]
 // trong các món có cả giá và giờ (giống bộ lọc trong menu-sheet.js) – khoảng nào cũng phải có món
 {
@@ -240,7 +239,7 @@ function page(lang) {
   // 3. Ngôn ngữ của trang, tiêu đề, mô tả
   // Shippori Mincho không có dấu tiếng Việt: trang Việt tải Noto Serif cho tiêu đề
   if (lang === "vi") html = html.replaceAll("Shippori+Mincho:wght@700", "Noto+Serif:wght@600;700");
-  html = html.replace('<html lang="ja">', `<html lang="${lang}" data-page-lang="${lang}" data-base="${up}"${MODEL_PAUSED ? ' class="model-off"' : ""}>`);
+  html = html.replace('<html lang="ja">', `<html lang="${lang}" data-page-lang="${lang}" data-base="${up}">`);
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(t(lang, "meta.title"))}</title>`);
   html = html.replace(/(<meta name="description" content=")[^"]*(">)/, `$1${escAttr(t(lang, "meta.desc"))}$2`);
   html = html.replace(/(<meta property="og:title" content=")[^"]*(">)/, `$1${escAttr(t(lang, "meta.title"))}$2`);
@@ -280,7 +279,7 @@ function page(lang) {
       }))
     }))
   };
-  if (MODEL_ON && !MODEL_PAUSED) catalog.itemListElement.unshift(modelOffers({ M, lang }));
+  if (MODEL_ON) catalog.itemListElement.unshift(modelOffers({ M, lang }));
   html = html.replace('"hasOfferCatalog": "__OFFERS__"', `"hasOfferCatalog": ${JSON.stringify(catalog)}`);
 
   // 4. Địa chỉ chuẩn và liên kết giữa ba bản ngôn ngữ
@@ -319,9 +318,9 @@ function sitemap(extra) {
 }
 
 const outputs = new Map(LANGS.map((l) => [l.dir + "index.html", page(l.code)]));
-for (const l of LANGS) outputs.set(l.dir + "menu/index.html", menuPage(l.code, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_ON, MODEL_PAUSED }));
+for (const l of LANGS) outputs.set(l.dir + "menu/index.html", menuPage(l.code, { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_ON }));
 // Bản in song ngữ (giám đốc 21/12/2026): chữ Nhật lớn + tiếng Việt / tiếng Anh nhỏ – noindex, không vào sitemap
-for (const sub of ["vi", "en"]) outputs.set(`menu/ja-${sub}/index.html`, menuPage("ja", { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_ON, MODEL_PAUSED, sub }));
+for (const sub of ["vi", "en"]) outputs.set(`menu/ja-${sub}/index.html`, menuPage("ja", { Y, M, t, esc, escAttr, yen, BASE, LANGS, MODEL_ON, sub }));
 // Tin làm đẹp (src/news.json): news/, news/<slug>/ cho từng ngôn ngữ
 const news = newsPages(ROOT, { Y, M, esc, escAttr, yen, BASE, LANGS });
 for (const [file, html] of news.pages) outputs.set(file, html);
