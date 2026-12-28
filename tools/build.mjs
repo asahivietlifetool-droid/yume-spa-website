@@ -244,10 +244,10 @@ function page(lang) {
   html = html.replace(/(<meta name="description" content=")[^"]*(">)/, `$1${escAttr(t(lang, "meta.desc"))}$2`);
   html = html.replace(/(<meta property="og:title" content=")[^"]*(">)/, `$1${escAttr(t(lang, "meta.title"))}$2`);
   html = html.replace(/(<meta property="og:description" content=")[^"]*(">)/, `$1${escAttr(t(lang, "meta.og"))}$2`);
-  html = html.replace(/(<meta property="og:image" content=")[^"]*(">)/, `$1${BASE}assets/img/logo.png$2`);
+  html = html.replace(/(<meta property="og:image" content=")[^"]*(">)/, `$1${BASE}assets/img/og-yume.jpg$2`);
 
   html = html.replace('"url": "__BASE__"', `"url": "${BASE}${here.dir}"`);
-  html = html.replace('"image": "__BASE__assets/img/logo.png"', `"image": "${BASE}assets/img/logo.png"`);
+  html = html.replace('"image": "__BASE__assets/img/logo.png"', `"image": ["${BASE}assets/img/og-yume.jpg", "${BASE}assets/img/gallery/space-front.webp"]`);
   // Mô tả trong dữ liệu có cấu trúc theo ngôn ngữ của trang (lấy phần sau "｜" của tiêu đề)
   const tagline = String(t(lang, "meta.title")).split(/｜| \| /).slice(1).join(" ").trim();
   if (tagline) html = html.replace('"description": "竹ノ塚駅徒歩1分のネイル＆フェイシャルケアサロン"', `"description": ${JSON.stringify(tagline)}`);
