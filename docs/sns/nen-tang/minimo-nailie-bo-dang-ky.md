@@ -201,7 +201,7 @@ Bộ ảnh nằm ở `16_Ban_hang/minimo/anh/` trên máy (đã bỏ thông tin 
 - **Mỗi ảnh chỉ gắn cho một menu** (giám đốc 25/12: ảnh trùng giữa các menu là không hợp lý). Menu chưa có ảnh riêng thì để trống. 27/12 có 46 menu có ảnh, 46 ảnh khác nhau. Gắn ảnh vào menu xong phải xem lại 対応するメニュー của ảnh đó: minimo tự nối ảnh với menu gắn sau cùng.
 - Mẫu móng biển xanh có hình nhân vật trên móng thật: dùng được ở web, nhưng minimo cấm ảnh nhân vật nên không đăng ở đây.
 - Ảnh mới chụp thì thêm vào スナップフォト; ưu tiên một màu, mắt mèo, móng chân. Đủ sáng, thấy cả bàn tay, không dán hình hay chữ, khách đồng ý.
-- Không ghép ảnh trước–sau, không dùng ảnh do AI tạo ra hay ảnh mạng trên minimo.
+- Không ghép ảnh trước–sau, không dùng ảnh do AI tạo ra. Ảnh mạng chỉ dùng cho menu chưa có ảnh, có giấy phép, ghi "写真はイメージです。", không dùng cho mẫu móng gel (giám đốc 27/12).
 - Ảnh không gian quán: chụp rộng, sáng. Không dùng ảnh hoa đặt trên giường trắng (giám đốc 27/12: trông như nhà tang lễ).
 - Ảnh người mẫu váy trắng ngày khai trương: không dùng trên minimo (giám đốc 27/12), kể cả ảnh người này mặc đồng phục.
 - Ảnh làm da mặt: không thấy rõ mặt khách (cắt dưới mắt, hoặc tay, khăn, mặt nạ che), không thấy mặt nhân viên kể cả đeo khẩu trang (giám đốc 27/12).
@@ -229,6 +229,8 @@ Giám đốc 24/12: chủ quán có mặt cả ngày, mọi ngày, "cứ từ 10
 Từ 28/12/2026 trang phải cho thấy cả da mặt lẫn móng:
 
 - 12 ảnh ghim xếp xen kẽ, ảnh đầu là da mặt. Ảnh ghim hiện trên thẻ quán ở cả mục ネイル lẫn エステ.
+- **Trang quán (khách vào từ nút đặt online ở Google Maps) và mục フォト trên web KHÔNG theo ảnh ghim: ảnh đăng mới nhất đứng đầu, dải ở trang quán có 12 ảnh** (giám đốc 28/12: thấy toàn gấu bông, tất, áo, "họ lại tưởng quán bán quần áo gấu bông"). Ảnh đăng sau cùng luôn phải là móng, da mặt hoặc quán. Đăng ảnh minh họa cho menu xong thì đăng tiếp 12 ảnh đẹp của quán, rồi mở trang quán xem lại.
+- Không dùng ảnh đồ vật không liên quan tới dịch vụ (đồ chơi, quần áo, hoa) cho menu nào. Ba menu キッズ và Hand Care Set dùng ảnh thật của quán. Đổi ảnh menu làm ở メニュー画像 trong trang sửa menu; chọn 対応するメニュー ở trang ảnh không đổi ảnh menu.
 - Menu muốn hiện trên thẻ ở mục エステ thì chỉ tích "エステ", KHÔNG tích ô con "顔". Bốn menu đang để vậy: da mặt 5.900 yên, うるおいベーシック, メンズ ベーシック, アクアヴェール.
 - 得意な施術: sửa trên app điện thoại (được 10 nhãn), không sửa trên サロンツール (chỉ được 3, lưu là mất các nhãn còn lại).
 
