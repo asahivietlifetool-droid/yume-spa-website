@@ -37,7 +37,9 @@ export function buildKb(M) {
       if (!p || p.length !== 2 || !ISO_DAY.test(p[0]) || !ISO_DAY.test(p[1]) || p[0] > p[1]) {
         throw new Error(`Mục có thời hạn "${c.id}" thiếu period ["YYYY-MM-DD", "YYYY-MM-DD"] hợp lệ`);
       }
-      campaigns.push({ id: c.id, no: c.no || null, t: pick(c.t), period: [p[0], p[1]] });
+      const q = c.pause; // khoảng tạm ngưng nhận (tùy chọn)
+      if (q && (q.length !== 2 || !ISO_DAY.test(q[0]) || !ISO_DAY.test(q[1]) || q[0] > q[1])) throw new Error(`Mục "${c.id}" có pause không hợp lệ`);
+      campaigns.push({ id: c.id, no: c.no || null, t: pick(c.t), period: [p[0], p[1]], ...(q ? { pause: [q[0], q[1]] } : {}) });
       continue;
     }
     cats.push({ id: c.id, no: c.no, t: pick(c.t), note: pick(c.note), hasTime: !!c.time });

@@ -14,7 +14,7 @@ import { idByCode, kbText } from "../src/kb.js";
 import { route } from "../src/intents.js";
 import { matchButton } from "../src/consult.js";
 import { A } from "../src/answers.js";
-import { MODEL_PERIOD, modelActive, modelGreetingLine, jstDate } from "../src/campaign.js";
+import { MODEL_PERIOD, MODEL_PAUSE, modelPaused, modelActive, modelGreetingLine, jstDate } from "../src/campaign.js";
 import { findForbidden } from "../src/safety.js";
 import { hasPictograph } from "../src/text.js";
 import { buildKb, loadMenu } from "../tools/build-kb.mjs";
@@ -55,7 +55,7 @@ test("M1 Kho giá thường KHÔNG có đợt làm mẫu A10; hạn chỉ đọc
   assert.equal(idByCode(`${MODEL_CAT.no}-1`), null);
   assert.doesNotMatch(kbText(), /ネイルモデル|Nail model|A10/);
   // Chỉ còn thông tin hạn (không giá, không tên món)
-  assert.deepEqual(KB.campaigns, [{ id: "model", no: MODEL_CAT.no, t: { ja: MODEL_CAT.t.ja, vi: MODEL_CAT.t.vi, en: MODEL_CAT.t.en }, period: [...MODEL_CAT.period] }]);
+  assert.deepEqual(KB.campaigns, [{ id: "model", no: MODEL_CAT.no, t: { ja: MODEL_CAT.t.ja, vi: MODEL_CAT.t.vi, en: MODEL_CAT.t.en }, period: [...MODEL_CAT.period], ...(MODEL_CAT.pause ? { pause: [...MODEL_CAT.pause] } : {}) }]);
   assert.deepEqual(MODEL_PERIOD, [...MODEL_CAT.period]);
   // Mục có thời hạn thiếu period → dựng lỗi (không lặng lẽ thành món thường)
   const bad = { ...M, cats: [...M.cats.filter((c) => !c.campaign), { ...MODEL_CAT, period: undefined }] };
@@ -165,6 +165,26 @@ test("M4 Hạn: 18/2/2027 23:59 (giờ Nhật) còn, 19/2/2027 00:00 hết → b
   assert.doesNotMatch(g("ja", AFTER), /ネイルモデル/);
   assert.equal(modelGreetingLine("ja", AFTER), null);
   for (const lang of ["vi", "en", "tl"]) assert.equal(g(lang, END), g(lang, AFTER), lang);
+});
+
+test("M4b Tạm ngưng 28/12/2026 – hết 5/1/2027 (giám đốc 28/12): báo ngày nhận lại, không mời, không chuyển nhân viên; 6/1 tự mời lại", async () => {
+  assert.deepEqual(MODEL_PAUSE, ["2026-12-28", "2027-01-05"]);
+  const at = (s) => Date.parse(`${s}+09:00`);
+  for (const [s, on] of [["2026-12-27T23:59:00", false], ["2026-12-28T00:00:00", true], ["2027-01-05T23:59:00", true], ["2027-01-06T00:00:00", false]]) {
+    assert.equal(modelPaused(at(s)), on, s);
+    assert.equal(modelActive(at(s)), !on, s);
+  }
+  const RE = { ja: /1月5日までお休み.*1月6日から再開/, vi: /tạm ngưng nhận làm mẫu nail tới hết ngày 5\/1\. Từ 6\/1/, en: /not taking nail models.*again on 6 January/, tl: /hanggang Enero 5\. .*simula Enero 6/ };
+  const h = harness({ now: at("2026-12-28T15:30:00") });
+  for (const [uid, q, l] of [["P1", "ネイルモデル", "ja"], ["P2", "ネイルモデル希望です", "ja"], ["P3", "Làm mẫu nail", "vi"], ["P4", "Nail model", "en"], ["P5", "Mag-model", "tl"], ["P6", "A10-4でお願いします", "ja"]]) {
+    const t = textOf(await send(h, uid, q));
+    assert.match(t, RE[l], q);
+    assert.doesNotMatch(t, MODEL_TEXT, q);
+    assert.equal((await h.user(uid)).mode, "bot", q);
+  }
+  assert.doesNotMatch(textOf(await send(h, "P7", "こんにちは")), /ネイルモデル/);
+  const back = harness({ now: at("2027-01-06T10:00:00") });
+  assert.match(textOf(await send(back, "Q1", "ネイルモデル")), MODEL_TEXT);
 });
 
 test("M5 Câu hỏi thường (giá nail, triệt lông, da mặt…) trả lời như cũ; câu dễ nhầm không thành làm mẫu", async () => {
