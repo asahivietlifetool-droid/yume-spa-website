@@ -170,7 +170,7 @@ export function guidePages(ROOT, { Y, M, esc, escAttr, BASE, LANGS }) {
 
     const other = G.slug === "face" ? "hair" : "face";
     const alt = `guide/${G.slug}/`, self = `${BASE}${l.dir}${alt}`;
-    const h1 = plain(t(bia.q)).replace(/[「」“”]/g, ""), title = `${G.title[i]}｜Yume Beauty Spa & Nail`, desc = G.desc[i];
+    const h1 = plain(t(bia.q)).replace(/[「」“”]/g, ""), title = `${G.title[i]}｜${["竹ノ塚 Yume Beauty Spa & Nail", "Yume Beauty Spa & Nail, Takenotsuka", "Yume Beauty Spa & Nail, Takenotsuka"][i]}`, desc = G.desc[i];
     const og = `${BASE}assets/img/guide/og-${G.slug}.jpg`;
     const ld = [
       { "@context": "https://schema.org", "@type": "Article", headline: h1, description: desc, inLanguage: lang, image: og, datePublished: "2026-12-23", dateModified: "2026-12-23", mainEntityOfPage: self,

@@ -174,7 +174,11 @@ ${list.map(catHtml).join("\n")}
   </nav>`;
   const alternates = LANGS.map((l) => `  <link rel="alternate" hreflang="${l.hreflang}" href="${BASE}${l.dir}menu/">`).join("\n");
   const langNav = LANGS.map((l) => `<a href="${up}${l.dir}menu/"${l.code === lang ? ' aria-current="page"' : ""}>${{ ja: "日本語", vi: "Tiếng Việt", en: "English" }[l.code]}</a>`).join("");
-  const title = `${u.title}${sub ? { vi: "（日本語・Tiếng Việt）", en: "（日本語・English）" }[sub] : ""}｜Yume Beauty Spa & Nail`;
+  // Tiêu đề trên Google phải có tên ga và đủ 3 dịch vụ (29/12/2026: tìm "竹ノ塚 フェイシャル", "竹ノ塚 脱毛" không ra quán). Chữ trên trang giữ nguyên.
+  const seo = { ja: { t: "竹ノ塚のネイル・フェイシャル・脱毛 メニュー・料金", d: "竹ノ塚駅東口から徒歩1分。ジェルネイル、定額デザイン、長さ出し、フットネイル、フェイシャル、光脱毛（女性・メンズ・キッズ）の料金と所要時間の一覧です。表示価格はすべて税込です。" },
+    vi: { t: "Bảng giá nail, chăm sóc da mặt, triệt lông ở Takenotsuka (Adachi, Tokyo)", d: "Cách cửa Đông ga Takenotsuka 1 phút đi bộ. Giá và thời gian của nail gel, thiết kế trọn gói, nối dài, móng chân, chăm sóc da mặt và triệt lông bằng ánh sáng (nữ, nam, trẻ em). Giá đã gồm thuế." },
+    en: { t: "Nail, facial and hair removal prices in Takenotsuka (Adachi, Tokyo)", d: "1 minute on foot from Takenotsuka Station East Exit. Prices and times for gel nails, set-price designs, extensions, foot nails, facials and light hair removal (women, men, kids). All prices include tax." } }[lang];
+  const title = `${sub ? u.title : seo.t}${sub ? { vi: "（日本語・Tiếng Việt）", en: "（日本語・English）" }[sub] : ""}｜Yume Beauty Spa & Nail`;
   // Nút "印刷・PDF" (giám đốc 21/12: "chia riêng hẳn ra các tiếng cho chuyên nghiệp"): mỗi tiếng một tệp PDF riêng,
   // tiếng của trang đang xem đứng đầu. Bản song ngữ (menu/ja-vi, ja-en) chỉ còn để tiệm in, không dẫn từ trang khách.
   const PM = {
@@ -196,7 +200,7 @@ ${list.map(catHtml).join("\n")}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
-  <meta name="description" content="${escAttr(t(lang, "mp.loc") + " · " + t(lang, "mp.hours") + " · " + u.lead)}">
+  <meta name="description" content="${escAttr(seo.d)}">
   <meta property="og:title" content="${escAttr(title)}">
   <meta property="og:type" content="website">
   <meta property="og:image" content="${BASE}assets/img/menu/yume-n-pearl-stone-720.webp">

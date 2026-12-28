@@ -56,8 +56,8 @@ window.YUME = {
 
   t: {
     ja: {
-      "meta.title": "Yume Beauty Spa & Nail（Yume Spa）｜竹ノ塚駅徒歩1分のネイル＆フェイシャルケアサロン",
-      "meta.desc": "Yume Beauty Spa & Nail は東京都足立区竹の塚、竹ノ塚駅から徒歩1分のネイル＆フェイシャルケアサロン。ジェルネイル、定額デザイン、長さ出し、フットネイル、フェイシャルケア、光のムダ毛ケア（キッズあり）。日本語・ベトナム語でご案内いたします。2026年12月19日グランドオープン。",
+      "meta.title": "Yume Beauty Spa & Nail（Yume Spa）｜竹ノ塚駅徒歩1分のネイル・フェイシャル・脱毛サロン",
+      "meta.desc": "足立区・竹ノ塚駅東口から徒歩1分のネイル・フェイシャル・脱毛サロン。ジェルネイル、定額デザイン、長さ出し、フットネイル、毛穴・乾燥などお悩みで選べるフェイシャル、光脱毛（メンズ・キッズあり）。10:00〜22:00（最終受付20:30）。WEB・LINEでご予約いただけます。",
       "meta.og": "夢のような、ひとときを。竹ノ塚駅徒歩1分のネイル＆フェイシャルケアサロン。2026年12月19日グランドオープン。",
       "skip": "メニューへ移動",
       "nav.concept": "コンセプト", "nav.menu": "メニュー", "nav.price": "メニュー・料金", "nav.model": "ネイルモデル", "nav.line": "LINE予約", "qb.menu": "メニュー", "qb.model": "モデル", "qb.access": "アクセス", "qb.line": "LINE予約", "mm.title": "メニュー・料金", "nav.flow": "ご来店の流れ", "nav.access": "アクセス", "nav.faq": "よくある質問", "nav.news": "美容コラム",
@@ -163,7 +163,7 @@ window.YUME = {
     },
 
     vi: {
-      "meta.title": "Yume Beauty Spa & Nail (Yume Spa)｜Nail và chăm sóc da mặt, 1 phút từ ga Takenotsuka, Tokyo",
+      "meta.title": "Yume Beauty Spa & Nail (Yume Spa)｜Nail, chăm sóc da mặt, triệt lông, 1 phút từ ga Takenotsuka, Tokyo",
       "meta.desc": "Nail, chăm sóc da mặt và chăm sóc lông bằng ánh sáng, cách ga Takenotsuka 1 phút đi bộ (Adachi, Tokyo). Mở 10:00–22:00, đặt lịch online hoặc qua LINE.",
       "meta.og": "Một khoảng lặng đẹp như mơ. Salon nail và chăm sóc da mặt, 1 phút từ ga Takenotsuka, Tokyo. Khai trương ngày 19/12/2026.",
       "skip": "Đến phần menu",
@@ -269,7 +269,7 @@ window.YUME = {
     },
 
     en: {
-      "meta.title": "Yume Beauty Spa & Nail (Yume Spa) | Nail and facial care salon, 1 min from Takenotsuka Station, Tokyo",
+      "meta.title": "Yume Beauty Spa & Nail (Yume Spa) | Nails, facials and hair removal, 1 min from Takenotsuka Station, Tokyo",
       "meta.desc": "Nails, facials and light-based hair care, 1 minute on foot from Takenotsuka Station in Adachi, Tokyo. Open 10:00–22:00. Book online or on LINE.",
       "meta.og": "A moment as soft as a dream. A nail and facial care salon, 1 minute from Takenotsuka Station, Tokyo. Opened 19 December 2026.",
       "skip": "Skip to menu",
