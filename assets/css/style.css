@@ -988,3 +988,15 @@ html[lang="ja"] .fm-find, html[lang="ja"] .fm-lead, html[lang="ja"] .fm-step { w
   .hero-photo.is-wide img { position: static; height: auto; aspect-ratio: 1016 / 827; display: block; }
   .hero-photo.is-wide .hero-real { position: static; display: block; max-width: none; padding: .55rem 1.25rem .7rem; font-size: .8rem; line-height: 1.6; color: var(--ink-soft); }
 }
+
+/* 29/12/2026: điện thoại thấy ảnh móng ngay màn đầu, tên trang gọn một dòng, rồi tới giờ mở và giá lần đầu */
+@media (max-width: 760px) {
+  .hero-photo.is-wide { order: -1; }
+  .hero-photo.is-wide img { aspect-ratio: 1016 / 720; object-fit: cover; object-position: 50% 70%; }
+  .hero-photo.is-wide .hero-real { padding: .4rem 1.25rem 0; font-size: .75rem; line-height: 1.5; }
+  .hero-text { padding-top: .9rem; }
+  .hero-eyebrow { display: none; }
+  .hero h1 { font-size: 1.5rem; letter-spacing: .04em; line-height: 1.4; white-space: normal; }
+  .hero h1::after { margin-top: .6rem; }
+  .hero-lead { margin-top: .6rem; line-height: 1.65; }
+}
