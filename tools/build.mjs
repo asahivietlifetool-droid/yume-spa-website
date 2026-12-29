@@ -38,6 +38,9 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, "assets/js/menu-data.js"), "utf8
 const Y = sandbox.window.YUME;
 const M = sandbox.window.YUME_MENU;
 const MODEL_ON = modelOn(M, TODAY);
+// Giá lần đầu (menu-data.js opening): qua 25/1/2027 dựng lại là tự hết ở màn đầu và đầu phần làm mặt.
+const OPENING_ON = TODAY <= "2027-01-25";
+const opening = (ja) => { const it = M.opening.items.find((x) => x.n.ja === ja); if (!it) throw new Error("opening: không có món " + ja); return it; };
 // Mốc tiền / thời gian ở đầu bảng giá (menu-data.js mocs): tăng dần; mỗi nút lọc khoảng (mốc trước, mốc này]
 // trong các món có cả giá và giờ (giống bộ lọc trong menu-sheet.js) – khoảng nào cũng phải có món
 {
@@ -136,6 +139,17 @@ function conceptPoem(lang) {
     (rest ? `\n        <details class="concept-more"><summary>${esc(t(lang, "concept.more"))}</summary><p class="concept-poem">${esc(rest)}</p></details>` : "");
 }
 
+// Giá lần đầu ở màn đầu (29/12/2026, giám đốc: "Sửa web đi"): móng, da mặt, móng + da mặt. Giá lấy từ opening; bấm món da mặt thì tới #facial.
+function heroOpen(lang) {
+  if (!OPENING_ON) return "";
+  const one = (href, key, price) => `<a href="${href}">${esc(t(lang, "hero.o." + key))} <b>${price}</b></a>`;
+  const nail = yen(opening("ワンカラー・ラメグラデーション").price);
+  return `<p class="hero-open"><span data-i18n="hero.open">${esc(t(lang, "hero.open"))}</span>` +
+    one("menu/#coupon", "nail", lang === "ja" ? nail + "〜" : esc(M.ui[lang].from) + nail) +
+    one("#facial", "face", yen(opening("毛穴クレンジングフェイシャル60分").price)) +
+    one("#facial", "set", yen(opening("ワンカラー＋フェイシャル40分").price)) + "</p>";
+}
+
 // Khối フェイシャル trang chủ (19/12/2026 ảnh + video; 21/12/2026 làm lại – giám đốc: "không có tý hấp dẫn… cứ chung chung"):
 // trái = 4 ảnh / video thật có chú thích (soi da → xông hơi → làm tay → mặt nạ), phải = chọn theo điều khách lo (menu-data.js faceFinder: tag + câu khách nói, mở từng câu).
 // Tên, phút, giá lấy từ món gốc. Video không tiếng, chỉ tải và chạy khi cuộn tới, có nút dừng (main.js). Giá "¥…〜" tính từ g-facial.
@@ -151,17 +165,27 @@ function facialMedia(lang) {
   const video = (name, k) => `<li class="fm-video"><div><video muted loop playsinline preload="none" poster="assets/video/${name}-poster-540.webp" width="540" height="720" aria-label="${escAttr(t(lang, "fm." + k))}"><source src="assets/video/${name}-540.mp4" type="video/mp4"></video>` +
     `<button type="button" class="fm-toggle" data-play="${escAttr(t(lang, "fm.play"))}" data-pause="${escAttr(t(lang, "fm.pause"))}" aria-label="${escAttr(t(lang, "fm.play"))}" hidden></button></div>${cap(k)}</li>`;
   const F = M.faceFinder;
-  const finder = F.items.map((x, i) => {
+  // 29/12/2026: 3 điều khách nữ làm mặt chọn nhiều nhất đứng trước (毛穴 41.7%, ハリ・ツヤ 37.4%, しわ 31.8% / 乾燥 31.2% – Recruit 美容センサス 2025, tr. 39), phần còn lại nằm trong fm-rest.
+  const TOP = ["ニキビ肌・毛穴", "ハリ・ツヤ", "小じわ・乾燥"].map((ja) => { const x = F.items.find((y) => y.tag.ja === ja); if (!x) throw new Error("faceFinder: không có nhóm " + ja); return x; });
+  const rest = F.items.filter((x) => !TOP.includes(x));
+  const row = (x, i) => {
     const opts = x.opts.map((o) => ({ ...o, it: byCode(o.ref) }));
     const low = Math.min(...opts.map((o) => o.it.price));
     return `<details name="fm-q"${i ? "" : " open"}><summary><span class="fm-q"><b>${esc(L(x.tag))}</b><small>${esc(L(x.q))}</small></span><span class="fm-from">${opts.length > 1 ? from(low) : yen(low)}</span></summary>
           <div class="fm-a"><p>${esc(L(x.a))}</p>
-          <ul>${opts.map((o) => `<li><a href="menu/#${o.ref}" data-ms-skip><b>${esc(L(o.it.n))}</b><span class="fm-min">${esc(o.it.min + u.min)}</span><span class="fm-yen">${yen(o.it.price)}</span><small>${stepHtml(M, lang, o, esc)}</small></a></li>`).join("")}</ul></div></details>`;
-  }).join("\n        ");
+          <ul>${opts.map((o) => `<li><a href="menu/#${o.ref}" data-ms-skip><b>${esc(L(o.it.n)).replace(/(フェイシャル)$/, '<span class="nb">$1</span>')}</b><span class="fm-min">${esc(o.it.min + u.min)}</span><span class="fm-yen">${yen(o.it.price)}</span><small>${stepHtml(M, lang, o, esc)}</small></a></li>`).join("")}</ul></div></details>`;
+  };
+  const finder = TOP.map(row).join("\n        ") +
+    `\n        <details class="fm-rest"><summary><span class="fm-q"><b>${esc(t(lang, "fm.rest"))}</b><small>${esc(rest.map((x) => L(x.tag)).join(lang === "ja" ? "／" : " · "))}</small></span></summary>\n        ` +
+    rest.map((x) => row(x, 1)).join("\n        ") + "</details>";
+  const first = (ja) => { const it = opening(ja); return `<li><a href="#booking"><em>${esc(t(lang, "fm.first"))}</em><b>${esc(L(it.n)).replace(/(フェイシャル\d+分)$/, '<span class="nb">$1</span>')}</b><span class="fm-yen">${yen(it.price)}</span></a></li>`; };
+  const offer = OPENING_ON ? `
+        <ul class="fm-offer">${first("毛穴クレンジングフェイシャル60分")}${first("ワンカラー＋フェイシャル40分")}</ul>
+        <p class="fm-offer-note">${esc(t(lang, "fm.firstn"))}</p>` : "";
   return `<section class="fm" id="facial" aria-labelledby="fm-title">
     <div class="wrap">
       <div class="fm-head">
-        <h2 class="h-bar" id="fm-title">${esc(t(lang, "fm.title"))} <span class="fm-price">${from(min)}</span></h2>
+        <h2 class="h-bar" id="fm-title">${esc(t(lang, "fm.title"))} <span class="fm-price">${from(min)}</span></h2>${offer}
         <p class="fm-lead">${esc(t(lang, "fm.lead"))}</p>
       </div>
       <div class="fm-two">
@@ -218,7 +242,8 @@ function page(lang) {
   const hm = { M, esc, escAttr, yen, lang, line: LINE0 };
   html = html.replace("<!--MAIN_MENU-->", mainMenu(lang))
     .replace("<!--CONCEPT_POEM-->", conceptPoem(lang))
-    .replace("<!--FACIAL_MEDIA-->", facialMedia(lang));
+    .replace("<!--FACIAL_MEDIA-->", facialMedia(lang))
+    .replace("<!--HERO_OPEN-->", heroOpen(lang));
   if (MODEL_ON) {
     html = html.replace("<!--MODEL_TOPBAR-->", modelTopbar(hm))
       .replace("<!--MODEL_HERO-->", modelHero(hm))
