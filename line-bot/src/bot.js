@@ -1,5 +1,5 @@
 // Điều phối một sự kiện webhook: chống trùng → chống spam → HUMAN_HANDOFF → định tuyến → (AI) → trả lời.
-import { A, QR_LABELS, aiMessage, withDisclosure, isStaffTemplate, hasShortNote } from "./answers.js";
+import { A, QR_LABELS, aiMessage, withClosedNote, withDisclosure, isStaffTemplate, hasShortNote } from "./answers.js";
 import { KB } from "./kb-data.js";
 import { route } from "./intents.js";
 import { detectLang, clearLang, fromProfileLanguage } from "./lang.js";
@@ -123,7 +123,7 @@ export async function handleEvent(ev, deps) {
 
   const ctx = { lang, now: t0, code: user.code, bookingUrl: cfg.bookingUrl, flags: {}, items: [], cat: null, customerResume: cfg.customerResume, privacyUrl: cfg.privacyUrl };
   const send = async (messages, extra = {}) => {
-    let out = messages;
+    let out = text !== null ? withClosedNote(messages, ctx, text) : messages;
     const showDisclosure = !user.disclosedAt || t0 - user.disclosedAt > 30 * 24 * 60 * MIN;
     if (showDisclosure && out.length) {
       out = withDisclosure(out, lang);

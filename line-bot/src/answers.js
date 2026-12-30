@@ -351,6 +351,34 @@ function closedNote(ctx) {
   }, ctx.lang);
 }
 
+// Từ chỉ ngày rơi vào (hoặc quanh) đợt nghỉ: mai, mốt, giao thừa, Tết, 31/12, 1/1, 2/1… ở 4 tiếng (chữ đã NFKC + viết thường)
+const CLOSED_DAY_WORDS = /明日|明後日|あした|あす(?!か)|あさって|明々後日|大晦日|大みそか|おおみそか|元日|元旦|正月|三が日|年末|年始|年明け|新年|今週|週末|31日|12月31|1月1日|1月2日|12\/31|31\/12|(?<!\d)(?:0?1\/0?[12]|2\/1)(?!\d)|(?<![\p{L}\d])(?:[12]日|mai|ngày mai|ngày kia|ngày mốt|mốt|tết|giao thừa|(?:mùng|mồng|ngày) ?(?:31|1|2)|cuối tuần|tomorrow|tmrw?|new year'?s?|dec(?:ember)? 31|31 dec(?:ember)?|jan(?:uary)? [12]|[12] jan(?:uary)?|this week(?:end)?|bukas|makalawa|bagong taon|enero|disyembre)(?![\p{L}\d])/u;
+
+/**
+ * Giám đốc 30/12/2026 "chắc chắn để không nhận lịch 3 ngày nghỉ": câu trả lời nào chưa nhắc đợt nghỉ thì thêm một dòng cuối,
+ * khi khách nói tới những ngày đó (từ 7 ngày trước) hoặc khi đang trong đợt nghỉ. Hết đợt nghỉ tự thôi.
+ */
+export function withClosedNote(messages, ctx, text) {
+  const ti = timeInfo(ctx);
+  const c = ti.closed;
+  if (!c || !messages.length) return messages;
+  const from = c.from || c.iso;
+  const daysLeft = (Date.parse(from) - Date.parse(ti.date)) / 86400000;
+  const asks = daysLeft <= 7 && CLOSED_DAY_WORDS.test(String(text || "").normalize("NFKC").toLowerCase());
+  if (!c.today && !asks) return messages;
+  const day = L(c.day, ctx.lang);
+  if (messages.some((m) => String(m.text || "").includes(day))) return messages;
+  const i = messages.findIndex((m) => m.type === "text");
+  if (i < 0) return messages;
+  const note = L({
+    ja: `※${c.day.ja}はお休みです。${c.next.ja} ${FACTS.open}から営業いたします。`,
+    vi: `※ Tiệm nghỉ ngày ${c.day.vi}. Từ ${FACTS.open} ngày ${c.next.vi} tiệm mở lại.`,
+    en: `* We're closed on ${c.day.en}. We open again on ${c.next.en} at ${FACTS.open}.`,
+    tl: `* Sarado po kami sa ${c.day.tl}. Bukas po ulit kami sa ${c.next.tl}, ${FACTS.open}.`,
+  }, ctx.lang);
+  return messages.map((m, k) => (k === i ? { ...m, text: `${m.text.slice(0, 4700)}\n\n${note}` } : m));
+}
+
 function offLines(lang, foot = null) {
   const ids = itemsOf("off").map((i) => i.id).filter((id) => {
     if (foot === true) return ["off.7", "off.8", "off.9"].includes(id);

@@ -6,6 +6,7 @@ import { route } from "../src/intents.js";
 import { A } from "../src/answers.js";
 import { renderTemplate } from "../src/answers.js";
 import { FACTS } from "../src/facts.js";
+import { harness } from "./helpers.js";
 
 const D28 = Date.parse("2026-12-28T05:00:00Z"); // 28/12 14:00 JST
 const D31 = Date.parse("2026-12-31T14:59:00Z"); // 31/12 23:59 JST
@@ -81,4 +82,26 @@ test("CD4 Câu hỏi về Tết → giờ mở cửa; móng Tết, giá, đặt 
     assert.equal(route(q, { now: D28 }).intent, i, q);
   for (const q of ["chúc mừng năm mới", "Happy new year", "あけましておめでとうございます", "よいお年を", "test", "tiết kiệm"])
     assert.notEqual(route(q, { now: D28 }).intent, "hours", q);
+});
+
+// Giám đốc 30/12/2026: "Kiểm tra lại full chắc chắn để không nhận lịch 3 ngày nghỉ" → mọi câu khách nói tới ngày nghỉ đều được nhắc.
+const NOTE = { ja: /12月31日〜1月2日はお休み/, vi: /31\/12, 1\/1 và 2\/1/, en: /closed on 31 December, 1 January and 2 January/, tl: /Disyembre 31, Enero 1 at Enero 2/ };
+test("CD6 Khách nói tới ngày nghỉ (kể cả câu bot không hiểu) → luôn có dòng nghỉ 31/12–2/1", async () => {
+  const qs = {
+    ja: ["大晦日にネイルお願いしたいです", "明日の14時いけますか", "明後日の夕方ジェルネイルできますか", "元旦やってますか", "２日空いてますか", "12/31予約できますか"],
+    vi: ["mai em qua làm mặt nhé", "mồng 2 tết tây làm móng được không ạ", "31/12 đặt lịch lúc 3h chiều được không", "Mùng 1 tiệm có mở không"],
+    en: ["Can I come tomorrow for a facial?", "Jan 2 facial available?", "Can I book for Dec 31 at 2pm?"],
+    tl: ["Pwede po magpa-book bukas ng 3pm?", "Open po ba kayo sa Dec 31?"],
+  };
+  let i = 0;
+  for (const [lang, list] of Object.entries(qs)) for (const q of list) {
+    const a = await harness({ now: D30 }).say(`CD4-${i++}`, q);
+    assert.match(a, NOTE[lang], `${q} → ${a}`);
+  }
+});
+
+test("CD7 Trong đợt nghỉ: câu nào cũng nhắc và nói ngày mở lại; ngoài đợt nghỉ và câu không nói ngày thì không thêm", async () => {
+  for (const now of [D31A, D01N, D02E]) assert.match(await harness({ now }).say("CD5-a", "今日これから行けますか"), /1月3日 10:00から営業/);
+  for (const q of ["今日これから行けますか", "ワンカラーはいくらですか", "Sơn gel một màu bao nhiêu?"]) assert.doesNotMatch(await harness({ now: D30 }).say("CD5-b", q), /12月31日|31\/12/, q);
+  for (const now of [D03 + 14 * 3600e3, Date.parse("2026-12-13T05:00:00Z")]) assert.doesNotMatch(await harness({ now }).say("CD5-c", "明日の14時いけますか"), /12月31日/);
 });
