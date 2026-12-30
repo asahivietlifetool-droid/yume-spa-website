@@ -86,7 +86,7 @@ Address: ${FACTS.address.ja} / ${FACTS.address.en}
 Access: ${FACTS.station.en}. ${FACTS.trainNote.en}
 Parking: ${FACTS.parking.en}
 Google Maps: ${FACTS.mapsUrl}
-Hours: ${FACTS.open}-${FACTS.close}, every day for now${(FACTS.closedDays || []).map((d) => `, except closed on ${d.day.en} ${d.iso.slice(0, 4)}`).join("")}. Guests from ${FACTS.firstDay.en} 2026, grand opening ${FACTS.grandOpen.en} 2026.
+Hours: ${FACTS.open}-${FACTS.close}, every day for now${(FACTS.closedDays || []).map((d) => `, closed ${d.from ? d.from + " to " : ""}${d.iso}`).join("")}. Guests from ${FACTS.firstDay.en} 2026, grand opening ${FACTS.grandOpen.en} 2026.
 Latest start: the latest 30-minute slot where start + duration + 10 min cleanup <= ${FACTS.scheduleEnd}, never later than ${FACTS.lastOrder} (60 min -> ${lastStart(60)}, 90 min -> ${lastStart(90)}, 120 min -> ${lastStart(120)}, 150 min -> ${lastStart(150)}, 180 min -> ${lastStart(180)}).
 Booking page: ${FACTS.bookingUrl.ja} (Vietnamese ${FACTS.bookingUrl.vi}, English ${FACTS.bookingUrl.en})
 Menu page: ${FACTS.menuUrl.ja}

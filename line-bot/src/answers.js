@@ -328,7 +328,7 @@ function timeInfo(ctx) {
   const hhmm = jst.toISOString().slice(11, 16);
   // Ngày nghỉ riêng còn ở phía trước (hoặc chính hôm nay) – facts.js › closedDays
   const off = (FACTS.closedDays || []).find((d) => date <= d.iso);
-  const closed = off ? { ...off, today: off.iso === date } : null;
+  const closed = off ? { ...off, today: date >= (off.from || off.iso) } : null;
   return {
     date,
     hhmm,
@@ -636,25 +636,25 @@ export const A = {
     const ex = (it) => `${catName(it.cat, lang)} ${nameOf(it, lang)}`;
     const text = {
       ja: join(
-        ti.closed?.today ? `本日${ti.closed.day.ja}はお休みです。${ti.closed.next.ja}から営業いたします（${FACTS.open}〜${FACTS.close}）。` : ti.closed ? `営業時間は${FACTS.open}〜${FACTS.close}です。${ti.closed.day.ja}はお休みをいただき、ほかの日は営業いたします。` : `営業時間は${FACTS.open}〜${FACTS.close}です。当面は毎日営業いたします。`,
+        ti.closed?.today ? `${ti.closed.from ? "" : "本日"}${ti.closed.day.ja}はお休みです。${ti.closed.next.ja}から営業いたします（${FACTS.open}〜${FACTS.close}）。` : ti.closed ? `営業時間は${FACTS.open}〜${FACTS.close}です。${ti.closed.day.ja}はお休みをいただき、ほかの日は営業いたします。` : `営業時間は${FACTS.open}〜${FACTS.close}です。当面は毎日営業いたします。`,
         `最終受付は${FACTS.lastOrder}です。施術時間の長いメニューは最終受付が早まります（目安：${ex(p)}〈${durText(p.min, "ja")}〉は${lastStart(p.min)}、${ex(t)}〈${durText(t.min, "ja")}〉は${lastStart(t.min)}）。`,
         ti.beforeFirstDay ? `${FACTS.firstDay.ja}よりご来店いただけます（グランドオープンは${FACTS.grandOpen.ja}です）。` : ti.beforeGrandOpen ? `グランドオープンは${FACTS.grandOpen.ja}です。` : "",
         "実際の空き時間は、下の「WEB予約」でご確認いただけます。"
       ),
       vi: join(
-        ti.closed?.today ? `Hôm nay ${ti.closed.day.vi} tiệm nghỉ. Từ ${ti.closed.next.vi} tiệm mở lại, ${FACTS.open}–${FACTS.close}.` : ti.closed ? `Tiệm mở cửa ${FACTS.open}–${FACTS.close}. Riêng ngày ${ti.closed.day.vi} tiệm nghỉ, các ngày khác vẫn mở.` : `Tiệm mở cửa ${FACTS.open}–${FACTS.close}, tạm thời mở cả 7 ngày.`,
+        ti.closed?.today ? `${ti.closed.from ? "Tiệm nghỉ ngày " + ti.closed.day.vi : `Hôm nay ${ti.closed.day.vi} tiệm nghỉ`}. Từ ${ti.closed.next.vi} tiệm mở lại, ${FACTS.open}–${FACTS.close}.` : ti.closed ? `Tiệm mở cửa ${FACTS.open}–${FACTS.close}. Riêng ngày ${ti.closed.day.vi} tiệm nghỉ, các ngày khác vẫn mở.` : `Tiệm mở cửa ${FACTS.open}–${FACTS.close}, tạm thời mở cả 7 ngày.`,
         `Nhận khách cuối lúc ${FACTS.lastOrder}; dịch vụ làm lâu thì giờ nhận cuối sớm hơn (ví dụ: ${ex(p)} ${durText(p.min, "vi")} nhận đến ${lastStart(p.min)}, ${ex(t)} ${durText(t.min, "vi")} nhận đến ${lastStart(t.min)}).`,
         ti.beforeFirstDay ? `Tiệm đón khách từ ${FACTS.firstDay.vi} (khai trương ${FACTS.grandOpen.vi}).` : ti.beforeGrandOpen ? `Tiệm khai trương ngày ${FACTS.grandOpen.vi}.` : "",
         "Giờ còn trống chính xác, bạn xem bằng nút \"Đặt lịch online\" bên dưới nhé."
       ),
       en: join(
-        ti.closed?.today ? `We're closed today, ${ti.closed.day.en}. We open again on ${ti.closed.next.en}, ${FACTS.open}–${FACTS.close}.` : ti.closed ? `We're open ${FACTS.open}–${FACTS.close}. We're closed on ${ti.closed.day.en} and open on all other days.` : `We're open ${FACTS.open}–${FACTS.close}, every day for now.`,
+        ti.closed?.today ? `We're closed ${ti.closed.from ? "on" : "today,"} ${ti.closed.day.en}. We open again on ${ti.closed.next.en}, ${FACTS.open}–${FACTS.close}.` : ti.closed ? `We're open ${FACTS.open}–${FACTS.close}. We're closed on ${ti.closed.day.en} and open on all other days.` : `We're open ${FACTS.open}–${FACTS.close}, every day for now.`,
         `Last booking is ${FACTS.lastOrder}; longer services start earlier (for example ${ex(p)}, ${durText(p.min, "en")}, until ${lastStart(p.min)}; ${ex(t)}, ${durText(t.min, "en")}, until ${lastStart(t.min)}).`,
         ti.beforeFirstDay ? `We welcome guests from ${FACTS.firstDay.en} (grand opening ${FACTS.grandOpen.en}).` : ti.beforeGrandOpen ? `Our grand opening is on ${FACTS.grandOpen.en}.` : "",
         "For exact free times, tap \"Book online\" below."
       ),
       tl: join(
-        ti.closed?.today ? `Sarado po kami ngayong ${ti.closed.day.tl}. Bukas po ulit kami sa ${ti.closed.next.tl}, ${FACTS.open}–${FACTS.close}.` : ti.closed ? `Bukas po kami ${FACTS.open}–${FACTS.close}. Sarado po kami sa ${ti.closed.day.tl}, at bukas sa lahat ng ibang araw.` : `Bukas po kami ${FACTS.open}–${FACTS.close}, araw-araw sa ngayon.`,
+        ti.closed?.today ? `Sarado po kami ${ti.closed.from ? "sa" : "ngayong"} ${ti.closed.day.tl}. Bukas po ulit kami sa ${ti.closed.next.tl}, ${FACTS.open}–${FACTS.close}.` : ti.closed ? `Bukas po kami ${FACTS.open}–${FACTS.close}. Sarado po kami sa ${ti.closed.day.tl}, at bukas sa lahat ng ibang araw.` : `Bukas po kami ${FACTS.open}–${FACTS.close}, araw-araw sa ngayon.`,
         `Ang huling booking ay ${FACTS.lastOrder}; mas maaga para sa mahahabang serbisyo (halimbawa, ${ex(p)}, ${durText(p.min, "tl")}, hanggang ${lastStart(p.min)}; ${ex(t)}, ${durText(t.min, "tl")}, hanggang ${lastStart(t.min)}).`,
         ti.beforeFirstDay ? `Tumatanggap kami ng bisita simula ${FACTS.firstDay.tl} (grand opening sa ${FACTS.grandOpen.tl}).` : ti.beforeGrandOpen ? `Ang grand opening ay sa ${FACTS.grandOpen.tl}.` : "",
         "Para sa eksaktong bakanteng oras, pindutin po ang \"Mag-book online\" sa ibaba."

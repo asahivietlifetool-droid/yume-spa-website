@@ -84,6 +84,8 @@ const W = {
   // Tết dương lịch, kỳ nghỉ cuối năm (28/12/2026): không hỏi móng, da, giá, đặt lịch → giờ mở cửa (có ghi ngày nghỉ)
   newYear: [
     "年末", "年始", "正月", "元日", "元旦", "三が日", /新年(は|も|の営業|から|、|\?|？|$)/, "年内",
+    /(12月31日|大晦日|1月[123]日)(は|も|って)?(やって|開いて|営業|お?休み)/,
+    / (31 12|ngay 31( thang 12)?|mung (2|3|hai|ba)|[123] 1|1 2|ngay [23] thang 1) .*(co mo|mo khong|mo cua|nghi|lam viec) /,
     "tet", "nghi tet", "mung 1", "mung mot", "mong 1", "ngay 1 thang 1",
     "new year", "new years", "holiday schedule", "holiday hours", "bagong taon", "enero 1",
   ],
