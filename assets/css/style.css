@@ -840,6 +840,13 @@ html[lang="ja"] .ms-ask, html[lang="ja"] .ms-lead { word-break: auto-phrase; }
 @media (max-width: 760px) { .hero-badge.is-model { width: 7.8rem; } .hero-badge.is-model em { font-size: .8rem; } }
 .topbar-model { background: var(--wine); font-weight: 700; }
 .topbar-model:hover { background: #6E1029; }
+/* Đợt nghỉ riêng (tools/build.mjs › HOLIDAY): dải báo nghỉ thay dải ネイルモデル, hết đợt thì tự ẩn */
+.topbar-holiday { margin: 0; font-weight: 700; color: #fff; }
+.topbar-holiday:hover { background: var(--ink); }
+.topbar-holiday span { display: inline-block; margin: 0 .6em; }
+html:not(.holiday-off) .topbar-holiday ~ .topbar { display: none; }
+.bk-holiday { margin: 0 0 1.25rem; padding: .8rem 1rem; border-left: 4px solid var(--wine); background: var(--paper-warm); font-weight: 700; line-height: 1.7; }
+.holiday-off .js-holiday { display: none; }
 
 /* khối "メニュー・料金" ngay dưới ảnh lớn */
 .mm { padding: clamp(1.75rem, 5vw, 3rem) clamp(1rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3.25rem); background: var(--paper); border-bottom: 1px solid var(--line); }

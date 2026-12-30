@@ -22,7 +22,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='(min-width: 761px)'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/style.css?v=727c0024">
+  <link rel="stylesheet" href="assets/css/style.css?v=050534c1">
   <link rel="stylesheet" href="assets/css/model.css?v=f484a2b8">
   <script type="application/ld+json">
   {
@@ -70,6 +70,7 @@
       "opens": "10:00",
       "closes": "22:00"
     }],
+    "specialOpeningHoursSpecification": [{ "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "2026-12-31", "validThrough": "2027-01-02" }],
     "url": "https://yumebeautyspa.com/",
     "telephone": "+81-70-2813-6693",
     "email": "booking.yumespa.takenotsuka@gmail.com",
@@ -78,6 +79,7 @@
     "knowsLanguage": ["ja", "vi"]
   }
   </script>
+  <script>if(new Date(Date.now()+324e5).toISOString().slice(0,10)>"2027-01-02")document.documentElement.classList.add("holiday-off");</script>
   <script>window.YUME_MODEL_UNTIL="2027-02-18";(window.YUME_MODEL_CHECK=function(){var d=new Date(Date.now()+324e5).toISOString().slice(0,10);document.documentElement.classList.toggle("model-off",d>window.YUME_MODEL_UNTIL)})();</script>
   <script>if(location.protocol==="http:"&&/(^|\.)yumebeautyspa\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>
   <link rel="canonical" href="https://yumebeautyspa.com/">
@@ -148,6 +150,7 @@
 
 <a class="skip" href="#menu" data-i18n="skip">メニューへ移動</a>
 
+<p class="topbar topbar-holiday js-holiday"><span>年末年始休業 12/31（木）〜1/2（土）</span> <span>1/3（日）10:00より営業</span></p>
 <a class="topbar topbar-model js-model" href="#model"><span class="tb-long">期間限定 ネイルモデル募集</span><span class="tb-short">ネイルモデル</span>｜ジェルのせ放題 ¥5,500〜（チップ代は含みません）・2月18日まで</a>
 <a class="topbar js-model-alt" href="menu/#coupon" data-i18n="topbar">オープン記念｜初回限定 ワンカラー ¥4,500〜・先着50名様はさらに500円引き（2027年1月25日まで）</a>
 
@@ -195,7 +198,7 @@
       <a class="hero-model js-model" href="#model"><span class="hm-tag">期間限定</span><span class="hm-name">ネイルモデル募集<small>2月18日まで</small></span><span class="hm-row"><em>シンプルデザイン</em><strong>¥2,500<small>〜</small></strong></span><span class="hm-row hm-star"><em>ジェルのせ放題</em><strong>¥5,500<small>〜</small></strong><small>（チップ代別・税込）</small></span><i aria-hidden="true">→</i></a>
       <dl class="hero-quick">
         <div><dt data-i18n="quick.where">竹ノ塚駅 徒歩1分</dt><dd data-i18n="quick.addr">東京都足立区竹の塚1-29-11 アーバンステージ 1階</dd></div>
-        <div><dt data-i18n="quick.hours">10:00 – 22:00</dt><dd data-i18n="quick.hoursv">最終受付 20:30・当面は無休にて営業いたします</dd></div>
+        <div><dt data-i18n="quick.hours">10:00 – 22:00</dt><dd data-i18n="quick.hoursv">最終受付 20:30・12月31日〜1月2日は休業</dd></div>
         <div class="hq-park"><dt data-i18n="quick.park">駐輪場あり</dt><dd data-i18n="quick.parkv">広めの駐輪場・お店の向かいにコインパーキング</dd></div>
       </dl>
     </div>
@@ -449,6 +452,7 @@ Yume Beauty Spa &amp; Nail は、
         <p class="note" data-i18n="booking.lead">下のカレンダーから、空いているお日にち・お時間をそのままお選びいただけます。WEB予約は24時間承っております。</p>
         <p class="bk-openp"><a class="btn btn-line-dark bk-open" href="https://book.squareup.com/appointments/69awg5w0exe62m/location/LK15VJNH9TBDG/services" target="_blank" rel="noopener" data-i18n="bk.open">ご予約ページを別画面で開く</a></p>
       </div>
+      <p class="bk-holiday js-holiday" data-i18n="hol.book">12月31日（木）〜1月2日（土）はお休みをいただきます。ご予約は1月3日（日）以降のお日にちをお選びください。</p>
       <div class="bk-grid">
         <div class="bk-embed" id="bk-embed" data-src="https://app.squareup.com/appointments/buyer/widget/69awg5w0exe62m/LK15VJNH9TBDG">
           <p class="bk-loading" data-i18n="bk.loading">ご予約カレンダーを読み込んでおります…</p>
@@ -503,7 +507,7 @@ Yume Beauty Spa &amp; Nail は、
 ※急行・準急は竹ノ塚駅に停車いたしません。所要時間は目安です。</dd></div>
           <div><dt data-i18n="access.parking">駐車場・駐輪場</dt><dd data-i18n="access.parkingv">専用駐車場はございません。お店の向かいにコインパーキング（有料）がございます。自転車は広めの駐輪場にお停めいただけます。</dd></div>
           <div><dt data-i18n="access.hours">営業時間</dt><dd data-i18n="access.hoursv">10:00〜22:00（最終受付20:30。施術時間の長いメニューは、22:00までに終了するお時間が最終受付となります）</dd></div>
-          <div><dt data-i18n="access.closed">定休日</dt><dd data-i18n="access.closedv">なし（当面は毎日営業いたします）</dd></div>
+          <div><dt data-i18n="access.closed">定休日</dt><dd data-i18n="access.closedv">年末年始（12月31日〜1月2日）。1月3日からは毎日営業いたします</dd></div>
           <div><dt data-i18n="access.lang">対応言語</dt><dd data-i18n="access.langv">日本語・ベトナム語（英語は翻訳ツールを使用して対応いたします）</dd></div>
         </dl>
         <figure class="access-photo"><img src="assets/img/photos/yume-entrance-1280.webp" srcset="assets/img/photos/yume-entrance-700.webp 700w, assets/img/photos/yume-entrance-1280.webp 1280w" sizes="(max-width: 760px) 92vw, 576px" width="1280" height="853" loading="lazy" decoding="async" alt="夜の店舗外観。ガラス扉に Yume Beauty Spa &amp; Nail のロゴ" data-i18n-alt="access.photoalt"><figcaption data-i18n="access.photo">店舗外観（夜）。1階のガラス張りの入口です。</figcaption></figure>
@@ -556,7 +560,7 @@ Yume Beauty Spa &amp; Nail は、
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden><button type="button" class="lightbox-close" aria-label="Close">×</button><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></div>
 
-<script src="assets/js/i18n.js?v=cb57e69a"></script>
+<script src="assets/js/i18n.js?v=669e35ba"></script>
 <script src="assets/js/menu-data.js?v=2fd3ba6a"></script>
 <script src="assets/js/gallery.js?v=1ecac9e8"></script>
 <script src="assets/js/main.js?v=f9d1f557"></script>
