@@ -237,10 +237,10 @@ Từ 28/12/2026 trang phải cho thấy cả da mặt lẫn móng:
 
 Từ 29/12/2026 (chuẩn bị 成人式, tới 11/1/2027):
 
-- Năm menu đầu trang: ワンカラー thử 4.000 yên, da mặt 5.900 yên, 【初回限定】定額 Trend (ảnh móng đỏ hợp 振袖), 【初回限定】マグネット・フラッシュ, 【初回限定】長さ出し10本＋ワンカラー. Tiếp theo: ワンカラー 4.500, triệt lông nách + V, móng chân, bộ móng + da mặt. Chỉ kéo thứ tự, giá, phút, tên giữ nguyên.
+- Năm menu đầu trang (từ tối 30/12, đã ẩn menu thử 4.000 yên): 【初回限定】ワンカラー・ラメグラデーション 4.500 yên, da mặt 5.900 yên, 【初回限定】定額 Trend (ảnh móng đỏ hợp 振袖), 【初回限定】マグネット・フラッシュ, 【初回限定】長さ出し10本＋ワンカラー. Tiếp theo: triệt lông nách + V, móng chân, bộ móng + da mặt. Chỉ kéo thứ tự, giá, phút, tên giữ nguyên.
 - Menu 定額 Trend lần đầu chỉ tích "ハンドネイル" để lọt vào 5 món trên thẻ quán ở danh sách ga (thẻ ưu tiên menu ít nhãn).
 - アピールポイント và 掲載内容 sửa là hiện ngay, không phải chờ duyệt (kiểm 29/12).
-- 特集 (đọc nhãn trong app 29/12): 長さだし 9 menu, 美容ケア 31 menu, シンプル・オフィス 1, 平日限定 4, メンズ 1, オフ込み4,000円以下 1 và ミニモ限定 1 (menu 4.000). マグネット không bấm tham gia được, minimo tự chọn. Còn vào được mà không đổi giá: menu da mặt 5.900 vào ミニモ限定メニュー特集, 6 menu メンズ vào メンズメニュー特集.
+- 特集 (từ tối 30/12): 長さだし 9 menu, 美容ケア 31 menu, シンプル・オフィス 1, 平日限定 4, ミニモ限定 1 (da mặt 5.900), メンズ 6. マグネット không bấm tham gia được, minimo tự chọn. Menu 4.000 đã ẩn nên không còn ở オフ込み4,000円以下.
 
 Dòng đầu アピールポイント đổi theo lịch:
 
