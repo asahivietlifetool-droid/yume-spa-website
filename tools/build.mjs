@@ -45,6 +45,10 @@ const OPENING_ON = TODAY <= "2027-01-25";
 const HOLIDAY = { from: "2026-12-31", to: "2027-01-02" };
 const HOLIDAY_ON = TODAY <= HOLIDAY.to;
 const holidayHead = HOLIDAY_ON ? `  <script>if(new Date(Date.now()+324e5).toISOString().slice(0,10)>"${HOLIDAY.to}")document.documentElement.classList.add("holiday-off");</script>\n` : "";
+// Quà lễ thành nhân 3/1–10/1/2027 (giám đốc 31/12/2026): một dải trên cùng, script đầu trang chỉ hiện đúng các ngày này, sau 10/1 dựng lại thì bỏ khỏi HTML. Chữ ở i18n.js: sei.bar.
+const SEIJIN = { from: "2027-01-03", to: "2027-01-10" };
+const SEIJIN_ON = TODAY <= SEIJIN.to;
+const seijinHead = SEIJIN_ON ? `  <script>(function(d){if(d>="${SEIJIN.from}"&&d<="${SEIJIN.to}")document.documentElement.classList.add("seijin-on")})(new Date(Date.now()+324e5).toISOString().slice(0,10));</script>\n` : "";
 const opening = (ja) => { const it = M.opening.items.find((x) => x.n.ja === ja); if (!it) throw new Error("opening: không có món " + ja); return it; };
 // Mốc tiền / thời gian ở đầu bảng giá (menu-data.js mocs): tăng dần; mỗi nút lọc khoảng (mốc trước, mốc này]
 // trong các món có cả giá và giờ (giống bộ lọc trong menu-sheet.js) – khoảng nào cũng phải có món
@@ -246,6 +250,7 @@ function page(lang) {
   const LINE0 = Y.links && Y.links.line && !/XXXX/.test(Y.links.line) ? Y.links.line : "";
   const hm = { M, esc, escAttr, yen, lang, line: LINE0 };
   html = html.replace("<!--HOLIDAY_BAR-->\n", HOLIDAY_ON ? `<p class="topbar topbar-holiday js-holiday">${t(lang, "hol.bar").split("|").map((x) => `<span>${esc(x.trim())}</span>`).join(" ")}</p>\n` : "")
+    .replace("<!--SEIJIN_BAR-->\n", SEIJIN_ON ? `<a class="topbar topbar-seijin" href="#booking">${t(lang, "sei.bar").split("|").map((x) => `<span>${esc(x.trim())}</span>`).join(" ")}</a>\n` : "")
     .replace("      <!--HOLIDAY_BOOKING-->\n", HOLIDAY_ON ? `      <p class="bk-holiday js-holiday" data-i18n="hol.book">${esc(t(lang, "hol.book"))}</p>\n` : "")
     .replace('    "specialOpeningHoursSpecification": "__HOLIDAY__",\n', HOLIDAY_ON ? `    "specialOpeningHoursSpecification": [{ "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "00:00", "validFrom": "${HOLIDAY.from}", "validThrough": "${HOLIDAY.to}" }],\n` : "");
   html = html.replace("<!--MAIN_MENU-->", mainMenu(lang))
@@ -317,7 +322,7 @@ function page(lang) {
 
   // 4. Địa chỉ chuẩn và liên kết giữa ba bản ngôn ngữ
   const alternates = LANGS.map((l) => `  <link rel="alternate" hreflang="${l.hreflang}" href="${BASE}${l.dir}">`).join("\n");
-  const headExtra = holidayHead + (MODEL_ON ? modelHeadScript(M) : "") + `  <script>if(location.protocol==="http:"&&/(^|\\.)yumebeautyspa\\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>\n  <link rel="canonical" href="${BASE}${here.dir}">\n${alternates}\n` +
+  const headExtra = holidayHead + seijinHead + (MODEL_ON ? modelHeadScript(M) : "") + `  <script>if(location.protocol==="http:"&&/(^|\\.)yumebeautyspa\\.com$/.test(location.hostname))location.replace("https:"+location.href.slice(5));</script>\n  <link rel="canonical" href="${BASE}${here.dir}">\n${alternates}\n` +
     `  <link rel="alternate" hreflang="x-default" href="${BASE}">\n` +
     `  <meta property="og:url" content="${BASE}${here.dir}">\n` +
     `  <script type="application/ld+json">\n${faqJsonLd(lang)}\n  </script>\n`;

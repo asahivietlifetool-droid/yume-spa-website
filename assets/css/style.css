@@ -840,6 +840,12 @@ html[lang="ja"] .ms-ask, html[lang="ja"] .ms-lead { word-break: auto-phrase; }
 @media (max-width: 760px) { .hero-badge.is-model { width: 7.8rem; } .hero-badge.is-model em { font-size: .8rem; } }
 .topbar-model { background: var(--wine); font-weight: 700; }
 .topbar-model:hover { background: #6E1029; }
+/* Quà lễ thành nhân 3/1–10/1/2027 (tools/build.mjs › SEIJIN): chỉ hiện đúng các ngày đó, thay dải ネイルモデル */
+.topbar-seijin { background: var(--wine); font-weight: 700; }
+.topbar-seijin:hover { background: #6E1029; }
+.topbar-seijin span { display: inline-block; margin: 0 .6em; }
+html:not(.seijin-on) .topbar-seijin { display: none; }
+.seijin-on .topbar-seijin ~ .topbar { display: none; }
 /* Đợt nghỉ riêng (tools/build.mjs › HOLIDAY): dải báo nghỉ thay dải ネイルモデル, hết đợt thì tự ẩn */
 .topbar-holiday { margin: 0; font-weight: 700; color: #fff; }
 .topbar-holiday:hover { background: var(--ink); }
